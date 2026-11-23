@@ -28,6 +28,14 @@ $B/invest-mine search --data $W/syn7 --universe $W/uni7 --trials 200 --ledger $W
 $B/invest-mine export --data $W/syn7 --universe $W/uni7 --from-search $W/search7 --out $W/sig7
 ```
 
+Two R2 scripts, `ntrials_lowered.sh` here and [`research/ledger/ledger_paths.sh`](research/ledger/ledger_paths.sh), expect a different layout: the default synthetic market (seed 0) and a 40-trial search under `$OUT/syn`. That search writes the factor `f_f4031d273d5d`, which `ntrials_lowered.sh` exports:
+
+```sh
+B=$INVEST/.venv/bin D=$OUT/syn
+$B/invest-data synthetic --out $D/market --format parquet --universe-out $D/universe --fundamentals-out $D/fundamentals
+$B/invest-mine search --data $D/market --universe $D/universe --trials 40 --ledger $D/ledger.jsonl --out $D/search
+```
+
 | Script | Finding | Expected if correct | Observed |
 |---|---|---|---|
 | `r1_import_frequency.sh` | REVIEW-59 (R1-1) | `import-csv` refuses weekly or Saturday-dated bars, or declares their real spacing | Both publish as `frequency: "1d"`, calendar `XNYS`; the weekly bundle evaluates with exit 0, annualised at 252. *Repeated* (`out/repeat/r1-1.txt`). |
@@ -39,16 +47,16 @@ $B/invest-mine export --data $W/syn7 --universe $W/uni7 --from-search $W/search7
 | `r1_scale_invariance_probe.py <market>` | Price-level scale check (checked) | No formula the check accepts changes under an earlier rescale | 421 accepted formulas; the only changes are rounding residue on flat windows, already REVIEW-47 and REVIEW-48. |
 | `r1_trade_blotter_units.py <eval dir> <snapshot>` | REVIEW-61 (R1-5) | `trades.csv` says its units are adjusted, or shows as-traded values | Adjusted units without a statement. The output prints vendor-derived prices, so it is not committed. |
 | `yahoo_split_check.py <snapshot>` | Yahoo split and volume adjustment (checked) | `close × volume` unchanged by the adjustment | Largest relative difference 2.2e-16. The output prints snapshot rows, so it is not committed. |
-| `ntrials_lowered.sh` | K8 remainder (known, documented) | Without search evidence an explicit `--n-trials` replaces the bundle's count | It does, and it can turn a verdict into `supported`; with search evidence the lower value is refused. |
+| `ntrials_lowered.sh` | K8 remainder (known, documented) | Without search evidence an explicit `--n-trials` replaces the bundle's count | It does, and it can turn a verdict into `supported`; with search evidence the lower value is refused. *Repeated* from an empty `$OUT` with the `$OUT/syn` setup above (`out/repeat/ntrials_lowered.txt`): the recorded 47 trials give DSR 0.836, check `fail` and portfolio `inconclusive`; `--n-trials 1` exits 0 with DSR 0.999 and portfolio `supported`. |
 | `recheck_bh_2026_10_21_2.py <market>` | BH-2026-10-21-2 (fixed by #58) | A member settled at 0 counts −100% in the universe benchmark | It does. |
 
 ## Research validity ([research/](research/))
 
-| Script | Check | Result (reviewer-reported) |
+| Script | Check | Result (reviewer-reported unless marked *repeated*) |
 |---|---|---|
 | `perturb/make_perturbed.py`, `perturb/run_cli.sh`, `perturb/compare.py` | Changing prices, volume, bars, universe intervals and fundamentals strictly after a date leaves every output at or before it unchanged, through the command-line tools on synthetic data | `perturb/compare.out`: every compared row is the same. |
 | `yahoo/make_yahoo.py`, `yahoo/run_cli_y.sh`, `yahoo/compare_y.py` | The same on the Yahoo replay (Y1), and a later corporate action that rescales earlier prices (Y2) | `yahoo/compare_y.out`: Y1 the same exactly, Y2 the same up to rounding. |
-| `ledger/ledger_paths.sh` | Reserved-window and reuse paths through the command-line tools, on a ledger copy | `ledger/ledger_paths.out`. |
+| `ledger/ledger_paths.sh` | Reserved-window and reuse paths through the command-line tools, on a ledger copy. Needs the `$OUT/syn` setup in the [hand-offs section](#review-58-to-review-61-hand-offs-handoffs) | `ledger/ledger_paths.out`. *Repeated* from an empty `$OUT` (`ledger/ledger_paths.repeat.out`): the same output apart from the reservation's timestamp. |
 | `stats_check.py` | PSR, DSR, the expected maximum Sharpe, both HAC implementations, Holm, Benjamini-Hochberg, rank IC with ties and the bootstrap block length against the published formulas | `stats_check.out`; the 2014 DSR paper's example gives 0.9004. |
 | `null_verdict_stats.py` | Null size of the bootstrap Sharpe interval and PSR on independent returns | `null_verdict_stats.out`: within their nominal rates. |
 | `known_recheck.py` | Known findings BH-2026-11-18-2 and BH-2026-11-18-3 | They reproduce. |
