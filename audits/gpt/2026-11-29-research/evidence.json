@@ -1,0 +1,280 @@
+{
+  "date": "2026-11-29",
+  "field": "research",
+  "source_sha": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6",
+  "source_tree": "5c4c26988f925f4ff919799293cb01169113b109",
+  "protocol": {
+    "commit": "bab6ba12399787496ba1108a9a368e00f8643441",
+    "index_sha256": "6b9898f8c6e9ddbe0d38e38865672b022b52a5d23ae7a7891d776f45ec95ad3f",
+    "baseline_sha256": "d099b81cae1b7f50b6b0a7d448379c88b18a7030614946edec4632f22f1de1fa",
+    "all_loaded_module_hashes_match": true,
+    "modules": [
+      "overview",
+      "00-preflight",
+      "01-scope",
+      "13-continuity",
+      "action-boundary",
+      "15-research",
+      "11-findings-review",
+      "12-reporting",
+      "14-crosscheck-publication",
+      "10-improvements"
+    ]
+  },
+  "source_blobs": [
+    {
+      "path": "strategy-evaluation/src/invest_evaluation/engine.py",
+      "git": "ba2bd13960eedf5e742706dde0f90acadb6560d6",
+      "verified": true
+    },
+    {
+      "path": "strategy-evaluation/src/invest_evaluation/strategies.py",
+      "git": "d5bb30c3d156248aadf5c8055cfce743b899fdc0",
+      "verified": true
+    },
+    {
+      "path": "strategy-evaluation/src/invest_evaluation/cli.py",
+      "git": "fb368d273d0bca62f52ff0ae6bc433764aa40f61",
+      "verified": true
+    },
+    {
+      "path": "docs/DATA_CONTRACT.md",
+      "git": "09b2545f2c3a67c48853005acb86bde393923cf6",
+      "verified": true
+    },
+    {
+      "path": ".github/workflows/ci.yml",
+      "git": "a23c929a5e146d1695e26a18076ef8dc4b8a008d",
+      "verified": true
+    },
+    {
+      "path": ".github/workflows/audit-runtime.yml",
+      "git": "535399e4583266314fcf09a93fca6a61dd341d4d",
+      "verified": true
+    },
+    {
+      "path": "pyproject.toml",
+      "git": "99fb7ad4aa0aa7cc65a2fa880832a1c012fc930e",
+      "verified": true
+    },
+    {
+      "path": "scripts/check_coverage_floors.py",
+      "git": "b469ae3184219c852847ac87fe470a8a02900376",
+      "verified": true
+    },
+    {
+      "path": "data-mining-framework/tests/test_scale_check.py",
+      "git": "7402a294974ceb5558703b7c4d39b463add8fe3c",
+      "verified": true
+    }
+  ],
+  "initial_output": "d2adb3971e090d97e284a6dc9b05b7ae8323b805",
+  "checkpoint": "536d8cd1769805a5cfc0ad4360a381f78fbbde3b",
+  "inventory": {
+    "tracked_files": 159,
+    "symlinks": 0,
+    "submodules": 0,
+    "unread_lines_carried": 39441,
+    "unread_paths_carried": 124,
+    "unknown_counts_carried": 5,
+    "new_coverage_credit": 0
+  },
+  "ci": {
+    "run": 45452913021,
+    "head": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6",
+    "matrix": [
+      {
+        "id": 138654545799,
+        "important_log_lines": [
+          "2026-11-24T17:50:13.4364086Z [command]/usr/bin/git checkout --progress --force -B main refs/remotes/origin/main",
+          "2026-11-24T17:50:13.5264980Z   python-version: 3.11",
+          "2026-11-24T17:50:17.3084626Z ##[group]Run uv run mypy data-pipeline/data-preparation/src data-mining-framework/src strategy-evaluation/src scripts tests/type_checks",
+          "2026-11-24T17:50:17.3085663Z \u001b[36;1muv run mypy data-pipeline/data-preparation/src data-mining-framework/src strategy-evaluation/src scripts tests/type_checks\u001b[0m",
+          "2026-11-24T17:50:21.8569620Z Success: no issues found in 35 source files",
+          "2026-11-24T17:50:21.8822081Z ##[group]Run uv run pytest --cov=invest_data --cov=invest_mining --cov=invest_evaluation --cov-branch --cov-report=term-missing",
+          "2026-11-24T17:50:21.8822974Z \u001b[36;1muv run pytest --cov=invest_data --cov=invest_mining --cov=invest_evaluation --cov-branch --cov-report=term-missing\u001b[0m",
+          "2026-11-24T18:02:49.4060083Z 1269 passed, 1 skipped in 745.52s (0:12:25)",
+          "2026-11-24T18:02:50.3761620Z coverage floors: 0 failure(s), total 96.89%"
+        ]
+      },
+      {
+        "id": 138654546084,
+        "important_log_lines": [
+          "2026-11-24T17:50:13.7309608Z [command]/usr/bin/git checkout --progress --force -B main refs/remotes/origin/main",
+          "2026-11-24T17:50:13.8010986Z   python-version: 3.13",
+          "2026-11-24T17:50:17.7031706Z ##[group]Run uv run mypy data-pipeline/data-preparation/src data-mining-framework/src strategy-evaluation/src scripts tests/type_checks",
+          "2026-11-24T17:50:17.7033619Z \u001b[36;1muv run mypy data-pipeline/data-preparation/src data-mining-framework/src strategy-evaluation/src scripts tests/type_checks\u001b[0m",
+          "2026-11-24T17:50:22.7602081Z Success: no issues found in 35 source files",
+          "2026-11-24T17:50:22.7848617Z ##[group]Run uv run pytest --cov=invest_data --cov=invest_mining --cov=invest_evaluation --cov-branch --cov-report=term-missing",
+          "2026-11-24T17:50:22.7849536Z \u001b[36;1muv run pytest --cov=invest_data --cov=invest_mining --cov=invest_evaluation --cov-branch --cov-report=term-missing\u001b[0m",
+          "2026-11-24T18:01:31.8925946Z 1269 passed, 1 skipped in 666.80s (0:11:06)",
+          "2026-11-24T18:01:32.8164157Z coverage floors: 0 failure(s), total 96.89%"
+        ]
+      }
+    ],
+    "gate": "CI strict mode in pyproject, scripts included, combined line + branch per-file floor and total 96%",
+    "reuse": true
+  },
+  "isolated": {
+    "matching_job": null,
+    "boundary_proven": false,
+    "locked_runtime_proven": false,
+    "dispatched": 0,
+    "observed_workflow_dispatch_runs": 0,
+    "authorizing_route_unused": true
+  },
+  "common": {
+    "encoding": "Reused exact main aggregate and three pinned synthetic assertions. No per-case logs or reruns.",
+    "windows": "Open #66 same head and same-main preview. Raw success ledger bytes and direct date capture remain open; standard preview is not installation provenance."
+  },
+  "research": {
+    "primary_method_reads": 2,
+    "bibliographic_screened_lead_count": 3,
+    "experiments_declared": 1,
+    "experiments_attempted": 0,
+    "commercial_data_reads": 0,
+    "reserved_data_reads": 0,
+    "draw": "86009cc361823fe705c2609f1be27298d949f513fba96aa7114f7b9b79eeffca\n['liquidity-reversal: funding and regime', 'liquidity-reversal: signal decomposition', 'liquidity-reversal: sizes and costs']\n0\n",
+    "seeded_candidates": [
+      "funding and regime",
+      "signal decomposition",
+      "sizes and costs"
+    ],
+    "plan": [
+      42,
+      28
+    ],
+    "exclusive_minutes": null,
+    "next_percent": [
+      60,
+      40
+    ],
+    "field_started": "2026-11-29 02:03:22 UTC",
+    "envelope": {
+      "first": "2026-11-29 02:03:22 UTC",
+      "last": "2026-11-29 02:08:44 UTC",
+      "elapsed_seconds": 322,
+      "exclusive_category_seconds": null
+    }
+  },
+  "checked_ranges": [
+    {
+      "path": "strategy-evaluation/src/invest_evaluation/engine.py",
+      "ranges": [
+        [
+          189,
+          241
+        ],
+        [
+          244,
+          281
+        ],
+        [
+          284,
+          317
+        ],
+        [
+          414,
+          501
+        ],
+        [
+          580,
+          631
+        ]
+      ],
+      "classification": "shared required feasibility, not discretionary code yield"
+    },
+    {
+      "path": "strategy-evaluation/src/invest_evaluation/strategies.py",
+      "ranges": [
+        [
+          1,
+          90
+        ]
+      ],
+      "classification": "shared required feasibility"
+    },
+    {
+      "path": "strategy-evaluation/src/invest_evaluation/cli.py",
+      "ranges": [
+        [
+          202,
+          202
+        ],
+        [
+          255,
+          255
+        ]
+      ],
+      "classification": "caller"
+    },
+    {
+      "path": "docs/DATA_CONTRACT.md",
+      "ranges": [
+        [
+          47,
+          60
+        ]
+      ],
+      "classification": "interface"
+    }
+  ],
+  "peer": {
+    "sha": "4f1a834c1ad92d9248b6fab13b3f7374189ee520",
+    "report": "https://github.com/sasasqt/invest/blob/4f1a834c1ad92d9248b6fab13b3f7374189ee520/audits/claude/2026-11-29.md",
+    "exact_same_main": true,
+    "GA_corrob": [
+      "GA-2026-11-24-1",
+      "GA-2026-11-28-1"
+    ],
+    "new_queued": [
+      "RA-2026-11-29-1",
+      "RA-2026-11-29-2",
+      "RA-2026-11-29-3",
+      "RA-2026-11-29-4"
+    ]
+  },
+  "review": {
+    "primary_notes": "reviewer1-initial.json",
+    "grader": "nov29_research_verifier, fresh blind first result then reconciliation; no model/effort metadata available",
+    "verifier_b": null,
+    "kept": [
+      {
+        "id": "GA-2026-11-15-1",
+        "status": "existing literature-only; refined hand control; run blocked",
+        "decision": "same eligible scores cannot transmit actual fills. Prior undefined all-absent cash control is replaced by explicit zeros plus refusal control",
+        "counterfactual": "An authenticated fill-state input available at decision time would make a one-pass implementation feasible"
+      },
+      {
+        "id": "GA-2026-11-29-1",
+        "status": "literature-only specified, no attempts",
+        "decision": "explicit off with zero target works at target level, absent decisions hold, next-open fill failure leaves residual exposure",
+        "counterfactual": "A stock-beta-adjusted, correctly timestamped, out-of-sample paired net lift surviving cost stress would change economic confidence"
+      }
+    ],
+    "dropped": [
+      "absent scores as a cash gate (contract disproves; an independent explicit missing policy would change the trace)",
+      "direct paper-to-net-edge transfer (different universes, timing, exposure, costs; matched net prospective experiment would inform issue)"
+    ],
+    "closing": "Checked engine decision/weight and fill blocks, signal reader/caller and primary paper appendix. Outstanding: point-in-time VIX availability/calendars; isolated all-ineligible/absent/failed/capped/complete exit traces; independent market/sector exposure versus liquidity attribution and cost stress.",
+    "reviewer2": "reviewer2.md",
+    "own_advance_count": 1,
+    "open_places": [
+      "OPEN-RESEARCH-VIX-PIT-001",
+      "OPEN-RESEARCH-EXIT-CONTROLS-001",
+      "OPEN-RESEARCH-REGIME-EXPOSURE-001"
+    ]
+  },
+  "health": {
+    "model": null,
+    "effort": null,
+    "usage": null,
+    "elapsed_to_preparation_seconds": 537,
+    "budget_minutes": [
+      20,
+      70,
+      30
+    ],
+    "peer_jobs_dispatched": 0
+  }
+}

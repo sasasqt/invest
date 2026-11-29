@@ -24,3 +24,8 @@ Zero experiments declared or attempted today; no real data accessed. Existing GA
 
 - **GA-2026-11-22-1** · Fingerprint `research:commodity-carry:point-in-time-curve-and-contract-return-accounting` · Exploration · Literature-only, specified with gaps. Same-front counterexamples and separate roll/collateral controls define a feasible synthetic acceptance packet. [Specification](scouting-2026-11-22.md)
 - Dropped front-bar and adjusted-bar dividend substitutions as faithful carry inputs. Retain the external score path with a separately validated PIT producer and return series. [Decisions](../2026-11-22-research/verification-comparison.json)
+
+## 2026-11-29
+
+- **GA-2026-11-29-1**, fingerprint `research:equities:vix-conditional-reversal-explicit-zero-target`, exploration. First explicit specification of the unnumbered October 28 lead. Literature-only. P15/P16, signed position/cost controls declared. Omitted scores as cash switch and direct return transfer dropped. [Specification](scouting-2026-11-29.md).
+- **GA-2026-11-15-1** retained with a fully enumerated warmup and share/cash control. Status unchanged. [Refinement](scouting-2026-11-29.md#exploitation--ga-2026-11-15-1--warmed-1020-buffer).

@@ -155,3 +155,14 @@ Peer head `3e7b4d5c3f6e64897164c2bb5df717260ee10497`, report 22 November, audite
 |---|---|---|
 | GA-2026-11-14-1 | Agree for documented zero-byte gzip behavior | Prior peer stdlib corroboration retained; current blind reviewer reproduced parser scope with valid controls. No runner or producer claim. |
 | GA-2026-11-28-1 | No peer verdict | Separate from mirrored BH-2026-10-19-2 on the bundle path. Independent reviewers corroborated JSON parser and static gate behavior. |
+
+## 29 November 2026 · Research visit
+
+Peer `4f1a834c1ad92d9248b6fab13b3f7374189ee520` and own source `c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6`. Peer reports agree with GA-2026-11-24-1 and GA-2026-11-28-1; original own evidence retained. No new product experiments or claimed scope expansion. [Peer report](https://github.com/sasasqt/invest/blob/4f1a834c1ad92d9248b6fab13b3f7374189ee520/audits/claude/2026-11-29.md).
+
+| ID | Verdict | Scope / follow-up |
+|---|---|---|
+| RA-2026-11-29-1 | cannot check on this visit | engineering: Trace ci.yml independent-install/source identities and when uv picks editable workspace sources. Verify clean wheel/venv equivalence for claimed scope. |
+| RA-2026-11-29-2 | cannot check on this visit | engineering: Review the related regular-install proposal after the independent install-source check. |
+| RA-2026-11-29-3 | cannot check on this visit | engineering: Compare uv version provenance between standard CI and isolated workflow, and distinguish action pinning from uv executable pinning. |
+| RA-2026-11-29-4 | cannot check on this visit | evaluation: Separate zero-volume ADV/volatility and resumption-price effects. Check pinned cost contract and known REVIEW-27 interactions. |

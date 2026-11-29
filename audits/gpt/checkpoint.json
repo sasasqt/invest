@@ -1,7 +1,7 @@
 {
-  "run_id": "ed541142-44e4-832f-9dc3-e843300677a4",
-  "start_date": "2026-11-28",
-  "started_utc": "2026-11-28T02:04:35.524898Z",
+  "run_id": "GA-2026-11-29-research",
+  "start_date": "2026-11-29",
+  "started_utc": "2026-11-29T02:01:02Z",
   "audited_sha": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6",
   "tree": "5c4c26988f925f4ff919799293cb01169113b109",
   "profile": "rotating_daily_data_static_slice",
@@ -32,20 +32,20 @@
     "durable_started_checkpoint": "1acf314f305580c1b543c20bfc20ffbd7fb87e3e"
   },
   "steps": {
-    "preflight": "verified metadata and existing standard CI; local isolation unavailable",
-    "static_analysis": "research feasibility complete",
-    "independent_review": "done",
-    "tests": "standard CI reused; no local product tests",
-    "workflows": "no dispatch",
+    "preflight": "done, pinned source and methods; runtime prerequisites unmet",
+    "static_analysis": "done, bounded research interface scope",
+    "independent_review": "done, fresh blind verifier and follow-up",
+    "tests": "not run by audit; exact standard CI reused",
+    "workflows": "none dispatched; no matching isolated attestation",
     "benchmarks": "not scheduled",
-    "research": "complete bounded question, one specification and zero attempts",
+    "research": "bounded question complete; experiments declared and blocked",
     "report": "prepared",
-    "publication": "pending"
+    "publication": "pending remote verification"
   },
-  "status": "Bounded static and parser audit complete; product runtime and benchmarks blocked; Audit incomplete.",
+  "status": "Bounded primary-source/static research complete; experiments blocked; Audit incomplete.",
   "last_audited_sha": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6",
-  "last_audited_date": "2026-11-28",
-  "last_run_id": "ed541142-44e4-832f-9dc3-e843300677a4",
+  "last_audited_date": "2026-11-29",
+  "last_run_id": "GA-2026-11-29-research",
   "coverage_counts": {
     "tracked_files": 159,
     "unread_lines": 39441,
@@ -77,7 +77,7 @@
       "confirmed_scope": "GA-2026-11-02-1 static contract/renderer omission only; peer origin RA4 retained; zero runtime confirmations"
     }
   ],
-  "last_peer_revision": "3e7b4d5c3f6e64897164c2bb5df717260ee10497",
+  "last_peer_revision": "4f1a834c1ad92d9248b6fab13b3f7374189ee520",
   "peer_fingerprints": [
     "RA-2026-11-01-1",
     "RA-2026-11-01-2",
@@ -200,17 +200,7 @@
     "verified_utc": "2026-11-02T09:34:48Z",
     "note": "This record verifies the substantive report commit; publication receipt itself is appended by a later single-parent scoped commit."
   },
-  "safe_resume": {
-    "date": "2026-11-21",
-    "run_id": "73eef481-80fc-832d-907f-3292605f87b8",
-    "source_sha": "eb64ad8f317fdb81d652a0c2ac1bbcbedd4b63f2",
-    "output_branch": "gpt/repo-audits",
-    "required": "Re-read output head/state before takeover. Keep original source and scheduled date. Check current run idempotence marker/report before mutation. Merge newer state additively, retain histories/IDs/source-runner SHAs. Do not dispatch/execute until boundary and installed-lock gates pass. Preserve original pending outcomes; no duplicate jobs.",
-    "next": "Complete bundle/export schemas and downstream trial/DSR trace, then qualified zero-byte gzip and equal-missing-output controls; matched scale/format timings remain blocked.",
-    "pending_jobs": [],
-    "publication_status": "published_verified",
-    "verified_report_commit": "194e0f5b856a67fdf578effaa3a7749a69eb08e4"
-  },
+  "safe_resume": "For this date retain the exact source and merge output append-only. Read back the dated report and guarded commit before any publication retry.",
   "research_state": {
     "0": "r",
     "1": "e",
@@ -231,10 +221,13 @@
     "16": "s",
     "17": "o",
     "18": "n",
-    "latest": "2026-11-22",
+    "latest": "2026-11-29",
     "state_path": "research/state.json",
-    "candidate": "GA-2026-11-22-1",
-    "experiments_run": 0
+    "candidate": "GA-2026-11-29-1",
+    "experiments_run": 0,
+    "advances": [
+      "ADV-2026-11-29-1"
+    ]
   },
   "completed_utc": "2026-11-14T02:11:34Z",
   "total_elapsed_seconds_to_publication_verified": 773,
@@ -647,6 +640,104 @@
       "last_queued_utc": "2026-11-28T02:13:01Z",
       "deferral_reason": "No qualified runtime route",
       "evidence": "2026-11-28-performance/evidence.json"
+    },
+    {
+      "id": "OPEN-RESEARCH-VIX-PIT-001",
+      "field": "research",
+      "source_sha": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6",
+      "originating_item": "GA-2026-11-29-1",
+      "source_fingerprint": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6",
+      "first_queued": "2026-11-29",
+      "last_queued": "2026-11-29",
+      "priority": "P2",
+      "deferral_reason": "No qualified runtime or input provenance",
+      "next_check": "Licensed pre-cutoff point-in-time VIX closes, exact publication/session mapping and missing releases; provenance before history.",
+      "status": "queued",
+      "evidence": "2026-11-29-research/evidence.json"
+    },
+    {
+      "id": "OPEN-RESEARCH-EXIT-CONTROLS-001",
+      "field": "research",
+      "source_sha": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6",
+      "originating_item": "GA-2026-11-29-1",
+      "source_fingerprint": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6",
+      "first_queued": "2026-11-29",
+      "last_queued": "2026-11-29",
+      "priority": "P2",
+      "deferral_reason": "No qualified runtime or input provenance",
+      "next_check": "Qualified isolated explicit-off, absent, all-ineligible, clipped, failed and complete exit controls, including last possible fill.",
+      "status": "queued",
+      "evidence": "2026-11-29-research/evidence.json"
+    },
+    {
+      "id": "OPEN-RESEARCH-REGIME-EXPOSURE-001",
+      "field": "research",
+      "source_sha": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6",
+      "originating_item": "GA-2026-11-29-1",
+      "source_fingerprint": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6",
+      "first_queued": "2026-11-29",
+      "last_queued": "2026-11-29",
+      "priority": "P2",
+      "deferral_reason": "No qualified runtime or input provenance",
+      "next_check": "Predeclare independent market/sector exposure and crisis/regime attribution, execution-cost and delay stress.",
+      "status": "queued",
+      "evidence": "2026-11-29-research/evidence.json"
+    },
+    {
+      "id": "OPEN-PEER-RA-2026-11-29-1",
+      "field": "engineering",
+      "source_sha": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6",
+      "originating_item": "RA-2026-11-29-1",
+      "source_fingerprint": "4f1a834c1ad92d9248b6fab13b3f7374189ee520",
+      "first_queued": "2026-11-29",
+      "last_queued": "2026-11-29",
+      "priority": "P3",
+      "deferral_reason": "Owning field not scheduled today",
+      "next_check": "Trace ci.yml independent-install/source identities and when uv picks editable workspace sources. Verify clean wheel/venv equivalence for claimed scope.",
+      "status": "queued",
+      "evidence": "https://github.com/sasasqt/invest/blob/4f1a834c1ad92d9248b6fab13b3f7374189ee520/audits/claude/2026-11-29.md"
+    },
+    {
+      "id": "OPEN-PEER-RA-2026-11-29-2",
+      "field": "engineering",
+      "source_sha": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6",
+      "originating_item": "RA-2026-11-29-2",
+      "source_fingerprint": "4f1a834c1ad92d9248b6fab13b3f7374189ee520",
+      "first_queued": "2026-11-29",
+      "last_queued": "2026-11-29",
+      "priority": "P3",
+      "deferral_reason": "Owning field not scheduled today",
+      "next_check": "Review the related regular-install proposal after the independent install-source check.",
+      "status": "queued",
+      "evidence": "https://github.com/sasasqt/invest/blob/4f1a834c1ad92d9248b6fab13b3f7374189ee520/audits/claude/2026-11-29.md"
+    },
+    {
+      "id": "OPEN-PEER-RA-2026-11-29-3",
+      "field": "engineering",
+      "source_sha": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6",
+      "originating_item": "RA-2026-11-29-3",
+      "source_fingerprint": "4f1a834c1ad92d9248b6fab13b3f7374189ee520",
+      "first_queued": "2026-11-29",
+      "last_queued": "2026-11-29",
+      "priority": "P3",
+      "deferral_reason": "Owning field not scheduled today",
+      "next_check": "Compare uv version provenance between standard CI and isolated workflow, and distinguish action pinning from uv executable pinning.",
+      "status": "queued",
+      "evidence": "https://github.com/sasasqt/invest/blob/4f1a834c1ad92d9248b6fab13b3f7374189ee520/audits/claude/2026-11-29.md"
+    },
+    {
+      "id": "OPEN-PEER-RA-2026-11-29-4",
+      "field": "evaluation",
+      "source_sha": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6",
+      "originating_item": "RA-2026-11-29-4",
+      "source_fingerprint": "4f1a834c1ad92d9248b6fab13b3f7374189ee520",
+      "first_queued": "2026-11-29",
+      "last_queued": "2026-11-29",
+      "priority": "P3",
+      "deferral_reason": "Owning field not scheduled today",
+      "next_check": "Separate zero-volume ADV/volatility and resumption-price effects. Check pinned cost contract and known REVIEW-27 interactions.",
+      "status": "queued",
+      "evidence": "https://github.com/sasasqt/invest/blob/4f1a834c1ad92d9248b6fab13b3f7374189ee520/audits/claude/2026-11-29.md"
     }
   ],
   "followup_queue_history": [
@@ -1115,9 +1206,17 @@
       "source_sha": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6",
       "status": "Bounded static and parser audit complete; product runtime and benchmarks blocked; Audit incomplete.",
       "evidence": "2026-11-28-performance/evidence.json"
+    },
+    {
+      "date": "2026-11-29",
+      "field": "research",
+      "run_id": "GA-2026-11-29-research",
+      "source_sha": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6",
+      "status": "Bounded primary-source/static research complete; experiments blocked; Audit incomplete.",
+      "evidence": "2026-11-29-research/evidence.json"
     }
   ],
-  "latest_current_run_evidence": "2026-11-28-performance/evidence.json",
+  "latest_current_run_evidence": "2026-11-29-research/evidence.json",
   "report_summary_counts": {
     "verified_new": 1,
     "unverified_new": 0,
@@ -6904,7 +7003,7 @@
             ],
             "pooled_rates_per_1000_lines": [
               1.34499,
-              0.0
+              0
             ],
             "pooled_denominators": [
               1487,
@@ -7218,8 +7317,8 @@
       },
       "research": {
         "weekday": 6,
-        "last_rotation_visit": "2026-11-22",
-        "last_substantive_advance": "2026-11-22",
+        "last_rotation_visit": "2026-11-29",
+        "last_substantive_advance": "2026-11-29",
         "legacy_evidence_commit": "606eae209af0d426aaf83280585e1afaca3b4084",
         "unread_ranges": [
           {
@@ -7249,29 +7348,38 @@
           "GA-2026-10-31-3",
           "GA-2026-10-31-4",
           "GA-2026-11-15-1",
-          "GA-2026-11-22-1"
+          "GA-2026-11-22-1",
+          "GA-2026-11-29-1"
         ],
-        "deferrals": {},
+        "deferrals": {
+          "research-runtime": {
+            "date": "2026-11-29",
+            "status": "blocked",
+            "reason": "unchanged qualification and data gates",
+            "next_check": "Qualified synthetic controls for explicit-off/absent/failed exit and the executed-holdings paired buffer. Preserve older Decimal oracle and carry prerequisites."
+          }
+        },
         "reading_allocation": [
           50,
           50
         ],
         "field_yield_history": [],
         "history_note": "Prior whole-audit yields retained as legacy; no per-field history invented.",
-        "last_source_sha": "eb64ad8f317fdb81d652a0c2ac1bbcbedd4b63f2",
-        "last_report": "2026-11-22.md",
-        "next_item": "Qualified warmed actual-fill buffer paired fixture first, then freeze signed curve and same-contract roll/collateral controls before any permitted carry experiment.",
+        "last_source_sha": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6",
+        "last_report": "2026-11-29.md",
+        "next_item": "Qualified synthetic controls for explicit-off/absent/failed exit and the executed-holdings paired buffer. Preserve older Decimal oracle and carry prerequisites.",
         "completed_advances": [
           "ADV-2026-11-15-1",
-          "Pinned source and two opposing synthetic curves establish required cross-maturity inputs. Independent review separately confirmed score transport and return-accounting gaps."
+          "Pinned source and two opposing synthetic curves establish required cross-maturity inputs. Independent review separately confirmed score transport and return-accounting gaps.",
+          "ADV-2026-11-29-1"
         ],
         "validation_freshness": {
-          "label": "current for named static feasibility and primary method scope; experimental unavailable",
-          "source_sha": "eb64ad8f317fdb81d652a0c2ac1bbcbedd4b63f2",
-          "evidence": "2026-11-22-research/evidence.json",
-          "date": "2026-11-22"
+          "label": "static/paper and hand controls current to pinned source, portfolio experiment unavailable",
+          "source_sha": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6",
+          "evidence": "2026-11-29-research/evidence.json",
+          "date": "2026-11-29"
         },
-        "last_substantive_run_id": "0bf95b89-f140-8333-9e8c-6eaa33ebac2f"
+        "last_substantive_run_id": "GA-2026-11-29-research"
       }
     },
     "inherited_queues": {
@@ -7344,9 +7452,62 @@
             "sha": "eb64ad8f317fdb81d652a0c2ac1bbcbedd4b63f2"
           }
         ]
+      },
+      {
+        "week_id": "2026-W48",
+        "report": "weekly-2026-W48.md",
+        "generated_date": "2026-11-29",
+        "field_source_snapshot": [
+          {
+            "field": "data",
+            "date": "2026-11-23",
+            "sha": "eb64ad8f317fdb81d652a0c2ac1bbcbedd4b63f2"
+          },
+          {
+            "field": "mining",
+            "date": "2026-11-24",
+            "sha": "eb64ad8f317fdb81d652a0c2ac1bbcbedd4b63f2"
+          },
+          {
+            "field": "evaluation",
+            "date": "2026-11-25",
+            "sha": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6"
+          },
+          {
+            "field": "integration",
+            "date": "2026-11-19",
+            "sha": "eb64ad8f317fdb81d652a0c2ac1bbcbedd4b63f2"
+          },
+          {
+            "field": "engineering",
+            "date": "2026-11-06",
+            "sha": "9913f94b9b795bd9633a6a683e9f420301e400b3"
+          },
+          {
+            "field": "performance",
+            "date": "2026-11-28",
+            "sha": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6"
+          },
+          {
+            "field": "research",
+            "date": "2026-11-29",
+            "sha": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6"
+          }
+        ]
       }
     ],
-    "last_four_week_assessment": null,
+    "last_four_week_assessment": {
+      "date": "2026-11-29",
+      "period": "2026-11-02/2026-11-29",
+      "report": "weekly-2026-W48.md",
+      "engineering_age_days": 23,
+      "unread_lines": 39441,
+      "observed_research_queue": {
+        "last_week": 4,
+        "now": 5
+      },
+      "whole_backlog_growth": null
+    },
     "known_runner_blocker": {
       "id": "INV-PR32-001",
       "status": "historical unsafe runner remains prohibited; independently reviewed corrected source exists, current worker still unqualified",
@@ -7487,7 +7648,9 @@
       }
     ],
     "queue_age_status": {
-      "fields_without_advance_14_days": "unknown baseline for unvisited fields; no invented visit ages",
+      "fields_without_advance_14_days": [
+        "engineering"
+      ],
       "items_deferred_twice": "no two comparable data visits established",
       "oldest_feasible_next": "data CLI/remaining schema validation, subject to primary carried item and runtime prerequisite",
       "blocked_items_retained": true,
@@ -7525,18 +7688,9 @@
         "next_slice": "Run paired invalid JSON/JSONL, zero-byte gzip, equal-missing artifact and consistent-wrong-trial-count controls in a qualified exact-source runtime; then establish matched software performance baseline."
       },
       "research_visit": {
-        "date": "2026-11-22",
-        "neglected_topic": "carry",
-        "oldest_feasible_advanced": "GA-2026-11-22-1",
-        "retained_prior_items": [
-          "GA-2026-10-31-3",
-          "GA-2026-10-31-4",
-          "GA-2026-11-15-1"
-        ],
-        "fourteen_day_flags": [
-          "engineering: last 2026-11-06, age 16 days; take oldest feasible slice next visit"
-        ],
-        "next": "Qualified warmed actual-fill buffer paired fixture first, then freeze signed curve and same-contract roll/collateral controls before any permitted carry experiment."
+        "date": "2026-11-29",
+        "status": "completed bounded static and primary-source question",
+        "next_item": "Qualified synthetic controls for explicit-off/absent/failed exit and the executed-holdings paired buffer. Preserve older Decimal oracle and carry prerequisites."
       },
       "data_visit": {
         "date": "2026-11-23",
@@ -8106,6 +8260,53 @@
         "verified_report_commit": "edddcbadc7353ff180f3f133a9710f92a8a084e8",
         "completed_utc": "2026-11-28 02:14:32 UTC",
         "local_publication_receipt": "2026-11-28-performance/publication.json"
+      },
+      {
+        "date": "2026-11-29",
+        "field": "research",
+        "run_id": "GA-2026-11-29-research",
+        "scheduled_for": "2026-11-29T02:00:00Z",
+        "started_utc": "2026-11-29T02:01:02Z",
+        "source_sha": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6",
+        "source_tree": "5c4c26988f925f4ff919799293cb01169113b109",
+        "protocol_sha": "bab6ba12399787496ba1108a9a368e00f8643441",
+        "protocol_index_sha256": "6b9898f8c6e9ddbe0d38e38865672b022b52a5d23ae7a7891d776f45ec95ad3f",
+        "baseline_sha256": "d099b81cae1b7f50b6b0a7d448379c88b18a7030614946edec4632f22f1de1fa",
+        "output_base": "d2adb3971e090d97e284a6dc9b05b7ae8323b805",
+        "status": "Bounded primary-source/static research complete; experiments blocked; Audit incomplete.",
+        "pending_jobs": [],
+        "budget_minutes": {
+          "total": 120,
+          "common": 20,
+          "field": 70,
+          "review_reporting": 30
+        },
+        "actual_model": null,
+        "actual_effort": null,
+        "runner": null,
+        "previous_status": "2026-11-28 finalized, 2026-11-26 started without final report, 2026-11-27 execution unknown. Carry to owning fields.",
+        "started_checkpoint_commit": "536d8cd1769805a5cfc0ad4360a381f78fbbde3b",
+        "actual_runner_sha": null,
+        "peer_sha": "4f1a834c1ad92d9248b6fab13b3f7374189ee520",
+        "helper_count": 1,
+        "verifier_b_count": 0,
+        "evidence": "2026-11-29-research/evidence.json",
+        "report": "2026-11-29.md",
+        "prepared_utc": "2026-11-29 02:09:59 UTC",
+        "publication_status": "prepared_for_guarded_push",
+        "new_product_runs": 0,
+        "remote_compute_dispatched": 0,
+        "completed_steps": [
+          "Pinned verified methods and source blobs",
+          "Verified started checkpoint",
+          "Common checks refreshed",
+          "Selected research trace and primary sources verified",
+          "Independent verification and reconciliation complete",
+          "Weekly continuity prepared"
+        ],
+        "remaining_steps": [
+          "Verify and record guarded report publication"
+        ]
       }
     ],
     "shared_controls": {
@@ -8199,6 +8400,54 @@
           "retired pending orders",
           "parser unary positive/constant functions",
           "leg-size/split correction"
+        ]
+      },
+      {
+        "id": "RA-2026-11-29-1",
+        "peer_sha": "4f1a834c1ad92d9248b6fab13b3f7374189ee520",
+        "checked": "2026-11-29",
+        "status": "cannot check this visit",
+        "owners": [
+          "engineering"
+        ],
+        "next": [
+          "Trace ci.yml independent-install/source identities and when uv picks editable workspace sources. Verify clean wheel/venv equivalence for claimed scope."
+        ]
+      },
+      {
+        "id": "RA-2026-11-29-2",
+        "peer_sha": "4f1a834c1ad92d9248b6fab13b3f7374189ee520",
+        "checked": "2026-11-29",
+        "status": "cannot check this visit",
+        "owners": [
+          "engineering"
+        ],
+        "next": [
+          "Review the related regular-install proposal after the independent install-source check."
+        ]
+      },
+      {
+        "id": "RA-2026-11-29-3",
+        "peer_sha": "4f1a834c1ad92d9248b6fab13b3f7374189ee520",
+        "checked": "2026-11-29",
+        "status": "cannot check this visit",
+        "owners": [
+          "engineering"
+        ],
+        "next": [
+          "Compare uv version provenance between standard CI and isolated workflow, and distinguish action pinning from uv executable pinning."
+        ]
+      },
+      {
+        "id": "RA-2026-11-29-4",
+        "peer_sha": "4f1a834c1ad92d9248b6fab13b3f7374189ee520",
+        "checked": "2026-11-29",
+        "status": "cannot check this visit",
+        "owners": [
+          "evaluation"
+        ],
+        "next": [
+          "Separate zero-volume ADV/volatility and resumption-price effects. Check pinned cost contract and known REVIEW-27 interactions."
         ]
       }
     ]
@@ -8761,52 +9010,51 @@
     }
   ],
   "current_run": {
-    "date": "2026-11-28",
-    "field": "performance",
-    "run_id": "ed541142-44e4-832f-9dc3-e843300677a4",
-    "scheduled_for": "2026-11-28T02:00:00Z",
-    "started_utc": "2026-11-28T02:04:35.524898Z",
+    "date": "2026-11-29",
+    "field": "research",
+    "run_id": "GA-2026-11-29-research",
+    "scheduled_for": "2026-11-29T02:00:00Z",
+    "started_utc": "2026-11-29T02:01:02Z",
     "source_sha": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6",
     "source_tree": "5c4c26988f925f4ff919799293cb01169113b109",
     "protocol_sha": "bab6ba12399787496ba1108a9a368e00f8643441",
     "protocol_index_sha256": "6b9898f8c6e9ddbe0d38e38865672b022b52a5d23ae7a7891d776f45ec95ad3f",
     "baseline_sha256": "d099b81cae1b7f50b6b0a7d448379c88b18a7030614946edec4632f22f1de1fa",
-    "output_base": "877b87b052892fc1f6cc298ccae75c55ec59d2b2",
-    "started_checkpoint_commit": "dbc176894bd3a1ece0646c6b17dd63e651ed6703",
-    "actual_runner_sha": null,
-    "status": "Bounded static and parser audit complete; product runtime and benchmarks blocked; Audit incomplete.",
+    "output_base": "d2adb3971e090d97e284a6dc9b05b7ae8323b805",
+    "status": "Bounded primary-source/static research complete; experiments blocked; Audit incomplete.",
     "pending_jobs": [],
-    "new_product_runs": 0,
-    "remote_compute_dispatched": 0,
-    "model": "unavailable",
-    "effort": "unavailable",
-    "peer_sha": "3e7b4d5c3f6e64897164c2bb5df717260ee10497",
+    "budget_minutes": {
+      "total": 120,
+      "common": 20,
+      "field": 70,
+      "review_reporting": 30
+    },
+    "actual_model": null,
+    "actual_effort": null,
+    "runner": null,
+    "previous_status": "2026-11-28 finalized, 2026-11-26 started without final report, 2026-11-27 execution unknown. Carry to owning fields.",
+    "started_checkpoint_commit": "536d8cd1769805a5cfc0ad4360a381f78fbbde3b",
+    "actual_runner_sha": null,
+    "peer_sha": "4f1a834c1ad92d9248b6fab13b3f7374189ee520",
     "helper_count": 1,
     "verifier_b_count": 0,
-    "evidence": "2026-11-28-performance/evidence.json",
-    "report": "2026-11-28.md",
-    "scope_counts": {
-      "tracked_files": 159,
-      "unread_lines": 39441,
-      "unread_paths": 124,
-      "unknown_line_counts": 5,
-      "added_current_semantic_lines": 854
-    },
-    "prepared_utc": "2026-11-28T02:13:01Z",
-    "elapsed_to_preparation_seconds": 506,
-    "publication_status": "published_verified",
+    "evidence": "2026-11-29-research/evidence.json",
+    "report": "2026-11-29.md",
+    "prepared_utc": "2026-11-29 02:09:59 UTC",
+    "publication_status": "prepared_for_guarded_push",
+    "new_product_runs": 0,
+    "remote_compute_dispatched": 0,
     "completed_steps": [
-      "Methods verified",
-      "Started checkpoint verified",
-      "Source, gates and carried checks refreshed",
-      "Bounded field source trace and independent controls verified",
-      "Scoped report prepared",
-      "Verified guarded report publication"
+      "Pinned verified methods and source blobs",
+      "Verified started checkpoint",
+      "Common checks refreshed",
+      "Selected research trace and primary sources verified",
+      "Independent verification and reconciliation complete",
+      "Weekly continuity prepared"
     ],
-    "remaining_steps": [],
-    "verified_report_commit": "edddcbadc7353ff180f3f133a9710f92a8a084e8",
-    "completed_utc": "2026-11-28 02:14:32 UTC",
-    "local_publication_receipt": "2026-11-28-performance/publication.json"
+    "remaining_steps": [
+      "Verify and record guarded report publication"
+    ]
   },
   "publication_history": [
     {
@@ -9769,11 +10017,26 @@
     }
   ],
   "publication_current_run": {
-    "status": "published_verified",
-    "run_id": "ed541142-44e4-832f-9dc3-e843300677a4",
-    "report": "2026-11-28.md",
-    "report_commit": "edddcbadc7353ff180f3f133a9710f92a8a084e8",
-    "receipt": "2026-11-28-performance/publication.json"
+    "date": "2026-11-29",
+    "output_base": "536d8cd1769805a5cfc0ad4360a381f78fbbde3b",
+    "status": "prepared_for_guarded_push",
+    "paths": [
+      "audits/gpt/2026-11-29.md",
+      "audits/gpt/research/scouting-2026-11-29.md",
+      "audits/gpt/weekly-2026-W48.md",
+      "audits/gpt/2026-11-29-research/evidence.json",
+      "audits/gpt/2026-11-29-research/reviewer1-initial.json",
+      "audits/gpt/2026-11-29-research/reviewer2.md",
+      "audits/gpt/research/papers.jsonl",
+      "audits/gpt/research/queries.jsonl",
+      "audits/gpt/research/experiments.jsonl",
+      "audits/gpt/research/ideas.md",
+      "audits/gpt/research/backlog.md",
+      "audits/gpt/research/state.json",
+      "audits/gpt/cross-check.md",
+      "audits/gpt/checkpoint.json",
+      "audits/gpt/state.json"
+    ]
   },
   "remaining_work_current_visit": "Run paired invalid JSON/JSONL, zero-byte gzip, equal-missing artifact and consistent-wrong-trial-count controls in a qualified exact-source runtime; then establish matched software performance baseline.",
   "runtime_validation_history": [

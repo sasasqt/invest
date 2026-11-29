@@ -1,0 +1,17 @@
+# Invest audit weekly summary — 2026-W48
+
+Coverage aggregation through 29 November 2026. Entries name the last substantive source for their field. They did not all validate the current source.
+
+| Field | Last substantive visit / source | Advance and freshness | Outstanding check |
+|---|---|---|---|
+| Data | [23 Nov](2026-11-23.md) · `eb64ad8` | REVIEW-59 bundle, labels and evaluation cadence traced; historical scoped static/CI evidence. | Exact qualified interval and cross-format K14 controls; verify calendar callers on current main. |
+| Mining | [24 Nov](2026-11-24.md) · `eb64ad8` | GA-2026-11-24-1 ties undefined IC dates to spacing and HAC input; source analysis and synthetic check remain scoped to their evidence. Peer corroboration now at current main. | Preserve full session clock or explicitly account for gaps; qualified calibration and producer/report lineage; REVIEW-57 remains queued. |
+| Evaluation | [25 Nov](2026-11-25.md) · `c6c7191` | Settlement and benchmark paths and direct CI acceptance reviewed; current for that scope. | Qualified paired 252-session CLI control through cash, verdict and report, plus nonzero as-traded settlement-price basis. |
+| Integration | [19 Nov](2026-11-19.md) · `eb64ad8` | Recorder provenance and RECORD follow-through verified for named static paths. 26 Nov started without a final report. | Reconcile the unfinished checkpoint from its source if usable; qualify tracked-ledger RECORD/replay and cross-platform exact bytes. |
+| Engineering | 6 Nov · `9913f94` | Historical runner failure-order trace; 23 days since substantive advance. No 27 Nov start/final observed. | Qualify corrected collector/install boundary, then native REVIEW-40/41 and peer CI install/parity leads. |
+| Performance | [28 Nov](2026-11-28.md) · `c6c7191` | GA-2026-11-28-1 confirmed comparator nonfinite JSON dialect on static/parser scope; independently corroborated by peer. | Qualified paired invalid JSON/gzip/equal-missing controls and equivalent-workload benchmarks. |
+| Research | [29 Nov](research/scouting-2026-11-29.md) · `c6c7191` | Prior buffer fixture made precise; new explicit VIX-gate specification. Literature and static/hand controls only. | Run matched buffer and exit packets after isolation. Data rights and timing for any exploratory history remain unproved. |
+
+**Jobs and review.** Zero pending remote runtime jobs observed. Today's A pass complete with no disagreement. The latest hosted standard matrix remains current only to its demonstrated scope. The exact installed graph, runtime acceptance and native Windows byte checks are still open. [Peer report](https://github.com/sasasqt/invest/blob/4f1a834c1ad92d9248b6fab13b3f7374189ee520/audits/claude/2026-11-29.md).
+
+**Four-week check, 2–29 Nov.** The maintained inventory still lists 39,441 known unread lines across 124 paths and five unknown/non-applicable counts. This visit adds no code-yield credit. Engineering has the oldest dated gap. The explicitly queued research items rose from four at the last Sunday cutoff to five now; all remain unexecuted. Whole-backlog growth across the four weeks is uncertain because older completed runs, deferred rows and source line inventories are not directly comparable. Keep the existing allocation. On the next engineering visit use the oldest feasible slice to resolve runner qualification or, if still blocked, inspect the queued CI boundary statically. Keep the native checks and twice-deferred performance runtime items queued behind their prerequisites rather than retrying unchanged blockers daily.

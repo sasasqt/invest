@@ -25,3 +25,8 @@ New topic inspected: cost/capacity and contradictory anomaly replication. No ver
 
 - Carry received its first explicit commodity specification in the inspected queue. **GA-2026-11-22-1** awaits deterministic PIT/roll mechanics verification with a qualified environment, then permitted contract-level input evidence. No historical trial. [Specification](scouting-2026-11-22.md)
 - Retain GA-2026-10-31-3, GA-2026-10-31-4 and GA-2026-11-15-1. Use the oldest feasible actual-fill buffer fixture when the execution and interface prerequisites allow. Leave liquidity reversal and perturbation robustness eligible for future dated draws.
+
+## 2026-11-29
+
+- GA-2026-11-29-1: qualify timestamped VIX and synthetic three-state control. Hold/cash/failed exit must diverge, and provenance must survive filtering. No historical evidence claimed. [Plan](scouting-2026-11-29.md)
+- GA-2026-11-15-1: run warmed paired fill and refusal fixture after qualification; corrected no-score versus all-cash controls. Earlier six-case oracle, exact monthly overlay and carry remain blocked at their existing prerequisites.

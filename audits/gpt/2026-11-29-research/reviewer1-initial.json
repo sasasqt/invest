@@ -1,0 +1,30 @@
+{
+  "exploitation": {
+    "id": "GA-2026-11-15-1",
+    "keep": "existing literature-only/blocked. New feasibility packet gives a pinned numeric clipping target and tests both histories have identical eligible t4 scores before judging strategy behavior",
+    "controls": [
+      "A t0 close and fill open $10, 500 shares volume trailing each t-1 and t0, initial equity $1,000, 10% target, 1% participation: desired ten shares, clipped five. Other path missing A open and close at t1: no execution. t2–t4 A bars yield two finite returns t3 and t4; identical t4 eligible scores.",
+      "The callback only sees S eligible; use a separately declared forced-target control to validate trade ledger, not to suggest deployed fill awareness."
+    ],
+    "weakness": "Need an isolated execution and an independently obtained actual-fill state; do not call product or compare returns"
+  },
+  "exploration": {
+    "id": "GA-2026-11-29-1 (provisional)",
+    "keep": "Specify prior unpublished VIX lead with exact cash-exit and PIT controls, candidate literature-only, execution blocked.",
+    "sources": [
+      "Nagel NBER w17653, RFS DOI10.1093/rfs/hhs066",
+      "Dai et al. NBER w30917, Appendix E.1 p48–49 monitoring sensitivity; FAJ DOI10.1080/0015198X.2023.2292534"
+    ],
+    "condition": "Market close at t uses five-day negative equity return plus last officially available prior trading session VIX, fixed cutoff >=30, nontrading next-open exit only via explicit target; absence carries state by design; transact and record clipped/rejected exits.",
+    "controls": [
+      "Previously held A: absent scores => no decision and retention; finite off marker + custom strategy returns empty float weights => schedule zero and fill next open if possible; missing fill bar => retention despite empty target.",
+      "All active ranks transformed to positive IDs/order-preserving values; zeros only for explicit off; do not infer lack of VIX from zeros, preregister mode in sidecar.",
+      "Always-on identical scores/costs plus fixed exposure control frozen in calibration, synthetic cash and future-only mutation controls; market result would require net lift and decision-time data."
+    ],
+    "candidate_drops": [
+      "Dropping all rows to represent cash: deterministic contract contradiction",
+      "Treating gross long/short close-to-close paper returns as evidence for an executable long-only next-open effect: comparison mismatch"
+    ],
+    "scope": "Point-in-time market-wide gating conditional on timely external index input; no current pipeline capability assumed."
+  }
+}
