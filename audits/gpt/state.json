@@ -39,8 +39,8 @@
     "workflows": "none dispatched; no matching isolated attestation",
     "benchmarks": "not scheduled",
     "research": "bounded question complete; experiments declared and blocked",
-    "report": "prepared",
-    "publication": "pending remote verification"
+    "report": "published",
+    "publication": "verified"
   },
   "status": "Bounded primary-source/static research complete; experiments blocked; Audit incomplete.",
   "last_audited_sha": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6",
@@ -229,8 +229,8 @@
       "ADV-2026-11-29-1"
     ]
   },
-  "completed_utc": "2026-11-14T02:11:34Z",
-  "total_elapsed_seconds_to_publication_verified": 773,
+  "completed_utc": "2026-11-29 02:10:42 UTC",
+  "total_elapsed_seconds_to_publication_verified": 580,
   "execution_recovery": {
     "date": "2026-10-31",
     "report": "audits/gpt/2026-10-31-runtime-validation.md",
@@ -8293,7 +8293,7 @@
         "evidence": "2026-11-29-research/evidence.json",
         "report": "2026-11-29.md",
         "prepared_utc": "2026-11-29 02:09:59 UTC",
-        "publication_status": "prepared_for_guarded_push",
+        "publication_status": "published_verified",
         "new_product_runs": 0,
         "remote_compute_dispatched": 0,
         "completed_steps": [
@@ -8302,11 +8302,13 @@
           "Common checks refreshed",
           "Selected research trace and primary sources verified",
           "Independent verification and reconciliation complete",
-          "Weekly continuity prepared"
+          "Weekly continuity prepared",
+          "Verified guarded report publication and content"
         ],
-        "remaining_steps": [
-          "Verify and record guarded report publication"
-        ]
+        "remaining_steps": [],
+        "verified_report_commit": "fbba0605fea54b0cea5ff94e64a861643c57c254",
+        "completed_utc": "2026-11-29 02:10:42 UTC",
+        "publication_receipt": "2026-11-29-research/publication.json"
       }
     ],
     "shared_controls": {
@@ -9041,7 +9043,7 @@
     "evidence": "2026-11-29-research/evidence.json",
     "report": "2026-11-29.md",
     "prepared_utc": "2026-11-29 02:09:59 UTC",
-    "publication_status": "prepared_for_guarded_push",
+    "publication_status": "published_verified",
     "new_product_runs": 0,
     "remote_compute_dispatched": 0,
     "completed_steps": [
@@ -9050,11 +9052,13 @@
       "Common checks refreshed",
       "Selected research trace and primary sources verified",
       "Independent verification and reconciliation complete",
-      "Weekly continuity prepared"
+      "Weekly continuity prepared",
+      "Verified guarded report publication and content"
     ],
-    "remaining_steps": [
-      "Verify and record guarded report publication"
-    ]
+    "remaining_steps": [],
+    "verified_report_commit": "fbba0605fea54b0cea5ff94e64a861643c57c254",
+    "completed_utc": "2026-11-29 02:10:42 UTC",
+    "publication_receipt": "2026-11-29-research/publication.json"
   },
   "publication_history": [
     {
@@ -10014,29 +10018,105 @@
       "report": "2026-11-28.md",
       "report_commit": "edddcbadc7353ff180f3f133a9710f92a8a084e8",
       "receipt": "2026-11-28-performance/publication.json"
+    },
+    {
+      "report_commit": "fbba0605fea54b0cea5ff94e64a861643c57c254",
+      "parent": "536d8cd1769805a5cfc0ad4360a381f78fbbde3b",
+      "branch": "gpt/repo-audits",
+      "mode": "single parent, fast-forward only, expected head",
+      "readback": "2026-11-29 02:10:42 UTC",
+      "paths_verified": [
+        "audits/gpt/2026-11-29-research/evidence.json",
+        "audits/gpt/2026-11-29-research/reviewer1-initial.json",
+        "audits/gpt/2026-11-29-research/reviewer2.md",
+        "audits/gpt/2026-11-29.md",
+        "audits/gpt/checkpoint.json",
+        "audits/gpt/cross-check.md",
+        "audits/gpt/research/backlog.md",
+        "audits/gpt/research/experiments.jsonl",
+        "audits/gpt/research/ideas.md",
+        "audits/gpt/research/papers.jsonl",
+        "audits/gpt/research/queries.jsonl",
+        "audits/gpt/research/scouting-2026-11-29.md",
+        "audits/gpt/research/state.json",
+        "audits/gpt/state.json",
+        "audits/gpt/weekly-2026-W48.md"
+      ],
+      "outside_scope_changed": 0,
+      "report_readback": [
+        [
+          "audits/gpt/2026-11-29.md",
+          true
+        ],
+        [
+          "audits/gpt/research/scouting-2026-11-29.md",
+          true
+        ],
+        [
+          "audits/gpt/weekly-2026-W48.md",
+          true
+        ],
+        [
+          "audits/gpt/2026-11-29-research/evidence.json",
+          true
+        ],
+        [
+          "audits/gpt/state.json",
+          true
+        ]
+      ],
+      "source_sha": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6",
+      "report_url": "https://github.com/sasasqt/invest/blob/fbba0605fea54b0cea5ff94e64a861643c57c254/audits/gpt/2026-11-29.md"
     }
   ],
   "publication_current_run": {
-    "date": "2026-11-29",
-    "output_base": "536d8cd1769805a5cfc0ad4360a381f78fbbde3b",
-    "status": "prepared_for_guarded_push",
-    "paths": [
-      "audits/gpt/2026-11-29.md",
-      "audits/gpt/research/scouting-2026-11-29.md",
-      "audits/gpt/weekly-2026-W48.md",
+    "report_commit": "fbba0605fea54b0cea5ff94e64a861643c57c254",
+    "parent": "536d8cd1769805a5cfc0ad4360a381f78fbbde3b",
+    "branch": "gpt/repo-audits",
+    "mode": "single parent, fast-forward only, expected head",
+    "readback": "2026-11-29 02:10:42 UTC",
+    "paths_verified": [
       "audits/gpt/2026-11-29-research/evidence.json",
       "audits/gpt/2026-11-29-research/reviewer1-initial.json",
       "audits/gpt/2026-11-29-research/reviewer2.md",
-      "audits/gpt/research/papers.jsonl",
-      "audits/gpt/research/queries.jsonl",
+      "audits/gpt/2026-11-29.md",
+      "audits/gpt/checkpoint.json",
+      "audits/gpt/cross-check.md",
+      "audits/gpt/research/backlog.md",
       "audits/gpt/research/experiments.jsonl",
       "audits/gpt/research/ideas.md",
-      "audits/gpt/research/backlog.md",
+      "audits/gpt/research/papers.jsonl",
+      "audits/gpt/research/queries.jsonl",
+      "audits/gpt/research/scouting-2026-11-29.md",
       "audits/gpt/research/state.json",
-      "audits/gpt/cross-check.md",
-      "audits/gpt/checkpoint.json",
-      "audits/gpt/state.json"
-    ]
+      "audits/gpt/state.json",
+      "audits/gpt/weekly-2026-W48.md"
+    ],
+    "outside_scope_changed": 0,
+    "report_readback": [
+      [
+        "audits/gpt/2026-11-29.md",
+        true
+      ],
+      [
+        "audits/gpt/research/scouting-2026-11-29.md",
+        true
+      ],
+      [
+        "audits/gpt/weekly-2026-W48.md",
+        true
+      ],
+      [
+        "audits/gpt/2026-11-29-research/evidence.json",
+        true
+      ],
+      [
+        "audits/gpt/state.json",
+        true
+      ]
+    ],
+    "source_sha": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6",
+    "report_url": "https://github.com/sasasqt/invest/blob/fbba0605fea54b0cea5ff94e64a861643c57c254/audits/gpt/2026-11-29.md"
   },
   "remaining_work_current_visit": "Run paired invalid JSON/JSONL, zero-byte gzip, equal-missing artifact and consistent-wrong-trial-count controls in a qualified exact-source runtime; then establish matched software performance baseline.",
   "runtime_validation_history": [
