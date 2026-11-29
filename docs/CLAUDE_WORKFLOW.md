@@ -227,7 +227,7 @@ sequenceDiagram
 
 ### Review ladder
 
-Before a pull request is marked ready, its author runs the [author steps](../GIT_GUIDELINES.md#before-marking-ready), which are the source of truth. Step 1 is a review ladder of up to 13 full-diff, fix-commit and re-review rounds on Opus and Fable. Rounds 1 to 7 always run (a fix-commits round with nothing to review is skipped); from round 7 on, the ladder stops after the first round whose verified findings are all low:
+Before a pull request is marked ready, its author runs the [author steps](../GIT_GUIDELINES.md#before-marking-ready), which are the source of truth. Step 1 is a review ladder of up to 13 full-diff, fix-commit and re-review rounds on Opus and Fable. Rounds 1 to 7 always run (a fix-commits round with nothing to review is skipped, and a skipped round never ends the ladder); from round 7 on, the ladder stops after the first round whose verified findings are all low, and the pull request stays a draft until the remaining author steps (2 to 7, with the end-to-end run on the final code) pass; a defect they find counts as a finding of the last round run:
 
 | Round | Model | Effort | Scope | Context |
 |---|---|---|---|---|
@@ -249,7 +249,10 @@ Before a pull request is marked ready, its author runs the [author steps](../GIT
 flowchart TD
   A["Rounds 1 to 6 in order:<br/>Opus rounds, then Fable full diff and fix all issues"] --> B["Round 7: Fable re-review of rounds 1 to 6<br/>and the original request"]
   B --> C{"This round's findings<br/>all low, or none?"}
-  C -- yes --> R["Fix them with checks:<br/>ready for review"]
+  C -- yes --> R["Fix them with checks. The ladder ends;<br/>the pull request stays a draft"]
+  R --> E{"Author steps 2 to 7, end-to-end run<br/>on the final code: a defect above low?"}
+  E -- no --> RR["Mark ready for review"]
+  E -- "yes: it counts as this round's finding" --> C
   C -- "no, before round 13" --> D["Next round, 8 to 13"]
   D --> C
   C -- "no, at round 13" --> K["Fix them, keep the pull request a draft<br/>listing them: the requester decides"]
