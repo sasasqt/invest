@@ -93,3 +93,25 @@ date,check,minutes,findings,findings another routine already had,unique findings
 2026-11-22,s6 formats lens (csv/sqlite/parquet),1,0,0,0,tests/test_pipeline.py::test_prepare_mine_evaluate[fmt] (CI)
 2026-11-22,s6 GPT cross-check (7 GPT items),8,0,7,0,GPT audit 2026-11-15 to 2026-11-21
 2026-11-22,"s6 second review (Opus 5.5 xhigh, blind: 6 candidates, 6 measured facts)",18,0 new rows (exit-side zero-volume fill widens RA-2026-11-15-1),1,0,none
+2026-11-29,s3 checks313 (ci.yml job locally),8.6,0,0,0,bug hunt step 2 runs the ci.yml commands on each weekday it ran (2026-11-23 to 11-25 on eb64ad8/c6c7191: green); docs audit 2026-11-28 checked the CI command lines
+2026-11-29,s3 wheels (ci.yml job locally),5.3,0,0,0,bug hunt step 2 runs the ci.yml commands on each weekday it ran (2026-11-23 to 11-25 on eb64ad8/c6c7191: green); docs audit 2026-11-28 checked the CI command lines
+2026-11-29,s3 checks311 (ci.yml job locally),9.3,0,0,0,bug hunt step 2 runs the ci.yml commands on each weekday it ran (2026-11-23 to 11-25 on eb64ad8/c6c7191: green); docs audit 2026-11-28 checked the CI command lines
+2026-11-29,s3 indep-data-preparation (ci.yml job locally),0.1,0,0,0,bug hunt step 2 runs the ci.yml commands on each weekday it ran (2026-11-23 to 11-25 on eb64ad8/c6c7191: green); docs audit 2026-11-28 checked the CI command lines
+2026-11-29,s3 indep-data-mining-framework (ci.yml job locally),1.6,0,0,0,bug hunt step 2 runs the ci.yml commands on each weekday it ran (2026-11-23 to 11-25 on eb64ad8/c6c7191: green); docs audit 2026-11-28 checked the CI command lines
+2026-11-29,s3 indep-strategy-evaluation (ci.yml job locally),1.8,0,0,0,bug hunt step 2 runs the ci.yml commands on each weekday it ran (2026-11-23 to 11-25 on eb64ad8/c6c7191: green); docs audit 2026-11-28 checked the CI command lines
+2026-11-29,s3 repeat (ci.yml job locally),4.8,0,0,0,bug hunt step 2 runs the ci.yml commands on each weekday it ran (2026-11-23 to 11-25 on eb64ad8/c6c7191: green); docs audit 2026-11-28 checked the CI command lines
+2026-11-29,"s4 saved-results replay (c6f2961 and main, compare_record)",4.0,0,0,0,bug hunt's real-data replay (2026-11-25 statistics cross-check on c6c7191: no new row); GPT audit 2026-11-28 performance used its own replay
+2026-11-29,s5 benchmark synth-S,1.0,0,0,0,"GPT audit 2026-11-28 performance (own benchmark harness; GA-2026-11-28-1 found there, not here)"
+2026-11-29,s5 benchmark synth-M,2.9,0,0,0,"GPT audit 2026-11-28 performance (own benchmark harness; GA-2026-11-28-1 found there, not here)"
+2026-11-29,s5 benchmark synth-L,4.2,0,0,0,"GPT audit 2026-11-28 performance (own benchmark harness; GA-2026-11-28-1 found there, not here)"
+2026-11-29,s5 benchmark synth-XL,7.1,0,0,0,"GPT audit 2026-11-28 performance (own benchmark harness; GA-2026-11-28-1 found there, not here)"
+2026-11-29,s5 benchmark formats-csv,1.2,0,0,0,"GPT audit 2026-11-28 performance (own benchmark harness; GA-2026-11-28-1 found there, not here)"
+2026-11-29,s5 benchmark formats-sqlite,1.1,0,0,0,"GPT audit 2026-11-28 performance (own benchmark harness; GA-2026-11-28-1 found there, not here)"
+2026-11-29,s5 benchmark formats-parquet,1.2,0,0,0,"GPT audit 2026-11-28 performance (own benchmark harness; GA-2026-11-28-1 found there, not here)"
+2026-11-29,s5 benchmark real-replay,5.2,0,0,0,"GPT audit 2026-11-28 performance (own benchmark harness; GA-2026-11-28-1 found there, not here)"
+2026-11-29,"s6 lenses (accounting, metrics recompute, report vs metrics, formats, gzip mtime, uncovered branches, timing v3)",0.9,0,0,0,"none this week (the hunt's deep passes 11-23 to 11-25 covered mining, evaluation, scripts and docs by reading, not these lenses)"
+2026-11-29,s6 re-runs of 11 earlier saved checks (twice each),1.0,0,0,0,bug hunt re-runs its own repro folder nightly (11-23 to 11-25); same inputs for RA-2026-11-15-1 and the GA-2026-11-14-1 check
+2026-11-29,"s6 checks C1-C4, C6-C8 (boundary values, editable install, uv pin, split embargo, impact after halt, NaN volume, GPT control)",1.5,1,0,1,none (RA-2026-11-29-1 editable install: no twin; C2 NaN volume: hunt BH row of 2026-11-24 covers the Python-API-only class)
+2026-11-29,s6 lens C5 artifacts across code revisions,5.0,0,0,0,none
+2026-11-29,s6 GPT twin checks for GA-2026-11-24-1 (hunt scripts),2.0,0,1,0,"bug hunt 2026-11-25 (BH-2026-11-25-2, same scripts); GPT 2026-11-24 mining"
+2026-11-29,"s6 deep read (exploitation regions, #59 diff, output_collection.py, test-quality slice)",40.0,0,0,0,"bug hunt deep passes 2026-11-23 (mining), 11-24 (evaluation), 11-25 (scripts, tests, docs) by reading; GPT 2026-11-28 read audits/gpt/runner"

@@ -1,8 +1,8 @@
-# Benchmark history: repo-audit-2026-11-22
+# Benchmark history: repo-audit-2026-11-29
 
-- date: 2026-11-22
-- main sha: eb64ad8f317fdb81d652a0c2ac1bbcbedd4b63f2
-- fingerprint: fc1579baf121
+- date: 2026-11-29
+- main sha: c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6
+- fingerprint: 53ec6ac9cb4d
 - status: machine changed, not compared
 - window: 4
 - skipped lines: 0
@@ -12,66 +12,66 @@
 
 | case | reps | wall s | cpu s | peak RSS MiB | output bytes | change wall | change cpu | change RSS | change bytes | flags |
 |---|---|---|---|---|---|---|---|---|---|---|
-| formats-csv | 3 | 20.749 (20.388..21.143) | 22.463 (22.057..22.793) | 232.2 (232.2..232.9) | 6682302 (6682302..6682302) | - | - | - | - | - |
-| formats-parquet | 3 | 22.300 (22.159..22.747) | 24.043 (23.887..24.393) | 270.9 (265.5..272.2) | 3503075 (3503075..3503075) | - | - | - | - | - |
-| formats-sqlite | 3 | 20.313 (20.255..21.088) | 21.913 (21.896..22.847) | 216.9 (216.8..216.9) | 4710840 (4710840..4710840) | - | - | - | - | - |
-| real-replay | 1 | 211.430 | 213.531 | 758.9 | 27644738 | - | - | - | - | insufficient-reps |
-| synth-L | 3 | 75.439 (72.742..77.161) | 76.576 (74.031..78.295) | 489.2 (487.7..489.5) | 12356503 (12356503..12356503) | - | - | - | - | - |
-| synth-M | 7 | 25.545 (25.172..26.527) | 27.287 (26.752..28.042) | 271.4 (268.8..276.7) | 3525509 (3525509..3525509) | - | - | - | - | - |
-| synth-S | 7 | 8.539 (8.357..8.898) | 10.356 (10.181..10.631) | 210.4 (209.1..211.8) | 913501 (913501..913501) | - | - | - | - | - |
-| synth-XL | 1 | 276.336 | 276.344 | 1451.7 | 41658109 | - | - | - | - | insufficient-reps |
+| formats-csv | 3 | 18.040 (17.332..19.028) | 19.645 (19.002..20.618) | 217.6 (217.3..217.7) | 6682302 (6682302..6682302) | - | - | - | - | - |
+| formats-parquet | 3 | 18.659 (17.883..19.382) | 20.343 (19.525..20.936) | 257.9 (251.3..259.1) | 3503075 (3503075..3503075) | - | - | - | - | - |
+| formats-sqlite | 3 | 16.450 (16.150..16.716) | 18.119 (17.760..18.399) | 202.0 (201.7..202.4) | 4710840 (4710840..4710840) | - | - | - | - | - |
+| real-replay | 1 | 155.672 | 158.383 | 740.8 | 27644738 | - | - | - | - | insufficient-reps |
+| synth-L | 3 | 62.331 (61.966..66.210) | 63.733 (63.512..67.591) | 472.4 (468.5..475.1) | 12356503 (12356503..12356503) | - | - | - | - | - |
+| synth-M | 7 | 22.168 (21.133..22.711) | 23.801 (22.825..24.276) | 259.6 (253.8..262.9) | 3525509 (3525509..3525509) | - | - | - | - | - |
+| synth-S | 7 | 7.729 (6.641..8.288) | 9.418 (8.379..9.919) | 194.9 (193.8..195.9) | 913501 (913501..913501) | - | - | - | - | - |
+| synth-XL | 1 | 214.541 | 215.582 | 1450.9 | 41658109 | - | - | - | - | insufficient-reps |
 
 ## Stages (median seconds)
 
 | case | stage | median s |
 |---|---|---|
-| formats-csv | invest-data synthetic | 2.668 |
-| formats-csv | invest-eval quantiles | 7.818 |
-| formats-csv | invest-eval run | 4.868 |
-| formats-csv | invest-mine export | 2.546 |
-| formats-csv | invest-mine search | 2.833 |
-| formats-parquet | invest-data synthetic | 2.887 |
-| formats-parquet | invest-eval quantiles | 8.284 |
-| formats-parquet | invest-eval run | 5.491 |
-| formats-parquet | invest-mine export | 2.958 |
-| formats-parquet | invest-mine search | 2.960 |
-| formats-sqlite | invest-data synthetic | 2.603 |
-| formats-sqlite | invest-eval quantiles | 7.706 |
-| formats-sqlite | invest-eval run | 4.790 |
-| formats-sqlite | invest-mine export | 2.332 |
-| formats-sqlite | invest-mine search | 2.775 |
-| real-replay | invest-data yahoo | 24.145 |
-| real-replay | invest-eval quantiles | 94.814 |
-| real-replay | invest-eval run | 46.457 |
-| real-replay | invest-mine evaluate | 16.422 |
-| real-replay | invest-mine export | 27.214 |
-| real-replay | invest-mine freeze | 1.018 |
-| real-replay | invest-mine ledger | 0.796 |
-| synth-L | invest-data synthetic | 10.360 |
-| synth-L | invest-eval quantiles | 21.410 |
-| synth-L | invest-eval run | 14.504 |
-| synth-L | invest-mine export | 9.950 |
-| synth-L | invest-mine search | 18.815 |
-| synth-M | invest-data synthetic | 2.909 |
-| synth-M | invest-eval quantiles | 7.953 |
-| synth-M | invest-eval run | 5.289 |
-| synth-M | invest-mine export | 2.797 |
-| synth-M | invest-mine search | 6.914 |
-| synth-S | invest-data synthetic | 0.821 |
-| synth-S | invest-eval quantiles | 2.801 |
-| synth-S | invest-eval run | 2.552 |
-| synth-S | invest-mine export | 1.038 |
-| synth-S | invest-mine search | 1.358 |
-| synth-XL | invest-data synthetic | 42.275 |
-| synth-XL | invest-eval quantiles | 69.649 |
-| synth-XL | invest-eval run | 53.834 |
-| synth-XL | invest-mine export | 38.005 |
-| synth-XL | invest-mine search | 72.568 |
+| formats-csv | invest-data synthetic | 2.398 |
+| formats-csv | invest-eval quantiles | 6.702 |
+| formats-csv | invest-eval run | 4.329 |
+| formats-csv | invest-mine export | 2.336 |
+| formats-csv | invest-mine search | 2.528 |
+| formats-parquet | invest-data synthetic | 2.490 |
+| formats-parquet | invest-eval quantiles | 7.232 |
+| formats-parquet | invest-eval run | 4.140 |
+| formats-parquet | invest-mine export | 2.248 |
+| formats-parquet | invest-mine search | 2.528 |
+| formats-sqlite | invest-data synthetic | 2.155 |
+| formats-sqlite | invest-eval quantiles | 6.077 |
+| formats-sqlite | invest-eval run | 3.960 |
+| formats-sqlite | invest-mine export | 1.991 |
+| formats-sqlite | invest-mine search | 2.140 |
+| real-replay | invest-data yahoo | 17.671 |
+| real-replay | invest-eval quantiles | 65.423 |
+| real-replay | invest-eval run | 38.466 |
+| real-replay | invest-mine evaluate | 11.824 |
+| real-replay | invest-mine export | 20.898 |
+| real-replay | invest-mine freeze | 0.543 |
+| real-replay | invest-mine ledger | 0.551 |
+| synth-L | invest-data synthetic | 8.976 |
+| synth-L | invest-eval quantiles | 17.239 |
+| synth-L | invest-eval run | 12.375 |
+| synth-L | invest-mine export | 8.186 |
+| synth-L | invest-mine search | 15.779 |
+| synth-M | invest-data synthetic | 2.434 |
+| synth-M | invest-eval quantiles | 6.870 |
+| synth-M | invest-eval run | 4.619 |
+| synth-M | invest-mine export | 2.401 |
+| synth-M | invest-mine search | 5.963 |
+| synth-S | invest-data synthetic | 0.682 |
+| synth-S | invest-eval quantiles | 2.577 |
+| synth-S | invest-eval run | 2.382 |
+| synth-S | invest-mine export | 0.983 |
+| synth-S | invest-mine search | 1.264 |
+| synth-XL | invest-data synthetic | 34.303 |
+| synth-XL | invest-eval quantiles | 55.850 |
+| synth-XL | invest-eval run | 40.304 |
+| synth-XL | invest-mine export | 29.503 |
+| synth-XL | invest-mine search | 54.576 |
 
 ## Scaling
 
 - cases: synth-S, synth-M, synth-L, synth-XL
-- b = 0.722
+- b = 0.690
 
 ## Flags
 

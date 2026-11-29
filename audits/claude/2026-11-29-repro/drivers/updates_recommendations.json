@@ -1,0 +1,130 @@
+{
+ "header_prefix": "| ID | Title |",
+ "row_prefix": "| RA-",
+ "columns": 12,
+ "date": "2026-11-29",
+ "rows": {
+  "RA-2026-11-01-6": {
+   "evidence_append": "2026-11-29 (main c6c7191): fix proposed in open PR #73 (head 4af78e1), unmerged; RA-2026-11-01-2's check still exits 1 twice.",
+   "last_seen": true,
+   "route": "in-pr:#73"
+  },
+  "RA-2026-11-01-8": {
+   "evidence_append": "2026-11-29 (main c6c7191): RA-2026-11-01-3 still fails under -W error::Pandas4Warning with pandas 3.1.1 (the wheels venv); the wheels job prints the 2 warning lines.",
+   "last_seen": true,
+   "route": "needs-user"
+  },
+  "RA-2026-11-01-10": {
+   "evidence_append": "2026-11-29 (main c6c7191): 2026-11-01-repro/ra_gzip_tables_carry_wall_clock_mtime.py still exits 1 (twice on the replay at main; the replay and the benchmark's real replay carry different wall-clock MTIMEs in daily_returns.csv.gz and memberships.csv.gz). The TODO line (REVIEW-74) is proposed in open PR #57, so no new candidate line this run.",
+   "last_seen": true,
+   "route": "todo"
+  },
+  "RA-2026-11-01-11": {
+   "evidence_append": "2026-11-29 (main c6c7191): text I/O calls without encoding= unchanged by #59 (AST count 330 at eb64ad8 and at c6c7191 over every tracked .py file, 2026-11-22-repro/encoding_sites_ast.py; work/2026-11-29/checks/encoding_sites_ast.txt).",
+   "last_seen": true,
+   "route": "todo"
+  },
+  "RA-2026-11-08-4": {
+   "evidence_append": "2026-11-29 (main c6c7191): fix proposed in open PR #66 (head 448fa53), unmerged; RA-2026-11-08-1's check still exits 1 twice.",
+   "last_seen": true,
+   "route": "in-pr:#66"
+  },
+  "RA-2026-11-08-5": {
+   "evidence_append": "2026-11-29 (main c6c7191): RA-2026-11-08-2's check still exits 1 twice.",
+   "last_seen": true,
+   "route": "needs-user"
+  },
+  "RA-2026-11-08-6": {
+   "evidence_append": "2026-11-29 (main c6c7191): no change (330 text I/O calls without encoding= at both revisions, see RA-2026-11-01-11).",
+   "last_seen": true,
+   "route": "needs-user"
+  },
+  "RA-2026-11-08-7": {
+   "evidence_append": "2026-11-29 (main c6c7191): RA-2026-11-08-3's check still exits 1 twice on the replay; reporting.py prints no evaluation-window row.",
+   "last_seen": true,
+   "route": "needs-user"
+  },
+  "RA-2026-11-15-2": {
+   "evidence_append": "2026-11-29 (main c6c7191): wider again: through the Python API the engine fills a session whose volume is NaN under delay 1 (2026-11-29-repro/op_nan_volume_fill_session.py exits 1 twice; the bundle route refuses NaN volumes), so the fix should require the fill session's own volume to be finite and > 0; the impact side is a separate doc/model question (RA-2026-11-29-4): after a zero-volume stretch the impact per unit notional is understated for short ADV windows (0.32-0.72 for adv_window 1-5) and within 10 % at the defaults (2026-11-29-repro/op_zero_volume_impact_after_resume_no_jump.py, reviewer 2's variant of the run's check). TODO line REVIEW-55 proposed in open PR #57.",
+   "last_seen": true,
+   "route": "needs-user",
+   "set": {
+    "Acceptance criteria": "`python -I 2026-11-15-repro/ra_fill_on_zero_volume_session.py`, `2026-11-22-repro/op_zero_volume_fill_delay1.py`, `2026-11-22-repro/op_zero_volume_exit_fill.py` and `2026-11-29-repro/op_nan_volume_fill_session.py <tmp>` (run from the strategy-evaluation venv) all exit 0; the new tests fail on c6c7191 and pass after the change (a fill session needs a finite volume > 0); REVIEW-27's exit tests still pass"
+   }
+  },
+  "RA-2026-11-15-3": {
+   "evidence_append": "2026-11-29 (main c6c7191): repository-wide AST count (work/2026-11-29/checks/test_quality_bare_raises.txt): 295 pytest.raises with match=, 7 bare pytest.raises(SystemExit) (data-mining-framework/tests/test_cli.py:134, :200, :225; test_scale_check.py; data-pipeline/data-preparation/tests/test_yahoo.py; strategy-evaluation/tests/test_coverage_evaluation.py, test_quantiles.py), 20 bare pytest.raises(<Error>); same class, so the row widens to every component (no new row). Reviewer 2 (Fable 5.1 xhigh) classified the 27 bare sites: 19 assert nothing about which error was raised (for example test_cli.py:134 and :200, test_quantiles.py:293 and test_yahoo.py:373 would also pass on an argparse usage error), 5 bind the exception and assert on it, 3 assert an effect.",
+   "last_seen": true,
+   "route": "needs-user"
+  },
+  "RA-2026-11-15-4": {
+   "evidence_append": "2026-11-29 (main c6c7191): no change (the root-only test ran and passed in this container as uid 0; the two non-root read-only tests skipped; GitHub runs non-root).",
+   "last_seen": true,
+   "route": "needs-user"
+  },
+  "RA-2026-11-15-5": {
+   "evidence_append": "2026-11-29 (main c6c7191): no change (audits/gpt/runner unchanged since 2edd7ae; PYTHON_GUIDELINES.md changed by #59 only in its typing section).",
+   "last_seen": true,
+   "route": "needs-user"
+  },
+  "RA-2026-11-15-6": {
+   "evidence_append": "2026-11-29 (main c6c7191): no change; the two hashes were seen again this week when the recorded factor.json was exported by the code at main (b83b1612...) and main's factor.json by the code at c6f2961 (781cd92c...), 2026-11-29-repro/lens_cross_version_artifacts.sh cases B1/B2.",
+   "last_seen": true,
+   "route": "needs-user"
+  },
+  "RA-2026-11-15-7": {
+   "evidence_append": "2026-11-29 (main c6c7191): strict mypy on the three files still reports 49 errors (test_check_coverage_floors.py, test_dataset_keys.py 8, test_yahoo_symbols.py 6; work/2026-11-29/checks/ra_2026_11_15_7_mypy_strict.txt); #59 did not touch them.",
+   "last_seen": true,
+   "route": "needs-user"
+  },
+  "RA-2026-11-22-1": {
+   "evidence_append": "2026-11-29 (main c6c7191): 2026-11-22-repro/uncovered_decision_branches.py passes twice; the four branches are still unexecuted by the suite (checks313 coverage). GPT: no GPT verdict in five reports since and including 2026-11-22 (cannot check on 11-22, 'remains queued' on 11-24, not mentioned on 11-23, 11-25 and 11-28; the 11-26 run left only a start marker), so the waiting limit of step 7b applies: route waiting-gpt -> needs-user.",
+   "last_seen": true,
+   "route": "needs-user"
+  }
+ },
+ "new_rows": [
+  {
+   "ID": "RA-2026-11-29-2",
+   "Title": "Install the data contract package as a regular dependency in ci.yml's independent-install job: add `--no-sources` to the `uv pip install` line (ci.yml:73-74) so `tool.uv.sources` is ignored and invest-data is built and installed from its directory",
+   "Priority": "P3",
+   "Effort": "S (one line in .github/workflows/ci.yml; 2026-11-29-repro/ra_component_venv_installs_contract_package_editable.sh as the check)",
+   "Evidence": "RA-2026-11-29-1 (the check exits 1 for data-mining-framework and strategy-evaluation on c6c7191); the variant `uv pip install --no-sources ./data-pipeline/data-preparation ./data-mining-framework pytest` gives a regular install (work/2026-11-29/checks/c7_fix_variant_no_sources.log is the install output; c7_fix_variant_no_sources_verify.txt: direct_url.json dir_info {} and invest_data imported from the venv's site-packages) and the component's tests pass in that venv: 373 passed, 2 skipped, rc 0 (work/2026-11-29/checks/c7_fix_variant_no_sources_pytest.log; the same counts as the editable independent install)",
+   "Cheaper way": "do nothing: the wheels job installs built wheels of all three packages and runs the tests, so packaging errors are caught there; not enough because the job's name and CI_CD_GUIDELINES.md:13 promise a clean-venv install of the declared dependencies, and a reader of a green independent-install job trusts that",
+   "Acceptance criteria": "`bash 2026-11-29-repro/ra_component_venv_installs_contract_package_editable.sh <worktree> data-mining-framework <venv> /usr/bin/python3.11` and the same for strategy-evaluation exit 0 with the fixed command (they exit 1 on c6c7191); the three independent-install jobs stay green",
+   "Owner": "bug fix routine (CI configuration)",
+   "Status": "open",
+   "First seen": "2026-11-29",
+   "Last seen": "2026-11-29",
+   "Route": "waiting-gpt"
+  },
+  {
+   "ID": "RA-2026-11-29-3",
+   "Title": "Pin the uv version for CI: one `[tool.uv] required-version = \"0.13.6\"` line in pyproject.toml (every `astral-sh/setup-uv` step reads it, so ci.yml's three unpinned steps and audit-runtime.yml's three pinned ones resolve with the same uv), or `version: 0.13.6` in ci.yml's three setup-uv steps",
+   "Priority": "P3",
+   "Effort": "S (one line in pyproject.toml, or three in .github/workflows/ci.yml; 2026-11-29-repro/lens_ci_tool_versions_pinned.py as the check for the workflow variant)",
+   "Evidence": "2026-11-29-repro/lens_ci_tool_versions_pinned.py exits 1 on c6c7191: ci.yml:20, :37 and :69 carry no `version:` (the newest uv is installed at run time) while audit-runtime.yml pins 0.13.6 three times; the local tool is uv 0.11.32 (work/2026-11-29/checks/c8_lens_ci_tool_versions_pinned.run1.txt); GitHub's job log for run 45452913021 on c6c7191 prints 'Could not determine uv version from uv.toml or pyproject.toml. Falling back to latest.' and installed uv 0.13.9 (work/2026-11-29/tests/github_jobs.json; read by reviewer 2), so three uv versions are in play: 0.13.9 in ci.yml, 0.13.6 in audit-runtime.yml, 0.11.32 locally",
+   "Cheaper way": "do nothing: `uv sync --frozen` makes the checks jobs lock-driven whatever the uv version; not enough for the independent-install job's fresh `uv pip install`, where a uv behaviour change (such as the workspace-source handling of RA-2026-11-29-1) lands in CI first and differs from the audit runner",
+   "Acceptance criteria": "either `python3 -I 2026-11-29-repro/lens_ci_tool_versions_pinned.py .github/workflows/ci.yml .github/workflows/audit-runtime.yml` exits 0 (it exits 1 on c6c7191), or pyproject.toml carries `[tool.uv] required-version = \"0.13.6\"` and the setup-uv step log no longer prints 'Falling back to latest'; CI green on the change",
+   "Owner": "bug fix routine (CI configuration)",
+   "Status": "open",
+   "First seen": "2026-11-29",
+   "Last seen": "2026-11-29",
+   "Route": "waiting-gpt"
+  },
+  {
+   "ID": "RA-2026-11-29-4",
+   "Title": "Say how sessions without trades enter the cost model's trailing volatility and ADV estimates (one sentence at README.md:164 or config.py:99-102), or treat zero-volume sessions as missing in engine.py:255-258: a flat zero-volume session counts as a zero return and zero volume, so after a halt the square-root impact is understated for short adv_window values (0.32-0.72 for adv_window 1-5) and within 10 % at the default (20, 20) windows; coordinate with RA-2026-11-15-2 / REVIEW-27",
+   "Priority": "P3",
+   "Effort": "S for the doc sentence (M if the model changes: engine.py:255-258 plus tests); 2026-11-29-repro/op_zero_volume_impact_after_resume_no_jump.py as the check",
+   "Evidence": "2026-11-29-repro/op_zero_volume_impact_after_resume_no_jump.py (reviewer 2's variant of the run's check, re-run twice by the run from the strategy-evaluation venv) exits 1 on c6c7191: 20 of 40 cases with L_halted / L_control < 0.9, all with adv_window 1-5 (0.322 at adv 1, vol 20, m 0); defaults (20, 20): 1.449, 1.084, 0.956, 0.966 (work/2026-11-29/checks/c1b_op_zero_volume_impact_after_resume_no_jump.run1/2.txt, identical). The run's original check (2026-11-29-repro/op_zero_volume_impact_after_resume.py, ratios 1.15-7.80) is confounded by the 31-session price jump at resumption, which inflates the volatility window. README.md:164 and config.py:99-102 describe trailing estimates but say nothing about sessions without trades; the real snapshot has 1 zero-volume bar (AMD 2015-01-02), so no default-workflow number changes",
+   "Cheaper way": "do nothing: at the default windows the effect is within 10 % and the Yahoo record has one zero-volume bar; not enough because a user who sets adv_window 1-5 after a halt sees impact understated up to 3x with no doc line that says so",
+   "Acceptance criteria": "a sentence in README.md's impact paragraph or config.py's CostModel doc that says how zero-volume sessions enter daily_vol and ADV$ (the check then stays informational); or, if the model changes, `python -I 2026-11-29-repro/op_zero_volume_impact_after_resume_no_jump.py` exits 0 from the strategy-evaluation venv (it exits 1 on c6c7191) and REVIEW-27's exit tests still pass",
+   "Owner": "bug fix routine (docs; a model change only with the user's yes)",
+   "Status": "open",
+   "First seen": "2026-11-29",
+   "Last seen": "2026-11-29",
+   "Route": "waiting-gpt"
+  }
+ ]
+}

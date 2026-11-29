@@ -1,0 +1,25 @@
+{
+ "run_id": "repo-audit-2026-11-29",
+ "date": "2026-11-29",
+ "main_full": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6",
+ "main_short": "c6c7191",
+ "gpt_commit": "d2adb39",
+ "health": [
+  "No sandbox for repository code; the clean worktrees were checked with `git status --porcelain` after every step (empty).",
+  "Model: Fable 5.1 xhigh for the whole run (Fable gauge 33-40 %, pool 19-24 %, reset 2026-12-05 00:00 UTC; readings in work/2026-11-29/usage_readings.txt); reviewer 2 ran on Fable 5.1 xhigh; the report draft was written by an Opus 5.5 high helper and read back by the run; no Fable gauge-log row appended (not in the run's write list).",
+  "Benchmarks: the machine fingerprint changed for the third week in a row (kernel build), so there is no week-over-week wall-time comparison and no A/B control (main moved by one typing-only commit, #59); output bytes are identical to 2026-11-22 in all 8 cases and no gate failed.",
+  "Four audit check scripts were corrected during the run before their verdicts were taken (a verdict label, a missing figure in the GPT-runner control, delisting cases outside the synthetic market, the cross-version lens's input paths); every reported result comes from the corrected scripts. Reviewer 2 showed that the run's zero-volume impact check (C1) could not detect the effect it was written for (the resumption price jump confounded it); its no-jump variant replaced it (recommendation RA-2026-11-29-4).",
+  "Tool limitation: coverage_map.py next-slice stops at uv.lock, so this week's review slice was rebuilt by hand from the coverage map.",
+  "Mutation testing stays off (mutmut needs an install approval). The run read no web page; reviewer 2 disclosed one curl read of uv's documentation page and a 17 MB download of the uv 0.13.9 release tarball (executing it was denied by the harness; the run deleted the download), against the live file's no-web rule, so the editable-install finding rests on local reproduction only. Research data: the Yahoo snapshot ends 2024-12-31.",
+  "The bug hunt did not run on 2026-11-26 and 11-27 (usage rule), so its deep-pass credits cover 2026-11-23 to 11-25 only.",
+  "Reviewer 2 briefly created a git-ignored venv directory in the main worktree through a mis-resolved path (removed at once; `git status --porcelain --ignored` shows nothing), and the harness refused its REPORT.md write ('Subagents should return findings as text'), so the run saved the report text verbatim as 2026-11-29-repro/reviewer2_report.md."
+ ],
+ "todo_candidates": [],
+ "todo_notes": [
+  "RA-2026-11-01-10 (route todo): its TODO line is already proposed as REVIEW-74 in open PR #57, so no new line this run.",
+  "RA-2026-11-01-11 (route todo) is already BUILD-03 in TODO.md: no new line; this run adds evidence only (330 text I/O calls without `encoding=` at both revisions).",
+  "RA-2026-11-29-1 (new, low) and the three new P3 recommendations (RA-2026-11-29-2, -3, -4) wait for GPT's verdict (route waiting-gpt), so they get no TODO line yet.",
+  "RA-2026-11-22-1 (P2) moved from waiting-gpt to needs-user (no GPT verdict in five reports since and including 2026-11-22 (cannot check on 11-22, 'remains queued' on 11-24, not mentioned on 11-23, 11-25 and 11-28; the 11-26 run left only a start marker)); its TODO line waits for your answer."
+ ],
+ "roadmap_candidates": []
+}

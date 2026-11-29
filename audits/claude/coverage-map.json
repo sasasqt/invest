@@ -1,8 +1,8 @@
 {
  "coverage_unmatched": {
-  "date": "2026-11-22",
+  "date": "2026-11-29",
   "paths": [],
-  "run_id": "repo-audit-2026-11-22"
+  "run_id": "repo-audit-2026-11-29"
  },
  "files": {
   ".github/workflows/audit-runtime.yml": {
@@ -59,11 +59,32 @@
      "reason": "docs audit 2026-11-21 report covers these docs (read-only)",
      "run_id": "repo-audit-2026-11-22",
      "status": "partially_reviewed"
+    },
+    {
+     "date": "2026-11-29",
+     "lens": "inventory",
+     "reason": null,
+     "run_id": "repo-audit-2026-11-29",
+     "status": "inventoried"
+    },
+    {
+     "date": "2026-11-29",
+     "lens": "config",
+     "reason": "s2 config checks: uv lock --check, pyproject consistency, CI pins/permissions/triggers (lens C8: setup-uv unpinned in ci.yml)",
+     "run_id": "repo-audit-2026-11-29",
+     "status": "checked_automatically"
+    },
+    {
+     "date": "2026-11-29",
+     "lens": "deep-read",
+     "reason": "s6 exploitation regions behind the open places, the GPT findings and #59 (diff read in full) plus the random draw output_collection.py and the whole-file reads of the slice's configs and scripts",
+     "run_id": "repo-audit-2026-11-29",
+     "status": "reviewed"
     }
    ],
-   "last_reviewed": "2026-11-22",
-   "last_seen": "2026-11-22",
-   "last_status": "partially_reviewed",
+   "last_reviewed": "2026-11-29",
+   "last_seen": "2026-11-29",
+   "last_status": "reviewed",
    "lines": 167,
    "present": true
   },
@@ -205,11 +226,46 @@
      "reason": "docs audit 2026-11-21 report covers these docs (read-only)",
      "run_id": "repo-audit-2026-11-22",
      "status": "partially_reviewed"
+    },
+    {
+     "date": "2026-11-29",
+     "lens": "inventory",
+     "reason": null,
+     "run_id": "repo-audit-2026-11-29",
+     "status": "inventoried"
+    },
+    {
+     "date": "2026-11-29",
+     "lens": "ci-parity",
+     "reason": "s2/s3 local jobs vs GitHub CI run 45452913021 on c6c7191 (drift none); extra check C7 (editable invest-data in the component venvs)",
+     "run_id": "repo-audit-2026-11-29",
+     "status": "checked_automatically"
+    },
+    {
+     "date": "2026-11-29",
+     "lens": "config",
+     "reason": "s2 config checks: uv lock --check, pyproject consistency, CI pins/permissions/triggers (lens C8: setup-uv unpinned in ci.yml)",
+     "run_id": "repo-audit-2026-11-29",
+     "status": "checked_automatically"
+    },
+    {
+     "date": "2026-11-29",
+     "lens": "deep-read",
+     "reason": "s6 exploitation regions behind the open places, the GPT findings and #59 (diff read in full) plus the random draw output_collection.py and the whole-file reads of the slice's configs and scripts",
+     "run_id": "repo-audit-2026-11-29",
+     "status": "reviewed"
+    },
+    {
+     "date": "2026-11-29",
+     "lens": "docs-audit",
+     "reason": "docs audit 2026-11-28 report: named docs read (partially_reviewed), every other Markdown file covered by its link check (checked_automatically) (read-only)",
+     "run_id": "repo-audit-2026-11-29",
+     "status": "partially_reviewed"
     }
    ],
-   "last_reviewed": "2026-11-22",
-   "last_seen": "2026-11-22",
-   "last_status": "partially_reviewed",
+   "last_reviewed": "2026-11-29",
+   "last_seen": "2026-11-29",
+   "last_status": "reviewed",
    "lines": 79,
    "present": true
   },
@@ -302,11 +358,32 @@
      "reason": "s2 config checks: uv lock --check, pyproject consistency, CI pins/permissions/triggers",
      "run_id": "repo-audit-2026-11-22",
      "status": "checked_automatically"
+    },
+    {
+     "date": "2026-11-29",
+     "lens": "inventory",
+     "reason": null,
+     "run_id": "repo-audit-2026-11-29",
+     "status": "inventoried"
+    },
+    {
+     "date": "2026-11-29",
+     "lens": "config",
+     "reason": "s2 config checks: uv lock --check, pyproject consistency, CI pins/permissions/triggers (lens C8: setup-uv unpinned in ci.yml)",
+     "run_id": "repo-audit-2026-11-29",
+     "status": "checked_automatically"
+    },
+    {
+     "date": "2026-11-29",
+     "lens": "deep-read",
+     "reason": "s6 exploitation regions behind the open places, the GPT findings and #59 (diff read in full) plus the random draw output_collection.py and the whole-file reads of the slice's configs and scripts",
+     "run_id": "repo-audit-2026-11-29",
+     "status": "reviewed"
     }
    ],
-   "last_reviewed": "2026-11-15",
-   "last_seen": "2026-11-22",
-   "last_status": "checked_automatically",
+   "last_reviewed": "2026-11-29",
+   "last_seen": "2026-11-29",
+   "last_status": "reviewed",
    "lines": 41,
    "present": true
   },
@@ -399,10 +476,38 @@
      "reason": "docs audit 2026-11-21 report covers these docs (read-only)",
      "run_id": "repo-audit-2026-11-22",
      "status": "partially_reviewed"
+    },
+    {
+     "date": "2026-11-29",
+     "lens": "inventory",
+     "reason": null,
+     "run_id": "repo-audit-2026-11-29",
+     "status": "inventoried"
+    },
+    {
+     "date": "2026-11-29",
+     "lens": "bug-hunt-deep-pass",
+     "reason": "bug hunt reports 2026-11-23 (data-mining-framework), 11-24 (strategy-evaluation), 11-25 (scripts, root tests, docs) name these as deep-passed (read-only); 11-26 and 11-27 did not run",
+     "run_id": "repo-audit-2026-11-29",
+     "status": "partially_reviewed"
+    },
+    {
+     "date": "2026-11-29",
+     "lens": "deep-read",
+     "reason": "s6 exploitation regions behind the open places, the GPT findings and #59 (diff read in full) plus the random draw output_collection.py and the whole-file reads of the slice's configs and scripts",
+     "run_id": "repo-audit-2026-11-29",
+     "status": "partially_reviewed"
+    },
+    {
+     "date": "2026-11-29",
+     "lens": "docs-audit",
+     "reason": "docs audit 2026-11-28 report: named docs read (partially_reviewed), every other Markdown file covered by its link check (checked_automatically) (read-only)",
+     "run_id": "repo-audit-2026-11-29",
+     "status": "checked_automatically"
     }
    ],
-   "last_reviewed": "2026-11-22",
-   "last_seen": "2026-11-22",
+   "last_reviewed": "2026-11-29",
+   "last_seen": "2026-11-29",
    "last_status": "partially_reviewed",
    "lines": 83,
    "present": true
@@ -468,10 +573,31 @@
      "reason": "docs audit 2026-11-21 report covers these docs (read-only)",
      "run_id": "repo-audit-2026-11-22",
      "status": "partially_reviewed"
+    },
+    {
+     "date": "2026-11-29",
+     "lens": "inventory",
+     "reason": null,
+     "run_id": "repo-audit-2026-11-29",
+     "status": "inventoried"
+    },
+    {
+     "date": "2026-11-29",
+     "lens": "bug-hunt-deep-pass",
+     "reason": "bug hunt reports 2026-11-23 (data-mining-framework), 11-24 (strategy-evaluation), 11-25 (scripts, root tests, docs) name these as deep-passed (read-only); 11-26 and 11-27 did not run",
+     "run_id": "repo-audit-2026-11-29",
+     "status": "partially_reviewed"
+    },
+    {
+     "date": "2026-11-29",
+     "lens": "docs-audit",
+     "reason": "docs audit 2026-11-28 report: named docs read (partially_reviewed), every other Markdown file covered by its link check (checked_automatically) (read-only)",
+     "run_id": "repo-audit-2026-11-29",
+     "status": "checked_automatically"
     }
    ],
-   "last_reviewed": "2026-11-22",
-   "last_seen": "2026-11-22",
+   "last_reviewed": "2026-11-29",
+   "last_seen": "2026-11-29",
    "last_status": "partially_reviewed",
    "lines": 147,
    "present": true
@@ -544,10 +670,31 @@
      "reason": "docs audit 2026-11-21 report covers these docs (read-only)",
      "run_id": "repo-audit-2026-11-22",
      "status": "partially_reviewed"
+    },
+    {
+     "date": "2026-11-29",
+     "lens": "inventory",
+     "reason": null,
+     "run_id": "repo-audit-2026-11-29",
+     "status": "inventoried"
+    },
+    {
+     "date": "2026-11-29",
+     "lens": "bug-hunt-deep-pass",
+     "reason": "bug hunt reports 2026-11-23 (data-mining-framework), 11-24 (strategy-evaluation), 11-25 (scripts, root tests, docs) name these as deep-passed (read-only); 11-26 and 11-27 did not run",
+     "run_id": "repo-audit-2026-11-29",
+     "status": "partially_reviewed"
+    },
+    {
+     "date": "2026-11-29",
+     "lens": "docs-audit",
+     "reason": "docs audit 2026-11-28 report: named docs read (partially_reviewed), every other Markdown file covered by its link check (checked_automatically) (read-only)",
+     "run_id": "repo-audit-2026-11-29",
+     "status": "partially_reviewed"
     }
    ],
-   "last_reviewed": "2026-11-22",
-   "last_seen": "2026-11-22",
+   "last_reviewed": "2026-11-29",
+   "last_seen": "2026-11-29",
    "last_status": "partially_reviewed",
    "lines": 152,
    "present": true
@@ -634,10 +781,38 @@
      "reason": "docs audit 2026-11-21 report covers these docs (read-only)",
      "run_id": "repo-audit-2026-11-22",
      "status": "partially_reviewed"
+    },
+    {
+     "date": "2026-11-29",
+     "lens": "inventory",
+     "reason": null,
+     "run_id": "repo-audit-2026-11-29",
+     "status": "inventoried"
+    },
+    {
+     "date": "2026-11-29",
+     "lens": "bug-hunt-deep-pass",
+     "reason": "bug hunt reports 2026-11-23 (data-mining-framework), 11-24 (strategy-evaluation), 11-25 (scripts, root tests, docs) name these as deep-passed (read-only); 11-26 and 11-27 did not run",
+     "run_id": "repo-audit-2026-11-29",
+     "status": "partially_reviewed"
+    },
+    {
+     "date": "2026-11-29",
+     "lens": "deep-read",
+     "reason": "s6 exploitation regions behind the open places, the GPT findings and #59 (diff read in full) plus the random draw output_collection.py and the whole-file reads of the slice's configs and scripts",
+     "run_id": "repo-audit-2026-11-29",
+     "status": "partially_reviewed"
+    },
+    {
+     "date": "2026-11-29",
+     "lens": "docs-audit",
+     "reason": "docs audit 2026-11-28 report: named docs read (partially_reviewed), every other Markdown file covered by its link check (checked_automatically) (read-only)",
+     "run_id": "repo-audit-2026-11-29",
+     "status": "checked_automatically"
     }
    ],
-   "last_reviewed": "2026-11-22",
-   "last_seen": "2026-11-22",
+   "last_reviewed": "2026-11-29",
+   "last_seen": "2026-11-29",
    "last_status": "partially_reviewed",
    "lines": 152,
    "present": true
@@ -710,10 +885,31 @@
      "reason": "docs audit 2026-11-21 report covers these docs (read-only)",
      "run_id": "repo-audit-2026-11-22",
      "status": "partially_reviewed"
+    },
+    {
+     "date": "2026-11-29",
+     "lens": "inventory",
+     "reason": null,
+     "run_id": "repo-audit-2026-11-29",
+     "status": "inventoried"
+    },
+    {
+     "date": "2026-11-29",
+     "lens": "bug-hunt-deep-pass",
+     "reason": "bug hunt reports 2026-11-23 (data-mining-framework), 11-24 (strategy-evaluation), 11-25 (scripts, root tests, docs) name these as deep-passed (read-only); 11-26 and 11-27 did not run",
+     "run_id": "repo-audit-2026-11-29",
+     "status": "partially_reviewed"
+    },
+    {
+     "date": "2026-11-29",
+     "lens": "docs-audit",
+     "reason": "docs audit 2026-11-28 report: named docs read (partially_reviewed), every other Markdown file covered by its link check (checked_automatically) (read-only)",
+     "run_id": "repo-audit-2026-11-29",
+     "status": "checked_automatically"
     }
    ],
-   "last_reviewed": "2026-11-22",
-   "last_seen": "2026-11-22",
+   "last_reviewed": "2026-11-29",
+   "last_seen": "2026-11-29",
    "last_status": "partially_reviewed",
    "lines": 109,
    "present": true
@@ -807,10 +1003,38 @@
      "reason": "docs audit 2026-11-21 report covers these docs (read-only)",
      "run_id": "repo-audit-2026-11-22",
      "status": "partially_reviewed"
+    },
+    {
+     "date": "2026-11-29",
+     "lens": "inventory",
+     "reason": null,
+     "run_id": "repo-audit-2026-11-29",
+     "status": "inventoried"
+    },
+    {
+     "date": "2026-11-29",
+     "lens": "bug-hunt-deep-pass",
+     "reason": "bug hunt reports 2026-11-23 (data-mining-framework), 11-24 (strategy-evaluation), 11-25 (scripts, root tests, docs) name these as deep-passed (read-only); 11-26 and 11-27 did not run",
+     "run_id": "repo-audit-2026-11-29",
+     "status": "partially_reviewed"
+    },
+    {
+     "date": "2026-11-29",
+     "lens": "deep-read",
+     "reason": "s6 exploitation regions behind the open places, the GPT findings and #59 (diff read in full) plus the random draw output_collection.py and the whole-file reads of the slice's configs and scripts",
+     "run_id": "repo-audit-2026-11-29",
+     "status": "partially_reviewed"
+    },
+    {
+     "date": "2026-11-29",
+     "lens": "docs-audit",
+     "reason": "docs audit 2026-11-28 report: named docs read (partially_reviewed), every other Markdown file covered by its link check (checked_automatically) (read-only)",
+     "run_id": "repo-audit-2026-11-29",
+     "status": "partially_reviewed"
     }
    ],
-   "last_reviewed": "2026-11-22",
-   "last_seen": "2026-11-22",
+   "last_reviewed": "2026-11-29",
+   "last_seen": "2026-11-29",
    "last_status": "partially_reviewed",
    "lines": 200,
    "present": true
@@ -897,10 +1121,31 @@
      "reason": "docs audit 2026-11-21 report covers these docs (read-only)",
      "run_id": "repo-audit-2026-11-22",
      "status": "partially_reviewed"
+    },
+    {
+     "date": "2026-11-29",
+     "lens": "inventory",
+     "reason": null,
+     "run_id": "repo-audit-2026-11-29",
+     "status": "inventoried"
+    },
+    {
+     "date": "2026-11-29",
+     "lens": "bug-hunt-deep-pass",
+     "reason": "bug hunt reports 2026-11-23 (data-mining-framework), 11-24 (strategy-evaluation), 11-25 (scripts, root tests, docs) name these as deep-passed (read-only); 11-26 and 11-27 did not run",
+     "run_id": "repo-audit-2026-11-29",
+     "status": "partially_reviewed"
+    },
+    {
+     "date": "2026-11-29",
+     "lens": "docs-audit",
+     "reason": "docs audit 2026-11-28 report: named docs read (partially_reviewed), every other Markdown file covered by its link check (checked_automatically) (read-only)",
+     "run_id": "repo-audit-2026-11-29",
+     "status": "partially_reviewed"
     }
    ],
-   "last_reviewed": "2026-11-22",
-   "last_seen": "2026-11-22",
+   "last_reviewed": "2026-11-29",
+   "last_seen": "2026-11-29",
    "last_status": "partially_reviewed",
    "lines": 65,
    "present": true
@@ -994,10 +1239,38 @@
      "reason": "docs audit 2026-11-21 report covers these docs (read-only)",
      "run_id": "repo-audit-2026-11-22",
      "status": "partially_reviewed"
+    },
+    {
+     "date": "2026-11-29",
+     "lens": "inventory",
+     "reason": null,
+     "run_id": "repo-audit-2026-11-29",
+     "status": "inventoried"
+    },
+    {
+     "date": "2026-11-29",
+     "lens": "bug-hunt-deep-pass",
+     "reason": "bug hunt reports 2026-11-23 (data-mining-framework), 11-24 (strategy-evaluation), 11-25 (scripts, root tests, docs) name these as deep-passed (read-only); 11-26 and 11-27 did not run",
+     "run_id": "repo-audit-2026-11-29",
+     "status": "partially_reviewed"
+    },
+    {
+     "date": "2026-11-29",
+     "lens": "deep-read",
+     "reason": "s6 exploitation regions behind the open places, the GPT findings and #59 (diff read in full) plus the random draw output_collection.py and the whole-file reads of the slice's configs and scripts",
+     "run_id": "repo-audit-2026-11-29",
+     "status": "partially_reviewed"
+    },
+    {
+     "date": "2026-11-29",
+     "lens": "docs-audit",
+     "reason": "docs audit 2026-11-28 report: named docs read (partially_reviewed), every other Markdown file covered by its link check (checked_automatically) (read-only)",
+     "run_id": "repo-audit-2026-11-29",
+     "status": "partially_reviewed"
     }
    ],
-   "last_reviewed": "2026-11-22",
-   "last_seen": "2026-11-22",
+   "last_reviewed": "2026-11-29",
+   "last_seen": "2026-11-29",
    "last_status": "partially_reviewed",
    "lines": 139,
    "present": true
@@ -1028,11 +1301,25 @@
      "reason": "docs audit 2026-11-21 report covers these docs (read-only)",
      "run_id": "repo-audit-2026-11-22",
      "status": "partially_reviewed"
+    },
+    {
+     "date": "2026-11-29",
+     "lens": "inventory",
+     "reason": null,
+     "run_id": "repo-audit-2026-11-29",
+     "status": "inventoried"
+    },
+    {
+     "date": "2026-11-29",
+     "lens": "docs-audit",
+     "reason": "docs audit 2026-11-28 report: named docs read (partially_reviewed), every other Markdown file covered by its link check (checked_automatically) (read-only)",
+     "run_id": "repo-audit-2026-11-29",
+     "status": "checked_automatically"
     }
    ],
    "last_reviewed": "2026-11-22",
-   "last_seen": "2026-11-22",
-   "last_status": "partially_reviewed",
+   "last_seen": "2026-11-29",
+   "last_status": "checked_automatically",
    "lines": 234,
    "present": true
   },
@@ -1055,10 +1342,17 @@
      "reason": null,
      "run_id": "repo-audit-2026-11-22",
      "status": "inventoried"
+    },
+    {
+     "date": "2026-11-29",
+     "lens": "inventory",
+     "reason": null,
+     "run_id": "repo-audit-2026-11-29",
+     "status": "inventoried"
     }
    ],
    "last_reviewed": null,
-   "last_seen": "2026-11-22",
+   "last_seen": "2026-11-29",
    "last_status": "inventoried",
    "lines": 17,
    "present": true
@@ -1089,11 +1383,25 @@
      "reason": "docs audit 2026-11-21 report covers these docs (read-only)",
      "run_id": "repo-audit-2026-11-22",
      "status": "partially_reviewed"
+    },
+    {
+     "date": "2026-11-29",
+     "lens": "inventory",
+     "reason": null,
+     "run_id": "repo-audit-2026-11-29",
+     "status": "inventoried"
+    },
+    {
+     "date": "2026-11-29",
+     "lens": "docs-audit",
+     "reason": "docs audit 2026-11-28 report: named docs read (partially_reviewed), every other Markdown file covered by its link check (checked_automatically) (read-only)",
+     "run_id": "repo-audit-2026-11-29",
+     "status": "checked_automatically"
     }
    ],
    "last_reviewed": "2026-11-22",
-   "last_seen": "2026-11-22",
-   "last_status": "partially_reviewed",
+   "last_seen": "2026-11-29",
+   "last_status": "checked_automatically",
    "lines": 157,
    "present": true
   },
@@ -1116,10 +1424,17 @@
      "reason": null,
      "run_id": "repo-audit-2026-11-22",
      "status": "inventoried"
+    },
+    {
+     "date": "2026-11-29",
+     "lens": "inventory",
+     "reason": null,
+     "run_id": "repo-audit-2026-11-29",
+     "status": "inventoried"
     }
    ],
    "last_reviewed": null,
-   "last_seen": "2026-11-22",
+   "last_seen": "2026-11-29",
    "last_status": "inventoried",
    "lines": 6,
    "present": true
@@ -1157,11 +1472,18 @@
      "reason": "s2 config checks: uv lock --check, pyproject consistency, CI pins/permissions/triggers",
      "run_id": "repo-audit-2026-11-22",
      "status": "checked_automatically"
+    },
+    {
+     "date": "2026-11-29",
+     "lens": "inventory",
+     "reason": null,
+     "run_id": "repo-audit-2026-11-29",
+     "status": "inventoried"
     }
    ],
    "last_reviewed": null,
-   "last_seen": "2026-11-22",
-   "last_status": "checked_automatically",
+   "last_seen": "2026-11-29",
+   "last_status": "inventoried",
    "lines": 57,
    "present": true
   },
@@ -1198,11 +1520,18 @@
      "reason": "s2 config checks: uv lock --check, pyproject consistency, CI pins/permissions/triggers",
      "run_id": "repo-audit-2026-11-22",
      "status": "checked_automatically"
+    },
+    {
+     "date": "2026-11-29",
+     "lens": "inventory",
+     "reason": null,
+     "run_id": "repo-audit-2026-11-29",
+     "status": "inventoried"
     }
    ],
    "last_reviewed": null,
-   "last_seen": "2026-11-22",
-   "last_status": "checked_automatically",
+   "last_seen": "2026-11-29",
+   "last_status": "inventoried",
    "lines": 182,
    "present": true
   },
@@ -1239,11 +1568,18 @@
      "reason": "s2 config checks: uv lock --check, pyproject consistency, CI pins/permissions/triggers",
      "run_id": "repo-audit-2026-11-22",
      "status": "checked_automatically"
+    },
+    {
+     "date": "2026-11-29",
+     "lens": "inventory",
+     "reason": null,
+     "run_id": "repo-audit-2026-11-29",
+     "status": "inventoried"
     }
    ],
    "last_reviewed": null,
-   "last_seen": "2026-11-22",
-   "last_status": "checked_automatically",
+   "last_seen": "2026-11-29",
+   "last_status": "inventoried",
    "lines": 23,
    "present": true
   },
@@ -1280,11 +1616,18 @@
      "reason": "s2 config checks: uv lock --check, pyproject consistency, CI pins/permissions/triggers",
      "run_id": "repo-audit-2026-11-22",
      "status": "checked_automatically"
+    },
+    {
+     "date": "2026-11-29",
+     "lens": "inventory",
+     "reason": null,
+     "run_id": "repo-audit-2026-11-29",
+     "status": "inventoried"
     }
    ],
    "last_reviewed": null,
-   "last_seen": "2026-11-22",
-   "last_status": "checked_automatically",
+   "last_seen": "2026-11-29",
+   "last_status": "inventoried",
    "lines": 920,
    "present": true
   },
@@ -1321,11 +1664,25 @@
      "reason": "s2 config checks: uv lock --check, pyproject consistency, CI pins/permissions/triggers",
      "run_id": "repo-audit-2026-11-22",
      "status": "checked_automatically"
+    },
+    {
+     "date": "2026-11-29",
+     "lens": "inventory",
+     "reason": null,
+     "run_id": "repo-audit-2026-11-29",
+     "status": "inventoried"
+    },
+    {
+     "date": "2026-11-29",
+     "lens": "deep-read",
+     "reason": "s6 exploitation regions behind the open places, the GPT findings and #59 (diff read in full) plus the random draw output_collection.py and the whole-file reads of the slice's configs and scripts",
+     "run_id": "repo-audit-2026-11-29",
+     "status": "reviewed"
     }
    ],
-   "last_reviewed": null,
-   "last_seen": "2026-11-22",
-   "last_status": "checked_automatically",
+   "last_reviewed": "2026-11-29",
+   "last_seen": "2026-11-29",
+   "last_status": "reviewed",
    "lines": 740,
    "present": true
   },
@@ -1369,10 +1726,24 @@
      "reason": "s6 deep read of files changed since 2edd7ae and their callers (lenses, branch check)",
      "run_id": "repo-audit-2026-11-22",
      "status": "partially_reviewed"
+    },
+    {
+     "date": "2026-11-29",
+     "lens": "inventory",
+     "reason": null,
+     "run_id": "repo-audit-2026-11-29",
+     "status": "inventoried"
+    },
+    {
+     "date": "2026-11-29",
+     "lens": "deep-read",
+     "reason": "s6 exploitation regions behind the open places, the GPT findings and #59 (diff read in full) plus the random draw output_collection.py and the whole-file reads of the slice's configs and scripts",
+     "run_id": "repo-audit-2026-11-29",
+     "status": "partially_reviewed"
     }
    ],
-   "last_reviewed": "2026-11-22",
-   "last_seen": "2026-11-22",
+   "last_reviewed": "2026-11-29",
+   "last_seen": "2026-11-29",
    "last_status": "partially_reviewed",
    "lines": 627,
    "present": true
@@ -1410,11 +1781,18 @@
      "reason": "s2 config checks: uv lock --check, pyproject consistency, CI pins/permissions/triggers",
      "run_id": "repo-audit-2026-11-22",
      "status": "checked_automatically"
+    },
+    {
+     "date": "2026-11-29",
+     "lens": "inventory",
+     "reason": null,
+     "run_id": "repo-audit-2026-11-29",
+     "status": "inventoried"
     }
    ],
    "last_reviewed": null,
-   "last_seen": "2026-11-22",
-   "last_status": "checked_automatically",
+   "last_seen": "2026-11-29",
+   "last_status": "inventoried",
    "lines": 291,
    "present": true
   },
@@ -1451,11 +1829,18 @@
      "reason": "s2 config checks: uv lock --check, pyproject consistency, CI pins/permissions/triggers",
      "run_id": "repo-audit-2026-11-22",
      "status": "checked_automatically"
+    },
+    {
+     "date": "2026-11-29",
+     "lens": "inventory",
+     "reason": null,
+     "run_id": "repo-audit-2026-11-29",
+     "status": "inventoried"
     }
    ],
    "last_reviewed": null,
-   "last_seen": "2026-11-22",
-   "last_status": "checked_automatically",
+   "last_seen": "2026-11-29",
+   "last_status": "inventoried",
    "lines": 4269,
    "present": true
   },
@@ -1492,11 +1877,18 @@
      "reason": "s2 config checks: uv lock --check, pyproject consistency, CI pins/permissions/triggers",
      "run_id": "repo-audit-2026-11-22",
      "status": "checked_automatically"
+    },
+    {
+     "date": "2026-11-29",
+     "lens": "inventory",
+     "reason": null,
+     "run_id": "repo-audit-2026-11-29",
+     "status": "inventoried"
     }
    ],
    "last_reviewed": null,
-   "last_seen": "2026-11-22",
-   "last_status": "checked_automatically",
+   "last_seen": "2026-11-29",
+   "last_status": "inventoried",
    "lines": 1096,
    "present": true
   },
@@ -1533,11 +1925,18 @@
      "reason": "s2 config checks: uv lock --check, pyproject consistency, CI pins/permissions/triggers",
      "run_id": "repo-audit-2026-11-22",
      "status": "checked_automatically"
+    },
+    {
+     "date": "2026-11-29",
+     "lens": "inventory",
+     "reason": null,
+     "run_id": "repo-audit-2026-11-29",
+     "status": "inventoried"
     }
    ],
    "last_reviewed": null,
-   "last_seen": "2026-11-22",
-   "last_status": "checked_automatically",
+   "last_seen": "2026-11-29",
+   "last_status": "inventoried",
    "lines": 2024,
    "present": true
   },
@@ -1581,11 +1980,18 @@
      "reason": "s6 deep read of files changed since 2edd7ae and their callers (lenses, branch check)",
      "run_id": "repo-audit-2026-11-22",
      "status": "reviewed"
+    },
+    {
+     "date": "2026-11-29",
+     "lens": "inventory",
+     "reason": null,
+     "run_id": "repo-audit-2026-11-29",
+     "status": "inventoried"
     }
    ],
    "last_reviewed": "2026-11-22",
-   "last_seen": "2026-11-22",
-   "last_status": "reviewed",
+   "last_seen": "2026-11-29",
+   "last_status": "inventoried",
    "lines": 61,
    "present": true
   },
@@ -1622,11 +2028,18 @@
      "reason": "s2 config checks: uv lock --check, pyproject consistency, CI pins/permissions/triggers",
      "run_id": "repo-audit-2026-11-22",
      "status": "checked_automatically"
+    },
+    {
+     "date": "2026-11-29",
+     "lens": "inventory",
+     "reason": null,
+     "run_id": "repo-audit-2026-11-29",
+     "status": "inventoried"
     }
    ],
    "last_reviewed": null,
-   "last_seen": "2026-11-22",
-   "last_status": "checked_automatically",
+   "last_seen": "2026-11-29",
+   "last_status": "inventoried",
    "lines": 167,
    "present": true
   },
@@ -1691,11 +2104,25 @@
      "reason": "docs audit 2026-11-21 report covers these docs (read-only)",
      "run_id": "repo-audit-2026-11-22",
      "status": "partially_reviewed"
+    },
+    {
+     "date": "2026-11-29",
+     "lens": "inventory",
+     "reason": null,
+     "run_id": "repo-audit-2026-11-29",
+     "status": "inventoried"
+    },
+    {
+     "date": "2026-11-29",
+     "lens": "docs-audit",
+     "reason": "docs audit 2026-11-28 report: named docs read (partially_reviewed), every other Markdown file covered by its link check (checked_automatically) (read-only)",
+     "run_id": "repo-audit-2026-11-29",
+     "status": "checked_automatically"
     }
    ],
    "last_reviewed": "2026-11-22",
-   "last_seen": "2026-11-22",
-   "last_status": "partially_reviewed",
+   "last_seen": "2026-11-29",
+   "last_status": "checked_automatically",
    "lines": 155,
    "present": true
   },
@@ -1760,11 +2187,25 @@
      "reason": "docs audit 2026-11-21 report covers these docs (read-only)",
      "run_id": "repo-audit-2026-11-22",
      "status": "partially_reviewed"
+    },
+    {
+     "date": "2026-11-29",
+     "lens": "inventory",
+     "reason": null,
+     "run_id": "repo-audit-2026-11-29",
+     "status": "inventoried"
+    },
+    {
+     "date": "2026-11-29",
+     "lens": "docs-audit",
+     "reason": "docs audit 2026-11-28 report: named docs read (partially_reviewed), every other Markdown file covered by its link check (checked_automatically) (read-only)",
+     "run_id": "repo-audit-2026-11-29",
+     "status": "checked_automatically"
     }
    ],
    "last_reviewed": "2026-11-22",
-   "last_seen": "2026-11-22",
-   "last_status": "partially_reviewed",
+   "last_seen": "2026-11-29",
+   "last_status": "checked_automatically",
    "lines": 282,
    "present": true
   },
@@ -1829,11 +2270,25 @@
      "reason": "docs audit 2026-11-21 report covers these docs (read-only)",
      "run_id": "repo-audit-2026-11-22",
      "status": "partially_reviewed"
+    },
+    {
+     "date": "2026-11-29",
+     "lens": "inventory",
+     "reason": null,
+     "run_id": "repo-audit-2026-11-29",
+     "status": "inventoried"
+    },
+    {
+     "date": "2026-11-29",
+     "lens": "docs-audit",
+     "reason": "docs audit 2026-11-28 report: named docs read (partially_reviewed), every other Markdown file covered by its link check (checked_automatically) (read-only)",
+     "run_id": "repo-audit-2026-11-29",
+     "status": "checked_automatically"
     }
    ],
    "last_reviewed": "2026-11-22",
-   "last_seen": "2026-11-22",
-   "last_status": "partially_reviewed",
+   "last_seen": "2026-11-29",
+   "last_status": "checked_automatically",
    "lines": 358,
    "present": true
   },
@@ -1905,10 +2360,24 @@
      "reason": "docs audit 2026-11-21 report covers these docs (read-only)",
      "run_id": "repo-audit-2026-11-22",
      "status": "partially_reviewed"
+    },
+    {
+     "date": "2026-11-29",
+     "lens": "inventory",
+     "reason": null,
+     "run_id": "repo-audit-2026-11-29",
+     "status": "inventoried"
+    },
+    {
+     "date": "2026-11-29",
+     "lens": "docs-audit",
+     "reason": "docs audit 2026-11-28 report: named docs read (partially_reviewed), every other Markdown file covered by its link check (checked_automatically) (read-only)",
+     "run_id": "repo-audit-2026-11-29",
+     "status": "partially_reviewed"
     }
    ],
-   "last_reviewed": "2026-11-22",
-   "last_seen": "2026-11-22",
+   "last_reviewed": "2026-11-29",
+   "last_seen": "2026-11-29",
    "last_status": "partially_reviewed",
    "lines": 85,
    "present": true
@@ -2002,11 +2471,39 @@
      "reason": "s2 config checks: uv lock --check, pyproject consistency, CI pins/permissions/triggers",
      "run_id": "repo-audit-2026-11-22",
      "status": "checked_automatically"
+    },
+    {
+     "date": "2026-11-29",
+     "lens": "inventory",
+     "reason": null,
+     "run_id": "repo-audit-2026-11-29",
+     "status": "inventoried"
+    },
+    {
+     "date": "2026-11-29",
+     "lens": "bug-hunt-deep-pass",
+     "reason": "bug hunt reports 2026-11-23 (data-mining-framework), 11-24 (strategy-evaluation), 11-25 (scripts, root tests, docs) name these as deep-passed (read-only); 11-26 and 11-27 did not run",
+     "run_id": "repo-audit-2026-11-29",
+     "status": "partially_reviewed"
+    },
+    {
+     "date": "2026-11-29",
+     "lens": "config",
+     "reason": "s2 config checks: uv lock --check, pyproject consistency, CI pins/permissions/triggers (lens C8: setup-uv unpinned in ci.yml)",
+     "run_id": "repo-audit-2026-11-29",
+     "status": "checked_automatically"
+    },
+    {
+     "date": "2026-11-29",
+     "lens": "deep-read",
+     "reason": "s6 exploitation regions behind the open places, the GPT findings and #59 (diff read in full) plus the random draw output_collection.py and the whole-file reads of the slice's configs and scripts",
+     "run_id": "repo-audit-2026-11-29",
+     "status": "reviewed"
     }
    ],
-   "last_reviewed": "2026-11-22",
-   "last_seen": "2026-11-22",
-   "last_status": "partially_reviewed",
+   "last_reviewed": "2026-11-29",
+   "last_seen": "2026-11-29",
+   "last_status": "reviewed",
    "lines": 17,
    "present": true
   },
@@ -2015,12 +2512,12 @@
    "category": "source",
    "coverage": {
     "branch_pct": null,
-    "date": "2026-11-22",
+    "date": "2026-11-29",
     "line_pct": 100.0,
     "missing_branches": 0,
     "missing_lines": 0,
     "num_branches": 0,
-    "run_id": "repo-audit-2026-11-22",
+    "run_id": "repo-audit-2026-11-29",
     "statements": 1
    },
    "first_seen": "2026-11-01",
@@ -2115,12 +2612,83 @@
      "reason": "s3 full suite on 3.11 and 3.13 with branch coverage",
      "run_id": "repo-audit-2026-11-22",
      "status": "checked_automatically"
+    },
+    {
+     "date": "2026-11-29",
+     "lens": "inventory",
+     "reason": null,
+     "run_id": "repo-audit-2026-11-29",
+     "status": "inventoried"
+    },
+    {
+     "date": "2026-11-29",
+     "lens": "bug-hunt-deep-pass",
+     "reason": "bug hunt reports 2026-11-23 (data-mining-framework), 11-24 (strategy-evaluation), 11-25 (scripts, root tests, docs) name these as deep-passed (read-only); 11-26 and 11-27 did not run",
+     "run_id": "repo-audit-2026-11-29",
+     "status": "partially_reviewed"
+    },
+    {
+     "date": "2026-11-29",
+     "lens": "tests-run",
+     "reason": "s3 full suite on 3.11 and 3.13 with branch coverage, wheels and independent installs, hash-seed repeat",
+     "run_id": "repo-audit-2026-11-29",
+     "status": "checked_automatically"
     }
    ],
-   "last_reviewed": "2026-11-22",
-   "last_seen": "2026-11-22",
+   "last_reviewed": "2026-11-29",
+   "last_seen": "2026-11-29",
    "last_status": "partially_reviewed",
    "lines": 3,
+   "present": true
+  },
+  "data-mining-framework/src/invest_mining/_typing.py": {
+   "binary": false,
+   "category": "source",
+   "coverage": {
+    "branch_pct": null,
+    "date": "2026-11-29",
+    "line_pct": 100.0,
+    "missing_branches": 0,
+    "missing_lines": 0,
+    "num_branches": 0,
+    "run_id": "repo-audit-2026-11-29",
+    "statements": 3
+   },
+   "first_seen": "2026-11-29",
+   "history": [
+    {
+     "date": "2026-11-29",
+     "lens": "inventory",
+     "reason": null,
+     "run_id": "repo-audit-2026-11-29",
+     "status": "inventoried"
+    },
+    {
+     "date": "2026-11-29",
+     "lens": "bug-hunt-deep-pass",
+     "reason": "bug hunt reports 2026-11-23 (data-mining-framework), 11-24 (strategy-evaluation), 11-25 (scripts, root tests, docs) name these as deep-passed (read-only); 11-26 and 11-27 did not run",
+     "run_id": "repo-audit-2026-11-29",
+     "status": "partially_reviewed"
+    },
+    {
+     "date": "2026-11-29",
+     "lens": "deep-read",
+     "reason": "s6 exploitation regions behind the open places, the GPT findings and #59 (diff read in full) plus the random draw output_collection.py and the whole-file reads of the slice's configs and scripts",
+     "run_id": "repo-audit-2026-11-29",
+     "status": "reviewed"
+    },
+    {
+     "date": "2026-11-29",
+     "lens": "tests-run",
+     "reason": "s3 full suite on 3.11 and 3.13 with branch coverage, wheels and independent installs, hash-seed repeat",
+     "run_id": "repo-audit-2026-11-29",
+     "status": "checked_automatically"
+    }
+   ],
+   "last_reviewed": "2026-11-29",
+   "last_seen": "2026-11-29",
+   "last_status": "reviewed",
+   "lines": 16,
    "present": true
   },
   "data-mining-framework/src/invest_mining/artifact.py": {
@@ -2128,12 +2696,12 @@
    "category": "source",
    "coverage": {
     "branch_pct": 100.0,
-    "date": "2026-11-22",
+    "date": "2026-11-29",
     "line_pct": 100.0,
     "missing_branches": 0,
     "missing_lines": 0,
     "num_branches": 8,
-    "run_id": "repo-audit-2026-11-22",
+    "run_id": "repo-audit-2026-11-29",
     "statements": 50
    },
    "first_seen": "2026-11-01",
@@ -2235,10 +2803,31 @@
      "reason": "s3 full suite on 3.11 and 3.13 with branch coverage",
      "run_id": "repo-audit-2026-11-22",
      "status": "checked_automatically"
+    },
+    {
+     "date": "2026-11-29",
+     "lens": "inventory",
+     "reason": null,
+     "run_id": "repo-audit-2026-11-29",
+     "status": "inventoried"
+    },
+    {
+     "date": "2026-11-29",
+     "lens": "bug-hunt-deep-pass",
+     "reason": "bug hunt reports 2026-11-23 (data-mining-framework), 11-24 (strategy-evaluation), 11-25 (scripts, root tests, docs) name these as deep-passed (read-only); 11-26 and 11-27 did not run",
+     "run_id": "repo-audit-2026-11-29",
+     "status": "partially_reviewed"
+    },
+    {
+     "date": "2026-11-29",
+     "lens": "tests-run",
+     "reason": "s3 full suite on 3.11 and 3.13 with branch coverage, wheels and independent installs, hash-seed repeat",
+     "run_id": "repo-audit-2026-11-29",
+     "status": "checked_automatically"
     }
    ],
-   "last_reviewed": "2026-11-22",
-   "last_seen": "2026-11-22",
+   "last_reviewed": "2026-11-29",
+   "last_seen": "2026-11-29",
    "last_status": "partially_reviewed",
    "lines": 72,
    "present": true
@@ -2248,13 +2837,13 @@
    "category": "source",
    "coverage": {
     "branch_pct": 97.66,
-    "date": "2026-11-22",
+    "date": "2026-11-29",
     "line_pct": 97.92,
     "missing_branches": 3,
     "missing_lines": 9,
     "num_branches": 128,
-    "run_id": "repo-audit-2026-11-22",
-    "statements": 448
+    "run_id": "repo-audit-2026-11-29",
+    "statements": 449
    },
    "first_seen": "2026-11-01",
    "history": [
@@ -2390,12 +2979,40 @@
      "reason": "s3 full suite on 3.11 and 3.13 with branch coverage",
      "run_id": "repo-audit-2026-11-22",
      "status": "checked_automatically"
+    },
+    {
+     "date": "2026-11-29",
+     "lens": "inventory",
+     "reason": null,
+     "run_id": "repo-audit-2026-11-29",
+     "status": "inventoried"
+    },
+    {
+     "date": "2026-11-29",
+     "lens": "bug-hunt-deep-pass",
+     "reason": "bug hunt reports 2026-11-23 (data-mining-framework), 11-24 (strategy-evaluation), 11-25 (scripts, root tests, docs) name these as deep-passed (read-only); 11-26 and 11-27 did not run",
+     "run_id": "repo-audit-2026-11-29",
+     "status": "partially_reviewed"
+    },
+    {
+     "date": "2026-11-29",
+     "lens": "deep-read",
+     "reason": "s6 exploitation regions behind the open places, the GPT findings and #59 (diff read in full) plus the random draw output_collection.py and the whole-file reads of the slice's configs and scripts",
+     "run_id": "repo-audit-2026-11-29",
+     "status": "partially_reviewed"
+    },
+    {
+     "date": "2026-11-29",
+     "lens": "tests-run",
+     "reason": "s3 full suite on 3.11 and 3.13 with branch coverage, wheels and independent installs, hash-seed repeat",
+     "run_id": "repo-audit-2026-11-29",
+     "status": "checked_automatically"
     }
    ],
-   "last_reviewed": "2026-11-22",
-   "last_seen": "2026-11-22",
+   "last_reviewed": "2026-11-29",
+   "last_seen": "2026-11-29",
    "last_status": "partially_reviewed",
-   "lines": 1068,
+   "lines": 1070,
    "present": true
   },
   "data-mining-framework/src/invest_mining/diagnostics.py": {
@@ -2403,13 +3020,13 @@
    "category": "source",
    "coverage": {
     "branch_pct": 100.0,
-    "date": "2026-11-22",
+    "date": "2026-11-29",
     "line_pct": 100.0,
     "missing_branches": 0,
     "missing_lines": 0,
     "num_branches": 30,
-    "run_id": "repo-audit-2026-11-22",
-    "statements": 174
+    "run_id": "repo-audit-2026-11-29",
+    "statements": 177
    },
    "first_seen": "2026-11-01",
    "history": [
@@ -2524,12 +3141,40 @@
      "reason": "s3 full suite on 3.11 and 3.13 with branch coverage",
      "run_id": "repo-audit-2026-11-22",
      "status": "checked_automatically"
+    },
+    {
+     "date": "2026-11-29",
+     "lens": "inventory",
+     "reason": null,
+     "run_id": "repo-audit-2026-11-29",
+     "status": "inventoried"
+    },
+    {
+     "date": "2026-11-29",
+     "lens": "bug-hunt-deep-pass",
+     "reason": "bug hunt reports 2026-11-23 (data-mining-framework), 11-24 (strategy-evaluation), 11-25 (scripts, root tests, docs) name these as deep-passed (read-only); 11-26 and 11-27 did not run",
+     "run_id": "repo-audit-2026-11-29",
+     "status": "partially_reviewed"
+    },
+    {
+     "date": "2026-11-29",
+     "lens": "deep-read",
+     "reason": "s6 exploitation regions behind the open places, the GPT findings and #59 (diff read in full) plus the random draw output_collection.py and the whole-file reads of the slice's configs and scripts",
+     "run_id": "repo-audit-2026-11-29",
+     "status": "partially_reviewed"
+    },
+    {
+     "date": "2026-11-29",
+     "lens": "tests-run",
+     "reason": "s3 full suite on 3.11 and 3.13 with branch coverage, wheels and independent installs, hash-seed repeat",
+     "run_id": "repo-audit-2026-11-29",
+     "status": "checked_automatically"
     }
    ],
-   "last_reviewed": "2026-11-22",
-   "last_seen": "2026-11-22",
+   "last_reviewed": "2026-11-29",
+   "last_seen": "2026-11-29",
    "last_status": "partially_reviewed",
-   "lines": 363,
+   "lines": 373,
    "present": true
   },
   "data-mining-framework/src/invest_mining/expressions.py": {
@@ -2537,13 +3182,13 @@
    "category": "source",
    "coverage": {
     "branch_pct": 95.67,
-    "date": "2026-11-22",
-    "line_pct": 96.44,
+    "date": "2026-11-29",
+    "line_pct": 96.45,
     "missing_branches": 9,
     "missing_lines": 15,
     "num_branches": 208,
-    "run_id": "repo-audit-2026-11-22",
-    "statements": 466
+    "run_id": "repo-audit-2026-11-29",
+    "statements": 469
    },
    "first_seen": "2026-11-01",
    "history": [
@@ -2679,12 +3324,40 @@
      "reason": "s3 full suite on 3.11 and 3.13 with branch coverage",
      "run_id": "repo-audit-2026-11-22",
      "status": "checked_automatically"
+    },
+    {
+     "date": "2026-11-29",
+     "lens": "inventory",
+     "reason": null,
+     "run_id": "repo-audit-2026-11-29",
+     "status": "inventoried"
+    },
+    {
+     "date": "2026-11-29",
+     "lens": "bug-hunt-deep-pass",
+     "reason": "bug hunt reports 2026-11-23 (data-mining-framework), 11-24 (strategy-evaluation), 11-25 (scripts, root tests, docs) name these as deep-passed (read-only); 11-26 and 11-27 did not run",
+     "run_id": "repo-audit-2026-11-29",
+     "status": "partially_reviewed"
+    },
+    {
+     "date": "2026-11-29",
+     "lens": "deep-read",
+     "reason": "s6 exploitation regions behind the open places, the GPT findings and #59 (diff read in full) plus the random draw output_collection.py and the whole-file reads of the slice's configs and scripts",
+     "run_id": "repo-audit-2026-11-29",
+     "status": "partially_reviewed"
+    },
+    {
+     "date": "2026-11-29",
+     "lens": "tests-run",
+     "reason": "s3 full suite on 3.11 and 3.13 with branch coverage, wheels and independent installs, hash-seed repeat",
+     "run_id": "repo-audit-2026-11-29",
+     "status": "checked_automatically"
     }
    ],
-   "last_reviewed": "2026-11-22",
-   "last_seen": "2026-11-22",
+   "last_reviewed": "2026-11-29",
+   "last_seen": "2026-11-29",
    "last_status": "partially_reviewed",
-   "lines": 821,
+   "lines": 831,
    "present": true
   },
   "data-mining-framework/src/invest_mining/inference.py": {
@@ -2692,12 +3365,12 @@
    "category": "source",
    "coverage": {
     "branch_pct": 100.0,
-    "date": "2026-11-22",
+    "date": "2026-11-29",
     "line_pct": 100.0,
     "missing_branches": 0,
     "missing_lines": 0,
     "num_branches": 2,
-    "run_id": "repo-audit-2026-11-22",
+    "run_id": "repo-audit-2026-11-29",
     "statements": 20
    },
    "first_seen": "2026-11-01",
@@ -2813,10 +3486,38 @@
      "reason": "s3 full suite on 3.11 and 3.13 with branch coverage",
      "run_id": "repo-audit-2026-11-22",
      "status": "checked_automatically"
+    },
+    {
+     "date": "2026-11-29",
+     "lens": "inventory",
+     "reason": null,
+     "run_id": "repo-audit-2026-11-29",
+     "status": "inventoried"
+    },
+    {
+     "date": "2026-11-29",
+     "lens": "bug-hunt-deep-pass",
+     "reason": "bug hunt reports 2026-11-23 (data-mining-framework), 11-24 (strategy-evaluation), 11-25 (scripts, root tests, docs) name these as deep-passed (read-only); 11-26 and 11-27 did not run",
+     "run_id": "repo-audit-2026-11-29",
+     "status": "partially_reviewed"
+    },
+    {
+     "date": "2026-11-29",
+     "lens": "deep-read",
+     "reason": "s6 exploitation regions behind the open places, the GPT findings and #59 (diff read in full) plus the random draw output_collection.py and the whole-file reads of the slice's configs and scripts",
+     "run_id": "repo-audit-2026-11-29",
+     "status": "partially_reviewed"
+    },
+    {
+     "date": "2026-11-29",
+     "lens": "tests-run",
+     "reason": "s3 full suite on 3.11 and 3.13 with branch coverage, wheels and independent installs, hash-seed repeat",
+     "run_id": "repo-audit-2026-11-29",
+     "status": "checked_automatically"
     }
    ],
-   "last_reviewed": "2026-11-22",
-   "last_seen": "2026-11-22",
+   "last_reviewed": "2026-11-29",
+   "last_seen": "2026-11-29",
    "last_status": "partially_reviewed",
    "lines": 77,
    "present": true
@@ -2826,13 +3527,13 @@
    "category": "source",
    "coverage": {
     "branch_pct": 98.39,
-    "date": "2026-11-22",
-    "line_pct": 99.06,
+    "date": "2026-11-29",
+    "line_pct": 99.07,
     "missing_branches": 1,
     "missing_lines": 1,
     "num_branches": 62,
-    "run_id": "repo-audit-2026-11-22",
-    "statements": 151
+    "run_id": "repo-audit-2026-11-29",
+    "statements": 152
    },
    "first_seen": "2026-11-01",
    "history": [
@@ -2947,12 +3648,40 @@
      "reason": "s3 full suite on 3.11 and 3.13 with branch coverage",
      "run_id": "repo-audit-2026-11-22",
      "status": "checked_automatically"
+    },
+    {
+     "date": "2026-11-29",
+     "lens": "inventory",
+     "reason": null,
+     "run_id": "repo-audit-2026-11-29",
+     "status": "inventoried"
+    },
+    {
+     "date": "2026-11-29",
+     "lens": "bug-hunt-deep-pass",
+     "reason": "bug hunt reports 2026-11-23 (data-mining-framework), 11-24 (strategy-evaluation), 11-25 (scripts, root tests, docs) name these as deep-passed (read-only); 11-26 and 11-27 did not run",
+     "run_id": "repo-audit-2026-11-29",
+     "status": "partially_reviewed"
+    },
+    {
+     "date": "2026-11-29",
+     "lens": "deep-read",
+     "reason": "s6 exploitation regions behind the open places, the GPT findings and #59 (diff read in full) plus the random draw output_collection.py and the whole-file reads of the slice's configs and scripts",
+     "run_id": "repo-audit-2026-11-29",
+     "status": "partially_reviewed"
+    },
+    {
+     "date": "2026-11-29",
+     "lens": "tests-run",
+     "reason": "s3 full suite on 3.11 and 3.13 with branch coverage, wheels and independent installs, hash-seed repeat",
+     "run_id": "repo-audit-2026-11-29",
+     "status": "checked_automatically"
     }
    ],
-   "last_reviewed": "2026-11-22",
-   "last_seen": "2026-11-22",
+   "last_reviewed": "2026-11-29",
+   "last_seen": "2026-11-29",
    "last_status": "partially_reviewed",
-   "lines": 323,
+   "lines": 327,
    "present": true
   },
   "data-mining-framework/src/invest_mining/py.typed": {
@@ -2988,11 +3717,32 @@
      "reason": null,
      "run_id": "repo-audit-2026-11-22",
      "status": "inventoried"
+    },
+    {
+     "date": "2026-11-29",
+     "lens": "inventory",
+     "reason": null,
+     "run_id": "repo-audit-2026-11-29",
+     "status": "inventoried"
+    },
+    {
+     "date": "2026-11-29",
+     "lens": "bug-hunt-deep-pass",
+     "reason": "bug hunt reports 2026-11-23 (data-mining-framework), 11-24 (strategy-evaluation), 11-25 (scripts, root tests, docs) name these as deep-passed (read-only); 11-26 and 11-27 did not run",
+     "run_id": "repo-audit-2026-11-29",
+     "status": "partially_reviewed"
+    },
+    {
+     "date": "2026-11-29",
+     "lens": "config",
+     "reason": "s2 config checks: uv lock --check, pyproject consistency, CI pins/permissions/triggers (lens C8: setup-uv unpinned in ci.yml)",
+     "run_id": "repo-audit-2026-11-29",
+     "status": "checked_automatically"
     }
    ],
-   "last_reviewed": "2026-11-15",
-   "last_seen": "2026-11-22",
-   "last_status": "inventoried",
+   "last_reviewed": "2026-11-29",
+   "last_seen": "2026-11-29",
+   "last_status": "partially_reviewed",
    "lines": 0,
    "present": true
   },
@@ -3001,12 +3751,12 @@
    "category": "source",
    "coverage": {
     "branch_pct": 100.0,
-    "date": "2026-11-22",
+    "date": "2026-11-29",
     "line_pct": 100.0,
     "missing_branches": 0,
     "missing_lines": 0,
     "num_branches": 6,
-    "run_id": "repo-audit-2026-11-22",
+    "run_id": "repo-audit-2026-11-29",
     "statements": 66
    },
    "first_seen": "2026-11-01",
@@ -3115,10 +3865,38 @@
      "reason": "s3 full suite on 3.11 and 3.13 with branch coverage",
      "run_id": "repo-audit-2026-11-22",
      "status": "checked_automatically"
+    },
+    {
+     "date": "2026-11-29",
+     "lens": "inventory",
+     "reason": null,
+     "run_id": "repo-audit-2026-11-29",
+     "status": "inventoried"
+    },
+    {
+     "date": "2026-11-29",
+     "lens": "bug-hunt-deep-pass",
+     "reason": "bug hunt reports 2026-11-23 (data-mining-framework), 11-24 (strategy-evaluation), 11-25 (scripts, root tests, docs) name these as deep-passed (read-only); 11-26 and 11-27 did not run",
+     "run_id": "repo-audit-2026-11-29",
+     "status": "partially_reviewed"
+    },
+    {
+     "date": "2026-11-29",
+     "lens": "deep-read",
+     "reason": "s6 exploitation regions behind the open places, the GPT findings and #59 (diff read in full) plus the random draw output_collection.py and the whole-file reads of the slice's configs and scripts",
+     "run_id": "repo-audit-2026-11-29",
+     "status": "partially_reviewed"
+    },
+    {
+     "date": "2026-11-29",
+     "lens": "tests-run",
+     "reason": "s3 full suite on 3.11 and 3.13 with branch coverage, wheels and independent installs, hash-seed repeat",
+     "run_id": "repo-audit-2026-11-29",
+     "status": "checked_automatically"
     }
    ],
-   "last_reviewed": "2026-11-22",
-   "last_seen": "2026-11-22",
+   "last_reviewed": "2026-11-29",
+   "last_seen": "2026-11-29",
    "last_status": "partially_reviewed",
    "lines": 114,
    "present": true
@@ -3128,13 +3906,13 @@
    "category": "source",
    "coverage": {
     "branch_pct": 92.59,
-    "date": "2026-11-22",
-    "line_pct": 96.24,
+    "date": "2026-11-29",
+    "line_pct": 96.26,
     "missing_branches": 4,
     "missing_lines": 4,
     "num_branches": 54,
-    "run_id": "repo-audit-2026-11-22",
-    "statements": 159
+    "run_id": "repo-audit-2026-11-29",
+    "statements": 160
    },
    "first_seen": "2026-11-01",
    "history": [
@@ -3263,12 +4041,40 @@
      "reason": "s3 full suite on 3.11 and 3.13 with branch coverage",
      "run_id": "repo-audit-2026-11-22",
      "status": "checked_automatically"
+    },
+    {
+     "date": "2026-11-29",
+     "lens": "inventory",
+     "reason": null,
+     "run_id": "repo-audit-2026-11-29",
+     "status": "inventoried"
+    },
+    {
+     "date": "2026-11-29",
+     "lens": "bug-hunt-deep-pass",
+     "reason": "bug hunt reports 2026-11-23 (data-mining-framework), 11-24 (strategy-evaluation), 11-25 (scripts, root tests, docs) name these as deep-passed (read-only); 11-26 and 11-27 did not run",
+     "run_id": "repo-audit-2026-11-29",
+     "status": "partially_reviewed"
+    },
+    {
+     "date": "2026-11-29",
+     "lens": "deep-read",
+     "reason": "s6 exploitation regions behind the open places, the GPT findings and #59 (diff read in full) plus the random draw output_collection.py and the whole-file reads of the slice's configs and scripts",
+     "run_id": "repo-audit-2026-11-29",
+     "status": "partially_reviewed"
+    },
+    {
+     "date": "2026-11-29",
+     "lens": "tests-run",
+     "reason": "s3 full suite on 3.11 and 3.13 with branch coverage, wheels and independent installs, hash-seed repeat",
+     "run_id": "repo-audit-2026-11-29",
+     "status": "checked_automatically"
     }
    ],
-   "last_reviewed": "2026-11-22",
-   "last_seen": "2026-11-22",
+   "last_reviewed": "2026-11-29",
+   "last_seen": "2026-11-29",
    "last_status": "partially_reviewed",
-   "lines": 374,
+   "lines": 375,
    "present": true
   },
   "data-mining-framework/tests/conftest.py": {
@@ -3367,11 +4173,39 @@
      "reason": "s3 full suite on 3.11 and 3.13 with branch coverage",
      "run_id": "repo-audit-2026-11-22",
      "status": "checked_automatically"
+    },
+    {
+     "date": "2026-11-29",
+     "lens": "inventory",
+     "reason": null,
+     "run_id": "repo-audit-2026-11-29",
+     "status": "inventoried"
+    },
+    {
+     "date": "2026-11-29",
+     "lens": "bug-hunt-deep-pass",
+     "reason": "bug hunt reports 2026-11-23 (data-mining-framework), 11-24 (strategy-evaluation), 11-25 (scripts, root tests, docs) name these as deep-passed (read-only); 11-26 and 11-27 did not run",
+     "run_id": "repo-audit-2026-11-29",
+     "status": "partially_reviewed"
+    },
+    {
+     "date": "2026-11-29",
+     "lens": "test-quality",
+     "reason": "s6 slice read in full (check_closed_sets.py, mining conftest/test_cli/test_coverage_mining/test_diagnostics, evaluation conftest, two data-preparation coverage tests) and the AST count of bare pytest.raises",
+     "run_id": "repo-audit-2026-11-29",
+     "status": "reviewed"
+    },
+    {
+     "date": "2026-11-29",
+     "lens": "tests-run",
+     "reason": "s3 full suite on 3.11 and 3.13 with branch coverage, wheels and independent installs, hash-seed repeat",
+     "run_id": "repo-audit-2026-11-29",
+     "status": "checked_automatically"
     }
    ],
-   "last_reviewed": "2026-11-22",
-   "last_seen": "2026-11-22",
-   "last_status": "partially_reviewed",
+   "last_reviewed": "2026-11-29",
+   "last_seen": "2026-11-29",
+   "last_status": "reviewed",
    "lines": 33,
    "present": true
   },
@@ -3478,11 +4312,39 @@
      "reason": "s3 full suite on 3.11 and 3.13 with branch coverage",
      "run_id": "repo-audit-2026-11-22",
      "status": "checked_automatically"
+    },
+    {
+     "date": "2026-11-29",
+     "lens": "inventory",
+     "reason": null,
+     "run_id": "repo-audit-2026-11-29",
+     "status": "inventoried"
+    },
+    {
+     "date": "2026-11-29",
+     "lens": "bug-hunt-deep-pass",
+     "reason": "bug hunt reports 2026-11-23 (data-mining-framework), 11-24 (strategy-evaluation), 11-25 (scripts, root tests, docs) name these as deep-passed (read-only); 11-26 and 11-27 did not run",
+     "run_id": "repo-audit-2026-11-29",
+     "status": "partially_reviewed"
+    },
+    {
+     "date": "2026-11-29",
+     "lens": "test-quality",
+     "reason": "s6 slice read in full (check_closed_sets.py, mining conftest/test_cli/test_coverage_mining/test_diagnostics, evaluation conftest, two data-preparation coverage tests) and the AST count of bare pytest.raises",
+     "run_id": "repo-audit-2026-11-29",
+     "status": "reviewed"
+    },
+    {
+     "date": "2026-11-29",
+     "lens": "tests-run",
+     "reason": "s3 full suite on 3.11 and 3.13 with branch coverage, wheels and independent installs, hash-seed repeat",
+     "run_id": "repo-audit-2026-11-29",
+     "status": "checked_automatically"
     }
    ],
-   "last_reviewed": "2026-11-22",
-   "last_seen": "2026-11-22",
-   "last_status": "partially_reviewed",
+   "last_reviewed": "2026-11-29",
+   "last_seen": "2026-11-29",
+   "last_status": "reviewed",
    "lines": 338,
    "present": true
   },
@@ -3519,10 +4381,38 @@
      "reason": "s3 full suite on 3.11 and 3.13 with branch coverage",
      "run_id": "repo-audit-2026-11-22",
      "status": "checked_automatically"
+    },
+    {
+     "date": "2026-11-29",
+     "lens": "inventory",
+     "reason": null,
+     "run_id": "repo-audit-2026-11-29",
+     "status": "inventoried"
+    },
+    {
+     "date": "2026-11-29",
+     "lens": "bug-hunt-deep-pass",
+     "reason": "bug hunt reports 2026-11-23 (data-mining-framework), 11-24 (strategy-evaluation), 11-25 (scripts, root tests, docs) name these as deep-passed (read-only); 11-26 and 11-27 did not run",
+     "run_id": "repo-audit-2026-11-29",
+     "status": "partially_reviewed"
+    },
+    {
+     "date": "2026-11-29",
+     "lens": "test-quality",
+     "reason": "s6 slice read in full (check_closed_sets.py, mining conftest/test_cli/test_coverage_mining/test_diagnostics, evaluation conftest, two data-preparation coverage tests) and the AST count of bare pytest.raises",
+     "run_id": "repo-audit-2026-11-29",
+     "status": "reviewed"
+    },
+    {
+     "date": "2026-11-29",
+     "lens": "tests-run",
+     "reason": "s3 full suite on 3.11 and 3.13 with branch coverage, wheels and independent installs, hash-seed repeat",
+     "run_id": "repo-audit-2026-11-29",
+     "status": "checked_automatically"
     }
    ],
-   "last_reviewed": "2026-11-22",
-   "last_seen": "2026-11-22",
+   "last_reviewed": "2026-11-29",
+   "last_seen": "2026-11-29",
    "last_status": "reviewed",
    "lines": 56,
    "present": true
@@ -3623,11 +4513,39 @@
      "reason": "s3 full suite on 3.11 and 3.13 with branch coverage",
      "run_id": "repo-audit-2026-11-22",
      "status": "checked_automatically"
+    },
+    {
+     "date": "2026-11-29",
+     "lens": "inventory",
+     "reason": null,
+     "run_id": "repo-audit-2026-11-29",
+     "status": "inventoried"
+    },
+    {
+     "date": "2026-11-29",
+     "lens": "bug-hunt-deep-pass",
+     "reason": "bug hunt reports 2026-11-23 (data-mining-framework), 11-24 (strategy-evaluation), 11-25 (scripts, root tests, docs) name these as deep-passed (read-only); 11-26 and 11-27 did not run",
+     "run_id": "repo-audit-2026-11-29",
+     "status": "partially_reviewed"
+    },
+    {
+     "date": "2026-11-29",
+     "lens": "test-quality",
+     "reason": "s6 slice read in full (check_closed_sets.py, mining conftest/test_cli/test_coverage_mining/test_diagnostics, evaluation conftest, two data-preparation coverage tests) and the AST count of bare pytest.raises",
+     "run_id": "repo-audit-2026-11-29",
+     "status": "reviewed"
+    },
+    {
+     "date": "2026-11-29",
+     "lens": "tests-run",
+     "reason": "s3 full suite on 3.11 and 3.13 with branch coverage, wheels and independent installs, hash-seed repeat",
+     "run_id": "repo-audit-2026-11-29",
+     "status": "checked_automatically"
     }
    ],
-   "last_reviewed": "2026-11-22",
-   "last_seen": "2026-11-22",
-   "last_status": "partially_reviewed",
+   "last_reviewed": "2026-11-29",
+   "last_seen": "2026-11-29",
+   "last_status": "reviewed",
    "lines": 295,
    "present": true
   },
@@ -3734,10 +4652,31 @@
      "reason": "s3 full suite on 3.11 and 3.13 with branch coverage",
      "run_id": "repo-audit-2026-11-22",
      "status": "checked_automatically"
+    },
+    {
+     "date": "2026-11-29",
+     "lens": "inventory",
+     "reason": null,
+     "run_id": "repo-audit-2026-11-29",
+     "status": "inventoried"
+    },
+    {
+     "date": "2026-11-29",
+     "lens": "bug-hunt-deep-pass",
+     "reason": "bug hunt reports 2026-11-23 (data-mining-framework), 11-24 (strategy-evaluation), 11-25 (scripts, root tests, docs) name these as deep-passed (read-only); 11-26 and 11-27 did not run",
+     "run_id": "repo-audit-2026-11-29",
+     "status": "partially_reviewed"
+    },
+    {
+     "date": "2026-11-29",
+     "lens": "tests-run",
+     "reason": "s3 full suite on 3.11 and 3.13 with branch coverage, wheels and independent installs, hash-seed repeat",
+     "run_id": "repo-audit-2026-11-29",
+     "status": "checked_automatically"
     }
    ],
-   "last_reviewed": "2026-11-22",
-   "last_seen": "2026-11-22",
+   "last_reviewed": "2026-11-29",
+   "last_seen": "2026-11-29",
    "last_status": "partially_reviewed",
    "lines": 549,
    "present": true
@@ -3838,10 +4777,31 @@
      "reason": "s3 full suite on 3.11 and 3.13 with branch coverage",
      "run_id": "repo-audit-2026-11-22",
      "status": "checked_automatically"
+    },
+    {
+     "date": "2026-11-29",
+     "lens": "inventory",
+     "reason": null,
+     "run_id": "repo-audit-2026-11-29",
+     "status": "inventoried"
+    },
+    {
+     "date": "2026-11-29",
+     "lens": "bug-hunt-deep-pass",
+     "reason": "bug hunt reports 2026-11-23 (data-mining-framework), 11-24 (strategy-evaluation), 11-25 (scripts, root tests, docs) name these as deep-passed (read-only); 11-26 and 11-27 did not run",
+     "run_id": "repo-audit-2026-11-29",
+     "status": "partially_reviewed"
+    },
+    {
+     "date": "2026-11-29",
+     "lens": "tests-run",
+     "reason": "s3 full suite on 3.11 and 3.13 with branch coverage, wheels and independent installs, hash-seed repeat",
+     "run_id": "repo-audit-2026-11-29",
+     "status": "checked_automatically"
     }
    ],
-   "last_reviewed": "2026-11-22",
-   "last_seen": "2026-11-22",
+   "last_reviewed": "2026-11-29",
+   "last_seen": "2026-11-29",
    "last_status": "partially_reviewed",
    "lines": 146,
    "present": true
@@ -3942,10 +4902,31 @@
      "reason": "s3 full suite on 3.11 and 3.13 with branch coverage",
      "run_id": "repo-audit-2026-11-22",
      "status": "checked_automatically"
+    },
+    {
+     "date": "2026-11-29",
+     "lens": "inventory",
+     "reason": null,
+     "run_id": "repo-audit-2026-11-29",
+     "status": "inventoried"
+    },
+    {
+     "date": "2026-11-29",
+     "lens": "bug-hunt-deep-pass",
+     "reason": "bug hunt reports 2026-11-23 (data-mining-framework), 11-24 (strategy-evaluation), 11-25 (scripts, root tests, docs) name these as deep-passed (read-only); 11-26 and 11-27 did not run",
+     "run_id": "repo-audit-2026-11-29",
+     "status": "partially_reviewed"
+    },
+    {
+     "date": "2026-11-29",
+     "lens": "tests-run",
+     "reason": "s3 full suite on 3.11 and 3.13 with branch coverage, wheels and independent installs, hash-seed repeat",
+     "run_id": "repo-audit-2026-11-29",
+     "status": "checked_automatically"
     }
    ],
-   "last_reviewed": "2026-11-22",
-   "last_seen": "2026-11-22",
+   "last_reviewed": "2026-11-29",
+   "last_seen": "2026-11-29",
    "last_status": "partially_reviewed",
    "lines": 1179,
    "present": true
@@ -4025,10 +5006,31 @@
      "reason": "s3 full suite on 3.11 and 3.13 with branch coverage",
      "run_id": "repo-audit-2026-11-22",
      "status": "checked_automatically"
+    },
+    {
+     "date": "2026-11-29",
+     "lens": "inventory",
+     "reason": null,
+     "run_id": "repo-audit-2026-11-29",
+     "status": "inventoried"
+    },
+    {
+     "date": "2026-11-29",
+     "lens": "bug-hunt-deep-pass",
+     "reason": "bug hunt reports 2026-11-23 (data-mining-framework), 11-24 (strategy-evaluation), 11-25 (scripts, root tests, docs) name these as deep-passed (read-only); 11-26 and 11-27 did not run",
+     "run_id": "repo-audit-2026-11-29",
+     "status": "partially_reviewed"
+    },
+    {
+     "date": "2026-11-29",
+     "lens": "tests-run",
+     "reason": "s3 full suite on 3.11 and 3.13 with branch coverage, wheels and independent installs, hash-seed repeat",
+     "run_id": "repo-audit-2026-11-29",
+     "status": "checked_automatically"
     }
    ],
-   "last_reviewed": "2026-11-22",
-   "last_seen": "2026-11-22",
+   "last_reviewed": "2026-11-29",
+   "last_seen": "2026-11-29",
    "last_status": "partially_reviewed",
    "lines": 58,
    "present": true
@@ -4066,11 +5068,32 @@
      "reason": "s3 full suite on 3.11 and 3.13 with branch coverage",
      "run_id": "repo-audit-2026-11-22",
      "status": "checked_automatically"
+    },
+    {
+     "date": "2026-11-29",
+     "lens": "inventory",
+     "reason": null,
+     "run_id": "repo-audit-2026-11-29",
+     "status": "inventoried"
+    },
+    {
+     "date": "2026-11-29",
+     "lens": "bug-hunt-deep-pass",
+     "reason": "bug hunt reports 2026-11-23 (data-mining-framework), 11-24 (strategy-evaluation), 11-25 (scripts, root tests, docs) name these as deep-passed (read-only); 11-26 and 11-27 did not run",
+     "run_id": "repo-audit-2026-11-29",
+     "status": "partially_reviewed"
+    },
+    {
+     "date": "2026-11-29",
+     "lens": "tests-run",
+     "reason": "s3 full suite on 3.11 and 3.13 with branch coverage, wheels and independent installs, hash-seed repeat",
+     "run_id": "repo-audit-2026-11-29",
+     "status": "checked_automatically"
     }
    ],
-   "last_reviewed": "2026-11-22",
-   "last_seen": "2026-11-22",
-   "last_status": "reviewed",
+   "last_reviewed": "2026-11-29",
+   "last_seen": "2026-11-29",
+   "last_status": "partially_reviewed",
    "lines": 902,
    "present": true
   },
@@ -4170,10 +5193,31 @@
      "reason": "s3 full suite on 3.11 and 3.13 with branch coverage",
      "run_id": "repo-audit-2026-11-22",
      "status": "checked_automatically"
+    },
+    {
+     "date": "2026-11-29",
+     "lens": "inventory",
+     "reason": null,
+     "run_id": "repo-audit-2026-11-29",
+     "status": "inventoried"
+    },
+    {
+     "date": "2026-11-29",
+     "lens": "bug-hunt-deep-pass",
+     "reason": "bug hunt reports 2026-11-23 (data-mining-framework), 11-24 (strategy-evaluation), 11-25 (scripts, root tests, docs) name these as deep-passed (read-only); 11-26 and 11-27 did not run",
+     "run_id": "repo-audit-2026-11-29",
+     "status": "partially_reviewed"
+    },
+    {
+     "date": "2026-11-29",
+     "lens": "tests-run",
+     "reason": "s3 full suite on 3.11 and 3.13 with branch coverage, wheels and independent installs, hash-seed repeat",
+     "run_id": "repo-audit-2026-11-29",
+     "status": "checked_automatically"
     }
    ],
-   "last_reviewed": "2026-11-22",
-   "last_seen": "2026-11-22",
+   "last_reviewed": "2026-11-29",
+   "last_seen": "2026-11-29",
    "last_status": "partially_reviewed",
    "lines": 170,
    "present": true
@@ -4239,11 +5283,25 @@
      "reason": "docs audit 2026-11-21 report covers these docs (read-only)",
      "run_id": "repo-audit-2026-11-22",
      "status": "partially_reviewed"
+    },
+    {
+     "date": "2026-11-29",
+     "lens": "inventory",
+     "reason": null,
+     "run_id": "repo-audit-2026-11-29",
+     "status": "inventoried"
+    },
+    {
+     "date": "2026-11-29",
+     "lens": "docs-audit",
+     "reason": "docs audit 2026-11-28 report: named docs read (partially_reviewed), every other Markdown file covered by its link check (checked_automatically) (read-only)",
+     "run_id": "repo-audit-2026-11-29",
+     "status": "checked_automatically"
     }
    ],
    "last_reviewed": "2026-11-22",
-   "last_seen": "2026-11-22",
-   "last_status": "partially_reviewed",
+   "last_seen": "2026-11-29",
+   "last_status": "checked_automatically",
    "lines": 7,
    "present": true
   },
@@ -4315,10 +5373,24 @@
      "reason": "docs audit 2026-11-21 report covers these docs (read-only)",
      "run_id": "repo-audit-2026-11-22",
      "status": "partially_reviewed"
+    },
+    {
+     "date": "2026-11-29",
+     "lens": "inventory",
+     "reason": null,
+     "run_id": "repo-audit-2026-11-29",
+     "status": "inventoried"
+    },
+    {
+     "date": "2026-11-29",
+     "lens": "docs-audit",
+     "reason": "docs audit 2026-11-28 report: named docs read (partially_reviewed), every other Markdown file covered by its link check (checked_automatically) (read-only)",
+     "run_id": "repo-audit-2026-11-29",
+     "status": "partially_reviewed"
     }
    ],
-   "last_reviewed": "2026-11-22",
-   "last_seen": "2026-11-22",
+   "last_reviewed": "2026-11-29",
+   "last_seen": "2026-11-29",
    "last_status": "partially_reviewed",
    "lines": 43,
    "present": true
@@ -4412,11 +5484,32 @@
      "reason": "s2 config checks: uv lock --check, pyproject consistency, CI pins/permissions/triggers",
      "run_id": "repo-audit-2026-11-22",
      "status": "checked_automatically"
+    },
+    {
+     "date": "2026-11-29",
+     "lens": "inventory",
+     "reason": null,
+     "run_id": "repo-audit-2026-11-29",
+     "status": "inventoried"
+    },
+    {
+     "date": "2026-11-29",
+     "lens": "config",
+     "reason": "s2 config checks: uv lock --check, pyproject consistency, CI pins/permissions/triggers (lens C8: setup-uv unpinned in ci.yml)",
+     "run_id": "repo-audit-2026-11-29",
+     "status": "checked_automatically"
+    },
+    {
+     "date": "2026-11-29",
+     "lens": "deep-read",
+     "reason": "s6 exploitation regions behind the open places, the GPT findings and #59 (diff read in full) plus the random draw output_collection.py and the whole-file reads of the slice's configs and scripts",
+     "run_id": "repo-audit-2026-11-29",
+     "status": "reviewed"
     }
    ],
-   "last_reviewed": "2026-11-22",
-   "last_seen": "2026-11-22",
-   "last_status": "partially_reviewed",
+   "last_reviewed": "2026-11-29",
+   "last_seen": "2026-11-29",
+   "last_status": "reviewed",
    "lines": 13,
    "present": true
   },
@@ -4425,12 +5518,12 @@
    "category": "source",
    "coverage": {
     "branch_pct": null,
-    "date": "2026-11-22",
+    "date": "2026-11-29",
     "line_pct": 100.0,
     "missing_branches": 0,
     "missing_lines": 0,
     "num_branches": 0,
-    "run_id": "repo-audit-2026-11-22",
+    "run_id": "repo-audit-2026-11-29",
     "statements": 1
    },
    "first_seen": "2026-11-01",
@@ -4518,12 +5611,69 @@
      "reason": "s3 full suite on 3.11 and 3.13 with branch coverage",
      "run_id": "repo-audit-2026-11-22",
      "status": "checked_automatically"
+    },
+    {
+     "date": "2026-11-29",
+     "lens": "inventory",
+     "reason": null,
+     "run_id": "repo-audit-2026-11-29",
+     "status": "inventoried"
+    },
+    {
+     "date": "2026-11-29",
+     "lens": "tests-run",
+     "reason": "s3 full suite on 3.11 and 3.13 with branch coverage, wheels and independent installs, hash-seed repeat",
+     "run_id": "repo-audit-2026-11-29",
+     "status": "checked_automatically"
     }
    ],
    "last_reviewed": "2026-11-22",
-   "last_seen": "2026-11-22",
-   "last_status": "partially_reviewed",
+   "last_seen": "2026-11-29",
+   "last_status": "checked_automatically",
    "lines": 3,
+   "present": true
+  },
+  "data-pipeline/data-preparation/src/invest_data/_typing.py": {
+   "binary": false,
+   "category": "source",
+   "coverage": {
+    "branch_pct": null,
+    "date": "2026-11-29",
+    "line_pct": 100.0,
+    "missing_branches": 0,
+    "missing_lines": 0,
+    "num_branches": 0,
+    "run_id": "repo-audit-2026-11-29",
+    "statements": 3
+   },
+   "first_seen": "2026-11-29",
+   "history": [
+    {
+     "date": "2026-11-29",
+     "lens": "inventory",
+     "reason": null,
+     "run_id": "repo-audit-2026-11-29",
+     "status": "inventoried"
+    },
+    {
+     "date": "2026-11-29",
+     "lens": "deep-read",
+     "reason": "s6 exploitation regions behind the open places, the GPT findings and #59 (diff read in full) plus the random draw output_collection.py and the whole-file reads of the slice's configs and scripts",
+     "run_id": "repo-audit-2026-11-29",
+     "status": "reviewed"
+    },
+    {
+     "date": "2026-11-29",
+     "lens": "tests-run",
+     "reason": "s3 full suite on 3.11 and 3.13 with branch coverage, wheels and independent installs, hash-seed repeat",
+     "run_id": "repo-audit-2026-11-29",
+     "status": "checked_automatically"
+    }
+   ],
+   "last_reviewed": "2026-11-29",
+   "last_seen": "2026-11-29",
+   "last_status": "reviewed",
+   "lines": 16,
    "present": true
   },
   "data-pipeline/data-preparation/src/invest_data/bundle.py": {
@@ -4531,13 +5681,13 @@
    "category": "source",
    "coverage": {
     "branch_pct": 90.6,
-    "date": "2026-11-22",
-    "line_pct": 92.69,
+    "date": "2026-11-29",
+    "line_pct": 92.71,
     "missing_branches": 28,
     "missing_lines": 37,
     "num_branches": 298,
-    "run_id": "repo-audit-2026-11-22",
-    "statements": 591
+    "run_id": "repo-audit-2026-11-29",
+    "statements": 594
    },
    "first_seen": "2026-11-01",
    "history": [
@@ -4652,12 +5802,33 @@
      "reason": "s3 full suite on 3.11 and 3.13 with branch coverage",
      "run_id": "repo-audit-2026-11-22",
      "status": "checked_automatically"
+    },
+    {
+     "date": "2026-11-29",
+     "lens": "inventory",
+     "reason": null,
+     "run_id": "repo-audit-2026-11-29",
+     "status": "inventoried"
+    },
+    {
+     "date": "2026-11-29",
+     "lens": "deep-read",
+     "reason": "s6 exploitation regions behind the open places, the GPT findings and #59 (diff read in full) plus the random draw output_collection.py and the whole-file reads of the slice's configs and scripts",
+     "run_id": "repo-audit-2026-11-29",
+     "status": "partially_reviewed"
+    },
+    {
+     "date": "2026-11-29",
+     "lens": "tests-run",
+     "reason": "s3 full suite on 3.11 and 3.13 with branch coverage, wheels and independent installs, hash-seed repeat",
+     "run_id": "repo-audit-2026-11-29",
+     "status": "checked_automatically"
     }
    ],
-   "last_reviewed": "2026-11-22",
-   "last_seen": "2026-11-22",
+   "last_reviewed": "2026-11-29",
+   "last_seen": "2026-11-29",
    "last_status": "partially_reviewed",
-   "lines": 937,
+   "lines": 954,
    "present": true
   },
   "data-pipeline/data-preparation/src/invest_data/cleaning.py": {
@@ -4665,12 +5836,12 @@
    "category": "source",
    "coverage": {
     "branch_pct": 94.74,
-    "date": "2026-11-22",
+    "date": "2026-11-29",
     "line_pct": 97.33,
     "missing_branches": 2,
     "missing_lines": 2,
     "num_branches": 38,
-    "run_id": "repo-audit-2026-11-22",
+    "run_id": "repo-audit-2026-11-29",
     "statements": 112
    },
    "first_seen": "2026-11-01",
@@ -4772,10 +5943,31 @@
      "reason": "s3 full suite on 3.11 and 3.13 with branch coverage",
      "run_id": "repo-audit-2026-11-22",
      "status": "checked_automatically"
+    },
+    {
+     "date": "2026-11-29",
+     "lens": "inventory",
+     "reason": null,
+     "run_id": "repo-audit-2026-11-29",
+     "status": "inventoried"
+    },
+    {
+     "date": "2026-11-29",
+     "lens": "deep-read",
+     "reason": "s6 exploitation regions behind the open places, the GPT findings and #59 (diff read in full) plus the random draw output_collection.py and the whole-file reads of the slice's configs and scripts",
+     "run_id": "repo-audit-2026-11-29",
+     "status": "partially_reviewed"
+    },
+    {
+     "date": "2026-11-29",
+     "lens": "tests-run",
+     "reason": "s3 full suite on 3.11 and 3.13 with branch coverage, wheels and independent installs, hash-seed repeat",
+     "run_id": "repo-audit-2026-11-29",
+     "status": "checked_automatically"
     }
    ],
-   "last_reviewed": "2026-11-22",
-   "last_seen": "2026-11-22",
+   "last_reviewed": "2026-11-29",
+   "last_seen": "2026-11-29",
    "last_status": "partially_reviewed",
    "lines": 182,
    "present": true
@@ -4785,13 +5977,13 @@
    "category": "source",
    "coverage": {
     "branch_pct": 95.83,
-    "date": "2026-11-22",
-    "line_pct": 97.98,
+    "date": "2026-11-29",
+    "line_pct": 97.99,
     "missing_branches": 2,
     "missing_lines": 2,
     "num_branches": 48,
-    "run_id": "repo-audit-2026-11-22",
-    "statements": 150
+    "run_id": "repo-audit-2026-11-29",
+    "statements": 151
    },
    "first_seen": "2026-11-01",
    "history": [
@@ -4906,12 +6098,33 @@
      "reason": "s3 full suite on 3.11 and 3.13 with branch coverage",
      "run_id": "repo-audit-2026-11-22",
      "status": "checked_automatically"
+    },
+    {
+     "date": "2026-11-29",
+     "lens": "inventory",
+     "reason": null,
+     "run_id": "repo-audit-2026-11-29",
+     "status": "inventoried"
+    },
+    {
+     "date": "2026-11-29",
+     "lens": "deep-read",
+     "reason": "s6 exploitation regions behind the open places, the GPT findings and #59 (diff read in full) plus the random draw output_collection.py and the whole-file reads of the slice's configs and scripts",
+     "run_id": "repo-audit-2026-11-29",
+     "status": "partially_reviewed"
+    },
+    {
+     "date": "2026-11-29",
+     "lens": "tests-run",
+     "reason": "s3 full suite on 3.11 and 3.13 with branch coverage, wheels and independent installs, hash-seed repeat",
+     "run_id": "repo-audit-2026-11-29",
+     "status": "checked_automatically"
     }
    ],
-   "last_reviewed": "2026-11-22",
-   "last_seen": "2026-11-22",
+   "last_reviewed": "2026-11-29",
+   "last_seen": "2026-11-29",
    "last_status": "partially_reviewed",
-   "lines": 295,
+   "lines": 296,
    "present": true
   },
   "data-pipeline/data-preparation/src/invest_data/pit.py": {
@@ -4919,12 +6132,12 @@
    "category": "source",
    "coverage": {
     "branch_pct": 100.0,
-    "date": "2026-11-22",
+    "date": "2026-11-29",
     "line_pct": 100.0,
     "missing_branches": 0,
     "missing_lines": 0,
     "num_branches": 22,
-    "run_id": "repo-audit-2026-11-22",
+    "run_id": "repo-audit-2026-11-29",
     "statements": 40
    },
    "first_seen": "2026-11-01",
@@ -5026,11 +6239,25 @@
      "reason": "s3 full suite on 3.11 and 3.13 with branch coverage",
      "run_id": "repo-audit-2026-11-22",
      "status": "checked_automatically"
+    },
+    {
+     "date": "2026-11-29",
+     "lens": "inventory",
+     "reason": null,
+     "run_id": "repo-audit-2026-11-29",
+     "status": "inventoried"
+    },
+    {
+     "date": "2026-11-29",
+     "lens": "tests-run",
+     "reason": "s3 full suite on 3.11 and 3.13 with branch coverage, wheels and independent installs, hash-seed repeat",
+     "run_id": "repo-audit-2026-11-29",
+     "status": "checked_automatically"
     }
    ],
    "last_reviewed": "2026-11-22",
-   "last_seen": "2026-11-22",
-   "last_status": "partially_reviewed",
+   "last_seen": "2026-11-29",
+   "last_status": "checked_automatically",
    "lines": 72,
    "present": true
   },
@@ -5067,11 +6294,25 @@
      "reason": null,
      "run_id": "repo-audit-2026-11-22",
      "status": "inventoried"
+    },
+    {
+     "date": "2026-11-29",
+     "lens": "inventory",
+     "reason": null,
+     "run_id": "repo-audit-2026-11-29",
+     "status": "inventoried"
+    },
+    {
+     "date": "2026-11-29",
+     "lens": "config",
+     "reason": "s2 config checks: uv lock --check, pyproject consistency, CI pins/permissions/triggers (lens C8: setup-uv unpinned in ci.yml)",
+     "run_id": "repo-audit-2026-11-29",
+     "status": "checked_automatically"
     }
    ],
    "last_reviewed": "2026-11-15",
-   "last_seen": "2026-11-22",
-   "last_status": "inventoried",
+   "last_seen": "2026-11-29",
+   "last_status": "checked_automatically",
    "lines": 0,
    "present": true
   },
@@ -5080,12 +6321,12 @@
    "category": "source",
    "coverage": {
     "branch_pct": 100.0,
-    "date": "2026-11-22",
+    "date": "2026-11-29",
     "line_pct": 100.0,
     "missing_branches": 0,
     "missing_lines": 0,
     "num_branches": 100,
-    "run_id": "repo-audit-2026-11-22",
+    "run_id": "repo-audit-2026-11-29",
     "statements": 249
    },
    "first_seen": "2026-11-01",
@@ -5208,12 +6449,33 @@
      "reason": "s3 full suite on 3.11 and 3.13 with branch coverage",
      "run_id": "repo-audit-2026-11-22",
      "status": "checked_automatically"
+    },
+    {
+     "date": "2026-11-29",
+     "lens": "inventory",
+     "reason": null,
+     "run_id": "repo-audit-2026-11-29",
+     "status": "inventoried"
+    },
+    {
+     "date": "2026-11-29",
+     "lens": "deep-read",
+     "reason": "s6 exploitation regions behind the open places, the GPT findings and #59 (diff read in full) plus the random draw output_collection.py and the whole-file reads of the slice's configs and scripts",
+     "run_id": "repo-audit-2026-11-29",
+     "status": "partially_reviewed"
+    },
+    {
+     "date": "2026-11-29",
+     "lens": "tests-run",
+     "reason": "s3 full suite on 3.11 and 3.13 with branch coverage, wheels and independent installs, hash-seed repeat",
+     "run_id": "repo-audit-2026-11-29",
+     "status": "checked_automatically"
     }
    ],
-   "last_reviewed": "2026-11-22",
-   "last_seen": "2026-11-22",
+   "last_reviewed": "2026-11-29",
+   "last_seen": "2026-11-29",
    "last_status": "partially_reviewed",
-   "lines": 561,
+   "lines": 562,
    "present": true
   },
   "data-pipeline/data-preparation/src/invest_data/sources.py": {
@@ -5221,12 +6483,12 @@
    "category": "source",
    "coverage": {
     "branch_pct": 100.0,
-    "date": "2026-11-22",
+    "date": "2026-11-29",
     "line_pct": 100.0,
     "missing_branches": 0,
     "missing_lines": 0,
     "num_branches": 40,
-    "run_id": "repo-audit-2026-11-22",
+    "run_id": "repo-audit-2026-11-29",
     "statements": 135
    },
    "first_seen": "2026-11-01",
@@ -5335,11 +6597,25 @@
      "reason": "s3 full suite on 3.11 and 3.13 with branch coverage",
      "run_id": "repo-audit-2026-11-22",
      "status": "checked_automatically"
+    },
+    {
+     "date": "2026-11-29",
+     "lens": "inventory",
+     "reason": null,
+     "run_id": "repo-audit-2026-11-29",
+     "status": "inventoried"
+    },
+    {
+     "date": "2026-11-29",
+     "lens": "tests-run",
+     "reason": "s3 full suite on 3.11 and 3.13 with branch coverage, wheels and independent installs, hash-seed repeat",
+     "run_id": "repo-audit-2026-11-29",
+     "status": "checked_automatically"
     }
    ],
    "last_reviewed": "2026-11-22",
-   "last_seen": "2026-11-22",
-   "last_status": "partially_reviewed",
+   "last_seen": "2026-11-29",
+   "last_status": "checked_automatically",
    "lines": 243,
    "present": true
   },
@@ -5348,12 +6624,12 @@
    "category": "source",
    "coverage": {
     "branch_pct": null,
-    "date": "2026-11-22",
+    "date": "2026-11-29",
     "line_pct": 100.0,
     "missing_branches": 0,
     "missing_lines": 0,
     "num_branches": 0,
-    "run_id": "repo-audit-2026-11-22",
+    "run_id": "repo-audit-2026-11-29",
     "statements": 23
    },
    "first_seen": "2026-11-01",
@@ -5448,11 +6724,25 @@
      "reason": "s3 full suite on 3.11 and 3.13 with branch coverage",
      "run_id": "repo-audit-2026-11-22",
      "status": "checked_automatically"
+    },
+    {
+     "date": "2026-11-29",
+     "lens": "inventory",
+     "reason": null,
+     "run_id": "repo-audit-2026-11-29",
+     "status": "inventoried"
+    },
+    {
+     "date": "2026-11-29",
+     "lens": "tests-run",
+     "reason": "s3 full suite on 3.11 and 3.13 with branch coverage, wheels and independent installs, hash-seed repeat",
+     "run_id": "repo-audit-2026-11-29",
+     "status": "checked_automatically"
     }
    ],
    "last_reviewed": "2026-11-22",
-   "last_seen": "2026-11-22",
-   "last_status": "partially_reviewed",
+   "last_seen": "2026-11-29",
+   "last_status": "checked_automatically",
    "lines": 96,
    "present": true
   },
@@ -5461,12 +6751,12 @@
    "category": "source",
    "coverage": {
     "branch_pct": 85.0,
-    "date": "2026-11-22",
+    "date": "2026-11-29",
     "line_pct": 92.17,
     "missing_branches": 9,
     "missing_lines": 13,
     "num_branches": 60,
-    "run_id": "repo-audit-2026-11-22",
+    "run_id": "repo-audit-2026-11-29",
     "statements": 221
    },
    "first_seen": "2026-11-01",
@@ -5575,10 +6865,31 @@
      "reason": "s3 full suite on 3.11 and 3.13 with branch coverage",
      "run_id": "repo-audit-2026-11-22",
      "status": "checked_automatically"
+    },
+    {
+     "date": "2026-11-29",
+     "lens": "inventory",
+     "reason": null,
+     "run_id": "repo-audit-2026-11-29",
+     "status": "inventoried"
+    },
+    {
+     "date": "2026-11-29",
+     "lens": "deep-read",
+     "reason": "s6 exploitation regions behind the open places, the GPT findings and #59 (diff read in full) plus the random draw output_collection.py and the whole-file reads of the slice's configs and scripts",
+     "run_id": "repo-audit-2026-11-29",
+     "status": "partially_reviewed"
+    },
+    {
+     "date": "2026-11-29",
+     "lens": "tests-run",
+     "reason": "s3 full suite on 3.11 and 3.13 with branch coverage, wheels and independent installs, hash-seed repeat",
+     "run_id": "repo-audit-2026-11-29",
+     "status": "checked_automatically"
     }
    ],
-   "last_reviewed": "2026-11-22",
-   "last_seen": "2026-11-22",
+   "last_reviewed": "2026-11-29",
+   "last_seen": "2026-11-29",
    "last_status": "partially_reviewed",
    "lines": 441,
    "present": true
@@ -5679,10 +6990,31 @@
      "reason": "s3 full suite on 3.11 and 3.13 with branch coverage",
      "run_id": "repo-audit-2026-11-22",
      "status": "checked_automatically"
+    },
+    {
+     "date": "2026-11-29",
+     "lens": "inventory",
+     "reason": null,
+     "run_id": "repo-audit-2026-11-29",
+     "status": "inventoried"
+    },
+    {
+     "date": "2026-11-29",
+     "lens": "deep-read",
+     "reason": "s6 exploitation regions behind the open places, the GPT findings and #59 (diff read in full) plus the random draw output_collection.py and the whole-file reads of the slice's configs and scripts",
+     "run_id": "repo-audit-2026-11-29",
+     "status": "partially_reviewed"
+    },
+    {
+     "date": "2026-11-29",
+     "lens": "tests-run",
+     "reason": "s3 full suite on 3.11 and 3.13 with branch coverage, wheels and independent installs, hash-seed repeat",
+     "run_id": "repo-audit-2026-11-29",
+     "status": "checked_automatically"
     }
    ],
-   "last_reviewed": "2026-11-22",
-   "last_seen": "2026-11-22",
+   "last_reviewed": "2026-11-29",
+   "last_seen": "2026-11-29",
    "last_status": "partially_reviewed",
    "lines": 861,
    "present": true
@@ -5783,11 +7115,25 @@
      "reason": "s3 full suite on 3.11 and 3.13 with branch coverage",
      "run_id": "repo-audit-2026-11-22",
      "status": "checked_automatically"
+    },
+    {
+     "date": "2026-11-29",
+     "lens": "inventory",
+     "reason": null,
+     "run_id": "repo-audit-2026-11-29",
+     "status": "inventoried"
+    },
+    {
+     "date": "2026-11-29",
+     "lens": "tests-run",
+     "reason": "s3 full suite on 3.11 and 3.13 with branch coverage, wheels and independent installs, hash-seed repeat",
+     "run_id": "repo-audit-2026-11-29",
+     "status": "checked_automatically"
     }
    ],
    "last_reviewed": "2026-11-22",
-   "last_seen": "2026-11-22",
-   "last_status": "partially_reviewed",
+   "last_seen": "2026-11-29",
+   "last_status": "checked_automatically",
    "lines": 694,
    "present": true
   },
@@ -5824,10 +7170,31 @@
      "reason": "s3 full suite on 3.11 and 3.13 with branch coverage",
      "run_id": "repo-audit-2026-11-22",
      "status": "checked_automatically"
+    },
+    {
+     "date": "2026-11-29",
+     "lens": "inventory",
+     "reason": null,
+     "run_id": "repo-audit-2026-11-29",
+     "status": "inventoried"
+    },
+    {
+     "date": "2026-11-29",
+     "lens": "test-quality",
+     "reason": "s6 slice read in full (check_closed_sets.py, mining conftest/test_cli/test_coverage_mining/test_diagnostics, evaluation conftest, two data-preparation coverage tests) and the AST count of bare pytest.raises",
+     "run_id": "repo-audit-2026-11-29",
+     "status": "reviewed"
+    },
+    {
+     "date": "2026-11-29",
+     "lens": "tests-run",
+     "reason": "s3 full suite on 3.11 and 3.13 with branch coverage, wheels and independent installs, hash-seed repeat",
+     "run_id": "repo-audit-2026-11-29",
+     "status": "checked_automatically"
     }
    ],
-   "last_reviewed": "2026-11-22",
-   "last_seen": "2026-11-22",
+   "last_reviewed": "2026-11-29",
+   "last_seen": "2026-11-29",
    "last_status": "reviewed",
    "lines": 31,
    "present": true
@@ -5865,11 +7232,25 @@
      "reason": "s3 full suite on 3.11 and 3.13 with branch coverage",
      "run_id": "repo-audit-2026-11-22",
      "status": "checked_automatically"
+    },
+    {
+     "date": "2026-11-29",
+     "lens": "inventory",
+     "reason": null,
+     "run_id": "repo-audit-2026-11-29",
+     "status": "inventoried"
+    },
+    {
+     "date": "2026-11-29",
+     "lens": "tests-run",
+     "reason": "s3 full suite on 3.11 and 3.13 with branch coverage, wheels and independent installs, hash-seed repeat",
+     "run_id": "repo-audit-2026-11-29",
+     "status": "checked_automatically"
     }
    ],
    "last_reviewed": "2026-11-22",
-   "last_seen": "2026-11-22",
-   "last_status": "reviewed",
+   "last_seen": "2026-11-29",
+   "last_status": "checked_automatically",
    "lines": 145,
    "present": true
   },
@@ -5906,10 +7287,31 @@
      "reason": "s3 full suite on 3.11 and 3.13 with branch coverage",
      "run_id": "repo-audit-2026-11-22",
      "status": "checked_automatically"
+    },
+    {
+     "date": "2026-11-29",
+     "lens": "inventory",
+     "reason": null,
+     "run_id": "repo-audit-2026-11-29",
+     "status": "inventoried"
+    },
+    {
+     "date": "2026-11-29",
+     "lens": "test-quality",
+     "reason": "s6 slice read in full (check_closed_sets.py, mining conftest/test_cli/test_coverage_mining/test_diagnostics, evaluation conftest, two data-preparation coverage tests) and the AST count of bare pytest.raises",
+     "run_id": "repo-audit-2026-11-29",
+     "status": "reviewed"
+    },
+    {
+     "date": "2026-11-29",
+     "lens": "tests-run",
+     "reason": "s3 full suite on 3.11 and 3.13 with branch coverage, wheels and independent installs, hash-seed repeat",
+     "run_id": "repo-audit-2026-11-29",
+     "status": "checked_automatically"
     }
    ],
-   "last_reviewed": "2026-11-22",
-   "last_seen": "2026-11-22",
+   "last_reviewed": "2026-11-29",
+   "last_seen": "2026-11-29",
    "last_status": "reviewed",
    "lines": 51,
    "present": true
@@ -5968,11 +7370,25 @@
      "reason": "s3 full suite on 3.11 and 3.13 with branch coverage",
      "run_id": "repo-audit-2026-11-22",
      "status": "checked_automatically"
+    },
+    {
+     "date": "2026-11-29",
+     "lens": "inventory",
+     "reason": null,
+     "run_id": "repo-audit-2026-11-29",
+     "status": "inventoried"
+    },
+    {
+     "date": "2026-11-29",
+     "lens": "tests-run",
+     "reason": "s3 full suite on 3.11 and 3.13 with branch coverage, wheels and independent installs, hash-seed repeat",
+     "run_id": "repo-audit-2026-11-29",
+     "status": "checked_automatically"
     }
    ],
    "last_reviewed": "2026-11-22",
-   "last_seen": "2026-11-22",
-   "last_status": "partially_reviewed",
+   "last_seen": "2026-11-29",
+   "last_status": "checked_automatically",
    "lines": 115,
    "present": true
   },
@@ -6072,11 +7488,25 @@
      "reason": "s3 full suite on 3.11 and 3.13 with branch coverage",
      "run_id": "repo-audit-2026-11-22",
      "status": "checked_automatically"
+    },
+    {
+     "date": "2026-11-29",
+     "lens": "inventory",
+     "reason": null,
+     "run_id": "repo-audit-2026-11-29",
+     "status": "inventoried"
+    },
+    {
+     "date": "2026-11-29",
+     "lens": "tests-run",
+     "reason": "s3 full suite on 3.11 and 3.13 with branch coverage, wheels and independent installs, hash-seed repeat",
+     "run_id": "repo-audit-2026-11-29",
+     "status": "checked_automatically"
     }
    ],
    "last_reviewed": "2026-11-22",
-   "last_seen": "2026-11-22",
-   "last_status": "partially_reviewed",
+   "last_seen": "2026-11-29",
+   "last_status": "checked_automatically",
    "lines": 154,
    "present": true
   },
@@ -6176,11 +7606,25 @@
      "reason": "s3 full suite on 3.11 and 3.13 with branch coverage",
      "run_id": "repo-audit-2026-11-22",
      "status": "checked_automatically"
+    },
+    {
+     "date": "2026-11-29",
+     "lens": "inventory",
+     "reason": null,
+     "run_id": "repo-audit-2026-11-29",
+     "status": "inventoried"
+    },
+    {
+     "date": "2026-11-29",
+     "lens": "tests-run",
+     "reason": "s3 full suite on 3.11 and 3.13 with branch coverage, wheels and independent installs, hash-seed repeat",
+     "run_id": "repo-audit-2026-11-29",
+     "status": "checked_automatically"
     }
    ],
    "last_reviewed": "2026-11-22",
-   "last_seen": "2026-11-22",
-   "last_status": "partially_reviewed",
+   "last_seen": "2026-11-29",
+   "last_status": "checked_automatically",
    "lines": 330,
    "present": true
   },
@@ -6280,11 +7724,25 @@
      "reason": "s3 full suite on 3.11 and 3.13 with branch coverage",
      "run_id": "repo-audit-2026-11-22",
      "status": "checked_automatically"
+    },
+    {
+     "date": "2026-11-29",
+     "lens": "inventory",
+     "reason": null,
+     "run_id": "repo-audit-2026-11-29",
+     "status": "inventoried"
+    },
+    {
+     "date": "2026-11-29",
+     "lens": "tests-run",
+     "reason": "s3 full suite on 3.11 and 3.13 with branch coverage, wheels and independent installs, hash-seed repeat",
+     "run_id": "repo-audit-2026-11-29",
+     "status": "checked_automatically"
     }
    ],
    "last_reviewed": "2026-11-22",
-   "last_seen": "2026-11-22",
-   "last_status": "partially_reviewed",
+   "last_seen": "2026-11-29",
+   "last_status": "checked_automatically",
    "lines": 464,
    "present": true
   },
@@ -6342,11 +7800,25 @@
      "reason": "s3 full suite on 3.11 and 3.13 with branch coverage",
      "run_id": "repo-audit-2026-11-22",
      "status": "checked_automatically"
+    },
+    {
+     "date": "2026-11-29",
+     "lens": "inventory",
+     "reason": null,
+     "run_id": "repo-audit-2026-11-29",
+     "status": "inventoried"
+    },
+    {
+     "date": "2026-11-29",
+     "lens": "tests-run",
+     "reason": "s3 full suite on 3.11 and 3.13 with branch coverage, wheels and independent installs, hash-seed repeat",
+     "run_id": "repo-audit-2026-11-29",
+     "status": "checked_automatically"
     }
    ],
    "last_reviewed": "2026-11-22",
-   "last_seen": "2026-11-22",
-   "last_status": "partially_reviewed",
+   "last_seen": "2026-11-29",
+   "last_status": "checked_automatically",
    "lines": 62,
    "present": true
   },
@@ -6418,10 +7890,31 @@
      "reason": "docs audit 2026-11-21 report covers these docs (read-only)",
      "run_id": "repo-audit-2026-11-22",
      "status": "partially_reviewed"
+    },
+    {
+     "date": "2026-11-29",
+     "lens": "inventory",
+     "reason": null,
+     "run_id": "repo-audit-2026-11-29",
+     "status": "inventoried"
+    },
+    {
+     "date": "2026-11-29",
+     "lens": "bug-hunt-deep-pass",
+     "reason": "bug hunt reports 2026-11-23 (data-mining-framework), 11-24 (strategy-evaluation), 11-25 (scripts, root tests, docs) name these as deep-passed (read-only); 11-26 and 11-27 did not run",
+     "run_id": "repo-audit-2026-11-29",
+     "status": "partially_reviewed"
+    },
+    {
+     "date": "2026-11-29",
+     "lens": "docs-audit",
+     "reason": "docs audit 2026-11-28 report: named docs read (partially_reviewed), every other Markdown file covered by its link check (checked_automatically) (read-only)",
+     "run_id": "repo-audit-2026-11-29",
+     "status": "partially_reviewed"
     }
    ],
-   "last_reviewed": "2026-11-22",
-   "last_seen": "2026-11-22",
+   "last_reviewed": "2026-11-29",
+   "last_seen": "2026-11-29",
    "last_status": "partially_reviewed",
    "lines": 147,
    "present": true
@@ -6459,10 +7952,31 @@
      "reason": "docs audit 2026-11-21 report covers these docs (read-only)",
      "run_id": "repo-audit-2026-11-22",
      "status": "partially_reviewed"
+    },
+    {
+     "date": "2026-11-29",
+     "lens": "inventory",
+     "reason": null,
+     "run_id": "repo-audit-2026-11-29",
+     "status": "inventoried"
+    },
+    {
+     "date": "2026-11-29",
+     "lens": "bug-hunt-deep-pass",
+     "reason": "bug hunt reports 2026-11-23 (data-mining-framework), 11-24 (strategy-evaluation), 11-25 (scripts, root tests, docs) name these as deep-passed (read-only); 11-26 and 11-27 did not run",
+     "run_id": "repo-audit-2026-11-29",
+     "status": "partially_reviewed"
+    },
+    {
+     "date": "2026-11-29",
+     "lens": "docs-audit",
+     "reason": "docs audit 2026-11-28 report: named docs read (partially_reviewed), every other Markdown file covered by its link check (checked_automatically) (read-only)",
+     "run_id": "repo-audit-2026-11-29",
+     "status": "partially_reviewed"
     }
    ],
-   "last_reviewed": "2026-11-22",
-   "last_seen": "2026-11-22",
+   "last_reviewed": "2026-11-29",
+   "last_seen": "2026-11-29",
    "last_status": "partially_reviewed",
    "lines": 286,
    "present": true
@@ -6542,10 +8056,38 @@
      "reason": "docs audit 2026-11-21 report covers these docs (read-only)",
      "run_id": "repo-audit-2026-11-22",
      "status": "partially_reviewed"
+    },
+    {
+     "date": "2026-11-29",
+     "lens": "inventory",
+     "reason": null,
+     "run_id": "repo-audit-2026-11-29",
+     "status": "inventoried"
+    },
+    {
+     "date": "2026-11-29",
+     "lens": "bug-hunt-deep-pass",
+     "reason": "bug hunt reports 2026-11-23 (data-mining-framework), 11-24 (strategy-evaluation), 11-25 (scripts, root tests, docs) name these as deep-passed (read-only); 11-26 and 11-27 did not run",
+     "run_id": "repo-audit-2026-11-29",
+     "status": "partially_reviewed"
+    },
+    {
+     "date": "2026-11-29",
+     "lens": "deep-read",
+     "reason": "s6 exploitation regions behind the open places, the GPT findings and #59 (diff read in full) plus the random draw output_collection.py and the whole-file reads of the slice's configs and scripts",
+     "run_id": "repo-audit-2026-11-29",
+     "status": "partially_reviewed"
+    },
+    {
+     "date": "2026-11-29",
+     "lens": "docs-audit",
+     "reason": "docs audit 2026-11-28 report: named docs read (partially_reviewed), every other Markdown file covered by its link check (checked_automatically) (read-only)",
+     "run_id": "repo-audit-2026-11-29",
+     "status": "checked_automatically"
     }
    ],
-   "last_reviewed": "2026-11-22",
-   "last_seen": "2026-11-22",
+   "last_reviewed": "2026-11-29",
+   "last_seen": "2026-11-29",
    "last_status": "partially_reviewed",
    "lines": 85,
    "present": true
@@ -6583,10 +8125,31 @@
      "reason": "docs audit 2026-11-21 report covers these docs (read-only)",
      "run_id": "repo-audit-2026-11-22",
      "status": "partially_reviewed"
+    },
+    {
+     "date": "2026-11-29",
+     "lens": "inventory",
+     "reason": null,
+     "run_id": "repo-audit-2026-11-29",
+     "status": "inventoried"
+    },
+    {
+     "date": "2026-11-29",
+     "lens": "bug-hunt-deep-pass",
+     "reason": "bug hunt reports 2026-11-23 (data-mining-framework), 11-24 (strategy-evaluation), 11-25 (scripts, root tests, docs) name these as deep-passed (read-only); 11-26 and 11-27 did not run",
+     "run_id": "repo-audit-2026-11-29",
+     "status": "partially_reviewed"
+    },
+    {
+     "date": "2026-11-29",
+     "lens": "docs-audit",
+     "reason": "docs audit 2026-11-28 report: named docs read (partially_reviewed), every other Markdown file covered by its link check (checked_automatically) (read-only)",
+     "run_id": "repo-audit-2026-11-29",
+     "status": "partially_reviewed"
     }
    ],
-   "last_reviewed": "2026-11-22",
-   "last_seen": "2026-11-22",
+   "last_reviewed": "2026-11-29",
+   "last_seen": "2026-11-29",
    "last_status": "partially_reviewed",
    "lines": 188,
    "present": true
@@ -6680,10 +8243,31 @@
      "reason": "docs audit 2026-11-21 report covers these docs (read-only)",
      "run_id": "repo-audit-2026-11-22",
      "status": "partially_reviewed"
+    },
+    {
+     "date": "2026-11-29",
+     "lens": "inventory",
+     "reason": null,
+     "run_id": "repo-audit-2026-11-29",
+     "status": "inventoried"
+    },
+    {
+     "date": "2026-11-29",
+     "lens": "bug-hunt-deep-pass",
+     "reason": "bug hunt reports 2026-11-23 (data-mining-framework), 11-24 (strategy-evaluation), 11-25 (scripts, root tests, docs) name these as deep-passed (read-only); 11-26 and 11-27 did not run",
+     "run_id": "repo-audit-2026-11-29",
+     "status": "partially_reviewed"
+    },
+    {
+     "date": "2026-11-29",
+     "lens": "docs-audit",
+     "reason": "docs audit 2026-11-28 report: named docs read (partially_reviewed), every other Markdown file covered by its link check (checked_automatically) (read-only)",
+     "run_id": "repo-audit-2026-11-29",
+     "status": "checked_automatically"
     }
    ],
-   "last_reviewed": "2026-11-22",
-   "last_seen": "2026-11-22",
+   "last_reviewed": "2026-11-29",
+   "last_seen": "2026-11-29",
    "last_status": "partially_reviewed",
    "lines": 74,
    "present": true
@@ -6763,10 +8347,31 @@
      "reason": "docs audit 2026-11-21 report covers these docs (read-only)",
      "run_id": "repo-audit-2026-11-22",
      "status": "partially_reviewed"
+    },
+    {
+     "date": "2026-11-29",
+     "lens": "inventory",
+     "reason": null,
+     "run_id": "repo-audit-2026-11-29",
+     "status": "inventoried"
+    },
+    {
+     "date": "2026-11-29",
+     "lens": "bug-hunt-deep-pass",
+     "reason": "bug hunt reports 2026-11-23 (data-mining-framework), 11-24 (strategy-evaluation), 11-25 (scripts, root tests, docs) name these as deep-passed (read-only); 11-26 and 11-27 did not run",
+     "run_id": "repo-audit-2026-11-29",
+     "status": "partially_reviewed"
+    },
+    {
+     "date": "2026-11-29",
+     "lens": "docs-audit",
+     "reason": "docs audit 2026-11-28 report: named docs read (partially_reviewed), every other Markdown file covered by its link check (checked_automatically) (read-only)",
+     "run_id": "repo-audit-2026-11-29",
+     "status": "checked_automatically"
     }
    ],
-   "last_reviewed": "2026-11-22",
-   "last_seen": "2026-11-22",
+   "last_reviewed": "2026-11-29",
+   "last_seen": "2026-11-29",
    "last_status": "partially_reviewed",
    "lines": 60,
    "present": true
@@ -6839,10 +8444,31 @@
      "reason": "docs audit 2026-11-21 report covers these docs (read-only)",
      "run_id": "repo-audit-2026-11-22",
      "status": "partially_reviewed"
+    },
+    {
+     "date": "2026-11-29",
+     "lens": "inventory",
+     "reason": null,
+     "run_id": "repo-audit-2026-11-29",
+     "status": "inventoried"
+    },
+    {
+     "date": "2026-11-29",
+     "lens": "bug-hunt-deep-pass",
+     "reason": "bug hunt reports 2026-11-23 (data-mining-framework), 11-24 (strategy-evaluation), 11-25 (scripts, root tests, docs) name these as deep-passed (read-only); 11-26 and 11-27 did not run",
+     "run_id": "repo-audit-2026-11-29",
+     "status": "partially_reviewed"
+    },
+    {
+     "date": "2026-11-29",
+     "lens": "docs-audit",
+     "reason": "docs audit 2026-11-28 report: named docs read (partially_reviewed), every other Markdown file covered by its link check (checked_automatically) (read-only)",
+     "run_id": "repo-audit-2026-11-29",
+     "status": "checked_automatically"
     }
    ],
-   "last_reviewed": "2026-11-22",
-   "last_seen": "2026-11-22",
+   "last_reviewed": "2026-11-29",
+   "last_seen": "2026-11-29",
    "last_status": "partially_reviewed",
    "lines": 46,
    "present": true
@@ -6880,10 +8506,31 @@
      "reason": "docs audit 2026-11-21 report covers these docs (read-only)",
      "run_id": "repo-audit-2026-11-22",
      "status": "partially_reviewed"
+    },
+    {
+     "date": "2026-11-29",
+     "lens": "inventory",
+     "reason": null,
+     "run_id": "repo-audit-2026-11-29",
+     "status": "inventoried"
+    },
+    {
+     "date": "2026-11-29",
+     "lens": "bug-hunt-deep-pass",
+     "reason": "bug hunt reports 2026-11-23 (data-mining-framework), 11-24 (strategy-evaluation), 11-25 (scripts, root tests, docs) name these as deep-passed (read-only); 11-26 and 11-27 did not run",
+     "run_id": "repo-audit-2026-11-29",
+     "status": "partially_reviewed"
+    },
+    {
+     "date": "2026-11-29",
+     "lens": "docs-audit",
+     "reason": "docs audit 2026-11-28 report: named docs read (partially_reviewed), every other Markdown file covered by its link check (checked_automatically) (read-only)",
+     "run_id": "repo-audit-2026-11-29",
+     "status": "checked_automatically"
     }
    ],
-   "last_reviewed": "2026-11-22",
-   "last_seen": "2026-11-22",
+   "last_reviewed": "2026-11-29",
+   "last_seen": "2026-11-29",
    "last_status": "partially_reviewed",
    "lines": 12,
    "present": true
@@ -6921,10 +8568,31 @@
      "reason": "docs audit 2026-11-21 report covers these docs (read-only)",
      "run_id": "repo-audit-2026-11-22",
      "status": "partially_reviewed"
+    },
+    {
+     "date": "2026-11-29",
+     "lens": "inventory",
+     "reason": null,
+     "run_id": "repo-audit-2026-11-29",
+     "status": "inventoried"
+    },
+    {
+     "date": "2026-11-29",
+     "lens": "bug-hunt-deep-pass",
+     "reason": "bug hunt reports 2026-11-23 (data-mining-framework), 11-24 (strategy-evaluation), 11-25 (scripts, root tests, docs) name these as deep-passed (read-only); 11-26 and 11-27 did not run",
+     "run_id": "repo-audit-2026-11-29",
+     "status": "partially_reviewed"
+    },
+    {
+     "date": "2026-11-29",
+     "lens": "docs-audit",
+     "reason": "docs audit 2026-11-28 report: named docs read (partially_reviewed), every other Markdown file covered by its link check (checked_automatically) (read-only)",
+     "run_id": "repo-audit-2026-11-29",
+     "status": "checked_automatically"
     }
    ],
-   "last_reviewed": "2026-11-22",
-   "last_seen": "2026-11-22",
+   "last_reviewed": "2026-11-29",
+   "last_seen": "2026-11-29",
    "last_status": "partially_reviewed",
    "lines": 86,
    "present": true
@@ -6962,10 +8630,31 @@
      "reason": "docs audit 2026-11-21 report covers these docs (read-only)",
      "run_id": "repo-audit-2026-11-22",
      "status": "partially_reviewed"
+    },
+    {
+     "date": "2026-11-29",
+     "lens": "inventory",
+     "reason": null,
+     "run_id": "repo-audit-2026-11-29",
+     "status": "inventoried"
+    },
+    {
+     "date": "2026-11-29",
+     "lens": "bug-hunt-deep-pass",
+     "reason": "bug hunt reports 2026-11-23 (data-mining-framework), 11-24 (strategy-evaluation), 11-25 (scripts, root tests, docs) name these as deep-passed (read-only); 11-26 and 11-27 did not run",
+     "run_id": "repo-audit-2026-11-29",
+     "status": "partially_reviewed"
+    },
+    {
+     "date": "2026-11-29",
+     "lens": "docs-audit",
+     "reason": "docs audit 2026-11-28 report: named docs read (partially_reviewed), every other Markdown file covered by its link check (checked_automatically) (read-only)",
+     "run_id": "repo-audit-2026-11-29",
+     "status": "checked_automatically"
     }
    ],
-   "last_reviewed": "2026-11-22",
-   "last_seen": "2026-11-22",
+   "last_reviewed": "2026-11-29",
+   "last_seen": "2026-11-29",
    "last_status": "partially_reviewed",
    "lines": 49,
    "present": true
@@ -7017,10 +8706,38 @@
      "reason": "docs audit 2026-11-21 report covers these docs (read-only)",
      "run_id": "repo-audit-2026-11-22",
      "status": "partially_reviewed"
+    },
+    {
+     "date": "2026-11-29",
+     "lens": "inventory",
+     "reason": null,
+     "run_id": "repo-audit-2026-11-29",
+     "status": "inventoried"
+    },
+    {
+     "date": "2026-11-29",
+     "lens": "bug-hunt-deep-pass",
+     "reason": "bug hunt reports 2026-11-23 (data-mining-framework), 11-24 (strategy-evaluation), 11-25 (scripts, root tests, docs) name these as deep-passed (read-only); 11-26 and 11-27 did not run",
+     "run_id": "repo-audit-2026-11-29",
+     "status": "partially_reviewed"
+    },
+    {
+     "date": "2026-11-29",
+     "lens": "cross-check",
+     "reason": "s7 mirror-on-main comparison: docs/audits/claude on main equals the 2026-11-08 mirror",
+     "run_id": "repo-audit-2026-11-29",
+     "status": "checked_automatically"
+    },
+    {
+     "date": "2026-11-29",
+     "lens": "docs-audit",
+     "reason": "docs audit 2026-11-28 report: named docs read (partially_reviewed), every other Markdown file covered by its link check (checked_automatically) (read-only)",
+     "run_id": "repo-audit-2026-11-29",
+     "status": "checked_automatically"
     }
    ],
-   "last_reviewed": "2026-11-22",
-   "last_seen": "2026-11-22",
+   "last_reviewed": "2026-11-29",
+   "last_seen": "2026-11-29",
    "last_status": "partially_reviewed",
    "lines": 40,
    "present": true
@@ -7072,10 +8789,38 @@
      "reason": "docs audit 2026-11-21 report covers these docs (read-only)",
      "run_id": "repo-audit-2026-11-22",
      "status": "partially_reviewed"
+    },
+    {
+     "date": "2026-11-29",
+     "lens": "inventory",
+     "reason": null,
+     "run_id": "repo-audit-2026-11-29",
+     "status": "inventoried"
+    },
+    {
+     "date": "2026-11-29",
+     "lens": "bug-hunt-deep-pass",
+     "reason": "bug hunt reports 2026-11-23 (data-mining-framework), 11-24 (strategy-evaluation), 11-25 (scripts, root tests, docs) name these as deep-passed (read-only); 11-26 and 11-27 did not run",
+     "run_id": "repo-audit-2026-11-29",
+     "status": "partially_reviewed"
+    },
+    {
+     "date": "2026-11-29",
+     "lens": "cross-check",
+     "reason": "s7 mirror-on-main comparison: docs/audits/claude on main equals the 2026-11-08 mirror",
+     "run_id": "repo-audit-2026-11-29",
+     "status": "checked_automatically"
+    },
+    {
+     "date": "2026-11-29",
+     "lens": "docs-audit",
+     "reason": "docs audit 2026-11-28 report: named docs read (partially_reviewed), every other Markdown file covered by its link check (checked_automatically) (read-only)",
+     "run_id": "repo-audit-2026-11-29",
+     "status": "checked_automatically"
     }
    ],
-   "last_reviewed": "2026-11-22",
-   "last_seen": "2026-11-22",
+   "last_reviewed": "2026-11-29",
+   "last_seen": "2026-11-29",
    "last_status": "partially_reviewed",
    "lines": 97,
    "present": true
@@ -7127,10 +8872,38 @@
      "reason": "docs audit 2026-11-21 report covers these docs (read-only)",
      "run_id": "repo-audit-2026-11-22",
      "status": "partially_reviewed"
+    },
+    {
+     "date": "2026-11-29",
+     "lens": "inventory",
+     "reason": null,
+     "run_id": "repo-audit-2026-11-29",
+     "status": "inventoried"
+    },
+    {
+     "date": "2026-11-29",
+     "lens": "bug-hunt-deep-pass",
+     "reason": "bug hunt reports 2026-11-23 (data-mining-framework), 11-24 (strategy-evaluation), 11-25 (scripts, root tests, docs) name these as deep-passed (read-only); 11-26 and 11-27 did not run",
+     "run_id": "repo-audit-2026-11-29",
+     "status": "partially_reviewed"
+    },
+    {
+     "date": "2026-11-29",
+     "lens": "cross-check",
+     "reason": "s7 mirror-on-main comparison: docs/audits/claude on main equals the 2026-11-08 mirror",
+     "run_id": "repo-audit-2026-11-29",
+     "status": "checked_automatically"
+    },
+    {
+     "date": "2026-11-29",
+     "lens": "docs-audit",
+     "reason": "docs audit 2026-11-28 report: named docs read (partially_reviewed), every other Markdown file covered by its link check (checked_automatically) (read-only)",
+     "run_id": "repo-audit-2026-11-29",
+     "status": "checked_automatically"
     }
    ],
-   "last_reviewed": "2026-11-22",
-   "last_seen": "2026-11-22",
+   "last_reviewed": "2026-11-29",
+   "last_seen": "2026-11-29",
    "last_status": "partially_reviewed",
    "lines": 12,
    "present": true
@@ -7182,10 +8955,38 @@
      "reason": "docs audit 2026-11-21 report covers these docs (read-only)",
      "run_id": "repo-audit-2026-11-22",
      "status": "partially_reviewed"
+    },
+    {
+     "date": "2026-11-29",
+     "lens": "inventory",
+     "reason": null,
+     "run_id": "repo-audit-2026-11-29",
+     "status": "inventoried"
+    },
+    {
+     "date": "2026-11-29",
+     "lens": "bug-hunt-deep-pass",
+     "reason": "bug hunt reports 2026-11-23 (data-mining-framework), 11-24 (strategy-evaluation), 11-25 (scripts, root tests, docs) name these as deep-passed (read-only); 11-26 and 11-27 did not run",
+     "run_id": "repo-audit-2026-11-29",
+     "status": "partially_reviewed"
+    },
+    {
+     "date": "2026-11-29",
+     "lens": "cross-check",
+     "reason": "s7 mirror-on-main comparison: docs/audits/claude on main equals the 2026-11-08 mirror",
+     "run_id": "repo-audit-2026-11-29",
+     "status": "checked_automatically"
+    },
+    {
+     "date": "2026-11-29",
+     "lens": "docs-audit",
+     "reason": "docs audit 2026-11-28 report: named docs read (partially_reviewed), every other Markdown file covered by its link check (checked_automatically) (read-only)",
+     "run_id": "repo-audit-2026-11-29",
+     "status": "checked_automatically"
     }
    ],
-   "last_reviewed": "2026-11-22",
-   "last_seen": "2026-11-22",
+   "last_reviewed": "2026-11-29",
+   "last_seen": "2026-11-29",
    "last_status": "partially_reviewed",
    "lines": 10,
    "present": true
@@ -7237,10 +9038,38 @@
      "reason": "docs audit 2026-11-21 report covers these docs (read-only)",
      "run_id": "repo-audit-2026-11-22",
      "status": "partially_reviewed"
+    },
+    {
+     "date": "2026-11-29",
+     "lens": "inventory",
+     "reason": null,
+     "run_id": "repo-audit-2026-11-29",
+     "status": "inventoried"
+    },
+    {
+     "date": "2026-11-29",
+     "lens": "bug-hunt-deep-pass",
+     "reason": "bug hunt reports 2026-11-23 (data-mining-framework), 11-24 (strategy-evaluation), 11-25 (scripts, root tests, docs) name these as deep-passed (read-only); 11-26 and 11-27 did not run",
+     "run_id": "repo-audit-2026-11-29",
+     "status": "partially_reviewed"
+    },
+    {
+     "date": "2026-11-29",
+     "lens": "cross-check",
+     "reason": "s7 mirror-on-main comparison: docs/audits/claude on main equals the 2026-11-08 mirror",
+     "run_id": "repo-audit-2026-11-29",
+     "status": "checked_automatically"
+    },
+    {
+     "date": "2026-11-29",
+     "lens": "docs-audit",
+     "reason": "docs audit 2026-11-28 report: named docs read (partially_reviewed), every other Markdown file covered by its link check (checked_automatically) (read-only)",
+     "run_id": "repo-audit-2026-11-29",
+     "status": "checked_automatically"
     }
    ],
-   "last_reviewed": "2026-11-22",
-   "last_seen": "2026-11-22",
+   "last_reviewed": "2026-11-29",
+   "last_seen": "2026-11-29",
    "last_status": "partially_reviewed",
    "lines": 15,
    "present": true
@@ -7278,10 +9107,31 @@
      "reason": "docs audit 2026-11-21 report covers these docs (read-only)",
      "run_id": "repo-audit-2026-11-22",
      "status": "partially_reviewed"
+    },
+    {
+     "date": "2026-11-29",
+     "lens": "inventory",
+     "reason": null,
+     "run_id": "repo-audit-2026-11-29",
+     "status": "inventoried"
+    },
+    {
+     "date": "2026-11-29",
+     "lens": "bug-hunt-deep-pass",
+     "reason": "bug hunt reports 2026-11-23 (data-mining-framework), 11-24 (strategy-evaluation), 11-25 (scripts, root tests, docs) name these as deep-passed (read-only); 11-26 and 11-27 did not run",
+     "run_id": "repo-audit-2026-11-29",
+     "status": "partially_reviewed"
+    },
+    {
+     "date": "2026-11-29",
+     "lens": "docs-audit",
+     "reason": "docs audit 2026-11-28 report: named docs read (partially_reviewed), every other Markdown file covered by its link check (checked_automatically) (read-only)",
+     "run_id": "repo-audit-2026-11-29",
+     "status": "checked_automatically"
     }
    ],
-   "last_reviewed": "2026-11-22",
-   "last_seen": "2026-11-22",
+   "last_reviewed": "2026-11-29",
+   "last_seen": "2026-11-29",
    "last_status": "partially_reviewed",
    "lines": 18,
    "present": true
@@ -7319,10 +9169,31 @@
      "reason": "docs audit 2026-11-21 report covers these docs (read-only)",
      "run_id": "repo-audit-2026-11-22",
      "status": "partially_reviewed"
+    },
+    {
+     "date": "2026-11-29",
+     "lens": "inventory",
+     "reason": null,
+     "run_id": "repo-audit-2026-11-29",
+     "status": "inventoried"
+    },
+    {
+     "date": "2026-11-29",
+     "lens": "bug-hunt-deep-pass",
+     "reason": "bug hunt reports 2026-11-23 (data-mining-framework), 11-24 (strategy-evaluation), 11-25 (scripts, root tests, docs) name these as deep-passed (read-only); 11-26 and 11-27 did not run",
+     "run_id": "repo-audit-2026-11-29",
+     "status": "partially_reviewed"
+    },
+    {
+     "date": "2026-11-29",
+     "lens": "docs-audit",
+     "reason": "docs audit 2026-11-28 report: named docs read (partially_reviewed), every other Markdown file covered by its link check (checked_automatically) (read-only)",
+     "run_id": "repo-audit-2026-11-29",
+     "status": "checked_automatically"
     }
    ],
-   "last_reviewed": "2026-11-22",
-   "last_seen": "2026-11-22",
+   "last_reviewed": "2026-11-29",
+   "last_seen": "2026-11-29",
    "last_status": "partially_reviewed",
    "lines": 12,
    "present": true
@@ -7367,10 +9238,31 @@
      "reason": "docs audit 2026-11-21 report covers these docs (read-only)",
      "run_id": "repo-audit-2026-11-22",
      "status": "partially_reviewed"
+    },
+    {
+     "date": "2026-11-29",
+     "lens": "inventory",
+     "reason": null,
+     "run_id": "repo-audit-2026-11-29",
+     "status": "inventoried"
+    },
+    {
+     "date": "2026-11-29",
+     "lens": "bug-hunt-deep-pass",
+     "reason": "bug hunt reports 2026-11-23 (data-mining-framework), 11-24 (strategy-evaluation), 11-25 (scripts, root tests, docs) name these as deep-passed (read-only); 11-26 and 11-27 did not run",
+     "run_id": "repo-audit-2026-11-29",
+     "status": "partially_reviewed"
+    },
+    {
+     "date": "2026-11-29",
+     "lens": "docs-audit",
+     "reason": "docs audit 2026-11-28 report: named docs read (partially_reviewed), every other Markdown file covered by its link check (checked_automatically) (read-only)",
+     "run_id": "repo-audit-2026-11-29",
+     "status": "checked_automatically"
     }
    ],
-   "last_reviewed": "2026-11-22",
-   "last_seen": "2026-11-22",
+   "last_reviewed": "2026-11-29",
+   "last_seen": "2026-11-29",
    "last_status": "partially_reviewed",
    "lines": 182,
    "present": true
@@ -7436,10 +9328,31 @@
      "reason": "docs audit 2026-11-21 report covers these docs (read-only)",
      "run_id": "repo-audit-2026-11-22",
      "status": "partially_reviewed"
+    },
+    {
+     "date": "2026-11-29",
+     "lens": "inventory",
+     "reason": null,
+     "run_id": "repo-audit-2026-11-29",
+     "status": "inventoried"
+    },
+    {
+     "date": "2026-11-29",
+     "lens": "bug-hunt-deep-pass",
+     "reason": "bug hunt reports 2026-11-23 (data-mining-framework), 11-24 (strategy-evaluation), 11-25 (scripts, root tests, docs) name these as deep-passed (read-only); 11-26 and 11-27 did not run",
+     "run_id": "repo-audit-2026-11-29",
+     "status": "partially_reviewed"
+    },
+    {
+     "date": "2026-11-29",
+     "lens": "docs-audit",
+     "reason": "docs audit 2026-11-28 report: named docs read (partially_reviewed), every other Markdown file covered by its link check (checked_automatically) (read-only)",
+     "run_id": "repo-audit-2026-11-29",
+     "status": "checked_automatically"
     }
    ],
-   "last_reviewed": "2026-11-22",
-   "last_seen": "2026-11-22",
+   "last_reviewed": "2026-11-29",
+   "last_seen": "2026-11-29",
    "last_status": "partially_reviewed",
    "lines": 12,
    "present": true
@@ -7519,10 +9432,24 @@
      "reason": "s4 replay of the committed run record at c6f2961 and at main eb64ad8",
      "run_id": "repo-audit-2026-11-22",
      "status": "reviewed"
+    },
+    {
+     "date": "2026-11-29",
+     "lens": "inventory",
+     "reason": null,
+     "run_id": "repo-audit-2026-11-29",
+     "status": "inventoried"
+    },
+    {
+     "date": "2026-11-29",
+     "lens": "saved-results",
+     "reason": "s4 replay of the committed run record at c6f2961 and at main c6c7191 (compare_record.py; delta against 2026-11-22)",
+     "run_id": "repo-audit-2026-11-29",
+     "status": "reviewed"
     }
    ],
-   "last_reviewed": "2026-11-22",
-   "last_seen": "2026-11-22",
+   "last_reviewed": "2026-11-29",
+   "last_seen": "2026-11-29",
    "last_status": "reviewed",
    "lines": 2,
    "present": true
@@ -7623,12 +9550,33 @@
      "reason": "s2 config checks: uv lock --check, pyproject consistency, CI pins/permissions/triggers",
      "run_id": "repo-audit-2026-11-22",
      "status": "checked_automatically"
+    },
+    {
+     "date": "2026-11-29",
+     "lens": "inventory",
+     "reason": null,
+     "run_id": "repo-audit-2026-11-29",
+     "status": "inventoried"
+    },
+    {
+     "date": "2026-11-29",
+     "lens": "config",
+     "reason": "s2 config checks: uv lock --check, pyproject consistency, CI pins/permissions/triggers (lens C8: setup-uv unpinned in ci.yml)",
+     "run_id": "repo-audit-2026-11-29",
+     "status": "checked_automatically"
+    },
+    {
+     "date": "2026-11-29",
+     "lens": "deep-read",
+     "reason": "s6 exploitation regions behind the open places, the GPT findings and #59 (diff read in full) plus the random draw output_collection.py and the whole-file reads of the slice's configs and scripts",
+     "run_id": "repo-audit-2026-11-29",
+     "status": "reviewed"
     }
    ],
-   "last_reviewed": "2026-11-15",
-   "last_seen": "2026-11-22",
-   "last_status": "checked_automatically",
-   "lines": 98,
+   "last_reviewed": "2026-11-29",
+   "last_seen": "2026-11-29",
+   "last_status": "reviewed",
+   "lines": 105,
    "present": true
   },
   "runs/yahoo-test/2026-10-07/README.md": {
@@ -7713,10 +9661,31 @@
      "reason": "s4 replay of the committed run record at c6f2961 and at main eb64ad8",
      "run_id": "repo-audit-2026-11-22",
      "status": "reviewed"
+    },
+    {
+     "date": "2026-11-29",
+     "lens": "inventory",
+     "reason": null,
+     "run_id": "repo-audit-2026-11-29",
+     "status": "inventoried"
+    },
+    {
+     "date": "2026-11-29",
+     "lens": "docs-audit",
+     "reason": "docs audit 2026-11-28 report: named docs read (partially_reviewed), every other Markdown file covered by its link check (checked_automatically) (read-only)",
+     "run_id": "repo-audit-2026-11-29",
+     "status": "checked_automatically"
+    },
+    {
+     "date": "2026-11-29",
+     "lens": "saved-results",
+     "reason": "s4 replay of the committed run record at c6f2961 and at main c6c7191 (compare_record.py; delta against 2026-11-22)",
+     "run_id": "repo-audit-2026-11-29",
+     "status": "reviewed"
     }
    ],
-   "last_reviewed": "2026-11-22",
-   "last_seen": "2026-11-22",
+   "last_reviewed": "2026-11-29",
+   "last_seen": "2026-11-29",
    "last_status": "reviewed",
    "lines": 24,
    "present": true
@@ -7796,10 +9765,24 @@
      "reason": "s4 replay of the committed run record at c6f2961 and at main eb64ad8",
      "run_id": "repo-audit-2026-11-22",
      "status": "reviewed"
+    },
+    {
+     "date": "2026-11-29",
+     "lens": "inventory",
+     "reason": null,
+     "run_id": "repo-audit-2026-11-29",
+     "status": "inventoried"
+    },
+    {
+     "date": "2026-11-29",
+     "lens": "saved-results",
+     "reason": "s4 replay of the committed run record at c6f2961 and at main c6c7191 (compare_record.py; delta against 2026-11-22)",
+     "run_id": "repo-audit-2026-11-29",
+     "status": "reviewed"
     }
    ],
-   "last_reviewed": "2026-11-22",
-   "last_seen": "2026-11-22",
+   "last_reviewed": "2026-11-29",
+   "last_seen": "2026-11-29",
    "last_status": "reviewed",
    "lines": 220,
    "present": true
@@ -7879,10 +9862,24 @@
      "reason": "s4 replay of the committed run record at c6f2961 and at main eb64ad8",
      "run_id": "repo-audit-2026-11-22",
      "status": "reviewed"
+    },
+    {
+     "date": "2026-11-29",
+     "lens": "inventory",
+     "reason": null,
+     "run_id": "repo-audit-2026-11-29",
+     "status": "inventoried"
+    },
+    {
+     "date": "2026-11-29",
+     "lens": "saved-results",
+     "reason": "s4 replay of the committed run record at c6f2961 and at main c6c7191 (compare_record.py; delta against 2026-11-22)",
+     "run_id": "repo-audit-2026-11-29",
+     "status": "reviewed"
     }
    ],
-   "last_reviewed": "2026-11-22",
-   "last_seen": "2026-11-22",
+   "last_reviewed": "2026-11-29",
+   "last_seen": "2026-11-29",
    "last_status": "reviewed",
    "lines": 1210,
    "present": true
@@ -7962,10 +9959,24 @@
      "reason": "s4 replay of the committed run record at c6f2961 and at main eb64ad8",
      "run_id": "repo-audit-2026-11-22",
      "status": "reviewed"
+    },
+    {
+     "date": "2026-11-29",
+     "lens": "inventory",
+     "reason": null,
+     "run_id": "repo-audit-2026-11-29",
+     "status": "inventoried"
+    },
+    {
+     "date": "2026-11-29",
+     "lens": "saved-results",
+     "reason": "s4 replay of the committed run record at c6f2961 and at main c6c7191 (compare_record.py; delta against 2026-11-22)",
+     "run_id": "repo-audit-2026-11-29",
+     "status": "reviewed"
     }
    ],
-   "last_reviewed": "2026-11-22",
-   "last_seen": "2026-11-22",
+   "last_reviewed": "2026-11-29",
+   "last_seen": "2026-11-29",
    "last_status": "reviewed",
    "lines": 39,
    "present": true
@@ -8045,10 +10056,24 @@
      "reason": "s4 replay of the committed run record at c6f2961 and at main eb64ad8",
      "run_id": "repo-audit-2026-11-22",
      "status": "reviewed"
+    },
+    {
+     "date": "2026-11-29",
+     "lens": "inventory",
+     "reason": null,
+     "run_id": "repo-audit-2026-11-29",
+     "status": "inventoried"
+    },
+    {
+     "date": "2026-11-29",
+     "lens": "saved-results",
+     "reason": "s4 replay of the committed run record at c6f2961 and at main c6c7191 (compare_record.py; delta against 2026-11-22)",
+     "run_id": "repo-audit-2026-11-29",
+     "status": "reviewed"
     }
    ],
-   "last_reviewed": "2026-11-22",
-   "last_seen": "2026-11-22",
+   "last_reviewed": "2026-11-29",
+   "last_seen": "2026-11-29",
    "last_status": "reviewed",
    "lines": null,
    "present": true
@@ -8128,10 +10153,24 @@
      "reason": "s4 replay of the committed run record at c6f2961 and at main eb64ad8",
      "run_id": "repo-audit-2026-11-22",
      "status": "reviewed"
+    },
+    {
+     "date": "2026-11-29",
+     "lens": "inventory",
+     "reason": null,
+     "run_id": "repo-audit-2026-11-29",
+     "status": "inventoried"
+    },
+    {
+     "date": "2026-11-29",
+     "lens": "saved-results",
+     "reason": "s4 replay of the committed run record at c6f2961 and at main c6c7191 (compare_record.py; delta against 2026-11-22)",
+     "run_id": "repo-audit-2026-11-29",
+     "status": "reviewed"
     }
    ],
-   "last_reviewed": "2026-11-22",
-   "last_seen": "2026-11-22",
+   "last_reviewed": "2026-11-29",
+   "last_seen": "2026-11-29",
    "last_status": "reviewed",
    "lines": null,
    "present": true
@@ -8211,10 +10250,24 @@
      "reason": "s4 replay of the committed run record at c6f2961 and at main eb64ad8",
      "run_id": "repo-audit-2026-11-22",
      "status": "reviewed"
+    },
+    {
+     "date": "2026-11-29",
+     "lens": "inventory",
+     "reason": null,
+     "run_id": "repo-audit-2026-11-29",
+     "status": "inventoried"
+    },
+    {
+     "date": "2026-11-29",
+     "lens": "saved-results",
+     "reason": "s4 replay of the committed run record at c6f2961 and at main c6c7191 (compare_record.py; delta against 2026-11-22)",
+     "run_id": "repo-audit-2026-11-29",
+     "status": "reviewed"
     }
    ],
-   "last_reviewed": "2026-11-22",
-   "last_seen": "2026-11-22",
+   "last_reviewed": "2026-11-29",
+   "last_seen": "2026-11-29",
    "last_status": "reviewed",
    "lines": null,
    "present": true
@@ -8294,10 +10347,24 @@
      "reason": "s4 replay of the committed run record at c6f2961 and at main eb64ad8",
      "run_id": "repo-audit-2026-11-22",
      "status": "reviewed"
+    },
+    {
+     "date": "2026-11-29",
+     "lens": "inventory",
+     "reason": null,
+     "run_id": "repo-audit-2026-11-29",
+     "status": "inventoried"
+    },
+    {
+     "date": "2026-11-29",
+     "lens": "saved-results",
+     "reason": "s4 replay of the committed run record at c6f2961 and at main c6c7191 (compare_record.py; delta against 2026-11-22)",
+     "run_id": "repo-audit-2026-11-29",
+     "status": "reviewed"
     }
    ],
-   "last_reviewed": "2026-11-22",
-   "last_seen": "2026-11-22",
+   "last_reviewed": "2026-11-29",
+   "last_seen": "2026-11-29",
    "last_status": "reviewed",
    "lines": 49,
    "present": true
@@ -8377,10 +10444,24 @@
      "reason": "s4 replay of the committed run record at c6f2961 and at main eb64ad8",
      "run_id": "repo-audit-2026-11-22",
      "status": "reviewed"
+    },
+    {
+     "date": "2026-11-29",
+     "lens": "inventory",
+     "reason": null,
+     "run_id": "repo-audit-2026-11-29",
+     "status": "inventoried"
+    },
+    {
+     "date": "2026-11-29",
+     "lens": "saved-results",
+     "reason": "s4 replay of the committed run record at c6f2961 and at main c6c7191 (compare_record.py; delta against 2026-11-22)",
+     "run_id": "repo-audit-2026-11-29",
+     "status": "reviewed"
     }
    ],
-   "last_reviewed": "2026-11-22",
-   "last_seen": "2026-11-22",
+   "last_reviewed": "2026-11-29",
+   "last_seen": "2026-11-29",
    "last_status": "reviewed",
    "lines": 628,
    "present": true
@@ -8460,10 +10541,31 @@
      "reason": "s4 replay of the committed run record at c6f2961 and at main eb64ad8",
      "run_id": "repo-audit-2026-11-22",
      "status": "reviewed"
+    },
+    {
+     "date": "2026-11-29",
+     "lens": "inventory",
+     "reason": null,
+     "run_id": "repo-audit-2026-11-29",
+     "status": "inventoried"
+    },
+    {
+     "date": "2026-11-29",
+     "lens": "docs-audit",
+     "reason": "docs audit 2026-11-28 report: named docs read (partially_reviewed), every other Markdown file covered by its link check (checked_automatically) (read-only)",
+     "run_id": "repo-audit-2026-11-29",
+     "status": "checked_automatically"
+    },
+    {
+     "date": "2026-11-29",
+     "lens": "saved-results",
+     "reason": "s4 replay of the committed run record at c6f2961 and at main c6c7191 (compare_record.py; delta against 2026-11-22)",
+     "run_id": "repo-audit-2026-11-29",
+     "status": "reviewed"
     }
    ],
-   "last_reviewed": "2026-11-22",
-   "last_seen": "2026-11-22",
+   "last_reviewed": "2026-11-29",
+   "last_seen": "2026-11-29",
    "last_status": "reviewed",
    "lines": 93,
    "present": true
@@ -8543,10 +10645,24 @@
      "reason": "s4 replay of the committed run record at c6f2961 and at main eb64ad8",
      "run_id": "repo-audit-2026-11-22",
      "status": "reviewed"
+    },
+    {
+     "date": "2026-11-29",
+     "lens": "inventory",
+     "reason": null,
+     "run_id": "repo-audit-2026-11-29",
+     "status": "inventoried"
+    },
+    {
+     "date": "2026-11-29",
+     "lens": "saved-results",
+     "reason": "s4 replay of the committed run record at c6f2961 and at main c6c7191 (compare_record.py; delta against 2026-11-22)",
+     "run_id": "repo-audit-2026-11-29",
+     "status": "reviewed"
     }
    ],
-   "last_reviewed": "2026-11-22",
-   "last_seen": "2026-11-22",
+   "last_reviewed": "2026-11-29",
+   "last_seen": "2026-11-29",
    "last_status": "reviewed",
    "lines": 62,
    "present": true
@@ -8626,10 +10742,24 @@
      "reason": "s4 replay of the committed run record at c6f2961 and at main eb64ad8",
      "run_id": "repo-audit-2026-11-22",
      "status": "reviewed"
+    },
+    {
+     "date": "2026-11-29",
+     "lens": "inventory",
+     "reason": null,
+     "run_id": "repo-audit-2026-11-29",
+     "status": "inventoried"
+    },
+    {
+     "date": "2026-11-29",
+     "lens": "saved-results",
+     "reason": "s4 replay of the committed run record at c6f2961 and at main c6c7191 (compare_record.py; delta against 2026-11-22)",
+     "run_id": "repo-audit-2026-11-29",
+     "status": "reviewed"
     }
    ],
-   "last_reviewed": "2026-11-22",
-   "last_seen": "2026-11-22",
+   "last_reviewed": "2026-11-29",
+   "last_seen": "2026-11-29",
    "last_status": "reviewed",
    "lines": 9,
    "present": true
@@ -8709,10 +10839,24 @@
      "reason": "s4 replay of the committed run record at c6f2961 and at main eb64ad8",
      "run_id": "repo-audit-2026-11-22",
      "status": "reviewed"
+    },
+    {
+     "date": "2026-11-29",
+     "lens": "inventory",
+     "reason": null,
+     "run_id": "repo-audit-2026-11-29",
+     "status": "inventoried"
+    },
+    {
+     "date": "2026-11-29",
+     "lens": "saved-results",
+     "reason": "s4 replay of the committed run record at c6f2961 and at main c6c7191 (compare_record.py; delta against 2026-11-22)",
+     "run_id": "repo-audit-2026-11-29",
+     "status": "reviewed"
     }
    ],
-   "last_reviewed": "2026-11-22",
-   "last_seen": "2026-11-22",
+   "last_reviewed": "2026-11-29",
+   "last_seen": "2026-11-29",
    "last_status": "reviewed",
    "lines": 85,
    "present": true
@@ -8792,10 +10936,24 @@
      "reason": "s4 replay of the committed run record at c6f2961 and at main eb64ad8",
      "run_id": "repo-audit-2026-11-22",
      "status": "reviewed"
+    },
+    {
+     "date": "2026-11-29",
+     "lens": "inventory",
+     "reason": null,
+     "run_id": "repo-audit-2026-11-29",
+     "status": "inventoried"
+    },
+    {
+     "date": "2026-11-29",
+     "lens": "saved-results",
+     "reason": "s4 replay of the committed run record at c6f2961 and at main c6c7191 (compare_record.py; delta against 2026-11-22)",
+     "run_id": "repo-audit-2026-11-29",
+     "status": "reviewed"
     }
    ],
-   "last_reviewed": "2026-11-22",
-   "last_seen": "2026-11-22",
+   "last_reviewed": "2026-11-29",
+   "last_seen": "2026-11-29",
    "last_status": "reviewed",
    "lines": 7,
    "present": true
@@ -8875,10 +11033,24 @@
      "reason": "s4 replay of the committed run record at c6f2961 and at main eb64ad8",
      "run_id": "repo-audit-2026-11-22",
      "status": "reviewed"
+    },
+    {
+     "date": "2026-11-29",
+     "lens": "inventory",
+     "reason": null,
+     "run_id": "repo-audit-2026-11-29",
+     "status": "inventoried"
+    },
+    {
+     "date": "2026-11-29",
+     "lens": "saved-results",
+     "reason": "s4 replay of the committed run record at c6f2961 and at main c6c7191 (compare_record.py; delta against 2026-11-22)",
+     "run_id": "repo-audit-2026-11-29",
+     "status": "reviewed"
     }
    ],
-   "last_reviewed": "2026-11-22",
-   "last_seen": "2026-11-22",
+   "last_reviewed": "2026-11-29",
+   "last_seen": "2026-11-29",
    "last_status": "reviewed",
    "lines": null,
    "present": true
@@ -8958,10 +11130,24 @@
      "reason": "s4 replay of the committed run record at c6f2961 and at main eb64ad8",
      "run_id": "repo-audit-2026-11-22",
      "status": "reviewed"
+    },
+    {
+     "date": "2026-11-29",
+     "lens": "inventory",
+     "reason": null,
+     "run_id": "repo-audit-2026-11-29",
+     "status": "inventoried"
+    },
+    {
+     "date": "2026-11-29",
+     "lens": "saved-results",
+     "reason": "s4 replay of the committed run record at c6f2961 and at main c6c7191 (compare_record.py; delta against 2026-11-22)",
+     "run_id": "repo-audit-2026-11-29",
+     "status": "reviewed"
     }
    ],
-   "last_reviewed": "2026-11-22",
-   "last_seen": "2026-11-22",
+   "last_reviewed": "2026-11-29",
+   "last_seen": "2026-11-29",
    "last_status": "reviewed",
    "lines": null,
    "present": true
@@ -9041,10 +11227,24 @@
      "reason": "s4 replay of the committed run record at c6f2961 and at main eb64ad8",
      "run_id": "repo-audit-2026-11-22",
      "status": "reviewed"
+    },
+    {
+     "date": "2026-11-29",
+     "lens": "inventory",
+     "reason": null,
+     "run_id": "repo-audit-2026-11-29",
+     "status": "inventoried"
+    },
+    {
+     "date": "2026-11-29",
+     "lens": "saved-results",
+     "reason": "s4 replay of the committed run record at c6f2961 and at main c6c7191 (compare_record.py; delta against 2026-11-22)",
+     "run_id": "repo-audit-2026-11-29",
+     "status": "reviewed"
     }
    ],
-   "last_reviewed": "2026-11-22",
-   "last_seen": "2026-11-22",
+   "last_reviewed": "2026-11-29",
+   "last_seen": "2026-11-29",
    "last_status": "reviewed",
    "lines": 23,
    "present": true
@@ -9124,10 +11324,24 @@
      "reason": "s4 replay of the committed run record at c6f2961 and at main eb64ad8",
      "run_id": "repo-audit-2026-11-22",
      "status": "reviewed"
+    },
+    {
+     "date": "2026-11-29",
+     "lens": "inventory",
+     "reason": null,
+     "run_id": "repo-audit-2026-11-29",
+     "status": "inventoried"
+    },
+    {
+     "date": "2026-11-29",
+     "lens": "saved-results",
+     "reason": "s4 replay of the committed run record at c6f2961 and at main c6c7191 (compare_record.py; delta against 2026-11-22)",
+     "run_id": "repo-audit-2026-11-29",
+     "status": "reviewed"
     }
    ],
-   "last_reviewed": "2026-11-22",
-   "last_seen": "2026-11-22",
+   "last_reviewed": "2026-11-29",
+   "last_seen": "2026-11-29",
    "last_status": "reviewed",
    "lines": 3775,
    "present": true
@@ -9207,10 +11421,24 @@
      "reason": "s4 replay of the committed run record at c6f2961 and at main eb64ad8",
      "run_id": "repo-audit-2026-11-22",
      "status": "reviewed"
+    },
+    {
+     "date": "2026-11-29",
+     "lens": "inventory",
+     "reason": null,
+     "run_id": "repo-audit-2026-11-29",
+     "status": "inventoried"
+    },
+    {
+     "date": "2026-11-29",
+     "lens": "saved-results",
+     "reason": "s4 replay of the committed run record at c6f2961 and at main c6c7191 (compare_record.py; delta against 2026-11-22)",
+     "run_id": "repo-audit-2026-11-29",
+     "status": "reviewed"
     }
    ],
-   "last_reviewed": "2026-11-22",
-   "last_seen": "2026-11-22",
+   "last_reviewed": "2026-11-29",
+   "last_seen": "2026-11-29",
    "last_status": "reviewed",
    "lines": 10,
    "present": true
@@ -9290,10 +11518,24 @@
      "reason": "s4 replay of the committed run record at c6f2961 and at main eb64ad8",
      "run_id": "repo-audit-2026-11-22",
      "status": "reviewed"
+    },
+    {
+     "date": "2026-11-29",
+     "lens": "inventory",
+     "reason": null,
+     "run_id": "repo-audit-2026-11-29",
+     "status": "inventoried"
+    },
+    {
+     "date": "2026-11-29",
+     "lens": "saved-results",
+     "reason": "s4 replay of the committed run record at c6f2961 and at main c6c7191 (compare_record.py; delta against 2026-11-22)",
+     "run_id": "repo-audit-2026-11-29",
+     "status": "reviewed"
     }
    ],
-   "last_reviewed": "2026-11-22",
-   "last_seen": "2026-11-22",
+   "last_reviewed": "2026-11-29",
+   "last_seen": "2026-11-29",
    "last_status": "reviewed",
    "lines": 21,
    "present": true
@@ -9373,10 +11615,24 @@
      "reason": "s4 replay of the committed run record at c6f2961 and at main eb64ad8",
      "run_id": "repo-audit-2026-11-22",
      "status": "reviewed"
+    },
+    {
+     "date": "2026-11-29",
+     "lens": "inventory",
+     "reason": null,
+     "run_id": "repo-audit-2026-11-29",
+     "status": "inventoried"
+    },
+    {
+     "date": "2026-11-29",
+     "lens": "saved-results",
+     "reason": "s4 replay of the committed run record at c6f2961 and at main c6c7191 (compare_record.py; delta against 2026-11-22)",
+     "run_id": "repo-audit-2026-11-29",
+     "status": "reviewed"
     }
    ],
-   "last_reviewed": "2026-11-22",
-   "last_seen": "2026-11-22",
+   "last_reviewed": "2026-11-29",
+   "last_seen": "2026-11-29",
    "last_status": "reviewed",
    "lines": 67,
    "present": true
@@ -9456,10 +11712,24 @@
      "reason": "s4 replay of the committed run record at c6f2961 and at main eb64ad8",
      "run_id": "repo-audit-2026-11-22",
      "status": "reviewed"
+    },
+    {
+     "date": "2026-11-29",
+     "lens": "inventory",
+     "reason": null,
+     "run_id": "repo-audit-2026-11-29",
+     "status": "inventoried"
+    },
+    {
+     "date": "2026-11-29",
+     "lens": "saved-results",
+     "reason": "s4 replay of the committed run record at c6f2961 and at main c6c7191 (compare_record.py; delta against 2026-11-22)",
+     "run_id": "repo-audit-2026-11-29",
+     "status": "reviewed"
     }
    ],
-   "last_reviewed": "2026-11-22",
-   "last_seen": "2026-11-22",
+   "last_reviewed": "2026-11-29",
+   "last_seen": "2026-11-29",
    "last_status": "reviewed",
    "lines": 626,
    "present": true
@@ -9511,10 +11781,24 @@
      "reason": "s3 full suite on 3.11 and 3.13 with branch coverage",
      "run_id": "repo-audit-2026-11-22",
      "status": "checked_automatically"
+    },
+    {
+     "date": "2026-11-29",
+     "lens": "inventory",
+     "reason": null,
+     "run_id": "repo-audit-2026-11-29",
+     "status": "inventoried"
+    },
+    {
+     "date": "2026-11-29",
+     "lens": "bug-hunt-deep-pass",
+     "reason": "bug hunt reports 2026-11-23 (data-mining-framework), 11-24 (strategy-evaluation), 11-25 (scripts, root tests, docs) name these as deep-passed (read-only); 11-26 and 11-27 did not run",
+     "run_id": "repo-audit-2026-11-29",
+     "status": "partially_reviewed"
     }
    ],
-   "last_reviewed": "2026-11-22",
-   "last_seen": "2026-11-22",
+   "last_reviewed": "2026-11-29",
+   "last_seen": "2026-11-29",
    "last_status": "partially_reviewed",
    "lines": 178,
    "present": true
@@ -9601,10 +11885,24 @@
      "reason": "s3 full suite on 3.11 and 3.13 with branch coverage",
      "run_id": "repo-audit-2026-11-22",
      "status": "checked_automatically"
+    },
+    {
+     "date": "2026-11-29",
+     "lens": "inventory",
+     "reason": null,
+     "run_id": "repo-audit-2026-11-29",
+     "status": "inventoried"
+    },
+    {
+     "date": "2026-11-29",
+     "lens": "bug-hunt-deep-pass",
+     "reason": "bug hunt reports 2026-11-23 (data-mining-framework), 11-24 (strategy-evaluation), 11-25 (scripts, root tests, docs) name these as deep-passed (read-only); 11-26 and 11-27 did not run",
+     "run_id": "repo-audit-2026-11-29",
+     "status": "partially_reviewed"
     }
    ],
-   "last_reviewed": "2026-11-22",
-   "last_seen": "2026-11-22",
+   "last_reviewed": "2026-11-29",
+   "last_seen": "2026-11-29",
    "last_status": "partially_reviewed",
    "lines": 111,
    "present": true
@@ -9733,10 +12031,38 @@
      "reason": "s2 workflow read of ci.yml, docs.yml and audit-runtime.yml",
      "run_id": "repo-audit-2026-11-22",
      "status": "reviewed"
+    },
+    {
+     "date": "2026-11-29",
+     "lens": "inventory",
+     "reason": null,
+     "run_id": "repo-audit-2026-11-29",
+     "status": "inventoried"
+    },
+    {
+     "date": "2026-11-29",
+     "lens": "benchmark",
+     "reason": "s5 benchmark cases synth-S/M/L/XL, formats csv/sqlite/parquet, real-replay (fingerprint 53ec6ac9cb4d)",
+     "run_id": "repo-audit-2026-11-29",
+     "status": "reviewed"
+    },
+    {
+     "date": "2026-11-29",
+     "lens": "bug-hunt-deep-pass",
+     "reason": "bug hunt reports 2026-11-23 (data-mining-framework), 11-24 (strategy-evaluation), 11-25 (scripts, root tests, docs) name these as deep-passed (read-only); 11-26 and 11-27 did not run",
+     "run_id": "repo-audit-2026-11-29",
+     "status": "partially_reviewed"
+    },
+    {
+     "date": "2026-11-29",
+     "lens": "workflow",
+     "reason": "s2/s4/s5 workflow scripts run and read (historical_workflow.sh replays, synthetic_workflow.sh benchmark cases, the example config)",
+     "run_id": "repo-audit-2026-11-29",
+     "status": "reviewed"
     }
    ],
-   "last_reviewed": "2026-11-22",
-   "last_seen": "2026-11-22",
+   "last_reviewed": "2026-11-29",
+   "last_seen": "2026-11-29",
    "last_status": "reviewed",
    "lines": 233,
    "present": true
@@ -9830,10 +12156,24 @@
      "reason": "s3 full suite on 3.11 and 3.13 with branch coverage",
      "run_id": "repo-audit-2026-11-22",
      "status": "checked_automatically"
+    },
+    {
+     "date": "2026-11-29",
+     "lens": "inventory",
+     "reason": null,
+     "run_id": "repo-audit-2026-11-29",
+     "status": "inventoried"
+    },
+    {
+     "date": "2026-11-29",
+     "lens": "bug-hunt-deep-pass",
+     "reason": "bug hunt reports 2026-11-23 (data-mining-framework), 11-24 (strategy-evaluation), 11-25 (scripts, root tests, docs) name these as deep-passed (read-only); 11-26 and 11-27 did not run",
+     "run_id": "repo-audit-2026-11-29",
+     "status": "partially_reviewed"
     }
    ],
-   "last_reviewed": "2026-11-22",
-   "last_seen": "2026-11-22",
+   "last_reviewed": "2026-11-29",
+   "last_seen": "2026-11-29",
    "last_status": "partially_reviewed",
    "lines": 281,
    "present": true
@@ -9899,11 +12239,32 @@
      "reason": null,
      "run_id": "repo-audit-2026-11-22",
      "status": "inventoried"
+    },
+    {
+     "date": "2026-11-29",
+     "lens": "inventory",
+     "reason": null,
+     "run_id": "repo-audit-2026-11-29",
+     "status": "inventoried"
+    },
+    {
+     "date": "2026-11-29",
+     "lens": "bug-hunt-deep-pass",
+     "reason": "bug hunt reports 2026-11-23 (data-mining-framework), 11-24 (strategy-evaluation), 11-25 (scripts, root tests, docs) name these as deep-passed (read-only); 11-26 and 11-27 did not run",
+     "run_id": "repo-audit-2026-11-29",
+     "status": "partially_reviewed"
+    },
+    {
+     "date": "2026-11-29",
+     "lens": "deep-read",
+     "reason": "s6 exploitation regions behind the open places, the GPT findings and #59 (diff read in full) plus the random draw output_collection.py and the whole-file reads of the slice's configs and scripts",
+     "run_id": "repo-audit-2026-11-29",
+     "status": "reviewed"
     }
    ],
-   "last_reviewed": "2026-11-15",
-   "last_seen": "2026-11-22",
-   "last_status": "inventoried",
+   "last_reviewed": "2026-11-29",
+   "last_seen": "2026-11-29",
+   "last_status": "reviewed",
    "lines": 104,
    "present": true
   },
@@ -10031,10 +12392,45 @@
      "reason": "s2 workflow read of ci.yml, docs.yml and audit-runtime.yml",
      "run_id": "repo-audit-2026-11-22",
      "status": "reviewed"
+    },
+    {
+     "date": "2026-11-29",
+     "lens": "inventory",
+     "reason": null,
+     "run_id": "repo-audit-2026-11-29",
+     "status": "inventoried"
+    },
+    {
+     "date": "2026-11-29",
+     "lens": "benchmark",
+     "reason": "s5 benchmark cases synth-S/M/L/XL, formats csv/sqlite/parquet, real-replay (fingerprint 53ec6ac9cb4d)",
+     "run_id": "repo-audit-2026-11-29",
+     "status": "reviewed"
+    },
+    {
+     "date": "2026-11-29",
+     "lens": "bug-hunt-deep-pass",
+     "reason": "bug hunt reports 2026-11-23 (data-mining-framework), 11-24 (strategy-evaluation), 11-25 (scripts, root tests, docs) name these as deep-passed (read-only); 11-26 and 11-27 did not run",
+     "run_id": "repo-audit-2026-11-29",
+     "status": "partially_reviewed"
+    },
+    {
+     "date": "2026-11-29",
+     "lens": "deep-read",
+     "reason": "s6 exploitation regions behind the open places, the GPT findings and #59 (diff read in full) plus the random draw output_collection.py and the whole-file reads of the slice's configs and scripts",
+     "run_id": "repo-audit-2026-11-29",
+     "status": "reviewed"
+    },
+    {
+     "date": "2026-11-29",
+     "lens": "workflow",
+     "reason": "s2/s4/s5 workflow scripts run and read (historical_workflow.sh replays, synthetic_workflow.sh benchmark cases, the example config)",
+     "run_id": "repo-audit-2026-11-29",
+     "status": "reviewed"
     }
    ],
-   "last_reviewed": "2026-11-22",
-   "last_seen": "2026-11-22",
+   "last_reviewed": "2026-11-29",
+   "last_seen": "2026-11-29",
    "last_status": "reviewed",
    "lines": 37,
    "present": true
@@ -10128,11 +12524,25 @@
      "reason": "docs audit 2026-11-21 report covers these docs (read-only)",
      "run_id": "repo-audit-2026-11-22",
      "status": "partially_reviewed"
+    },
+    {
+     "date": "2026-11-29",
+     "lens": "inventory",
+     "reason": null,
+     "run_id": "repo-audit-2026-11-29",
+     "status": "inventoried"
+    },
+    {
+     "date": "2026-11-29",
+     "lens": "docs-audit",
+     "reason": "docs audit 2026-11-28 report: named docs read (partially_reviewed), every other Markdown file covered by its link check (checked_automatically) (read-only)",
+     "run_id": "repo-audit-2026-11-29",
+     "status": "checked_automatically"
     }
    ],
    "last_reviewed": "2026-11-22",
-   "last_seen": "2026-11-22",
-   "last_status": "partially_reviewed",
+   "last_seen": "2026-11-29",
+   "last_status": "checked_automatically",
    "lines": 194,
    "present": true
   },
@@ -10211,10 +12621,24 @@
      "reason": "docs audit 2026-11-21 report covers these docs (read-only)",
      "run_id": "repo-audit-2026-11-22",
      "status": "partially_reviewed"
+    },
+    {
+     "date": "2026-11-29",
+     "lens": "inventory",
+     "reason": null,
+     "run_id": "repo-audit-2026-11-29",
+     "status": "inventoried"
+    },
+    {
+     "date": "2026-11-29",
+     "lens": "docs-audit",
+     "reason": "docs audit 2026-11-28 report: named docs read (partially_reviewed), every other Markdown file covered by its link check (checked_automatically) (read-only)",
+     "run_id": "repo-audit-2026-11-29",
+     "status": "partially_reviewed"
     }
    ],
-   "last_reviewed": "2026-11-22",
-   "last_seen": "2026-11-22",
+   "last_reviewed": "2026-11-29",
+   "last_seen": "2026-11-29",
    "last_status": "partially_reviewed",
    "lines": 85,
    "present": true
@@ -10301,10 +12725,38 @@
      "reason": "s2 workflow read of ci.yml, docs.yml and audit-runtime.yml",
      "run_id": "repo-audit-2026-11-22",
      "status": "reviewed"
+    },
+    {
+     "date": "2026-11-29",
+     "lens": "inventory",
+     "reason": null,
+     "run_id": "repo-audit-2026-11-29",
+     "status": "inventoried"
+    },
+    {
+     "date": "2026-11-29",
+     "lens": "bug-hunt-deep-pass",
+     "reason": "bug hunt reports 2026-11-23 (data-mining-framework), 11-24 (strategy-evaluation), 11-25 (scripts, root tests, docs) name these as deep-passed (read-only); 11-26 and 11-27 did not run",
+     "run_id": "repo-audit-2026-11-29",
+     "status": "partially_reviewed"
+    },
+    {
+     "date": "2026-11-29",
+     "lens": "config",
+     "reason": "s2 config checks: uv lock --check, pyproject consistency, CI pins/permissions/triggers (lens C8: setup-uv unpinned in ci.yml)",
+     "run_id": "repo-audit-2026-11-29",
+     "status": "checked_automatically"
+    },
+    {
+     "date": "2026-11-29",
+     "lens": "workflow",
+     "reason": "s2/s4/s5 workflow scripts run and read (historical_workflow.sh replays, synthetic_workflow.sh benchmark cases, the example config)",
+     "run_id": "repo-audit-2026-11-29",
+     "status": "reviewed"
     }
    ],
-   "last_reviewed": "2026-11-22",
-   "last_seen": "2026-11-22",
+   "last_reviewed": "2026-11-29",
+   "last_seen": "2026-11-29",
    "last_status": "reviewed",
    "lines": 15,
    "present": true
@@ -10398,11 +12850,39 @@
      "reason": "s2 config checks: uv lock --check, pyproject consistency, CI pins/permissions/triggers",
      "run_id": "repo-audit-2026-11-22",
      "status": "checked_automatically"
+    },
+    {
+     "date": "2026-11-29",
+     "lens": "inventory",
+     "reason": null,
+     "run_id": "repo-audit-2026-11-29",
+     "status": "inventoried"
+    },
+    {
+     "date": "2026-11-29",
+     "lens": "bug-hunt-deep-pass",
+     "reason": "bug hunt reports 2026-11-23 (data-mining-framework), 11-24 (strategy-evaluation), 11-25 (scripts, root tests, docs) name these as deep-passed (read-only); 11-26 and 11-27 did not run",
+     "run_id": "repo-audit-2026-11-29",
+     "status": "partially_reviewed"
+    },
+    {
+     "date": "2026-11-29",
+     "lens": "config",
+     "reason": "s2 config checks: uv lock --check, pyproject consistency, CI pins/permissions/triggers (lens C8: setup-uv unpinned in ci.yml)",
+     "run_id": "repo-audit-2026-11-29",
+     "status": "checked_automatically"
+    },
+    {
+     "date": "2026-11-29",
+     "lens": "deep-read",
+     "reason": "s6 exploitation regions behind the open places, the GPT findings and #59 (diff read in full) plus the random draw output_collection.py and the whole-file reads of the slice's configs and scripts",
+     "run_id": "repo-audit-2026-11-29",
+     "status": "reviewed"
     }
    ],
-   "last_reviewed": "2026-11-22",
-   "last_seen": "2026-11-22",
-   "last_status": "partially_reviewed",
+   "last_reviewed": "2026-11-29",
+   "last_seen": "2026-11-29",
+   "last_status": "reviewed",
    "lines": 17,
    "present": true
   },
@@ -10411,12 +12891,12 @@
    "category": "source",
    "coverage": {
     "branch_pct": null,
-    "date": "2026-11-22",
+    "date": "2026-11-29",
     "line_pct": 100.0,
     "missing_branches": 0,
     "missing_lines": 0,
     "num_branches": 0,
-    "run_id": "repo-audit-2026-11-22",
+    "run_id": "repo-audit-2026-11-29",
     "statements": 1
    },
    "first_seen": "2026-11-01",
@@ -10504,10 +12984,31 @@
      "reason": "s3 full suite on 3.11 and 3.13 with branch coverage",
      "run_id": "repo-audit-2026-11-22",
      "status": "checked_automatically"
+    },
+    {
+     "date": "2026-11-29",
+     "lens": "inventory",
+     "reason": null,
+     "run_id": "repo-audit-2026-11-29",
+     "status": "inventoried"
+    },
+    {
+     "date": "2026-11-29",
+     "lens": "bug-hunt-deep-pass",
+     "reason": "bug hunt reports 2026-11-23 (data-mining-framework), 11-24 (strategy-evaluation), 11-25 (scripts, root tests, docs) name these as deep-passed (read-only); 11-26 and 11-27 did not run",
+     "run_id": "repo-audit-2026-11-29",
+     "status": "partially_reviewed"
+    },
+    {
+     "date": "2026-11-29",
+     "lens": "tests-run",
+     "reason": "s3 full suite on 3.11 and 3.13 with branch coverage, wheels and independent installs, hash-seed repeat",
+     "run_id": "repo-audit-2026-11-29",
+     "status": "checked_automatically"
     }
    ],
-   "last_reviewed": "2026-11-22",
-   "last_seen": "2026-11-22",
+   "last_reviewed": "2026-11-29",
+   "last_seen": "2026-11-29",
    "last_status": "partially_reviewed",
    "lines": 3,
    "present": true
@@ -10517,12 +13018,12 @@
    "category": "source",
    "coverage": {
     "branch_pct": 98.15,
-    "date": "2026-11-22",
+    "date": "2026-11-29",
     "line_pct": 99.17,
     "missing_branches": 1,
     "missing_lines": 1,
     "num_branches": 54,
-    "run_id": "repo-audit-2026-11-22",
+    "run_id": "repo-audit-2026-11-29",
     "statements": 188
    },
    "first_seen": "2026-11-01",
@@ -10638,10 +13139,38 @@
      "reason": "s3 full suite on 3.11 and 3.13 with branch coverage",
      "run_id": "repo-audit-2026-11-22",
      "status": "checked_automatically"
+    },
+    {
+     "date": "2026-11-29",
+     "lens": "inventory",
+     "reason": null,
+     "run_id": "repo-audit-2026-11-29",
+     "status": "inventoried"
+    },
+    {
+     "date": "2026-11-29",
+     "lens": "bug-hunt-deep-pass",
+     "reason": "bug hunt reports 2026-11-23 (data-mining-framework), 11-24 (strategy-evaluation), 11-25 (scripts, root tests, docs) name these as deep-passed (read-only); 11-26 and 11-27 did not run",
+     "run_id": "repo-audit-2026-11-29",
+     "status": "partially_reviewed"
+    },
+    {
+     "date": "2026-11-29",
+     "lens": "deep-read",
+     "reason": "s6 exploitation regions behind the open places, the GPT findings and #59 (diff read in full) plus the random draw output_collection.py and the whole-file reads of the slice's configs and scripts",
+     "run_id": "repo-audit-2026-11-29",
+     "status": "partially_reviewed"
+    },
+    {
+     "date": "2026-11-29",
+     "lens": "tests-run",
+     "reason": "s3 full suite on 3.11 and 3.13 with branch coverage, wheels and independent installs, hash-seed repeat",
+     "run_id": "repo-audit-2026-11-29",
+     "status": "checked_automatically"
     }
    ],
-   "last_reviewed": "2026-11-22",
-   "last_seen": "2026-11-22",
+   "last_reviewed": "2026-11-29",
+   "last_seen": "2026-11-29",
    "last_status": "partially_reviewed",
    "lines": 379,
    "present": true
@@ -10651,13 +13180,13 @@
    "category": "source",
    "coverage": {
     "branch_pct": 92.86,
-    "date": "2026-11-22",
-    "line_pct": 96.7,
+    "date": "2026-11-29",
+    "line_pct": 96.74,
     "missing_branches": 3,
     "missing_lines": 3,
     "num_branches": 42,
-    "run_id": "repo-audit-2026-11-22",
-    "statements": 140
+    "run_id": "repo-audit-2026-11-29",
+    "statements": 142
    },
    "first_seen": "2026-11-01",
    "history": [
@@ -10765,12 +13294,40 @@
      "reason": "s3 full suite on 3.11 and 3.13 with branch coverage",
      "run_id": "repo-audit-2026-11-22",
      "status": "checked_automatically"
+    },
+    {
+     "date": "2026-11-29",
+     "lens": "inventory",
+     "reason": null,
+     "run_id": "repo-audit-2026-11-29",
+     "status": "inventoried"
+    },
+    {
+     "date": "2026-11-29",
+     "lens": "bug-hunt-deep-pass",
+     "reason": "bug hunt reports 2026-11-23 (data-mining-framework), 11-24 (strategy-evaluation), 11-25 (scripts, root tests, docs) name these as deep-passed (read-only); 11-26 and 11-27 did not run",
+     "run_id": "repo-audit-2026-11-29",
+     "status": "partially_reviewed"
+    },
+    {
+     "date": "2026-11-29",
+     "lens": "deep-read",
+     "reason": "s6 exploitation regions behind the open places, the GPT findings and #59 (diff read in full) plus the random draw output_collection.py and the whole-file reads of the slice's configs and scripts",
+     "run_id": "repo-audit-2026-11-29",
+     "status": "partially_reviewed"
+    },
+    {
+     "date": "2026-11-29",
+     "lens": "tests-run",
+     "reason": "s3 full suite on 3.11 and 3.13 with branch coverage, wheels and independent installs, hash-seed repeat",
+     "run_id": "repo-audit-2026-11-29",
+     "status": "checked_automatically"
     }
    ],
-   "last_reviewed": "2026-11-22",
-   "last_seen": "2026-11-22",
+   "last_reviewed": "2026-11-29",
+   "last_seen": "2026-11-29",
    "last_status": "partially_reviewed",
-   "lines": 230,
+   "lines": 232,
    "present": true
   },
   "strategy-evaluation/src/invest_evaluation/engine.py": {
@@ -10778,12 +13335,12 @@
    "category": "source",
    "coverage": {
     "branch_pct": 95.59,
-    "date": "2026-11-22",
+    "date": "2026-11-29",
     "line_pct": 96.75,
     "missing_branches": 6,
     "missing_lines": 10,
     "num_branches": 136,
-    "run_id": "repo-audit-2026-11-22",
+    "run_id": "repo-audit-2026-11-29",
     "statements": 356
    },
    "first_seen": "2026-11-01",
@@ -10920,10 +13477,38 @@
      "reason": "s3 full suite on 3.11 and 3.13 with branch coverage",
      "run_id": "repo-audit-2026-11-22",
      "status": "checked_automatically"
+    },
+    {
+     "date": "2026-11-29",
+     "lens": "inventory",
+     "reason": null,
+     "run_id": "repo-audit-2026-11-29",
+     "status": "inventoried"
+    },
+    {
+     "date": "2026-11-29",
+     "lens": "bug-hunt-deep-pass",
+     "reason": "bug hunt reports 2026-11-23 (data-mining-framework), 11-24 (strategy-evaluation), 11-25 (scripts, root tests, docs) name these as deep-passed (read-only); 11-26 and 11-27 did not run",
+     "run_id": "repo-audit-2026-11-29",
+     "status": "partially_reviewed"
+    },
+    {
+     "date": "2026-11-29",
+     "lens": "deep-read",
+     "reason": "s6 exploitation regions behind the open places, the GPT findings and #59 (diff read in full) plus the random draw output_collection.py and the whole-file reads of the slice's configs and scripts",
+     "run_id": "repo-audit-2026-11-29",
+     "status": "partially_reviewed"
+    },
+    {
+     "date": "2026-11-29",
+     "lens": "tests-run",
+     "reason": "s3 full suite on 3.11 and 3.13 with branch coverage, wheels and independent installs, hash-seed repeat",
+     "run_id": "repo-audit-2026-11-29",
+     "status": "checked_automatically"
     }
    ],
-   "last_reviewed": "2026-11-22",
-   "last_seen": "2026-11-22",
+   "last_reviewed": "2026-11-29",
+   "last_seen": "2026-11-29",
    "last_status": "partially_reviewed",
    "lines": 744,
    "present": true
@@ -10933,13 +13518,13 @@
    "category": "source",
    "coverage": {
     "branch_pct": 97.92,
-    "date": "2026-11-22",
+    "date": "2026-11-29",
     "line_pct": 98.72,
     "missing_branches": 1,
     "missing_lines": 2,
     "num_branches": 48,
-    "run_id": "repo-audit-2026-11-22",
-    "statements": 186
+    "run_id": "repo-audit-2026-11-29",
+    "statements": 187
    },
    "first_seen": "2026-11-01",
    "history": [
@@ -11068,12 +13653,40 @@
      "reason": "s3 full suite on 3.11 and 3.13 with branch coverage",
      "run_id": "repo-audit-2026-11-22",
      "status": "checked_automatically"
+    },
+    {
+     "date": "2026-11-29",
+     "lens": "inventory",
+     "reason": null,
+     "run_id": "repo-audit-2026-11-29",
+     "status": "inventoried"
+    },
+    {
+     "date": "2026-11-29",
+     "lens": "bug-hunt-deep-pass",
+     "reason": "bug hunt reports 2026-11-23 (data-mining-framework), 11-24 (strategy-evaluation), 11-25 (scripts, root tests, docs) name these as deep-passed (read-only); 11-26 and 11-27 did not run",
+     "run_id": "repo-audit-2026-11-29",
+     "status": "partially_reviewed"
+    },
+    {
+     "date": "2026-11-29",
+     "lens": "deep-read",
+     "reason": "s6 exploitation regions behind the open places, the GPT findings and #59 (diff read in full) plus the random draw output_collection.py and the whole-file reads of the slice's configs and scripts",
+     "run_id": "repo-audit-2026-11-29",
+     "status": "partially_reviewed"
+    },
+    {
+     "date": "2026-11-29",
+     "lens": "tests-run",
+     "reason": "s3 full suite on 3.11 and 3.13 with branch coverage, wheels and independent installs, hash-seed repeat",
+     "run_id": "repo-audit-2026-11-29",
+     "status": "checked_automatically"
     }
    ],
-   "last_reviewed": "2026-11-22",
-   "last_seen": "2026-11-22",
+   "last_reviewed": "2026-11-29",
+   "last_seen": "2026-11-29",
    "last_status": "partially_reviewed",
-   "lines": 491,
+   "lines": 496,
    "present": true
   },
   "strategy-evaluation/src/invest_evaluation/py.typed": {
@@ -11109,11 +13722,32 @@
      "reason": null,
      "run_id": "repo-audit-2026-11-22",
      "status": "inventoried"
+    },
+    {
+     "date": "2026-11-29",
+     "lens": "inventory",
+     "reason": null,
+     "run_id": "repo-audit-2026-11-29",
+     "status": "inventoried"
+    },
+    {
+     "date": "2026-11-29",
+     "lens": "bug-hunt-deep-pass",
+     "reason": "bug hunt reports 2026-11-23 (data-mining-framework), 11-24 (strategy-evaluation), 11-25 (scripts, root tests, docs) name these as deep-passed (read-only); 11-26 and 11-27 did not run",
+     "run_id": "repo-audit-2026-11-29",
+     "status": "partially_reviewed"
+    },
+    {
+     "date": "2026-11-29",
+     "lens": "config",
+     "reason": "s2 config checks: uv lock --check, pyproject consistency, CI pins/permissions/triggers (lens C8: setup-uv unpinned in ci.yml)",
+     "run_id": "repo-audit-2026-11-29",
+     "status": "checked_automatically"
     }
    ],
-   "last_reviewed": "2026-11-15",
-   "last_seen": "2026-11-22",
-   "last_status": "inventoried",
+   "last_reviewed": "2026-11-29",
+   "last_seen": "2026-11-29",
+   "last_status": "partially_reviewed",
    "lines": 0,
    "present": true
   },
@@ -11122,13 +13756,13 @@
    "category": "source",
    "coverage": {
     "branch_pct": 93.75,
-    "date": "2026-11-22",
-    "line_pct": 97.5,
+    "date": "2026-11-29",
+    "line_pct": 97.53,
     "missing_branches": 3,
     "missing_lines": 3,
     "num_branches": 48,
-    "run_id": "repo-audit-2026-11-22",
-    "statements": 192
+    "run_id": "repo-audit-2026-11-29",
+    "statements": 195
    },
    "first_seen": "2026-11-01",
    "history": [
@@ -11243,12 +13877,40 @@
      "reason": "s3 full suite on 3.11 and 3.13 with branch coverage",
      "run_id": "repo-audit-2026-11-22",
      "status": "checked_automatically"
+    },
+    {
+     "date": "2026-11-29",
+     "lens": "inventory",
+     "reason": null,
+     "run_id": "repo-audit-2026-11-29",
+     "status": "inventoried"
+    },
+    {
+     "date": "2026-11-29",
+     "lens": "bug-hunt-deep-pass",
+     "reason": "bug hunt reports 2026-11-23 (data-mining-framework), 11-24 (strategy-evaluation), 11-25 (scripts, root tests, docs) name these as deep-passed (read-only); 11-26 and 11-27 did not run",
+     "run_id": "repo-audit-2026-11-29",
+     "status": "partially_reviewed"
+    },
+    {
+     "date": "2026-11-29",
+     "lens": "deep-read",
+     "reason": "s6 exploitation regions behind the open places, the GPT findings and #59 (diff read in full) plus the random draw output_collection.py and the whole-file reads of the slice's configs and scripts",
+     "run_id": "repo-audit-2026-11-29",
+     "status": "partially_reviewed"
+    },
+    {
+     "date": "2026-11-29",
+     "lens": "tests-run",
+     "reason": "s3 full suite on 3.11 and 3.13 with branch coverage, wheels and independent installs, hash-seed repeat",
+     "run_id": "repo-audit-2026-11-29",
+     "status": "checked_automatically"
     }
    ],
-   "last_reviewed": "2026-11-22",
-   "last_seen": "2026-11-22",
+   "last_reviewed": "2026-11-29",
+   "last_seen": "2026-11-29",
    "last_status": "partially_reviewed",
-   "lines": 429,
+   "lines": 438,
    "present": true
   },
   "strategy-evaluation/src/invest_evaluation/reporting.py": {
@@ -11256,12 +13918,12 @@
    "category": "source",
    "coverage": {
     "branch_pct": 94.12,
-    "date": "2026-11-22",
+    "date": "2026-11-29",
     "line_pct": 98.03,
     "missing_branches": 4,
     "missing_lines": 1,
     "num_branches": 68,
-    "run_id": "repo-audit-2026-11-22",
+    "run_id": "repo-audit-2026-11-29",
     "statements": 186
    },
    "first_seen": "2026-11-01",
@@ -11391,10 +14053,38 @@
      "reason": "s3 full suite on 3.11 and 3.13 with branch coverage",
      "run_id": "repo-audit-2026-11-22",
      "status": "checked_automatically"
+    },
+    {
+     "date": "2026-11-29",
+     "lens": "inventory",
+     "reason": null,
+     "run_id": "repo-audit-2026-11-29",
+     "status": "inventoried"
+    },
+    {
+     "date": "2026-11-29",
+     "lens": "bug-hunt-deep-pass",
+     "reason": "bug hunt reports 2026-11-23 (data-mining-framework), 11-24 (strategy-evaluation), 11-25 (scripts, root tests, docs) name these as deep-passed (read-only); 11-26 and 11-27 did not run",
+     "run_id": "repo-audit-2026-11-29",
+     "status": "partially_reviewed"
+    },
+    {
+     "date": "2026-11-29",
+     "lens": "deep-read",
+     "reason": "s6 exploitation regions behind the open places, the GPT findings and #59 (diff read in full) plus the random draw output_collection.py and the whole-file reads of the slice's configs and scripts",
+     "run_id": "repo-audit-2026-11-29",
+     "status": "partially_reviewed"
+    },
+    {
+     "date": "2026-11-29",
+     "lens": "tests-run",
+     "reason": "s3 full suite on 3.11 and 3.13 with branch coverage, wheels and independent installs, hash-seed repeat",
+     "run_id": "repo-audit-2026-11-29",
+     "status": "checked_automatically"
     }
    ],
-   "last_reviewed": "2026-11-22",
-   "last_seen": "2026-11-22",
+   "last_reviewed": "2026-11-29",
+   "last_seen": "2026-11-29",
    "last_status": "partially_reviewed",
    "lines": 337,
    "present": true
@@ -11404,12 +14094,12 @@
    "category": "source",
    "coverage": {
     "branch_pct": 100.0,
-    "date": "2026-11-22",
+    "date": "2026-11-29",
     "line_pct": 100.0,
     "missing_branches": 0,
     "missing_lines": 0,
     "num_branches": 12,
-    "run_id": "repo-audit-2026-11-22",
+    "run_id": "repo-audit-2026-11-29",
     "statements": 27
    },
    "first_seen": "2026-11-01",
@@ -11504,10 +14194,31 @@
      "reason": "s3 full suite on 3.11 and 3.13 with branch coverage",
      "run_id": "repo-audit-2026-11-22",
      "status": "checked_automatically"
+    },
+    {
+     "date": "2026-11-29",
+     "lens": "inventory",
+     "reason": null,
+     "run_id": "repo-audit-2026-11-29",
+     "status": "inventoried"
+    },
+    {
+     "date": "2026-11-29",
+     "lens": "bug-hunt-deep-pass",
+     "reason": "bug hunt reports 2026-11-23 (data-mining-framework), 11-24 (strategy-evaluation), 11-25 (scripts, root tests, docs) name these as deep-passed (read-only); 11-26 and 11-27 did not run",
+     "run_id": "repo-audit-2026-11-29",
+     "status": "partially_reviewed"
+    },
+    {
+     "date": "2026-11-29",
+     "lens": "tests-run",
+     "reason": "s3 full suite on 3.11 and 3.13 with branch coverage, wheels and independent installs, hash-seed repeat",
+     "run_id": "repo-audit-2026-11-29",
+     "status": "checked_automatically"
     }
    ],
-   "last_reviewed": "2026-11-22",
-   "last_seen": "2026-11-22",
+   "last_reviewed": "2026-11-29",
+   "last_seen": "2026-11-29",
    "last_status": "partially_reviewed",
    "lines": 79,
    "present": true
@@ -11517,12 +14228,12 @@
    "category": "source",
    "coverage": {
     "branch_pct": 88.24,
-    "date": "2026-11-22",
+    "date": "2026-11-29",
     "line_pct": 94.7,
     "missing_branches": 4,
     "missing_lines": 4,
     "num_branches": 34,
-    "run_id": "repo-audit-2026-11-22",
+    "run_id": "repo-audit-2026-11-29",
     "statements": 117
    },
    "first_seen": "2026-11-01",
@@ -11638,10 +14349,38 @@
      "reason": "s3 full suite on 3.11 and 3.13 with branch coverage",
      "run_id": "repo-audit-2026-11-22",
      "status": "checked_automatically"
+    },
+    {
+     "date": "2026-11-29",
+     "lens": "inventory",
+     "reason": null,
+     "run_id": "repo-audit-2026-11-29",
+     "status": "inventoried"
+    },
+    {
+     "date": "2026-11-29",
+     "lens": "bug-hunt-deep-pass",
+     "reason": "bug hunt reports 2026-11-23 (data-mining-framework), 11-24 (strategy-evaluation), 11-25 (scripts, root tests, docs) name these as deep-passed (read-only); 11-26 and 11-27 did not run",
+     "run_id": "repo-audit-2026-11-29",
+     "status": "partially_reviewed"
+    },
+    {
+     "date": "2026-11-29",
+     "lens": "deep-read",
+     "reason": "s6 exploitation regions behind the open places, the GPT findings and #59 (diff read in full) plus the random draw output_collection.py and the whole-file reads of the slice's configs and scripts",
+     "run_id": "repo-audit-2026-11-29",
+     "status": "partially_reviewed"
+    },
+    {
+     "date": "2026-11-29",
+     "lens": "tests-run",
+     "reason": "s3 full suite on 3.11 and 3.13 with branch coverage, wheels and independent installs, hash-seed repeat",
+     "run_id": "repo-audit-2026-11-29",
+     "status": "checked_automatically"
     }
    ],
-   "last_reviewed": "2026-11-22",
-   "last_seen": "2026-11-22",
+   "last_reviewed": "2026-11-29",
+   "last_seen": "2026-11-29",
    "last_status": "partially_reviewed",
    "lines": 255,
    "present": true
@@ -11651,13 +14390,13 @@
    "category": "source",
    "coverage": {
     "branch_pct": 90.48,
-    "date": "2026-11-22",
-    "line_pct": 94.63,
+    "date": "2026-11-29",
+    "line_pct": 94.77,
     "missing_branches": 4,
     "missing_lines": 4,
     "num_branches": 42,
-    "run_id": "repo-audit-2026-11-22",
-    "statements": 107
+    "run_id": "repo-audit-2026-11-29",
+    "statements": 111
    },
    "first_seen": "2026-11-01",
    "history": [
@@ -11772,10 +14511,38 @@
      "reason": "s3 full suite on 3.11 and 3.13 with branch coverage",
      "run_id": "repo-audit-2026-11-22",
      "status": "checked_automatically"
+    },
+    {
+     "date": "2026-11-29",
+     "lens": "inventory",
+     "reason": null,
+     "run_id": "repo-audit-2026-11-29",
+     "status": "inventoried"
+    },
+    {
+     "date": "2026-11-29",
+     "lens": "bug-hunt-deep-pass",
+     "reason": "bug hunt reports 2026-11-23 (data-mining-framework), 11-24 (strategy-evaluation), 11-25 (scripts, root tests, docs) name these as deep-passed (read-only); 11-26 and 11-27 did not run",
+     "run_id": "repo-audit-2026-11-29",
+     "status": "partially_reviewed"
+    },
+    {
+     "date": "2026-11-29",
+     "lens": "deep-read",
+     "reason": "s6 exploitation regions behind the open places, the GPT findings and #59 (diff read in full) plus the random draw output_collection.py and the whole-file reads of the slice's configs and scripts",
+     "run_id": "repo-audit-2026-11-29",
+     "status": "partially_reviewed"
+    },
+    {
+     "date": "2026-11-29",
+     "lens": "tests-run",
+     "reason": "s3 full suite on 3.11 and 3.13 with branch coverage, wheels and independent installs, hash-seed repeat",
+     "run_id": "repo-audit-2026-11-29",
+     "status": "checked_automatically"
     }
    ],
-   "last_reviewed": "2026-11-22",
-   "last_seen": "2026-11-22",
+   "last_reviewed": "2026-11-29",
+   "last_seen": "2026-11-29",
    "last_status": "partially_reviewed",
    "lines": 216,
    "present": true
@@ -11785,12 +14552,12 @@
    "category": "source",
    "coverage": {
     "branch_pct": 100.0,
-    "date": "2026-11-22",
+    "date": "2026-11-29",
     "line_pct": 100.0,
     "missing_branches": 0,
     "missing_lines": 0,
     "num_branches": 26,
-    "run_id": "repo-audit-2026-11-22",
+    "run_id": "repo-audit-2026-11-29",
     "statements": 80
    },
    "first_seen": "2026-11-01",
@@ -11899,12 +14666,40 @@
      "reason": "s3 full suite on 3.11 and 3.13 with branch coverage",
      "run_id": "repo-audit-2026-11-22",
      "status": "checked_automatically"
+    },
+    {
+     "date": "2026-11-29",
+     "lens": "inventory",
+     "reason": null,
+     "run_id": "repo-audit-2026-11-29",
+     "status": "inventoried"
+    },
+    {
+     "date": "2026-11-29",
+     "lens": "bug-hunt-deep-pass",
+     "reason": "bug hunt reports 2026-11-23 (data-mining-framework), 11-24 (strategy-evaluation), 11-25 (scripts, root tests, docs) name these as deep-passed (read-only); 11-26 and 11-27 did not run",
+     "run_id": "repo-audit-2026-11-29",
+     "status": "partially_reviewed"
+    },
+    {
+     "date": "2026-11-29",
+     "lens": "deep-read",
+     "reason": "s6 exploitation regions behind the open places, the GPT findings and #59 (diff read in full) plus the random draw output_collection.py and the whole-file reads of the slice's configs and scripts",
+     "run_id": "repo-audit-2026-11-29",
+     "status": "partially_reviewed"
+    },
+    {
+     "date": "2026-11-29",
+     "lens": "tests-run",
+     "reason": "s3 full suite on 3.11 and 3.13 with branch coverage, wheels and independent installs, hash-seed repeat",
+     "run_id": "repo-audit-2026-11-29",
+     "status": "checked_automatically"
     }
    ],
-   "last_reviewed": "2026-11-22",
-   "last_seen": "2026-11-22",
+   "last_reviewed": "2026-11-29",
+   "last_seen": "2026-11-29",
    "last_status": "partially_reviewed",
-   "lines": 240,
+   "lines": 242,
    "present": true
   },
   "strategy-evaluation/tests/conftest.py": {
@@ -12003,11 +14798,39 @@
      "reason": "s3 full suite on 3.11 and 3.13 with branch coverage",
      "run_id": "repo-audit-2026-11-22",
      "status": "checked_automatically"
+    },
+    {
+     "date": "2026-11-29",
+     "lens": "inventory",
+     "reason": null,
+     "run_id": "repo-audit-2026-11-29",
+     "status": "inventoried"
+    },
+    {
+     "date": "2026-11-29",
+     "lens": "bug-hunt-deep-pass",
+     "reason": "bug hunt reports 2026-11-23 (data-mining-framework), 11-24 (strategy-evaluation), 11-25 (scripts, root tests, docs) name these as deep-passed (read-only); 11-26 and 11-27 did not run",
+     "run_id": "repo-audit-2026-11-29",
+     "status": "partially_reviewed"
+    },
+    {
+     "date": "2026-11-29",
+     "lens": "test-quality",
+     "reason": "s6 slice read in full (check_closed_sets.py, mining conftest/test_cli/test_coverage_mining/test_diagnostics, evaluation conftest, two data-preparation coverage tests) and the AST count of bare pytest.raises",
+     "run_id": "repo-audit-2026-11-29",
+     "status": "reviewed"
+    },
+    {
+     "date": "2026-11-29",
+     "lens": "tests-run",
+     "reason": "s3 full suite on 3.11 and 3.13 with branch coverage, wheels and independent installs, hash-seed repeat",
+     "run_id": "repo-audit-2026-11-29",
+     "status": "checked_automatically"
     }
    ],
-   "last_reviewed": "2026-11-22",
-   "last_seen": "2026-11-22",
-   "last_status": "partially_reviewed",
+   "last_reviewed": "2026-11-29",
+   "last_seen": "2026-11-29",
+   "last_status": "reviewed",
    "lines": 19,
    "present": true
   },
@@ -12044,11 +14867,32 @@
      "reason": "s3 full suite on 3.11 and 3.13 with branch coverage",
      "run_id": "repo-audit-2026-11-22",
      "status": "checked_automatically"
+    },
+    {
+     "date": "2026-11-29",
+     "lens": "inventory",
+     "reason": null,
+     "run_id": "repo-audit-2026-11-29",
+     "status": "inventoried"
+    },
+    {
+     "date": "2026-11-29",
+     "lens": "bug-hunt-deep-pass",
+     "reason": "bug hunt reports 2026-11-23 (data-mining-framework), 11-24 (strategy-evaluation), 11-25 (scripts, root tests, docs) name these as deep-passed (read-only); 11-26 and 11-27 did not run",
+     "run_id": "repo-audit-2026-11-29",
+     "status": "partially_reviewed"
+    },
+    {
+     "date": "2026-11-29",
+     "lens": "tests-run",
+     "reason": "s3 full suite on 3.11 and 3.13 with branch coverage, wheels and independent installs, hash-seed repeat",
+     "run_id": "repo-audit-2026-11-29",
+     "status": "checked_automatically"
     }
    ],
-   "last_reviewed": "2026-11-22",
-   "last_seen": "2026-11-22",
-   "last_status": "reviewed",
+   "last_reviewed": "2026-11-29",
+   "last_seen": "2026-11-29",
+   "last_status": "partially_reviewed",
    "lines": 226,
    "present": true
   },
@@ -12148,10 +14992,31 @@
      "reason": "s3 full suite on 3.11 and 3.13 with branch coverage",
      "run_id": "repo-audit-2026-11-22",
      "status": "checked_automatically"
+    },
+    {
+     "date": "2026-11-29",
+     "lens": "inventory",
+     "reason": null,
+     "run_id": "repo-audit-2026-11-29",
+     "status": "inventoried"
+    },
+    {
+     "date": "2026-11-29",
+     "lens": "bug-hunt-deep-pass",
+     "reason": "bug hunt reports 2026-11-23 (data-mining-framework), 11-24 (strategy-evaluation), 11-25 (scripts, root tests, docs) name these as deep-passed (read-only); 11-26 and 11-27 did not run",
+     "run_id": "repo-audit-2026-11-29",
+     "status": "partially_reviewed"
+    },
+    {
+     "date": "2026-11-29",
+     "lens": "tests-run",
+     "reason": "s3 full suite on 3.11 and 3.13 with branch coverage, wheels and independent installs, hash-seed repeat",
+     "run_id": "repo-audit-2026-11-29",
+     "status": "checked_automatically"
     }
    ],
-   "last_reviewed": "2026-11-22",
-   "last_seen": "2026-11-22",
+   "last_reviewed": "2026-11-29",
+   "last_seen": "2026-11-29",
    "last_status": "partially_reviewed",
    "lines": 73,
    "present": true
@@ -12189,11 +15054,32 @@
      "reason": "s3 full suite on 3.11 and 3.13 with branch coverage",
      "run_id": "repo-audit-2026-11-22",
      "status": "checked_automatically"
+    },
+    {
+     "date": "2026-11-29",
+     "lens": "inventory",
+     "reason": null,
+     "run_id": "repo-audit-2026-11-29",
+     "status": "inventoried"
+    },
+    {
+     "date": "2026-11-29",
+     "lens": "bug-hunt-deep-pass",
+     "reason": "bug hunt reports 2026-11-23 (data-mining-framework), 11-24 (strategy-evaluation), 11-25 (scripts, root tests, docs) name these as deep-passed (read-only); 11-26 and 11-27 did not run",
+     "run_id": "repo-audit-2026-11-29",
+     "status": "partially_reviewed"
+    },
+    {
+     "date": "2026-11-29",
+     "lens": "tests-run",
+     "reason": "s3 full suite on 3.11 and 3.13 with branch coverage, wheels and independent installs, hash-seed repeat",
+     "run_id": "repo-audit-2026-11-29",
+     "status": "checked_automatically"
     }
    ],
-   "last_reviewed": "2026-11-22",
-   "last_seen": "2026-11-22",
-   "last_status": "reviewed",
+   "last_reviewed": "2026-11-29",
+   "last_seen": "2026-11-29",
+   "last_status": "partially_reviewed",
    "lines": 91,
    "present": true
   },
@@ -12293,10 +15179,31 @@
      "reason": "s3 full suite on 3.11 and 3.13 with branch coverage",
      "run_id": "repo-audit-2026-11-22",
      "status": "checked_automatically"
+    },
+    {
+     "date": "2026-11-29",
+     "lens": "inventory",
+     "reason": null,
+     "run_id": "repo-audit-2026-11-29",
+     "status": "inventoried"
+    },
+    {
+     "date": "2026-11-29",
+     "lens": "bug-hunt-deep-pass",
+     "reason": "bug hunt reports 2026-11-23 (data-mining-framework), 11-24 (strategy-evaluation), 11-25 (scripts, root tests, docs) name these as deep-passed (read-only); 11-26 and 11-27 did not run",
+     "run_id": "repo-audit-2026-11-29",
+     "status": "partially_reviewed"
+    },
+    {
+     "date": "2026-11-29",
+     "lens": "tests-run",
+     "reason": "s3 full suite on 3.11 and 3.13 with branch coverage, wheels and independent installs, hash-seed repeat",
+     "run_id": "repo-audit-2026-11-29",
+     "status": "checked_automatically"
     }
    ],
-   "last_reviewed": "2026-11-22",
-   "last_seen": "2026-11-22",
+   "last_reviewed": "2026-11-29",
+   "last_seen": "2026-11-29",
    "last_status": "partially_reviewed",
    "lines": 1292,
    "present": true
@@ -12397,10 +15304,31 @@
      "reason": "s3 full suite on 3.11 and 3.13 with branch coverage",
      "run_id": "repo-audit-2026-11-22",
      "status": "checked_automatically"
+    },
+    {
+     "date": "2026-11-29",
+     "lens": "inventory",
+     "reason": null,
+     "run_id": "repo-audit-2026-11-29",
+     "status": "inventoried"
+    },
+    {
+     "date": "2026-11-29",
+     "lens": "bug-hunt-deep-pass",
+     "reason": "bug hunt reports 2026-11-23 (data-mining-framework), 11-24 (strategy-evaluation), 11-25 (scripts, root tests, docs) name these as deep-passed (read-only); 11-26 and 11-27 did not run",
+     "run_id": "repo-audit-2026-11-29",
+     "status": "partially_reviewed"
+    },
+    {
+     "date": "2026-11-29",
+     "lens": "tests-run",
+     "reason": "s3 full suite on 3.11 and 3.13 with branch coverage, wheels and independent installs, hash-seed repeat",
+     "run_id": "repo-audit-2026-11-29",
+     "status": "checked_automatically"
     }
    ],
-   "last_reviewed": "2026-11-22",
-   "last_seen": "2026-11-22",
+   "last_reviewed": "2026-11-29",
+   "last_seen": "2026-11-29",
    "last_status": "partially_reviewed",
    "lines": 213,
    "present": true
@@ -12501,10 +15429,31 @@
      "reason": "s3 full suite on 3.11 and 3.13 with branch coverage",
      "run_id": "repo-audit-2026-11-22",
      "status": "checked_automatically"
+    },
+    {
+     "date": "2026-11-29",
+     "lens": "inventory",
+     "reason": null,
+     "run_id": "repo-audit-2026-11-29",
+     "status": "inventoried"
+    },
+    {
+     "date": "2026-11-29",
+     "lens": "bug-hunt-deep-pass",
+     "reason": "bug hunt reports 2026-11-23 (data-mining-framework), 11-24 (strategy-evaluation), 11-25 (scripts, root tests, docs) name these as deep-passed (read-only); 11-26 and 11-27 did not run",
+     "run_id": "repo-audit-2026-11-29",
+     "status": "partially_reviewed"
+    },
+    {
+     "date": "2026-11-29",
+     "lens": "tests-run",
+     "reason": "s3 full suite on 3.11 and 3.13 with branch coverage, wheels and independent installs, hash-seed repeat",
+     "run_id": "repo-audit-2026-11-29",
+     "status": "checked_automatically"
     }
    ],
-   "last_reviewed": "2026-11-22",
-   "last_seen": "2026-11-22",
+   "last_reviewed": "2026-11-29",
+   "last_seen": "2026-11-29",
    "last_status": "partially_reviewed",
    "lines": 439,
    "present": true
@@ -12542,10 +15491,31 @@
      "reason": "s3 full suite on 3.11 and 3.13 with branch coverage",
      "run_id": "repo-audit-2026-11-22",
      "status": "checked_automatically"
+    },
+    {
+     "date": "2026-11-29",
+     "lens": "inventory",
+     "reason": null,
+     "run_id": "repo-audit-2026-11-29",
+     "status": "inventoried"
+    },
+    {
+     "date": "2026-11-29",
+     "lens": "bug-hunt-deep-pass",
+     "reason": "bug hunt reports 2026-11-23 (data-mining-framework), 11-24 (strategy-evaluation), 11-25 (scripts, root tests, docs) name these as deep-passed (read-only); 11-26 and 11-27 did not run",
+     "run_id": "repo-audit-2026-11-29",
+     "status": "partially_reviewed"
+    },
+    {
+     "date": "2026-11-29",
+     "lens": "tests-run",
+     "reason": "s3 full suite on 3.11 and 3.13 with branch coverage, wheels and independent installs, hash-seed repeat",
+     "run_id": "repo-audit-2026-11-29",
+     "status": "checked_automatically"
     }
    ],
-   "last_reviewed": "2026-11-22",
-   "last_seen": "2026-11-22",
+   "last_reviewed": "2026-11-29",
+   "last_seen": "2026-11-29",
    "last_status": "partially_reviewed",
    "lines": 266,
    "present": true
@@ -12639,10 +15609,31 @@
      "reason": "s3 full suite on 3.11 and 3.13 with branch coverage",
      "run_id": "repo-audit-2026-11-22",
      "status": "checked_automatically"
+    },
+    {
+     "date": "2026-11-29",
+     "lens": "inventory",
+     "reason": null,
+     "run_id": "repo-audit-2026-11-29",
+     "status": "inventoried"
+    },
+    {
+     "date": "2026-11-29",
+     "lens": "bug-hunt-deep-pass",
+     "reason": "bug hunt reports 2026-11-23 (data-mining-framework), 11-24 (strategy-evaluation), 11-25 (scripts, root tests, docs) name these as deep-passed (read-only); 11-26 and 11-27 did not run",
+     "run_id": "repo-audit-2026-11-29",
+     "status": "partially_reviewed"
+    },
+    {
+     "date": "2026-11-29",
+     "lens": "tests-run",
+     "reason": "s3 full suite on 3.11 and 3.13 with branch coverage, wheels and independent installs, hash-seed repeat",
+     "run_id": "repo-audit-2026-11-29",
+     "status": "checked_automatically"
     }
    ],
-   "last_reviewed": "2026-11-22",
-   "last_seen": "2026-11-22",
+   "last_reviewed": "2026-11-29",
+   "last_seen": "2026-11-29",
    "last_status": "partially_reviewed",
    "lines": 1173,
    "present": true
@@ -12736,10 +15727,31 @@
      "reason": "s3 full suite on 3.11 and 3.13 with branch coverage",
      "run_id": "repo-audit-2026-11-22",
      "status": "checked_automatically"
+    },
+    {
+     "date": "2026-11-29",
+     "lens": "inventory",
+     "reason": null,
+     "run_id": "repo-audit-2026-11-29",
+     "status": "inventoried"
+    },
+    {
+     "date": "2026-11-29",
+     "lens": "bug-hunt-deep-pass",
+     "reason": "bug hunt reports 2026-11-23 (data-mining-framework), 11-24 (strategy-evaluation), 11-25 (scripts, root tests, docs) name these as deep-passed (read-only); 11-26 and 11-27 did not run",
+     "run_id": "repo-audit-2026-11-29",
+     "status": "partially_reviewed"
+    },
+    {
+     "date": "2026-11-29",
+     "lens": "tests-run",
+     "reason": "s3 full suite on 3.11 and 3.13 with branch coverage, wheels and independent installs, hash-seed repeat",
+     "run_id": "repo-audit-2026-11-29",
+     "status": "checked_automatically"
     }
    ],
-   "last_reviewed": "2026-11-22",
-   "last_seen": "2026-11-22",
+   "last_reviewed": "2026-11-29",
+   "last_seen": "2026-11-29",
    "last_status": "partially_reviewed",
    "lines": 485,
    "present": true
@@ -12791,10 +15803,31 @@
      "reason": "s3 full suite on 3.11 and 3.13 with branch coverage",
      "run_id": "repo-audit-2026-11-22",
      "status": "checked_automatically"
+    },
+    {
+     "date": "2026-11-29",
+     "lens": "inventory",
+     "reason": null,
+     "run_id": "repo-audit-2026-11-29",
+     "status": "inventoried"
+    },
+    {
+     "date": "2026-11-29",
+     "lens": "bug-hunt-deep-pass",
+     "reason": "bug hunt reports 2026-11-23 (data-mining-framework), 11-24 (strategy-evaluation), 11-25 (scripts, root tests, docs) name these as deep-passed (read-only); 11-26 and 11-27 did not run",
+     "run_id": "repo-audit-2026-11-29",
+     "status": "partially_reviewed"
+    },
+    {
+     "date": "2026-11-29",
+     "lens": "tests-run",
+     "reason": "s3 full suite on 3.11 and 3.13 with branch coverage, wheels and independent installs, hash-seed repeat",
+     "run_id": "repo-audit-2026-11-29",
+     "status": "checked_automatically"
     }
    ],
-   "last_reviewed": "2026-11-22",
-   "last_seen": "2026-11-22",
+   "last_reviewed": "2026-11-29",
+   "last_seen": "2026-11-29",
    "last_status": "partially_reviewed",
    "lines": 411,
    "present": true
@@ -12888,10 +15921,31 @@
      "reason": "s3 full suite on 3.11 and 3.13 with branch coverage",
      "run_id": "repo-audit-2026-11-22",
      "status": "checked_automatically"
+    },
+    {
+     "date": "2026-11-29",
+     "lens": "inventory",
+     "reason": null,
+     "run_id": "repo-audit-2026-11-29",
+     "status": "inventoried"
+    },
+    {
+     "date": "2026-11-29",
+     "lens": "bug-hunt-deep-pass",
+     "reason": "bug hunt reports 2026-11-23 (data-mining-framework), 11-24 (strategy-evaluation), 11-25 (scripts, root tests, docs) name these as deep-passed (read-only); 11-26 and 11-27 did not run",
+     "run_id": "repo-audit-2026-11-29",
+     "status": "partially_reviewed"
+    },
+    {
+     "date": "2026-11-29",
+     "lens": "tests-run",
+     "reason": "s3 full suite on 3.11 and 3.13 with branch coverage, wheels and independent installs, hash-seed repeat",
+     "run_id": "repo-audit-2026-11-29",
+     "status": "checked_automatically"
     }
    ],
-   "last_reviewed": "2026-11-22",
-   "last_seen": "2026-11-22",
+   "last_reviewed": "2026-11-29",
+   "last_seen": "2026-11-29",
    "last_status": "partially_reviewed",
    "lines": 96,
    "present": true
@@ -12992,10 +16046,31 @@
      "reason": "s3 full suite on 3.11 and 3.13 with branch coverage",
      "run_id": "repo-audit-2026-11-22",
      "status": "checked_automatically"
+    },
+    {
+     "date": "2026-11-29",
+     "lens": "inventory",
+     "reason": null,
+     "run_id": "repo-audit-2026-11-29",
+     "status": "inventoried"
+    },
+    {
+     "date": "2026-11-29",
+     "lens": "bug-hunt-deep-pass",
+     "reason": "bug hunt reports 2026-11-23 (data-mining-framework), 11-24 (strategy-evaluation), 11-25 (scripts, root tests, docs) name these as deep-passed (read-only); 11-26 and 11-27 did not run",
+     "run_id": "repo-audit-2026-11-29",
+     "status": "partially_reviewed"
+    },
+    {
+     "date": "2026-11-29",
+     "lens": "tests-run",
+     "reason": "s3 full suite on 3.11 and 3.13 with branch coverage, wheels and independent installs, hash-seed repeat",
+     "run_id": "repo-audit-2026-11-29",
+     "status": "checked_automatically"
     }
    ],
-   "last_reviewed": "2026-11-22",
-   "last_seen": "2026-11-22",
+   "last_reviewed": "2026-11-29",
+   "last_seen": "2026-11-29",
    "last_status": "partially_reviewed",
    "lines": 654,
    "present": true
@@ -13089,10 +16164,31 @@
      "reason": "s3 full suite on 3.11 and 3.13 with branch coverage",
      "run_id": "repo-audit-2026-11-22",
      "status": "checked_automatically"
+    },
+    {
+     "date": "2026-11-29",
+     "lens": "inventory",
+     "reason": null,
+     "run_id": "repo-audit-2026-11-29",
+     "status": "inventoried"
+    },
+    {
+     "date": "2026-11-29",
+     "lens": "bug-hunt-deep-pass",
+     "reason": "bug hunt reports 2026-11-23 (data-mining-framework), 11-24 (strategy-evaluation), 11-25 (scripts, root tests, docs) name these as deep-passed (read-only); 11-26 and 11-27 did not run",
+     "run_id": "repo-audit-2026-11-29",
+     "status": "partially_reviewed"
+    },
+    {
+     "date": "2026-11-29",
+     "lens": "tests-run",
+     "reason": "s3 full suite on 3.11 and 3.13 with branch coverage, wheels and independent installs, hash-seed repeat",
+     "run_id": "repo-audit-2026-11-29",
+     "status": "checked_automatically"
     }
    ],
-   "last_reviewed": "2026-11-22",
-   "last_seen": "2026-11-22",
+   "last_reviewed": "2026-11-29",
+   "last_seen": "2026-11-29",
    "last_status": "partially_reviewed",
    "lines": 99,
    "present": true
@@ -13193,12 +16289,74 @@
      "reason": "s3 full suite on 3.11 and 3.13 with branch coverage",
      "run_id": "repo-audit-2026-11-22",
      "status": "checked_automatically"
+    },
+    {
+     "date": "2026-11-29",
+     "lens": "inventory",
+     "reason": null,
+     "run_id": "repo-audit-2026-11-29",
+     "status": "inventoried"
+    },
+    {
+     "date": "2026-11-29",
+     "lens": "bug-hunt-deep-pass",
+     "reason": "bug hunt reports 2026-11-23 (data-mining-framework), 11-24 (strategy-evaluation), 11-25 (scripts, root tests, docs) name these as deep-passed (read-only); 11-26 and 11-27 did not run",
+     "run_id": "repo-audit-2026-11-29",
+     "status": "partially_reviewed"
+    },
+    {
+     "date": "2026-11-29",
+     "lens": "tests-run",
+     "reason": "s3 full suite on 3.11 and 3.13 with branch coverage, wheels and independent installs, hash-seed repeat",
+     "run_id": "repo-audit-2026-11-29",
+     "status": "checked_automatically"
     }
    ],
-   "last_reviewed": "2026-11-22",
-   "last_seen": "2026-11-22",
+   "last_reviewed": "2026-11-29",
+   "last_seen": "2026-11-29",
    "last_status": "partially_reviewed",
    "lines": 276,
+   "present": true
+  },
+  "tests/type_checks/check_closed_sets.py": {
+   "binary": false,
+   "category": "tests",
+   "coverage": null,
+   "first_seen": "2026-11-29",
+   "history": [
+    {
+     "date": "2026-11-29",
+     "lens": "inventory",
+     "reason": null,
+     "run_id": "repo-audit-2026-11-29",
+     "status": "inventoried"
+    },
+    {
+     "date": "2026-11-29",
+     "lens": "bug-hunt-deep-pass",
+     "reason": "bug hunt reports 2026-11-23 (data-mining-framework), 11-24 (strategy-evaluation), 11-25 (scripts, root tests, docs) name these as deep-passed (read-only); 11-26 and 11-27 did not run",
+     "run_id": "repo-audit-2026-11-29",
+     "status": "partially_reviewed"
+    },
+    {
+     "date": "2026-11-29",
+     "lens": "test-quality",
+     "reason": "s6 slice read in full (check_closed_sets.py, mining conftest/test_cli/test_coverage_mining/test_diagnostics, evaluation conftest, two data-preparation coverage tests) and the AST count of bare pytest.raises",
+     "run_id": "repo-audit-2026-11-29",
+     "status": "reviewed"
+    },
+    {
+     "date": "2026-11-29",
+     "lens": "tests-run",
+     "reason": "s3 full suite on 3.11 and 3.13 with branch coverage, wheels and independent installs, hash-seed repeat",
+     "run_id": "repo-audit-2026-11-29",
+     "status": "checked_automatically"
+    }
+   ],
+   "last_reviewed": "2026-11-29",
+   "last_seen": "2026-11-29",
+   "last_status": "reviewed",
+   "lines": 40,
    "present": true
   },
   "uv.lock": {
@@ -13283,10 +16441,24 @@
      "reason": "s2 config checks: uv lock --check, pyproject consistency, CI pins/permissions/triggers",
      "run_id": "repo-audit-2026-11-22",
      "status": "checked_automatically"
+    },
+    {
+     "date": "2026-11-29",
+     "lens": "inventory",
+     "reason": null,
+     "run_id": "repo-audit-2026-11-29",
+     "status": "inventoried"
+    },
+    {
+     "date": "2026-11-29",
+     "lens": "config",
+     "reason": "s2 config checks: uv lock --check, pyproject consistency, CI pins/permissions/triggers (lens C8: setup-uv unpinned in ci.yml)",
+     "run_id": "repo-audit-2026-11-29",
+     "status": "checked_automatically"
     }
    ],
    "last_reviewed": "2026-11-01",
-   "last_seen": "2026-11-22",
+   "last_seen": "2026-11-29",
    "last_status": "checked_automatically",
    "lines": 1517,
    "present": true
@@ -13316,6 +16488,12 @@
    "date": "2026-11-22",
    "inventory_files": 156,
    "run_id": "repo-audit-2026-11-22"
+  },
+  {
+   "credited": 286,
+   "date": "2026-11-29",
+   "inventory_files": 159,
+   "run_id": "repo-audit-2026-11-29"
   }
  ],
  "schema": 1,
@@ -13354,6 +16532,9 @@
    "data-pipeline/data-preparation/tests/test_coverage_schemas.py",
    "data-pipeline/data-preparation/tests/test_coverage_sources_and_pit.py",
    "strategy-evaluation/tests/test_benchmark_delistings.py"
+  ],
+  "2026-11-29": [
+   "tests/type_checks/check_closed_sets.py"
   ]
  }
 }

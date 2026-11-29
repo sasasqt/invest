@@ -1,0 +1,31 @@
+{
+ "header_prefix": "| ID | Kind |",
+ "row_prefix": "| RA-",
+ "columns": 13,
+ "date": "2026-11-29",
+ "rows": {
+  "RA-2026-11-01-2": {"evidence_append": "2026-11-29 (main c6c7191): the check exits 1 twice (work/2026-11-29/checks/rerun_ra_2026_11_01_2_unary_mask.run1/2.txt); fix proposed in open PR #73 (head 4af78e1), unmerged; GPT 2026-11-24 retains its agreement.", "last_seen": true, "route": "in-pr:#73"},
+  "RA-2026-11-01-3": {"evidence_append": "2026-11-29 (main c6c7191): still fails under -W error::Pandas4Warning with pandas 3.1.1 from the wheels venv (2026-11-01-repro/ra_pandas4_deprecations_in_tests.sh exits 1 twice: test_as_traded_close_is_optional_and_validated[parquet] and both test_historical_workflow_script_replays_snapshot_offline cases); the wheels job's pytest prints the 2 Pandas4Warning lines (work/2026-11-29/tests/wheels/step5_pytest.log); the locked environment prints none.", "last_seen": true, "route": "needs-user"},
+  "RA-2026-11-08-1": {"evidence_append": "2026-11-29 (main c6c7191): the check exits 1 twice (checks/rerun_ra_2026_11_08_1_replace_onto_reservation.run1/2.txt); fix proposed in open PR #66 (head 448fa53), unmerged; GPT 2026-11-23: agree on the outstanding main scope (Windows preview job of #66).", "last_seen": true, "route": "in-pr:#66"},
+  "RA-2026-11-08-2": {"evidence_append": "2026-11-29 (main c6c7191): the check exits 1 twice (checks/rerun_ra_2026_11_08_2_truncated_response.run1/2.txt); GPT 2026-11-23: cannot check (second time after 2026-11-19).", "last_seen": true, "route": "needs-user"},
+  "RA-2026-11-08-3": {"evidence_append": "2026-11-29 (main c6c7191): exits 1 twice on the replay at main (checks/rerun_ra_2026_11_08_3_window.replay-main.run1/2.txt: no labelled window row); passes on synth-M only because the factor's confirmation window equals the evaluation window there (checks/rerun_ra_2026_11_08_3_window.synth-M.txt); GPT 2026-11-23: cannot check.", "last_seen": true, "route": "needs-user"},
+  "RA-2026-11-15-1": {"evidence_append": "2026-11-29 (main c6c7191): the check exits 1 twice, as do 2026-11-22-repro/op_zero_volume_fill_delay1.py and op_zero_volume_exit_fill.py (checks/reruns.log). Wider again (both reviewers, Fable 5.1 xhigh): through the Python API (run_backtest on a DataFrame) the engine also fills a session whose volume is NaN under execution.delay 1 (2026-11-29-repro/op_nan_volume_fill_session.py exits 1 twice: a 93,773 USD buy filled 2024-03-25 with session_volume NaN, participation 0.0096 of the decision session's trailing ADV); the bundle route is closed (publish_market_bars refuses 'volume must be finite (it has nulls)'), so the CLI cannot reach it, and the real snapshot has 0 NaN volumes and 1 zero-volume bar (AMD 2015-01-02). Same root cause (engine.py:449-462, :604-605 never read the fill session's own volume), so no new row. The impact charged after a zero-volume stretch is higher, not lower, than in a control market (2026-11-29-repro/op_zero_volume_impact_after_resume.py: ratio 1.15-7.80 in 32 cases), which closes the 2026-11-22 open place. TODO line REVIEW-55 for this row is proposed in open PR #57; the bug fix lists the group as free for a later run (PR #63 body).", "last_seen": true, "route": "needs-user"}
+ },
+ "new_rows": [
+  {
+   "ID": "RA-2026-11-29-1",
+   "Kind": "ci-parity",
+   "Title": "ci.yml's independent-install job installs the data contract package editable from the source tree, not as an installed dependency (data-mining-framework and strategy-evaluation)",
+   "Severity": "low",
+   "Status": "open",
+   "Key": "ci-parity:.github/workflows/ci.yml:independent-install-editable-invest-data",
+   "Evidence": "2026-11-29 (main c6c7191): 2026-11-29-repro/ra_component_venv_installs_contract_package_editable.sh <worktree> data-mining-framework <venv> /usr/bin/python3.11 exits 1 (strategy-evaluation likewise; data-pipeline/data-preparation alone exits 0): the venv built as ci.yml:72-74 builds it holds `_editable_impl_invest_data.pth`, invest_data's direct_url.json says `\"dir_info\":{\"editable\":true}` and `invest_data.__file__` points into data-pipeline/data-preparation/src/. Cause: both component pyprojects declare `[tool.uv.sources] invest-data = { workspace = true }`, so `uv pip install ./data-pipeline/data-preparation ./<component> pytest` resolves invest-data through the workspace and installs it editable (uv 0.11.32 locally; CI installs the newest uv). Contract: CI_CD_GUIDELINES.md:13 'Installs the component into a clean venv with only its declared dependencies' and the step name ci.yml:72 'Install component alone (plus the data contract package it depends on)'. Impact: the job tests invest_data from the source tree, so a packaging error of the invest-data wheel would pass it; the wheels job (built wheels of all three packages, tests) covers that path, so this is a parity gap, not an untested path. Fix tried: `uv pip install --no-sources ...` gives a regular install and the 87 mining tests pass in that venv (work/2026-11-29/checks/c7_fix_variant_no_sources.log). Reviews: run (Fable 5.1 xhigh) keep, low; reviewer 2 (Fable 5.1 xhigh) R2_VERDICT_PLACEHOLDER.",
+   "Hunt row": "not a defect (CI configuration)",
+   "Also found by": "none",
+   "First seen": "2026-11-29",
+   "Last seen": "2026-11-29",
+   "Closed by": "",
+   "Route": "waiting-gpt"
+  }
+ ]
+}
