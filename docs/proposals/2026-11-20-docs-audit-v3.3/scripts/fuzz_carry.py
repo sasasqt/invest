@@ -26,6 +26,8 @@ def check(rec: "co.Record") -> None:
     )
     assert "\n" not in rec.path and "\0" not in rec.path
     assert co.HEX.match(rec.commit)
+    assert isinstance(rec.search, tuple) and len(set(rec.search)) == len(rec.search)
+    assert all(isinstance(s, str) and s and "\n" not in s and "\0" not in s for s in rec.search)
 
 
 KEYS = ["name", "search", "path", "line", "commit", "text"]
@@ -33,7 +35,7 @@ SEEN: set[str] = set()
 
 
 def value(fdp: "atheris.FuzzedDataProvider") -> object:
-    kind = fdp.ConsumeIntInRange(0, 7)
+    kind = fdp.ConsumeIntInRange(0, 8)
     SEEN.add(f"value:{kind}")
     if kind == 0:
         return fdp.ConsumeIntInRange(-3, 10**6)
@@ -45,6 +47,12 @@ def value(fdp: "atheris.FuzzedDataProvider") -> object:
         return [fdp.ConsumeUnicodeNoSurrogates(5)]
     if kind == 4:
         return fdp.ConsumeFloat()
+    if kind == 8:  # a spelling list: several strings, some empty, repeated or with a newline
+        pool = ["`confirm", "invest-mine confirm", "", "a\nb", "x\0", "`confirm"]
+        return [
+            fdp.PickValueInList(pool) if fdp.ConsumeBool() else fdp.ConsumeUnicodeNoSurrogates(6)
+            for _ in range(fdp.ConsumeIntInRange(0, 4))
+        ]
     if kind == 5:
         return fdp.PickValueInList(
             [
@@ -88,6 +96,9 @@ def one(data: bytes) -> None:
     if fdp.ConsumeBool():
         text = "# r\n```json 3b-backlog\n" + text + "\n```\n"
         is_report = True
+    if fdp.ConsumeBool():  # a report header naming a skill version
+        ver = fdp.PickValueInList(["3.3", "3.2.1", "3.10", "4.0", "3.99999", "3"])
+        text = f"Main at abc1234. Run: m, e, skill v{ver}.\n" + text
     try:
         items = co.parse_backlog_text(text, is_report)
     except co.InputError:

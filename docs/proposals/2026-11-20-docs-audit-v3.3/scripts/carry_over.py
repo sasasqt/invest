@@ -2,23 +2,26 @@
 
 Two subcommands, both read-only (they run only read-only git commands and write no file):
 
-  record --repo REPO --commit SHA --name=NAME [--search=TEXT] -- PATH:LINE...
+  record --repo REPO --commit SHA --name=NAME [--search=TEXT ...] -- PATH:LINE...
       Print a JSON array of backlog records for the passages a run left unread: each with the
-      name, the text searched for (default: the name), the path, the line, the full commit and
-      the first 80 characters of the line at that commit. Exit 2 if a location does not exist at
-      that commit or its line does not contain the search text. Write --name=NAME and
-      --search=TEXT with "=" and put "--" before the locations: names such as --config start
-      with a dash.
+      name, its spellings (one --search per spelling searched for the name; default: the name
+      alone), the path, the line, the full commit and the first 80 characters of the line at
+      that commit. Exit 2 if a location does not exist at that commit or its line holds none of
+      the spellings. Write --name=NAME and --search=TEXT with "=" and put "--" before the
+      locations: names such as --config start with a dash.
 
   map --repo REPO --target REF (--report FILE | --backlog FILE) [--pathspec SPEC ...]
       Read the backlog (a JSON array, or the single ```json 3b-backlog block of the previous
       report) and print where each passage is now. A passage whose line git's diff leaves
       unchanged maps to exactly one line ("mapped"). A passage whose line was edited, moved or
-      removed gives every hit of the search text on a line the diff since its commit adds
+      removed gives every line the diff since its commit adds that holds any of its spellings
       ("changed"), or none ("closed"). A record that cannot be checked against its commit is
-      "resync" (search the name afresh); one that hit an error is "error" (keep it listed).
-      check_order lists the passages to read (name, search, path, line, text), mapped ones first,
-      in backlog order, each (name, path, line) once; the reader applies the cap per name.
+      "resync" (search the name afresh); one that hit an error is "error" (keep it listed). A
+      report whose header names skill v3.3 or later must have the block (exit 2 otherwise); an
+      older report without one gives an empty backlog. check_order lists the passages to read
+      (name, search, path, line, text), mapped ones first, in backlog order, each (name, path,
+      line) once; the reader applies the cap per name and records the rest again with the same
+      name and spellings.
 
 Exit codes: 0 done; 1 done, but at least one record is "error"; 2 unusable input (nothing printed).
 CONTRACT.md (section carry_over.py) states the rules; CONTRACT_CHECKS=1 asserts them.
@@ -45,6 +48,9 @@ HUNK = re.compile(r"^@@ -(\d+)(?:,(\d+))? \+(\d+)(?:,(\d+))? @@")
 BLOCK = re.compile(r"^[ \t]*```json 3b-backlog[ \t]*\n(.*?)^[ \t]*```[ \t]*$", re.M | re.S)
 # any line that opens a fence naming 3b-backlog, however written: one BLOCK cannot read is exit 2
 FENCE = re.compile(r"^[ \t>]*(?:`{3,}|~{3,})[ \t]*json[ \t]+3b-backlog\b", re.M | re.I)
+# the report's header line ("Main at <sha> (...). Run: <model>, <effort>, skill v3.3. ...")
+HEADER = re.compile(r"^Main at .*?\bskill v([0-9]{1,4})\.([0-9]{1,4})\b", re.M)
+BLOCK_SINCE = (3, 3)  # the first skill version whose reports always carry the block
 # environment variables that would point git at another repository or change pathspec matching
 ENV_DROP = frozenset(
     {
@@ -62,7 +68,7 @@ ENV_DROP = frozenset(
         "GIT_DIFF_OPTS",
     }
 )
-HEX = re.compile(r"^[0-9a-f]{7,40}$")
+HEX = re.compile(r"^[0-9a-f]{7,64}$")  # SHA-1 or SHA-256, full or abbreviated
 
 
 class InputError(Exception):
@@ -73,10 +79,13 @@ class GitError(Exception):
     """A git command failed for one record: that record becomes "error"."""
 
 
+Spellings = tuple[str, ...]  # a name's spellings, at least one, each non-empty, in given order
+
+
 @dataclass(frozen=True)
 class Record:
     name: str
-    search: str
+    search: Spellings
     path: str
     line: int
     commit: str
@@ -95,7 +104,7 @@ class Entry:
     """One passage to read: check_order's unit. The cap of about 20 is per name."""
 
     name: str
-    search: str
+    search: Spellings
     path: str
     line: int
     text: str
@@ -141,32 +150,50 @@ def parse_record(obj: object) -> Record:
     if not isinstance(obj, dict):
         raise ValueError("record is not an object")
     name, path, commit, text = obj.get("name"), obj.get("path"), obj.get("commit"), obj.get("text")
-    search, line = obj.get("search", name), obj.get("line")
-    for key, val in (
-        ("name", name),
-        ("search", search),
-        ("path", path),
-        ("commit", commit),
-        ("text", text),
-    ):
+    line = obj.get("line")
+    for key, val in (("name", name), ("path", path), ("commit", commit), ("text", text)):
         if not isinstance(val, str) or (key != "text" and not val):
             raise ValueError(f"{key} missing or not a string")
-    assert isinstance(name, str) and isinstance(search, str) and isinstance(path, str)
+    assert isinstance(name, str) and isinstance(path, str)
     assert isinstance(commit, str) and isinstance(text, str)
+    search = spellings(obj.get("search", [name]))
     if not isinstance(line, int) or isinstance(line, bool) or line < 1:
         raise ValueError("line is not a positive integer")
-    for key, val in (("name", name), ("search", search), ("path", path)):
-        try:
-            os.fsencode(val)
-        except UnicodeEncodeError as e:
-            raise ValueError(f"{key} cannot be passed to git") from e
-        if "\0" in val:
-            raise ValueError(f"{key} has a NUL")
-    if path.startswith("/") or ".." in path.split("/") or "\n" in path or "\0" in path:
+    for key, val in (("name", name), ("path", path)):
+        git_safe(key, val)
+    if path.startswith("/") or ".." in path.split("/") or "\n" in path:
         raise ValueError("path is not a relative repository path")
     if not HEX.match(commit):
         raise ValueError("commit is not a hex id")
     return Record(name, search, path, line, commit, text)
+
+
+def git_safe(key: str, val: str) -> None:
+    try:
+        os.fsencode(val)
+    except UnicodeEncodeError as e:
+        raise ValueError(f"{key} cannot be passed to git") from e
+    if "\0" in val:
+        raise ValueError(f"{key} has a NUL")
+
+
+def spellings(raw: object) -> Spellings:
+    """A record's spellings: a string (one spelling) or a non-empty list of them, each non-empty,
+    with no newline (git grep would split it into patterns); duplicates dropped, order kept."""
+    vals = [raw] if isinstance(raw, str) else raw
+    if not isinstance(vals, list) or not vals:
+        raise ValueError("search is not a string or a non-empty list")
+    for val in vals:
+        if not isinstance(val, str) or not val:
+            raise ValueError("search has an empty or non-string spelling")
+        git_safe("search", val)
+        if "\n" in val:
+            raise ValueError("search has a newline")
+    return tuple(dict.fromkeys(vals))
+
+
+def names_any(line: str, search: Spellings) -> bool:
+    return any(s in line for s in search)
 
 
 def parse_backlog_text(data: str, is_report: bool) -> list[object]:
@@ -178,7 +205,13 @@ def parse_backlog_text(data: str, is_report: bool) -> list[object]:
         if len(blocks) > 1:
             raise InputError("the report has more than one 3b-backlog block")
         if not blocks:
-            return []
+            head = HEADER.search(data)
+            if head and (int(head.group(1)), int(head.group(2))) >= BLOCK_SINCE:
+                raise InputError(
+                    f"the report is from skill v{head.group(1)}.{head.group(2)} "
+                    "but has no 3b-backlog block"
+                )
+            return []  # a report from before v3.3: no backlog block yet
         data = blocks[0]
     try:
         items = json.loads(data)
@@ -314,7 +347,9 @@ def added_lines(
     return res
 
 
-def grep_hits(repo: str, target: str, search: str, spec: tuple[str, ...]) -> list[Loc]:
+def grep_hits(repo: str, target: str, search: Spellings, spec: tuple[str, ...]) -> list[Loc]:
+    """Lines at target, over spec, that hold any of the spellings."""
+    pats = [arg for s in search for arg in ("-e", s)]
     try:
         r = subprocess.run(
             [
@@ -328,8 +363,7 @@ def grep_hits(repo: str, target: str, search: str, spec: tuple[str, ...]) -> lis
                 "-I",
                 "--no-column",
                 "--no-color",
-                "-e",
-                search,
+                *pats,
                 target,
                 "--",
                 *spec,
@@ -363,7 +397,7 @@ class Item:
     locations: list[Loc]
     reason: str = ""
     name: str = ""
-    search: str = ""
+    search: Spellings = ()
 
     def to_json(self) -> dict[str, object]:
         d: dict[str, object] = {
@@ -372,7 +406,7 @@ class Item:
             "locations": [loc.__dict__ for loc in self.locations],
         }
         if self.name:
-            d.update(name=self.name, search=self.search)
+            d.update(name=self.name, search=list(self.search))
         if self.reason:
             d["reason"] = self.reason
         return d
@@ -391,7 +425,7 @@ class Memo:
         self._show: dict[str, list[str] | None] = {}
         self._hunks: dict[tuple[str, str], list[tuple[int, int, int, int]] | None] = {}
         self._full: dict[str, str] = {}
-        self._grep: dict[tuple[str, str, tuple[str, ...]], list[Loc]] = {}
+        self._grep: dict[tuple[str, Spellings, tuple[str, ...]], list[Loc]] = {}
 
     def ok(self, *args: str) -> bool:
         if args not in self._ok:
@@ -414,7 +448,7 @@ class Memo:
                 self._show[rev_path] = None
         return self._show[rev_path]
 
-    def grep(self, target: str, search: str, spec: tuple[str, ...]) -> list[Loc]:
+    def grep(self, target: str, search: Spellings, spec: tuple[str, ...]) -> list[Loc]:
         if (target, search, spec) not in self._grep:
             self._grep[(target, search, spec)] = grep_hits(self.repo, target, search, spec)
         return self._grep[(target, search, spec)]
@@ -487,7 +521,7 @@ def map_one(
     if rec.line > len(old_lines):
         return "resync", [], "the line does not exist at the saved commit"
     old = old_lines[rec.line - 1]
-    if rec.search not in old or not old.startswith(rec.text[:TEXT_LEN]):
+    if not names_any(old, rec.search) or not old.startswith(rec.text[:TEXT_LEN]):
         return "resync", [], "the record does not match its commit"
     if rec.path not in {h.path for h in memo.grep(full, rec.search, spec)}:
         return "resync", [], "the path is not one of the searched Markdown files at the commit"
@@ -544,7 +578,19 @@ def check_contract(
             assert len(it.locations) >= 1, it
         else:
             assert it.locations == [] and it.reason, it
-    assert order == check_order(items), "check_order"
+    # postcondition 6, worked out apart from check_order(): the mapped items' locations in
+    # backlog order, then the changed items' locations by (depth, backlog position); first kept
+    keys = [(0, 0, it.index, it.locations[0]) for it in items if it.status == "mapped"]
+    keys += [
+        (1, d, it.index, loc)
+        for it in items
+        if it.status == "changed"
+        for d, loc in enumerate(it.locations)
+    ]
+    want: dict[tuple[str, str, int], None] = {}
+    for _g, _d, i, loc in sorted(keys, key=lambda k: k[:3]):
+        want.setdefault((items[i].name, loc.path, loc.line))
+    assert [(o.name, o.path, o.line) for o in order] == list(want), "check_order"
     assert len({(o.name, o.path, o.line) for o in order}) == len(order), (
         "check_order has duplicates"
     )
@@ -560,15 +606,22 @@ def check_contract(
             for it in items
             if it.status in ("mapped", "changed")
         ), o
-        assert o.search in o.text, o
+        assert names_any(o.text, o.search), o
     for it in items:
         if it.status == "changed":
-            assert all(it.search in loc.text for loc in it.locations), it
+            assert all(names_any(loc.text, it.search) for loc in it.locations), it
 
 
 def record(
-    repo: str, commit: str, name: str, search: str, locs: list[str]
+    repo: str, commit: str, name: str, search: list[str], locs: list[str]
 ) -> list[dict[str, object]]:
+    if not name:
+        raise InputError("the name is empty")
+    try:
+        git_safe("name", name)
+        fam = spellings(search)
+    except ValueError as e:
+        raise InputError(str(e)) from e
     full = git(repo, "rev-parse", "--verify", f"{commit}^{{commit}}").strip()
     out: list[dict[str, object]] = []
     cache: dict[str, list[str]] = {}
@@ -580,20 +633,21 @@ def record(
             cache[path] = lines_of(git(repo, "show", f"{full}:{path}"))
         lines = cache[path]
         line = int(num)
-        if line > len(lines) or search not in lines[line - 1]:
-            raise InputError(f"{spec} does not name {search!r} at {full[:12]}")
-        out.append(
-            {
-                "name": name,
-                "search": search,
-                "path": path,
-                "line": line,
-                "commit": full,
-                "text": lines[line - 1][:TEXT_LEN],
-            }
-        )
-    if os.environ.get("CONTRACT_CHECKS") == "1":
-        assert all(parse_record(r) for r in out)
+        if line > len(lines) or not names_any(lines[line - 1], fam):
+            raise InputError(f"{spec} holds none of {list(fam)!r} at {full[:12]}")
+        rec: dict[str, object] = {
+            "name": name,
+            "search": list(fam),
+            "path": path,
+            "line": line,
+            "commit": full,
+            "text": lines[line - 1][:TEXT_LEN],
+        }
+        try:  # never print a record that map would read as a bad record (an error every week)
+            parse_record(rec)
+        except ValueError as e:
+            raise InputError(f"{spec}: the backlog cannot hold this record: {e}") from e
+        out.append(rec)
     return out
 
 
@@ -604,7 +658,7 @@ def main(argv: list[str] | None = None) -> int:
     r.add_argument("--repo", required=True)
     r.add_argument("--commit", required=True)
     r.add_argument("--name", required=True)
-    r.add_argument("--search")
+    r.add_argument("--search", action="append")
     r.add_argument("locations", nargs="+")
     m = sub.add_parser("map")
     m.add_argument("--repo", required=True)
@@ -616,7 +670,7 @@ def main(argv: list[str] | None = None) -> int:
     a = ap.parse_args(argv)
     try:
         if a.cmd == "record":
-            recs = record(a.repo, a.commit, a.name, a.search or a.name, a.locations)
+            recs = record(a.repo, a.commit, a.name, a.search or [a.name], a.locations)
             print(json.dumps(recs, indent=1))
             return 0
         spec = tuple(a.pathspec) if a.pathspec else PATHSPEC

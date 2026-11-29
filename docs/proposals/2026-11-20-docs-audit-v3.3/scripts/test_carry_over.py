@@ -71,8 +71,13 @@ def run(argv: list[str]) -> tuple[int, str, str]:
 
 
 def record(
-    repo: Repo, commit: str, locs: list[str], name: str = NAME, search: str | None = None
+    repo: Repo,
+    commit: str,
+    locs: list[str],
+    name: str = NAME,
+    search: str | list[str] | None = None,
 ) -> list[dict[str, object]]:
+    fam = [] if search is None else [search] if isinstance(search, str) else search
     argv = [
         "record",
         "--repo",
@@ -80,7 +85,7 @@ def record(
         "--commit",
         commit,
         f"--name={name}",
-        *([] if search is None else [f"--search={search}"]),
+        *[f"--search={s}" for s in fam],
         "--",
         *locs,
     ]
@@ -467,7 +472,7 @@ def test_record_subcommand_checks(repo: Repo, tmp_path: Path) -> None:
     long = "L " + "x" * 100 + " `bundle.py`"
     c = repo.write({"R.md": [*BASE, long]})
     rec = record(repo, c, ["R.md:33"])[0]
-    assert rec["text"] == long[:80] and rec["commit"] == c and rec["search"] == NAME
+    assert rec["text"] == long[:80] and rec["commit"] == c and rec["search"] == [NAME]
     for bad in ("R.md", "R.md:0", "R.md:x", ":3", "R.md:1", "R.md:999", "Nope.md:1"):
         code, out, err = run(
             ["record", "--repo", str(repo.root), "--commit", c, f"--name={NAME}", "--", bad]
@@ -565,7 +570,7 @@ def test_odd_grep_output_is_git_error(monkeypatch: pytest.MonkeyPatch, rc: int, 
         co.subprocess, "run", lambda *a, **k: subprocess.CompletedProcess([], rc, out, b"")
     )
     with pytest.raises(co.GitError):
-        co.grep_hits("r", "HEAD", "x", co.PATHSPEC)
+        co.grep_hits("r", "HEAD", ("x",), co.PATHSPEC)
 
 
 def test_mapping_disagreement_is_error(
@@ -720,12 +725,14 @@ def test_check_order_mapped_before_changed_and_items_name_their_search(
     order = res["check_order"]
     assert isinstance(order, list)
     assert [(o["line"], o["name"], o["search"]) for o in order] == [
-        (30, NAME, NAME),
-        (31, NAME, NAME),
+        (30, NAME, [NAME]),
+        (31, NAME, [NAME]),
     ]
     items = res["items"]
     assert isinstance(items, list)
-    assert all(it["name"] == NAME and it["search"] == NAME for it in items)
+    assert all(it["name"] == NAME and it["search"] == [NAME] for it in items)
+    # mapped and changed items carry no reason; every item names its record's position
+    assert [it["index"] for it in items] == [0, 1] and not any("reason" in it for it in items)
 
 
 def test_single_line_edit_just_above(repo: Repo, tmp_path: Path) -> None:
@@ -828,26 +835,29 @@ def test_cli_output_with_undecodable_bytes(repo: Repo, tmp_path: Path) -> None:
 
 
 @pytest.mark.parametrize(
-    "case", ["index", "two_locations", "no_reason", "search_missing", "order_name"]
+    "case",
+    ["index", "two_locations", "no_reason", "search_missing", "order_name", "order_search"],
 )
 def test_contract_checks_catch_violations(repo: Repo, case: str) -> None:
     repo.write({"R.md": BASE})
     tsha = sh(repo.root, "rev-parse", "HEAD").strip()
     loc = co.Loc("R.md", 31, B)
-    it = co.Item(0, "mapped", [loc], "", NAME, NAME)
+    it = co.Item(0, "mapped", [loc], "", NAME, (NAME,))
     items, raw = [it], [object()]
     order = co.check_order(items)
     if case == "index":
-        items = [co.Item(1, "mapped", [loc], "", NAME, NAME)]
+        items = [co.Item(1, "mapped", [loc], "", NAME, (NAME,))]
     elif case == "two_locations":
-        items = [co.Item(0, "mapped", [loc, co.Loc("R.md", 30, A)], "", NAME, NAME)]
+        items = [co.Item(0, "mapped", [loc, co.Loc("R.md", 30, A)], "", NAME, (NAME,))]
     elif case == "no_reason":
-        items, order = [co.Item(0, "error", [], "", NAME, NAME)], []
+        items, order = [co.Item(0, "error", [], "", NAME, (NAME,))], []
     elif case == "search_missing":
-        items = [co.Item(0, "changed", [co.Loc("R.md", 1, "pad 1")], "", NAME, NAME)]
+        items = [co.Item(0, "changed", [co.Loc("R.md", 1, "pad 1")], "", NAME, (NAME,))]
         order = co.check_order(items)
+    elif case == "order_search":  # right name and line, other spellings (still in the text)
+        order = [co.Entry(NAME, ("there",), "R.md", 31, B)]
     else:
-        order = [co.Entry("other", NAME, "R.md", 31, B)]
+        order = [co.Entry("other", (NAME,), "R.md", 31, B)]
     with pytest.raises(AssertionError):
         co.check_contract(str(repo.root), tsha, raw, items, order)
 
@@ -977,6 +987,267 @@ def test_changed_order_successor_first_and_round_robin(repo: Repo, tmp_path: Pat
     assert got == [(NAME, 30), ("row 2", 31), (NAME, 31), (NAME, 32), (NAME, 1)]
 
 
+# --- ChatGPT review of 2026-11-29: spelling families (INV-PR71-002) -----------------------------
+
+FULL, SHORT = "invest-mine confirm", "`confirm"
+FAMILY = [FULL, SHORT]
+CMD = "Run `invest-mine confirm --run R1` after mining."
+
+
+def confirm_repo(repo: Repo) -> str:
+    return repo.write(
+        {
+            "README.md": [*PAD, CMD, "end"],
+            "docs/guide.md": ["# Guide", "intro"],
+        }
+    )
+
+
+@pytest.mark.parametrize(
+    "case,files,want",
+    [
+        # the reported case: the full spelling becomes the short one, and no full spelling is
+        # left anywhere at the target
+        (
+            "short_edit",
+            {"README.md": [*PAD, "Run `confirm --run R1` after mining.", "end"]},
+            ("changed", [("README.md", 30)]),
+        ),
+        (
+            "short_move",
+            {
+                "README.md": [*PAD, "end"],
+                "docs/guide.md": ["# Guide", "intro", "Then `confirm --run R1`."],
+            },
+            ("changed", [("docs/guide.md", 3)]),
+        ),
+        # controls
+        ("unchanged", {"README.md": ["new", *PAD, CMD, "end"]}, ("mapped", [("README.md", 31)])),
+        (
+            "same_literal",
+            {"README.md": [*PAD, "Run `invest-mine confirm --run R2`.", "end"]},
+            ("changed", [("README.md", 30)]),
+        ),
+        ("removed", {"README.md": [*PAD, "end"]}, ("closed", [])),
+        (
+            "respelled_elsewhere",
+            {"README.md": [*PAD, "Run the confirm step.", "end"]},
+            ("closed", []),
+        ),
+    ],
+)
+def test_full_to_short_spelling_is_followed(
+    repo: Repo, tmp_path: Path, case: str, files: dict[str, list[str]], want: tuple[str, list]
+) -> None:
+    c = confirm_repo(repo)
+    recs = record(repo, c, ["README.md:30"], name=FULL, search=FAMILY)
+    assert recs[0]["search"] == FAMILY
+    repo.write(files)  # type: ignore[arg-type]
+    if case.startswith("short"):
+        hits = subprocess.run(
+            ["git", "-C", str(repo.root), "grep", "-F", "-e", FULL, "HEAD"],
+            capture_output=True,
+            env=ENV,
+        )
+        assert hits.returncode == 1, "the full spelling must be gone everywhere"
+    code, res = map_(repo, recs, tmp_path)
+    assert code == 0 and (status(res), locs(res)) == want, res
+    # a record with only the full spelling (what 5fb3ceb could carry) loses the short cases
+    _, alone = map_(repo, record(repo, c, ["README.md:30"], name=FULL), tmp_path)
+    if case.startswith("short"):
+        assert status(alone) == "closed"
+
+
+def test_cap_exhausted_respelled_passage_is_kept(repo: Repo, tmp_path: Path) -> None:
+    """ChatGPT 2026-11-29: an unread passage rewritten to another spelling while its name's cap
+    is exhausted stays in the backlog: it is recorded again with the name's spellings, at its new
+    line, and read on the next run."""
+    row = "| `invest-mine confirm` | step |"
+    lines = [row] * 45
+    c = repo.write({"README.md": lines})
+    backlog: list[object] = list(
+        record(repo, c, [f"README.md:{i}" for i in range(21, 46)], name=FULL, search=FAMILY)
+    )
+    read_ids = set(range(1, 21))  # run 1 read README.md:1-20; ids are the original lines
+    lines[44] = "| `confirm --run R1` | step |"  # the last unread row: full -> short spelling
+    repo.write({"README.md": lines})
+    for run_no in (2, 3):
+        _, res = map_(repo, backlog, tmp_path)
+        order = res["check_order"]
+        assert isinstance(order, list)
+        assert all(o["name"] == FULL and o["search"] == FAMILY for o in order)
+        now = [o["line"] for o in order[:20]]  # line numbers did not move: they are the ids
+        assert not (set(now) & read_ids), f"run {run_no} re-read a passage"
+        read_ids |= set(now)
+        left = order[20:]
+        head = sh(repo.root, "rev-parse", "HEAD").strip()
+        backlog = []
+        for o in left:  # record the rest again with the name and spellings check_order gives
+            backlog += record(repo, head, [f"{o['path']}:{o['line']}"], o["name"], o["search"])
+        if run_no == 2:
+            assert [o["line"] for o in left][-1] == 45 and len(left) == 5
+            assert backlog[-1]["text"] == "| `confirm --run R1` | step |"
+    assert read_ids == set(range(1, 46)) and backlog == []
+
+
+def test_record_spellings(repo: Repo, tmp_path: Path) -> None:
+    c = repo.write({"R.md": ["a `confirm` b", "c invest-mine confirm d", "neither"]})
+    recs = record(repo, c, ["R.md:1", "R.md:2"], name=FULL, search=[FULL, SHORT, FULL])
+    assert [r["search"] for r in recs] == [FAMILY, FAMILY]  # duplicates dropped, order kept
+    for extra in (["--search="], ["--search=a\nb"], ["--search=x\ud800"]):
+        code, out, err = run(
+            [
+                "record",
+                "--repo",
+                str(repo.root),
+                "--commit",
+                c,
+                f"--name={FULL}",
+                *extra,
+                "--",
+                "R.md:1",
+            ]
+        )
+        assert code == 2 and out == "" and err, extra
+    for name in ("", "x\ud800"):
+        code, out, _ = run(
+            [
+                "record",
+                "--repo",
+                str(repo.root),
+                "--commit",
+                c,
+                f"--name={name}",
+                f"--search={SHORT}",
+                "--",
+                "R.md:1",
+            ]
+        )
+        assert code == 2 and out == "", name
+    code, out, err = run(
+        [
+            "record",
+            "--repo",
+            str(repo.root),
+            "--commit",
+            c,
+            f"--name={FULL}",
+            f"--search={SHORT}",
+            "--",
+            "R.md:3",
+        ]
+    )
+    assert code == 2 and "holds none of" in err
+
+
+def test_record_search_forms_in_a_backlog(repo: Repo, tmp_path: Path) -> None:
+    c = repo.write({"R.md": ["a `confirm` b", "end"]})
+    good = record(repo, c, ["R.md:1"], name=FULL, search=FAMILY)[0]
+    recs: list[object] = [
+        {**good, "search": SHORT},  # one spelling as a string
+        {**good, "search": [SHORT, SHORT]},
+        {**good, "search": []},
+        {**good, "search": [SHORT, ""]},
+        {**good, "search": [SHORT, 5]},
+        {**good, "search": {"a": 1}},
+        {**good, "search": ["a\nb", SHORT]},
+        {**good, "search": [SHORT, "x\0"]},
+        {**good, "search": [SHORT, "x\ud800"]},
+        {**good, "search": [FULL]},  # the line holds none of these spellings: resync
+        {**good, "text": ""},  # an empty saved text matches any line (a hand-written record)
+    ]
+    code, res = map_(repo, recs, tmp_path)
+    got = [status(res, i) for i in range(len(recs))]
+    assert code == 1 and got == ["mapped", "mapped", *["error"] * 7, "resync", "mapped"], got
+    items = res["items"]
+    assert isinstance(items, list) and items[0]["search"] == [SHORT] == items[1]["search"]
+    assert co.spellings("x") == ("x",) and co.names_any("ab", ("z", "b"))
+
+
+HEAD_33 = "# Invest docs audit 2026-12-05\nMain at abc1234 (3 commits). Run: m, e, skill v3.3. U\n"
+
+
+@pytest.mark.parametrize(
+    "text,code_want",
+    [
+        (HEAD_33 + "\n## Health\nnothing\n", 2),  # a v3.3 report must have the block
+        (HEAD_33.replace("v3.3", "v3.10") + "\n## Health\n", 2),
+        (HEAD_33.replace("v3.3", "v4.0") + "\n## Health\n", 2),
+        (HEAD_33.replace("v3.3", "v3.2.1") + "\n## Health\n", 0),  # an older report
+        (HEAD_33.replace(", skill v3.3", "") + "\n## Health\n", 0),
+        ("# Report\nThe draft skill v3.3 is proposed.\nMain at abc1234. Run: m, e.\n", 0),
+        (HEAD_33.replace("v3.3", "v3.12345") + "\n", 0),  # not a version this script reads
+        (HEAD_33 + "\n## Health\n```json 3b-backlog\n[]\n```\n", 0),
+    ],
+)
+def test_missing_block_in_a_current_report_exits_2(
+    repo: Repo, tmp_path: Path, text: str, code_want: int
+) -> None:
+    repo.write({"R.md": BASE})
+    rep = tmp_path / "report.md"
+    rep.write_text(text)
+    code, out, err = run(
+        ["map", "--repo", str(repo.root), "--target", "HEAD", "--report", str(rep)]
+    )
+    assert code == code_want, err
+    if code_want == 2:
+        assert out == "" and "no 3b-backlog block" in err
+    else:
+        assert json.loads(out)["items"] == []
+
+
+# --- blind second review of the spelling-family change (2026-11-29) ----------------------------
+
+
+@pytest.mark.parametrize("checks", ["1", ""])
+def test_record_refuses_a_record_map_would_reject(
+    repo: Repo, monkeypatch: pytest.MonkeyPatch, checks: str
+) -> None:
+    """A path with a newline used to give exit 0 and a record that map calls a bad record every
+    week (and a traceback in test mode); now exit 2 in both modes, nothing printed."""
+    monkeypatch.setenv("CONTRACT_CHECKS", checks)
+    c = repo.write({"a\nb.md": ["x `bundle.py`"]})
+    code, out, err = run(
+        ["record", "--repo", str(repo.root), "--commit", c, f"--name={NAME}", "--", "a\nb.md:1"]
+    )
+    assert code == 2 and out == "" and "cannot hold this record" in err
+
+
+def test_sha256_repository(tmp_path: Path) -> None:
+    root = tmp_path / "s"
+    root.mkdir()
+    sh(root, "init", "-q", "-b", "main", "--object-format=sha256")
+    repo = Repo.__new__(Repo)
+    repo.root = root
+    c = repo.write({"R.md": BASE})
+    assert len(c) == 64
+    recs = record(repo, c, ["R.md:31"])
+    assert recs[0]["commit"] == c
+    repo.write({"R.md": ["new", *BASE]})
+    code, res = map_(repo, recs, tmp_path)
+    assert code == 0 and status(res) == "mapped" and locs(res) == [("R.md", 32)]
+
+
+def test_contract_check_sees_a_dropped_entry(
+    repo: Repo, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    c = repo.write({"R.md": BASE})
+    recs = record(repo, c, ["R.md:31"]) + record(repo, c, ["R.md:30"])
+    repo.write({"R.md": [*PAD, A, "B now `bundle.py`", "end"]})
+    real = co.check_order
+    monkeypatch.setattr(co, "check_order", lambda items: real(items)[:-1])
+    with pytest.raises(AssertionError, match="check_order"):
+        co.map_backlog(str(repo.root), "HEAD", list(recs), co.PATHSPEC)
+
+
+def test_record_empty_name_says_name(repo: Repo) -> None:
+    c = repo.write({"R.md": BASE})
+    code, out, err = run(
+        ["record", "--repo", str(repo.root), "--commit", c, "--name=", "--", "R.md:31"]
+    )
+    assert code == 2 and out == "" and "name is empty" in err
+
+
 # --- generated edits (rule 19) -------------------------------------------------------------------
 
 OPS = st.sampled_from(
@@ -987,6 +1258,7 @@ OPS = st.sampled_from(
         "edit_keep",
         "edit_drop",
         "edit_add",
+        "edit_respell",
         "move_within",
         "move_other",
         "rename",
@@ -995,6 +1267,7 @@ OPS = st.sampled_from(
     ]
 )
 KINDS: dict[str, int] = {}
+ALT = "invest_data.bundle"  # a second spelling of NAME in the generated edits
 
 
 @settings(
@@ -1016,9 +1289,10 @@ def test_generated_edits_never_lose_the_passage(
     pos: int,
 ) -> None:
     """Unique lines (each ends in its own id); one tracked passage names NAME, and so do others.
-    Random edits, one commit. If the tracked line still names NAME at the target, its location
-    is among the result's locations; "mapped" only when it is unchanged; never "error" or
-    "resync"."""
+    It is recorded with two spellings, NAME and ALT. Random edits, one commit; "edit_respell"
+    writes a line's NAME as ALT. If the tracked line still holds either spelling at the target,
+    its location is among the result's locations; "mapped" only when it is unchanged; never
+    "error" or "resync"."""
     tmp = tmp_path_factory.mktemp("g")
     repo = Repo(tmp / "r")
     uid = iter(range(10**9))
@@ -1036,7 +1310,7 @@ def test_generated_edits_never_lose_the_passage(
         return {p: [f"{t} #{i}" for i, t in lines] for p, lines in files.items()}
 
     c = repo.write(render())
-    recs = record(repo, c, [f"{tf}:{ti + 1}"])
+    recs = record(repo, c, [f"{tf}:{ti + 1}"], search=[NAME, ALT])
     for op, r in ops:
         p = sorted(files)[r % len(files)]
         lines = files[p]
@@ -1047,6 +1321,9 @@ def test_generated_edits_never_lose_the_passage(
             )
         elif op == "delete" and lines:
             lines.pop(r % len(lines))
+        elif op == "edit_respell" and lines:
+            j = r % len(lines)
+            lines[j] = (lines[j][0], lines[j][1].replace(NAME, ALT))
         elif op in ("edit_keep", "edit_drop", "edit_add") and lines:
             j = r % len(lines)
             k, t = lines[j]
@@ -1089,7 +1366,7 @@ def test_generated_edits_never_lose_the_passage(
     where = [
         (p, i + 1, t) for p, lines in files.items() for i, (k, t) in enumerate(lines) if k == tid
     ]
-    if where and NAME in where[0][2]:
+    if where and (NAME in where[0][2] or ALT in where[0][2]):
         assert where[0][:2] in locs(res), (where, res)
     if got == "mapped":
         assert (
