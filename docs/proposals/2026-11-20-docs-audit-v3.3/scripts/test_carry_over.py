@@ -10,6 +10,7 @@ from __future__ import annotations
 import io
 import json
 import os
+import re
 import subprocess
 import sys
 from contextlib import redirect_stderr, redirect_stdout
@@ -1246,6 +1247,156 @@ def test_record_empty_name_says_name(repo: Repo) -> None:
         ["record", "--repo", str(repo.root), "--commit", c, "--name=", "--", "R.md:31"]
     )
     assert code == 2 and out == "" and "name is empty" in err
+
+
+# --- ChatGPT review of 2026-11-30: a lost block rebuilt from Health (INV-PR71-002) --------------
+
+SKILL = Path(__file__).resolve().parent.parent / "SKILL.v3.3.md"
+ENTRY = re.compile(
+    r'- (?P<name>.+?) (?P<path>\S+):(?P<line>[0-9]+)@(?P<commit>[0-9a-f]{7,64}) "(?P<text>.*)"'
+    r" spellings (?P<search>\[.*\])$"
+)
+
+
+def health_entry(rec: dict[str, object]) -> str:
+    """One Health entry for a record, in the format the skill's report template gives."""
+    line = next(
+        x
+        for x in SKILL.read_text(encoding="utf-8").splitlines()
+        if x.startswith("<sources skipped")
+    )
+    m = re.search(r"unread passages as `([^`]*)`", line)
+    assert m, "the Health template gives no format for unread passages"
+    assert "`text` with the escapes of a JSON string" in line, "the Health text is not escaped"
+    out = m.group(1)
+    for key, val in (
+        ("<name>", str(rec["name"])),
+        ("<path:line>", f"{rec['path']}:{rec['line']}"),
+        ("<commit>", str(rec["commit"])[:12]),
+        ("<line text>", json.dumps(str(rec["text"]))[1:-1]),
+        ("<spellings>", json.dumps(rec["search"])),
+    ):
+        assert key in out, f"the Health format has no {key}"
+        out = out.replace(key, val)
+    return "- " + out
+
+
+def lost_report(tmp: Path, commit: str, recs: list[dict[str, object]]) -> Path:
+    """A v3.3 report whose Health lists the records but whose 3b-backlog block was removed."""
+    f = tmp / "lost.md"
+    body = "\n".join(health_entry(r) for r in recs)
+    f.write_text(
+        f"# Invest docs audit\nMain at {commit[:7]} (1 commits). Run: m, e, skill v3.3. U\n\n"
+        f"## Health\n\n{body}\n"
+    )
+    return f
+
+
+def step_3b() -> str:
+    return next(
+        x
+        for x in SKILL.read_text(encoding="utf-8").splitlines()
+        if x.startswith("- **3b. The week")
+    )
+
+
+def recover(repo: Repo, report: Path) -> list[object]:
+    """Step 3b's exit-2 recovery: record each Health entry at the commit it names, with its name
+    and one --search= per spelling it lists; nothing else of the report is used."""
+    s3b = step_3b()
+    assert "`--commit <the commit its Health entry names>`" in s3b, (
+        "3b: recover at the entry's commit"
+    )
+    assert "one `--search=` for each spelling the entry lists" in s3b, "3b: recover every spelling"
+    out: list[object] = []
+    for ln in report.read_text().splitlines():
+        m = ENTRY.match(ln)
+        if m:
+            loc = f"{m['path']}:{m['line']}"
+            out += record(repo, m["commit"], [loc], m["name"], json.loads(m["search"]))
+    return out
+
+
+def test_lost_block_alias_only_passage_is_recovered(repo: Repo, tmp_path: Path) -> None:
+    """ChatGPT 2026-11-30: remove only the JSON block from a prior report with an unread
+    alias-only passage, recover against its saved commit, and the carried item stays searchable
+    and counts toward its name's cap; also a full spelling changed to an alias on the new target.
+    45 rows of FULL under a cap of 20, row 45 written only as SHORT; rows 21-45 are unread."""
+    rows = {k: f"| `invest-mine confirm` | step {k} |" for k in range(45)}
+    rows[44] = "| `confirm --run R0` | step 44 |"
+    model: list[int | None] = list(range(45))  # identity of each line; None: a filler line
+
+    def text() -> list[str]:
+        return [rows[k] if k is not None else "filler" for k in model]
+
+    c1 = repo.write({"README.md": text()})
+    unread = record(repo, c1, [f"README.md:{i}" for i in range(21, 46)], FULL, FAMILY)
+    report = lost_report(tmp_path, c1, unread)
+    model.insert(0, None)  # the new target: a line above every row ...
+    rows[30] = "| `confirm --run R30` | step 30 |"  # ... and one unread row respelled
+    repo.write({"README.md": text()})
+    code, _out, err = run(
+        ["map", "--repo", str(repo.root), "--target", "HEAD", "--report", str(report)]
+    )
+    assert code == 2 and "3b-backlog" in err, "a v3.3 report without its block must be refused"
+    backlog = recover(repo, report)
+    assert len(backlog) == 25
+    assert all(r["search"] == FAMILY for r in backlog)  # type: ignore[index]
+    read = set(range(20))  # run 1 read rows 0-19
+    for _ in range(2):
+        _, res = map_(repo, backlog, tmp_path)
+        order = res["check_order"]
+        assert isinstance(order, list)
+        assert all(o["name"] == FULL and o["search"] == FAMILY for o in order)
+        now = [model[o["line"] - 1] for o in order[:20]]
+        assert now and None not in now and not (set(now) & read), now
+        read |= set(now)
+        head = sh(repo.root, "rev-parse", "HEAD").strip()
+        backlog = []
+        for o in order[20:]:
+            backlog += record(repo, head, [f"{o['path']}:{o['line']}"], o["name"], o["search"])
+        if not backlog:
+            break
+    assert read == set(range(45)) and backlog == [], sorted(set(range(45)) - read)
+
+
+def test_lost_block_record_kept_from_an_older_commit(repo: Repo, tmp_path: Path) -> None:
+    """A record the report kept unchanged (after an error or an exit 2) is listed with its own
+    commit, not the report's: its line number belongs to that commit."""
+    two = ["Run `invest-mine confirm` A.", "Run `invest-mine confirm` B.", "end"]
+    c0 = repo.write({"README.md": [*PAD[:9], *two]})
+    kept = record(repo, c0, ["README.md:11"], FULL, FAMILY)  # B
+    c1 = repo.write({"README.md": ["new", *PAD[:9], *two]})
+    report = lost_report(tmp_path, c1, kept)
+    assert f"@{c0[:12]} " in report.read_text()
+    code, res = map_(repo, recover(repo, report), tmp_path)
+    assert code == 0 and status(res) == "mapped" and locs(res) == [("README.md", 12)]
+
+
+def test_lost_block_entry_from_a_crlf_file(repo: Repo, tmp_path: Path) -> None:
+    """A line from a CRLF file ends in a carriage return within the first 80 characters: written
+    raw, it splits the Health entry for any reader with universal newlines, and the passage is
+    silently left out of the rebuilt backlog."""
+    c = repo.write({"README.md": ["Run `invest-mine confirm` A.", "end"]}, crlf=True)
+    recs = record(repo, c, ["README.md:1"], FULL, FAMILY)
+    assert str(recs[0]["text"]).endswith("\r")
+    report = lost_report(tmp_path, c, recs)
+    assert recover(repo, report) == recs
+
+
+def test_lost_block_old_entry_checks_its_text(repo: Repo, tmp_path: Path) -> None:
+    """An entry written without commit and spellings falls back to the header's commit; for a record
+    kept from an older commit that line is another passage, which only its text shows."""
+    two = ["Run `invest-mine confirm` A.", "Run `invest-mine confirm` B.", "end"]
+    c0 = repo.write({"README.md": [*PAD[:9], *two]})
+    kept = record(repo, c0, ["README.md:11"], FULL, FAMILY)  # B
+    c1 = repo.write({"README.md": ["new", *PAD[:9], *two]})
+    old_entry_text = str(kept[0]["text"])
+    at_header = record(repo, c1, ["README.md:11"], FULL, FAMILY)  # exit 0, but A
+    assert not str(at_header[0]["text"]).startswith(old_entry_text)
+    s3b = step_3b()
+    fallback = s3b[s3b.index("for an entry written without them") :]
+    assert "does not start like the entry's line text" in fallback.split("put the records")[0]
 
 
 # --- generated edits (rule 19) -------------------------------------------------------------------

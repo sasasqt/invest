@@ -35,7 +35,7 @@ When `CONTRACT_CHECKS=1`, the script asserts postconditions 2, 3 and 6 (the orde
 | Backlog file | Missing, unreadable or not UTF-8 | Exit 2 |
 | Backlog file | Not JSON, not an array, nested too deep, or an integer too long for Python | Exit 2 |
 | Report | No `3b-backlog` block, and the header names no skill version or one before v3.3 (a v3.2.1 report) | Empty backlog; exit 0 |
-| Report | No `3b-backlog` block, but the header names skill v3.3 or later (the block was lost or never written) | Exit 2, so step 3b lists the unread passages of that report's Health again instead of reading an empty backlog |
+| Report | No `3b-backlog` block, but the header names skill v3.3 or later (the block was lost or never written) | Exit 2, so step 3b rebuilds the records from that report's Health entries (each gives its commit and spellings) and maps them with `--backlog`, instead of reading an empty backlog |
 | Report | Two or more blocks | Exit 2 |
 | Report | Block indented (inside a list item) | Read like any other |
 | Report | A line that opens a fence naming `3b-backlog` the script cannot read (four backticks, tildes, `JSON`, inside a quote) | Exit 2, so step 3b keeps every record |
