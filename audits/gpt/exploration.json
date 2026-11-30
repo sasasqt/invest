@@ -13,7 +13,7 @@
   "evidence_scope": "2026-11-21-performance/evidence.json",
   "pooled_rates_per_1000_lines": {
     "exploitation": 1.34499,
-    "exploration": 0.0
+    "exploration": 0
   },
   "runs": 2,
   "completed_full_audits": 0,
@@ -4135,7 +4135,7 @@
       ],
       "pooled_rates_per_1000_lines": [
         1.34499,
-        0.0
+        0
       ],
       "pooled_denominators": [
         1487,
@@ -4434,8 +4434,47 @@
       ],
       "helper_lines": "not counted",
       "research": "not scheduled"
+    },
+    {
+      "date": "2026-11-30",
+      "field": "data",
+      "run_id": "GA-2026-11-30-data",
+      "source_sha": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6",
+      "planned_percent": {
+        "exploitation": 30,
+        "exploration": 70
+      },
+      "actual_discretionary_unique_lines": {
+        "exploitation": 126,
+        "exploration": 244,
+        "mandatory": 415
+      },
+      "actual_percent": {
+        "exploitation": 34.05,
+        "exploration": 65.95
+      },
+      "new_verified_distinct_roots": {
+        "exploitation": 0,
+        "exploration": 0
+      },
+      "eligible_comparable_visits": 4,
+      "pooled_line_denominators": {
+        "exploitation": 948,
+        "exploration": 1009
+      },
+      "pooled_rates_per_1000_lines": {
+        "exploitation": 0,
+        "exploration": 0
+      },
+      "next_percent": {
+        "exploitation": 30,
+        "exploration": 70
+      },
+      "rule": "Equal zero measured yields with positive denominators: exploration remains at its 70% ceiling.",
+      "selection": "2026-11-30-data/reading.json",
+      "new_cumulative_semantic_lines": 391
     }
   ],
-  "date": "2026-11-28",
+  "date": "2026-11-30",
   "note": "Wednesday evaluation visit; research not scheduled."
 }

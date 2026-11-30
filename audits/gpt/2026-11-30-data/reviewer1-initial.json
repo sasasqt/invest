@@ -1,0 +1,24 @@
+{
+  "question": "Which layer owns interval/availability and the full session axis, and do existing typed bundles and consumer gates reject declarations that conflict with fixed daily and point-in-time semantics?",
+  "stopping": "Pin typed API, both caller chains, one positive and a negative synthetic trace for each known REVIEW-59 class in scope, scope/dedup, independent review.",
+  "initial": [
+    {
+      "id": "REVIEW-59/PIT",
+      "severity": "medium carried",
+      "decision": "keep existing, not new ID",
+      "evidence": "schemas.py:490–562 lets override reserved universe interval/fundamental availability; readers only validate rows, mining/evaluation use canonical semantics",
+      "controls": "U A [Jan02,Jan04): Jan04 false vs declared inclusive, must reject unsupported override; F A Jan03 value 5 same-day usable even when after-close declaration says next decision; canonical metadata accepted",
+      "missing": "untouched executable round trip and CLI controls unavailable"
+    },
+    {
+      "id": "REVIEW-59/cadence",
+      "decision": "keep existing. Undetectable aggregation from dates alone; full axis affects benchmark outputs",
+      "controls": "100,110,121 on full Jan02–Jan04 -> 10%,10%. Drop entire market Jan03 with benchmark unchanged -> observed 21% on Jan04. If only benchmark missing Jan03 and market full Jan04 is missing. Dates never prove aggregation."
+    },
+    {
+      "id": "OPEN-DATA-METADATA-IDENTITY-001",
+      "decision": "do not promote today; rows+schema hash was deliberately metadata-independent; test full downstream use later",
+      "counterfactual": "bytes and metadata change used as full run equivalence by a concrete consumer"
+    }
+  ]
+}

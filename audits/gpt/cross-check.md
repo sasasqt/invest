@@ -166,3 +166,7 @@ Peer `4f1a834c1ad92d9248b6fab13b3f7374189ee520` and own source `c6c7191c2c0ed2a7
 | RA-2026-11-29-2 | cannot check on this visit | engineering: Review the related regular-install proposal after the independent install-source check. |
 | RA-2026-11-29-3 | cannot check on this visit | engineering: Compare uv version provenance between standard CI and isolated workflow, and distinguish action pinning from uv executable pinning. |
 | RA-2026-11-29-4 | cannot check on this visit | evaluation: Separate zero-volume ADV/volatility and resumption-price effects. Check pinned cost contract and known REVIEW-27 interactions. |
+
+## 30 November 2026 · Data
+
+Peer `4f1a834c1ad92d9248b6fab13b3f7374189ee520` and own source `c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6`. [Peer report](https://github.com/sasasqt/invest/blob/4f1a834c1ad92d9248b6fab13b3f7374189ee520/audits/claude/2026-11-29.md). No new explicit peer disagreement with today's bounded REVIEW-59 source trace. RA-2026-11-08-1: scoped agreement on the prior Windows publication limitation, #66 is still open and its preview is not current-main resolution. RA-2026-11-08-2: cannot check truncated-body runtime under today's isolation constraints. Retained original evidence and outstanding next checks. [Dated data evidence](2026-11-30-data/evidence.json).
