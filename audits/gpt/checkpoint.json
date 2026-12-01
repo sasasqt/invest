@@ -236,8 +236,8 @@
       "ADV-2026-11-29-1"
     ]
   },
-  "completed_utc": "2026-11-30 02:08:13 UTC",
-  "total_elapsed_seconds_to_publication_verified": 552,
+  "completed_utc": "2026-12-01T02:10:53Z",
+  "total_elapsed_seconds_to_publication_verified": 737,
   "execution_recovery": {
     "date": "2026-10-31",
     "report": "audits/gpt/2026-10-31-runtime-validation.md",
@@ -9233,7 +9233,7 @@
         "effort": null,
         "helper_count": 1,
         "verifier_b_count": 0,
-        "publication_status": "prepared",
+        "publication_status": "published_verified",
         "prepared_utc": "2026-12-01T02:08:52.741Z",
         "new_product_runs": 0,
         "remote_compute_dispatched": 0,
@@ -9248,7 +9248,9 @@
         },
         "evidence": "2026-12-01-mining/evidence.json",
         "report": "2026-12-01.md",
-        "publication_receipt": "2026-12-01-mining/publication.json"
+        "publication_receipt": "2026-12-01-mining/publication.json",
+        "verified_report_commit": "4598deecc881f1ff32bd2df15b299cb6fc6aaf71",
+        "completed_utc": "2026-12-01T02:10:53Z"
       }
     ],
     "shared_controls": {
@@ -10013,7 +10015,7 @@
     "effort": null,
     "helper_count": 1,
     "verifier_b_count": 0,
-    "publication_status": "prepared",
+    "publication_status": "published_verified",
     "prepared_utc": "2026-12-01T02:08:52.741Z",
     "new_product_runs": 0,
     "remote_compute_dispatched": 0,
@@ -10028,7 +10030,9 @@
     },
     "evidence": "2026-12-01-mining/evidence.json",
     "report": "2026-12-01.md",
-    "publication_receipt": "2026-12-01-mining/publication.json"
+    "publication_receipt": "2026-12-01-mining/publication.json",
+    "verified_report_commit": "4598deecc881f1ff32bd2df15b299cb6fc6aaf71",
+    "completed_utc": "2026-12-01T02:10:53Z"
   },
   "publication_history": [
     {
@@ -11082,13 +11086,81 @@
       "source_sha": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6",
       "remote_verified_utc": "2026-11-30 02:08:13 UTC",
       "report_url": "https://github.com/sasasqt/invest/blob/68d3d80e7698cb6ffa30e8721086a5d668cc19cf/audits/gpt/2026-11-30.md"
+    },
+    {
+      "run_id": "40ad6228-5ddc-832c-b537-5bb06dde7bcb",
+      "status": "published_verified",
+      "branch": "gpt/repo-audits",
+      "report_commit": "4598deecc881f1ff32bd2df15b299cb6fc6aaf71",
+      "report_url": "https://github.com/sasasqt/invest/blob/4598deecc881f1ff32bd2df15b299cb6fc6aaf71/audits/gpt/2026-12-01.md",
+      "parent": "1fec2bcc6d915bad33e9941462696ddea77844b7",
+      "tree": "b8f91bd60b57bb22293dff3b8ee95a87e72c343a",
+      "changed_paths": [
+        "audits/gpt/2026-12-01-mining/evidence.json",
+        "audits/gpt/2026-12-01-mining/independent-controls.py",
+        "audits/gpt/2026-12-01-mining/method-verification.json",
+        "audits/gpt/2026-12-01-mining/oracle.json",
+        "audits/gpt/2026-12-01-mining/oracle.py",
+        "audits/gpt/2026-12-01-mining/reading.json",
+        "audits/gpt/2026-12-01-mining/reviewer2.md",
+        "audits/gpt/2026-12-01.md",
+        "audits/gpt/checkpoint.json",
+        "audits/gpt/coverage-map.json",
+        "audits/gpt/coverage-map.md",
+        "audits/gpt/coverage.csv",
+        "audits/gpt/cross-check.md",
+        "audits/gpt/exploration.json",
+        "audits/gpt/findings.json",
+        "audits/gpt/findings.md",
+        "audits/gpt/state.json",
+        "audits/gpt/validation.csv"
+      ],
+      "verified_utc": "2026-12-01T02:10:53Z",
+      "elapsed_to_report_verification_seconds": 737,
+      "scope_check": "Verified exact expected blob hashes and recursive tree delta before guarded fast-forward. Read back the remote ref, report and structured evidence.",
+      "source_final": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6",
+      "audited_sha": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6",
+      "model_effort": "unavailable",
+      "product_runtime": "blocked",
+      "remote_dispatches": 0
     }
   ],
   "publication_current_run": {
     "run_id": "40ad6228-5ddc-832c-b537-5bb06dde7bcb",
-    "status": "prepared",
-    "scope": "audits/gpt/ on gpt/repo-audits",
-    "parent": "1fec2bcc6d915bad33e9941462696ddea77844b7"
+    "status": "published_verified",
+    "branch": "gpt/repo-audits",
+    "report_commit": "4598deecc881f1ff32bd2df15b299cb6fc6aaf71",
+    "report_url": "https://github.com/sasasqt/invest/blob/4598deecc881f1ff32bd2df15b299cb6fc6aaf71/audits/gpt/2026-12-01.md",
+    "parent": "1fec2bcc6d915bad33e9941462696ddea77844b7",
+    "tree": "b8f91bd60b57bb22293dff3b8ee95a87e72c343a",
+    "changed_paths": [
+      "audits/gpt/2026-12-01-mining/evidence.json",
+      "audits/gpt/2026-12-01-mining/independent-controls.py",
+      "audits/gpt/2026-12-01-mining/method-verification.json",
+      "audits/gpt/2026-12-01-mining/oracle.json",
+      "audits/gpt/2026-12-01-mining/oracle.py",
+      "audits/gpt/2026-12-01-mining/reading.json",
+      "audits/gpt/2026-12-01-mining/reviewer2.md",
+      "audits/gpt/2026-12-01.md",
+      "audits/gpt/checkpoint.json",
+      "audits/gpt/coverage-map.json",
+      "audits/gpt/coverage-map.md",
+      "audits/gpt/coverage.csv",
+      "audits/gpt/cross-check.md",
+      "audits/gpt/exploration.json",
+      "audits/gpt/findings.json",
+      "audits/gpt/findings.md",
+      "audits/gpt/state.json",
+      "audits/gpt/validation.csv"
+    ],
+    "verified_utc": "2026-12-01T02:10:53Z",
+    "elapsed_to_report_verification_seconds": 737,
+    "scope_check": "Verified exact expected blob hashes and recursive tree delta before guarded fast-forward. Read back the remote ref, report and structured evidence.",
+    "source_final": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6",
+    "audited_sha": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6",
+    "model_effort": "unavailable",
+    "product_runtime": "blocked",
+    "remote_dispatches": 0
   },
   "remaining_work_current_visit": {
     "next_item": "Qualified exact-source dense, gapped and constant IC arithmetic at the real confirmation minimum; confirm its semantics through evaluate/search/fixed confirm/export, preserving family count and the evidence boundary.",
