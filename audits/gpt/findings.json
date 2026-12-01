@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "run_id": "ed541142-44e4-832f-9dc3-e843300677a4",
+  "run_id": "40ad6228-5ddc-832c-b537-5bb06dde7bcb",
   "audited_sha": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6",
   "findings": [
     {
@@ -736,6 +736,14 @@
           "source_sha": "eb64ad8f317fdb81d652a0c2ac1bbcbedd4b63f2",
           "evidence": "2026-11-24-mining/evidence.json",
           "status": "new observed case linked to REVIEW-57 acceptance"
+        },
+        {
+          "date": "2026-12-01",
+          "run_id": "40ad6228-5ddc-832c-b537-5bb06dde7bcb",
+          "source_sha": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6",
+          "status": "independent threshold-reversal control at same retained observations; no new root",
+          "peer_alias": "BH-2026-11-25-2",
+          "evidence": "2026-12-01-mining/reviewer2.md"
         }
       ]
     },
@@ -774,6 +782,45 @@
           "source_sha": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6",
           "status": "new/open",
           "evidence": "2026-11-28-performance/evidence.json"
+        }
+      ]
+    },
+    {
+      "id": "GA-2026-12-01-1",
+      "kind": "numerical evidence",
+      "title": "Representable normal HAC tail probabilities collapse to zero",
+      "status": "open; confirmed source and independent arithmetic; qualified product acceptance pending",
+      "severity": "low",
+      "priority": "P3",
+      "confidence": "high within source and standalone arithmetic scope",
+      "source_sha": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6",
+      "locations": [
+        "https://github.com/sasasqt/invest/blob/c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6/data-mining-framework/src/invest_mining/diagnostics.py#L121-L124",
+        "https://github.com/sasasqt/invest/blob/c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6/data-mining-framework/src/invest_mining/search.py#L345-L353",
+        "https://github.com/sasasqt/invest/blob/c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6/data-mining-framework/src/invest_mining/cli.py#L767-L785",
+        "https://github.com/sasasqt/invest/blob/c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6/strategy-evaluation/src/invest_evaluation/validation.py#L26-L35",
+        "https://github.com/sasasqt/invest/blob/c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6/strategy-evaluation/src/invest_evaluation/stats.py#L46-L68"
+      ],
+      "expected": "A representable normal tail remains positive and decreases with the statistic.",
+      "observed": "Subtraction of a rounded CDF yielded zero twice for synthetic t=8.57142857142854; stable normal survival was 5.110455258963132e-18.",
+      "impact": "False numerical zero propagates to Holm-adjusted and exported evidence; ordinary CLI alpha 0.05 unchanged in the example. Tighter library alpha can change the conclusion. No historical effect established.",
+      "root_fingerprint": "normal-hac-tail:subtract-rounded-cdf-from-one",
+      "owner": "mining; evaluation sibling",
+      "evidence": [
+        "2026-12-01-mining/evidence.json",
+        "2026-12-01-mining/oracle.json",
+        "2026-12-01-mining/reviewer2.md"
+      ],
+      "acceptance": "Synthetic moderate and extreme bounded rank IC through evaluate, search, fixed confirmation and export; compare to the survival function, preserve default decisions and family denominator; verify finite/null contract and evaluation sibling around both tails.",
+      "runtime_repeats": 0,
+      "static_arithmetic_repeats": 2,
+      "independent_review_status": "fresh second reviewer independently confirmed source and arithmetic",
+      "history": [
+        {
+          "date": "2026-12-01",
+          "run_id": "40ad6228-5ddc-832c-b537-5bb06dde7bcb",
+          "source_sha": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6",
+          "status": "new"
         }
       ]
     }
@@ -1020,6 +1067,14 @@
       "disposition": "drop ordinary synth-S trial-count defect at static scope",
       "counterfactual": "Recover exact successful native receipts where any full-proposal count field is not 27 or the DSR consumes a different count.",
       "evidence": "2026-11-28-performance/evidence.json"
+    },
+    {
+      "id": "GA-2026-12-01-D1",
+      "date": "2026-12-01",
+      "source_sha": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6",
+      "disposition": "Drop claimed removal of inconclusive frozen family member; it stays with internal p=1.",
+      "counterfactual": "A two-member [0.03, unavailable] fixture reporting family_size 1 or adjusted p=.03 would support the concern.",
+      "evidence": "2026-12-01-mining/reviewer2.md"
     }
   ],
   "run_history": [
@@ -1139,6 +1194,18 @@
         "GA-2026-11-28-1"
       ],
       "evidence": "2026-11-28-performance/evidence.json"
+    },
+    {
+      "date": "2026-12-01",
+      "run_id": "40ad6228-5ddc-832c-b537-5bb06dde7bcb",
+      "field": "mining",
+      "source_sha": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6",
+      "findings": [
+        "GA-2026-12-01-1",
+        "GA-2026-11-24-1"
+      ],
+      "new_verified_defects": 1,
+      "evidence": "2026-12-01-mining/evidence.json"
     }
   ],
   "carried_cross_checks": [
@@ -1174,19 +1241,16 @@
     }
   ],
   "current_visit": {
-    "date": "2026-11-28",
+    "date": "2026-12-01",
+    "run_id": "40ad6228-5ddc-832c-b537-5bb06dde7bcb",
+    "field": "mining",
     "source_sha": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6",
-    "new_verified_defects": [
-      "GA-2026-11-28-1"
+    "new_verified_defects": 1,
+    "plausible": [
+      "OPEN-MINING-HAC-CONSTANT-001"
     ],
-    "new_unverified_concerns": [],
-    "optional_improvements": [],
-    "known_revisited": [
-      "GA-2026-11-14-1",
-      "BF-2026-11-14-5",
-      "REVIEW-40",
-      "REVIEW-41"
-    ],
-    "evidence": "2026-11-28-performance/evidence.json"
-  }
+    "optional_recommendations": 0,
+    "evidence": "2026-12-01-mining/evidence.json"
+  },
+  "date": "2026-12-01"
 }

@@ -170,3 +170,10 @@ Peer `4f1a834c1ad92d9248b6fab13b3f7374189ee520` and own source `c6c7191c2c0ed2a7
 ## 30 November 2026 · Data
 
 Peer `4f1a834c1ad92d9248b6fab13b3f7374189ee520` and own source `c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6`. [Peer report](https://github.com/sasasqt/invest/blob/4f1a834c1ad92d9248b6fab13b3f7374189ee520/audits/claude/2026-11-29.md). No new explicit peer disagreement with today's bounded REVIEW-59 source trace. RA-2026-11-08-1: scoped agreement on the prior Windows publication limitation, #66 is still open and its preview is not current-main resolution. RA-2026-11-08-2: cannot check truncated-body runtime under today's isolation constraints. Retained original evidence and outstanding next checks. [Dated data evidence](2026-11-30-data/evidence.json).
+
+## 2026-12-01 · Mining
+
+| Lead | Verdict | Scope and evidence |
+|---|---|---|
+| GA-2026-11-24-1 / BH-2026-11-25-2 | Agree | [Peer](https://github.com/sasasqt/invest/blob/4f1a834c1ad92d9248b6fab13b3f7374189ee520/audits/claude/cross-check.md) reported the counts and synthetic calibration limits. [Independent threshold contrast](2026-12-01-mining/reviewer2.md) supports a possible decision effect at `c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6`; the hunt's raw run is unavailable. |
+| GA-2026-12-01-1 | No matching peer claim located | New scoped source/arithmetic finding; no disagreement observed. [Evidence](2026-12-01-mining/evidence.json) |

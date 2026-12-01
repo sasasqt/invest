@@ -1,7 +1,7 @@
 {
-  "run_id": "GA-2026-11-30-data",
-  "start_date": "2026-11-30",
-  "started_utc": "2026-11-30T01:59:01Z",
+  "run_id": "40ad6228-5ddc-832c-b537-5bb06dde7bcb",
+  "start_date": "2026-12-01",
+  "started_utc": "2026-12-01T01:58:36.039990Z",
   "audited_sha": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6",
   "tree": "5c4c26988f925f4ff919799293cb01169113b109",
   "profile": "rotating_daily_data_static_slice",
@@ -45,16 +45,20 @@
     "report": "published",
     "publication": "verified"
   },
-  "status": "Bounded static data review complete. Qualified runtime acceptance blocked. Audit incomplete.",
+  "status": "Bounded mining static and numeric review complete; exact-source runtime acceptance blocked. Audit incomplete.",
   "last_audited_sha": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6",
-  "last_audited_date": "2026-11-30",
-  "last_run_id": "GA-2026-11-30-data",
+  "last_audited_date": "2026-12-01",
+  "last_run_id": "40ad6228-5ddc-832c-b537-5bb06dde7bcb",
   "coverage_counts": {
     "tracked_files": 159,
     "unread_lines": 39050,
     "unread_paths": 124,
     "unknown_line_counts": 5,
-    "added_current_semantic_lines": 391
+    "added_current_semantic_lines": 712,
+    "known_unread_lines": 38338,
+    "paths_with_known_unread_lines": 123,
+    "unknown_or_nonapplicable_line_counts": 5,
+    "helper_overlap_lines": 304
   },
   "last_four_completed_runs": [
     {
@@ -625,8 +629,10 @@
       "originating_reviewer": "GPT Sol and independent Reviewer 2",
       "status": "Source and synthetic check complete; qualified product and calibration pending",
       "deferral_reason": "Not run. No matching qualified run or authorized dispatch endpoint. Local boundary and installed provenance unverified. INV-PR32-001 remains engineering queue.",
-      "next_check": "After qualified runtime, add dense and masked synthetic acceptance to REVIEW-57 and test search/confirm export. If unavailable, oldest feasible remaining mining test slice with verified file identities.",
-      "evidence": "2026-11-24-mining/evidence.json"
+      "next_check": "Qualified exact-source dense, gapped and constant IC arithmetic at the real confirmation minimum; confirm its semantics through evaluate/search/fixed confirm/export, preserving family count and the evidence boundary.",
+      "evidence": "2026-11-24-mining/evidence.json",
+      "last_checked": "2026-12-01",
+      "latest_evidence": "2026-12-01-mining/evidence.json"
     },
     {
       "id": "OPEN-PERF-JSON-COMPARATOR-001",
@@ -755,6 +761,37 @@
       "evidence": "2026-11-30-data/evidence.json",
       "next_check": "Run qualified exact-source typed sidecar, explicit cadence and whole-market axis fixtures. If runtime is still blocked, trace the oldest unread data CLI/bundle boundary and compare legacy declarations with documented compatibility.",
       "deferral_reason": "no qualified isolated runtime"
+    },
+    {
+      "id": "OPEN-MINING-HAC-CONSTANT-001",
+      "field": "mining",
+      "priority": "medium if qualified",
+      "source_sha": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6",
+      "blob": "9cc46300ec125226ddf93ac2654389e1bcd6e66c",
+      "path": "data-mining-framework/src/invest_mining/diagnostics.py:106–124",
+      "status": "plausible; both independently traced; product runtime unverified",
+      "first_queued": "2026-12-01",
+      "last_queued": "2026-12-01",
+      "next_check": "Qualified exact-source dense, gapped and constant IC arithmetic at the real confirmation minimum; confirm its semantics through evaluate/search/fixed confirm/export, preserving family count and the evidence boundary.",
+      "deferral_reason": "No verified local execution boundary or qualifying exact-source run",
+      "evidence": "2026-12-01-mining/evidence.json"
+    },
+    {
+      "id": "OPEN-EVALUATION-HAC-TAIL-001",
+      "field": "evaluation",
+      "priority": "low",
+      "source_sha": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6",
+      "blob": "29b78494e27dc41cf967332c49084f0e37772aa4",
+      "path": "strategy-evaluation/src/invest_evaluation/stats.py:46–68,245–254",
+      "status": "same numeric mechanism statically traced; consumer acceptance queued",
+      "first_queued": "2026-12-01",
+      "last_queued": "2026-12-01",
+      "next_check": "Check two-sided stable survival through hac_mean_return and evaluation artifacts during evaluation visit.",
+      "deferral_reason": "Owning field and qualified execution prerequisite",
+      "evidence": "2026-12-01-mining/evidence.json",
+      "related": [
+        "GA-2026-12-01-1"
+      ]
     }
   ],
   "followup_queue_history": [
@@ -1239,6 +1276,14 @@
       "source_sha": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6",
       "status": "Bounded static data review complete. Qualified runtime acceptance blocked. Audit incomplete.",
       "evidence": "2026-11-30-data/evidence.json"
+    },
+    {
+      "date": "2026-12-01",
+      "run_id": "40ad6228-5ddc-832c-b537-5bb06dde7bcb",
+      "field": "mining",
+      "source_sha": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6",
+      "status": "Bounded mining static and numeric review complete; exact-source runtime acceptance blocked. Audit incomplete.",
+      "evidence": "2026-12-01-mining/evidence.json"
     }
   ],
   "latest_current_run_evidence": "2026-11-30-data/evidence.json",
@@ -2750,253 +2795,273 @@
       },
       "mining": {
         "weekday": 1,
-        "last_rotation_visit": "2026-11-24",
-        "last_substantive_advance": "2026-11-24",
+        "last_rotation_visit": "2026-12-01",
+        "last_substantive_advance": "2026-12-01",
         "legacy_evidence_commit": "606eae209af0d426aaf83280585e1afaca3b4084",
         "unread_ranges": [
           {
             "path": "data-mining-framework/ALPHA_VALIDATION.md",
+            "source_sha": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6",
+            "blob": "b02bf5478505329027db917222e9b45b1c8221f5",
             "unread_ranges": [
               [
                 100,
                 155
               ]
-            ],
-            "source_sha": "eb64ad8f317fdb81d652a0c2ac1bbcbedd4b63f2",
-            "blob": "b02bf5478505329027db917222e9b45b1c8221f5"
+            ]
           },
           {
             "path": "data-mining-framework/LITERATURE_REVIEW.md",
+            "source_sha": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6",
+            "blob": "b8558ebf9d5567526166a27e86a5baa63fdaea02",
             "unread_ranges": [
               [
                 1,
                 282
               ]
-            ],
-            "source_sha": "eb64ad8f317fdb81d652a0c2ac1bbcbedd4b63f2",
-            "blob": "b8558ebf9d5567526166a27e86a5baa63fdaea02"
+            ]
           },
           {
             "path": "data-mining-framework/PRIMARY_SOURCE_CATALOG.md",
+            "source_sha": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6",
+            "blob": "4d3f1fce77a41493501069a9505e902c45f2bf3a",
             "unread_ranges": [
               [
                 1,
                 358
               ]
-            ],
-            "source_sha": "eb64ad8f317fdb81d652a0c2ac1bbcbedd4b63f2",
-            "blob": "4d3f1fce77a41493501069a9505e902c45f2bf3a"
+            ]
           },
           {
             "path": "data-mining-framework/README.md",
+            "source_sha": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6",
+            "blob": "614ae8e442b63d468a7bb8dd411d57ab05c7d155",
             "unread_ranges": [
               [
                 1,
                 85
               ]
-            ],
-            "source_sha": "eb64ad8f317fdb81d652a0c2ac1bbcbedd4b63f2",
-            "blob": "614ae8e442b63d468a7bb8dd411d57ab05c7d155"
+            ]
+          },
+          {
+            "path": "data-mining-framework/src/invest_mining/_typing.py",
+            "source_sha": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6",
+            "blob": "863e98a74fbdb2873bdc78878e21202cd8056e39",
+            "unread_ranges": [
+              [
+                1,
+                16
+              ]
+            ]
           },
           {
             "path": "data-mining-framework/src/invest_mining/cli.py",
+            "source_sha": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6",
+            "blob": "618af52e4d9c6e926ccc0cbbae2037a3bcb724be",
             "unread_ranges": [
               [
                 1,
-                49
+                70
               ],
               [
-                99,
-                179
+                94,
+                269
               ],
               [
-                201,
-                205
+                308,
+                322
               ],
               [
-                224,
-                267
+                329,
+                445
               ],
               [
-                339,
-                381
+                507,
+                508
               ],
               [
-                402,
-                434
+                522,
+                550
               ],
               [
-                436,
-                440
+                611,
+                618
               ],
               [
-                536,
-                564
+                632,
+                646
               ],
               [
-                608,
-                702
+                655,
+                703
               ],
               [
-                724,
-                762
+                786,
+                819
               ],
               [
-                785,
-                817
-              ],
-              [
-                840,
-                841
-              ],
-              [
-                857,
-                1068
+                873,
+                1070
               ]
-            ],
-            "source_sha": "eb64ad8f317fdb81d652a0c2ac1bbcbedd4b63f2",
-            "blob": "34019f08773791fa45fab181fe5a3794dfadc079"
+            ]
           },
           {
             "path": "data-mining-framework/src/invest_mining/diagnostics.py",
+            "source_sha": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6",
+            "blob": "9cc46300ec125226ddf93ac2654389e1bcd6e66c",
             "unread_ranges": [
               [
-                151,
-                363
+                1,
+                37
+              ],
+              [
+                49,
+                50
+              ],
+              [
+                143,
+                350
               ]
-            ],
-            "source_sha": "eb64ad8f317fdb81d652a0c2ac1bbcbedd4b63f2",
-            "blob": "165772e4f27cf7d6d9b288e2bcb6e0f71b3a8857"
+            ]
           },
           {
             "path": "data-mining-framework/src/invest_mining/expressions.py",
+            "source_sha": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6",
+            "blob": "cc5ea3457592cd5052aa2fb7ab203e3495d9333c",
             "unread_ranges": [
               [
                 1,
-                694
+                706
               ],
               [
-                730,
-                821
+                740,
+                831
               ]
-            ],
-            "source_sha": "eb64ad8f317fdb81d652a0c2ac1bbcbedd4b63f2",
-            "blob": "375c8b7467aac46233bcfdc0ab765ecf55d1cbd8"
+            ]
+          },
+          {
+            "path": "data-mining-framework/src/invest_mining/inference.py",
+            "source_sha": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6",
+            "blob": "1d3e4137678fba58d31b79566d5cffd338f40a44",
+            "unread_ranges": [
+              [
+                1,
+                36
+              ]
+            ]
           },
           {
             "path": "data-mining-framework/src/invest_mining/ledger.py",
+            "source_sha": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6",
+            "blob": "ddff3090752d10c68399cea117d977deeb532543",
             "unread_ranges": [
               [
                 1,
-                189
-              ],
-              [
-                258,
-                259
-              ],
-              [
-                315,
-                323
+                327
               ]
-            ],
-            "source_sha": "eb64ad8f317fdb81d652a0c2ac1bbcbedd4b63f2",
-            "blob": "39736206241839563a05402eaedc67abe1f876b3"
+            ]
+          },
+          {
+            "path": "data-mining-framework/src/invest_mining/reporting.py",
+            "source_sha": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6",
+            "blob": "9322b7fb22fb3bffbab3edd3a5e44c665d55dc37",
+            "unread_ranges": [
+              [
+                1,
+                37
+              ],
+              [
+                45,
+                114
+              ]
+            ]
           },
           {
             "path": "data-mining-framework/src/invest_mining/search.py",
+            "source_sha": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6",
+            "blob": "a29c456a3d79db924776e7c588c1696582818d81",
             "unread_ranges": [
               [
                 1,
-                25
+                55
               ],
               [
-                86,
-                125
+                65,
+                142
               ],
               [
-                186,
-                197
+                220,
+                220
               ],
               [
-                224,
-                233
+                271,
+                272
               ],
               [
-                354,
-                356
+                294,
+                295
               ]
-            ],
-            "source_sha": "eb64ad8f317fdb81d652a0c2ac1bbcbedd4b63f2",
-            "blob": "1c57205909eac9ac78b137c2ecb0105ad14490ad"
+            ]
           },
           {
             "path": "data-mining-framework/tests/conftest.py",
+            "source_sha": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6",
+            "blob": "f22892a57326b46fd568301feb5d3adf80ad92c3",
             "unread_ranges": [
               [
                 1,
                 33
               ]
-            ],
-            "source_sha": "eb64ad8f317fdb81d652a0c2ac1bbcbedd4b63f2",
-            "blob": "f22892a57326b46fd568301feb5d3adf80ad92c3"
+            ]
           },
           {
             "path": "data-mining-framework/tests/test_cli.py",
+            "source_sha": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6",
+            "blob": "7e3e80f125ec4250581fa81e5bd5c77d8279cd2c",
             "unread_ranges": [
               [
                 1,
                 338
               ]
-            ],
-            "source_sha": "eb64ad8f317fdb81d652a0c2ac1bbcbedd4b63f2",
-            "blob": "7e3e80f125ec4250581fa81e5bd5c77d8279cd2c"
+            ]
           },
           {
             "path": "data-mining-framework/tests/test_coverage_mining.py",
+            "source_sha": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6",
+            "blob": "0e298ddb4f6dc6243309362432fa8ea0340db55d",
             "unread_ranges": [
               [
                 1,
                 56
               ]
-            ],
-            "source_sha": "eb64ad8f317fdb81d652a0c2ac1bbcbedd4b63f2",
-            "blob": "0e298ddb4f6dc6243309362432fa8ea0340db55d"
-          },
-          {
-            "path": "data-mining-framework/tests/test_diagnostics.py",
-            "unread_ranges": [
-              [
-                182,
-                295
-              ]
-            ],
-            "source_sha": "eb64ad8f317fdb81d652a0c2ac1bbcbedd4b63f2",
-            "blob": "7658cb2a65c0065aae98d4131a0a467e27e1f039"
+            ]
           },
           {
             "path": "data-mining-framework/tests/test_evidence.py",
+            "source_sha": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6",
+            "blob": "32849416807e7d9987bbe3c28980e9e8267fad0c",
             "unread_ranges": [
               [
                 1,
                 549
               ]
-            ],
-            "source_sha": "eb64ad8f317fdb81d652a0c2ac1bbcbedd4b63f2",
-            "blob": "32849416807e7d9987bbe3c28980e9e8267fad0c"
+            ]
           },
           {
             "path": "data-mining-framework/tests/test_ledger.py",
+            "source_sha": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6",
+            "blob": "4166d4082632d9e37a147dca6b009e7c52d03a24",
             "unread_ranges": [
               [
                 1,
                 1179
               ]
-            ],
-            "source_sha": "eb64ad8f317fdb81d652a0c2ac1bbcbedd4b63f2",
-            "blob": "4166d4082632d9e37a147dca6b009e7c52d03a24"
+            ]
           },
           {
             "path": "data-mining-framework/tests/test_scale_check.py",
+            "source_sha": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6",
+            "blob": "7402a294974ceb5558703b7c4d39b463add8fe3c",
             "unread_ranges": [
               [
                 1,
@@ -3006,12 +3071,12 @@
                 694,
                 902
               ]
-            ],
-            "source_sha": "eb64ad8f317fdb81d652a0c2ac1bbcbedd4b63f2",
-            "blob": "7402a294974ceb5558703b7c4d39b463add8fe3c"
+            ]
           },
           {
             "path": "data-mining-framework/tests/test_search_and_inference.py",
+            "source_sha": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6",
+            "blob": "de5227893503e6f5af60bcc0eb069773e8dfed3f",
             "unread_ranges": [
               [
                 1,
@@ -3021,9 +3086,7 @@
                 99,
                 124
               ]
-            ],
-            "source_sha": "eb64ad8f317fdb81d652a0c2ac1bbcbedd4b63f2",
-            "blob": "de5227893503e6f5af60bcc0eb069773e8dfed3f"
+            ]
           }
         ],
         "queue_refs": [
@@ -3031,7 +3094,9 @@
           "GA-2026-11-10-1",
           "GA-2026-11-24-1",
           "REVIEW-57",
-          "OPEN-MINING-HAC-GAPS-001"
+          "OPEN-MINING-HAC-GAPS-001",
+          "GA-2026-12-01-1",
+          "OPEN-MINING-HAC-CONSTANT-001"
         ],
         "deferrals": {
           "runtime-entry-reentry-controls": {
@@ -4088,19 +4153,484 @@
             ],
             "helper_overlap_excluded": 294,
             "new_cumulative_lines_all_reviewers": 503
+          },
+          {
+            "date": "2026-12-01",
+            "field": "mining",
+            "run_id": "40ad6228-5ddc-832c-b537-5bb06dde7bcb",
+            "source_sha": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6",
+            "planned_percent": {
+              "exploitation": 70,
+              "exploration": 30
+            },
+            "actual_discretionary_unique_lines": {
+              "exploitation": 271,
+              "exploration": 114,
+              "mandatory": 534
+            },
+            "actual_percent": {
+              "exploitation": 70.3896103896104,
+              "exploration": 29.61038961038961
+            },
+            "new_distinct_confirmed_roots": {
+              "exploitation": 1,
+              "exploration": 0
+            },
+            "pooled_eligible_visits": 4,
+            "pooled_lines": {
+              "exploitation": 870,
+              "exploration": 536
+            },
+            "pooled_rates_per_1000_lines": {
+              "exploitation": 2.2988505747126435,
+              "exploration": 0
+            },
+            "next_percent": {
+              "exploitation": 70,
+              "exploration": 30
+            },
+            "selection": {
+              "algorithm": "Python random.Random(int(SHA256(Berlin YYYY-MM-DD),16)).choice(sorted(eligible))",
+              "seed_sha256": "50282632e318d12a748762e16b408ef6de64b4e3c2f987ac1e247a27c9314de7",
+              "eligible": [
+                "tests/test_cli.py:1-90",
+                "tests/test_coverage_mining.py:1-56",
+                "tests/test_diagnostics.py:182-295",
+                "tests/test_ledger.py:1-80"
+              ],
+              "draw": "tests/test_diagnostics.py:182-295",
+              "oldest_feasible": "tests/test_diagnostics.py:182-295",
+              "lens": "Numerical tails and zero dispersion through persisted evidence",
+              "peer_exact_ranges": "unavailable",
+              "selection_phase": "Before semantic reading of selected slice"
+            },
+            "ranges": [
+              {
+                "path": ".github/workflows/ci.yml",
+                "source_sha": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6",
+                "blob": "a23c929a5e146d1695e26a18076ef8dc4b8a008d",
+                "bucket": "mandatory",
+                "ranges": [
+                  [
+                    1,
+                    30
+                  ]
+                ],
+                "count": 30
+              },
+              {
+                "path": "data-mining-framework/ALPHA_VALIDATION.md",
+                "source_sha": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6",
+                "blob": "b02bf5478505329027db917222e9b45b1c8221f5",
+                "bucket": "mandatory",
+                "ranges": [
+                  [
+                    34,
+                    64
+                  ]
+                ],
+                "count": 31
+              },
+              {
+                "path": "data-mining-framework/src/invest_mining/cli.py",
+                "source_sha": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6",
+                "blob": "618af52e4d9c6e926ccc0cbbae2037a3bcb724be",
+                "bucket": "exploitation",
+                "ranges": [
+                  [
+                    705,
+                    781
+                  ]
+                ],
+                "count": 77
+              },
+              {
+                "path": "data-mining-framework/src/invest_mining/cli.py",
+                "source_sha": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6",
+                "blob": "618af52e4d9c6e926ccc0cbbae2037a3bcb724be",
+                "bucket": "mandatory",
+                "ranges": [
+                  [
+                    473,
+                    506
+                  ],
+                  [
+                    509,
+                    521
+                  ],
+                  [
+                    551,
+                    610
+                  ],
+                  [
+                    783,
+                    785
+                  ]
+                ],
+                "count": 110
+              },
+              {
+                "path": "data-mining-framework/src/invest_mining/diagnostics.py",
+                "source_sha": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6",
+                "blob": "9cc46300ec125226ddf93ac2654389e1bcd6e66c",
+                "bucket": "exploitation",
+                "ranges": [
+                  [
+                    51,
+                    142
+                  ]
+                ],
+                "count": 92
+              },
+              {
+                "path": "data-mining-framework/src/invest_mining/diagnostics.py",
+                "source_sha": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6",
+                "blob": "9cc46300ec125226ddf93ac2654389e1bcd6e66c",
+                "bucket": "mandatory",
+                "ranges": [
+                  [
+                    38,
+                    48
+                  ],
+                  [
+                    351,
+                    373
+                  ]
+                ],
+                "count": 34
+              },
+              {
+                "path": "data-mining-framework/src/invest_mining/search.py",
+                "source_sha": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6",
+                "blob": "a29c456a3d79db924776e7c588c1696582818d81",
+                "bucket": "exploitation",
+                "ranges": [
+                  [
+                    198,
+                    219
+                  ],
+                  [
+                    296,
+                    375
+                  ]
+                ],
+                "count": 102
+              },
+              {
+                "path": "data-mining-framework/src/invest_mining/search.py",
+                "source_sha": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6",
+                "blob": "a29c456a3d79db924776e7c588c1696582818d81",
+                "bucket": "mandatory",
+                "ranges": [
+                  [
+                    273,
+                    293
+                  ]
+                ],
+                "count": 21
+              },
+              {
+                "path": "data-mining-framework/tests/test_diagnostics.py",
+                "source_sha": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6",
+                "blob": "7658cb2a65c0065aae98d4131a0a467e27e1f039",
+                "bucket": "exploration",
+                "ranges": [
+                  [
+                    182,
+                    295
+                  ]
+                ],
+                "count": 114
+              },
+              {
+                "path": "data-mining-framework/tests/test_diagnostics.py",
+                "source_sha": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6",
+                "blob": "7658cb2a65c0065aae98d4131a0a467e27e1f039",
+                "bucket": "mandatory",
+                "ranges": [
+                  [
+                    22,
+                    64
+                  ]
+                ],
+                "count": 43
+              },
+              {
+                "path": "data-mining-framework/tests/test_scale_check.py",
+                "source_sha": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6",
+                "blob": "7402a294974ceb5558703b7c4d39b463add8fe3c",
+                "bucket": "mandatory",
+                "ranges": [
+                  [
+                    657,
+                    693
+                  ]
+                ],
+                "count": 37
+              },
+              {
+                "path": "data-pipeline/data-preparation/src/invest_data/schemas.py",
+                "source_sha": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6",
+                "blob": "a80f904a1fa37da49f61f2087f17b63fdb99c078",
+                "bucket": "mandatory",
+                "ranges": [
+                  [
+                    105,
+                    116
+                  ],
+                  [
+                    338,
+                    375
+                  ]
+                ],
+                "count": 50
+              },
+              {
+                "path": "docs/DATA_CONTRACT.md",
+                "source_sha": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6",
+                "blob": "09b2545f2c3a67c48853005acb86bde393923cf6",
+                "bucket": "mandatory",
+                "ranges": [
+                  [
+                    47,
+                    47
+                  ]
+                ],
+                "count": 1
+              },
+              {
+                "path": "pyproject.toml",
+                "source_sha": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6",
+                "blob": "99fb7ad4aa0aa7cc65a2fa880832a1c012fc930e",
+                "bucket": "mandatory",
+                "ranges": [
+                  [
+                    37,
+                    60
+                  ],
+                  [
+                    67,
+                    105
+                  ]
+                ],
+                "count": 63
+              },
+              {
+                "path": "scripts/check_coverage_floors.py",
+                "source_sha": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6",
+                "blob": "b469ae3184219c852847ac87fe470a8a02900376",
+                "bucket": "mandatory",
+                "ranges": [
+                  [
+                    111,
+                    174
+                  ]
+                ],
+                "count": 64
+              },
+              {
+                "path": "strategy-evaluation/src/invest_evaluation/stats.py",
+                "source_sha": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6",
+                "blob": "29b78494e27dc41cf967332c49084f0e37772aa4",
+                "bucket": "mandatory",
+                "ranges": [
+                  [
+                    46,
+                    69
+                  ]
+                ],
+                "count": 24
+              },
+              {
+                "path": "strategy-evaluation/src/invest_evaluation/validation.py",
+                "source_sha": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6",
+                "blob": "0a83f278bb48f1a87f89edf8f7cce1ddc214e9bb",
+                "bucket": "mandatory",
+                "ranges": [
+                  [
+                    25,
+                    35
+                  ],
+                  [
+                    228,
+                    242
+                  ]
+                ],
+                "count": 26
+              }
+            ],
+            "helper_ranges": [
+              {
+                "path": "data-mining-framework/src/invest_mining/cli.py",
+                "source_sha": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6",
+                "blob": "618af52e4d9c6e926ccc0cbbae2037a3bcb724be",
+                "ranges": [
+                  [
+                    323,
+                    328
+                  ],
+                  [
+                    619,
+                    631
+                  ],
+                  [
+                    647,
+                    654
+                  ],
+                  [
+                    704,
+                    705
+                  ],
+                  [
+                    767,
+                    785
+                  ],
+                  [
+                    831,
+                    843
+                  ]
+                ],
+                "count": 61
+              },
+              {
+                "path": "data-mining-framework/src/invest_mining/diagnostics.py",
+                "source_sha": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6",
+                "blob": "9cc46300ec125226ddf93ac2654389e1bcd6e66c",
+                "ranges": [
+                  [
+                    51,
+                    79
+                  ],
+                  [
+                    99,
+                    141
+                  ]
+                ],
+                "count": 72
+              },
+              {
+                "path": "data-mining-framework/src/invest_mining/reporting.py",
+                "source_sha": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6",
+                "blob": "9322b7fb22fb3bffbab3edd3a5e44c665d55dc37",
+                "ranges": [
+                  [
+                    38,
+                    44
+                  ]
+                ],
+                "count": 7
+              },
+              {
+                "path": "data-mining-framework/src/invest_mining/search.py",
+                "source_sha": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6",
+                "blob": "a29c456a3d79db924776e7c588c1696582818d81",
+                "ranges": [
+                  [
+                    198,
+                    217
+                  ],
+                  [
+                    221,
+                    253
+                  ],
+                  [
+                    273,
+                    292
+                  ],
+                  [
+                    296,
+                    375
+                  ]
+                ],
+                "count": 153
+              },
+              {
+                "path": "data-mining-framework/tests/test_diagnostics.py",
+                "source_sha": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6",
+                "blob": "7658cb2a65c0065aae98d4131a0a467e27e1f039",
+                "ranges": [
+                  [
+                    48,
+                    57
+                  ]
+                ],
+                "count": 10
+              },
+              {
+                "path": "data-pipeline/data-preparation/src/invest_data/schemas.py",
+                "source_sha": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6",
+                "blob": "a80f904a1fa37da49f61f2087f17b63fdb99c078",
+                "ranges": [
+                  [
+                    104,
+                    116
+                  ],
+                  [
+                    295,
+                    305
+                  ],
+                  [
+                    335,
+                    375
+                  ]
+                ],
+                "count": 65
+              },
+              {
+                "path": "docs/DATA_CONTRACT.md",
+                "source_sha": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6",
+                "blob": "09b2545f2c3a67c48853005acb86bde393923cf6",
+                "ranges": [
+                  [
+                    49,
+                    61
+                  ]
+                ],
+                "count": 13
+              },
+              {
+                "path": "strategy-evaluation/src/invest_evaluation/stats.py",
+                "source_sha": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6",
+                "blob": "29b78494e27dc41cf967332c49084f0e37772aa4",
+                "ranges": [
+                  [
+                    46,
+                    68
+                  ]
+                ],
+                "count": 23
+              },
+              {
+                "path": "strategy-evaluation/src/invest_evaluation/validation.py",
+                "source_sha": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6",
+                "blob": "0a83f278bb48f1a87f89edf8f7cce1ddc214e9bb",
+                "ranges": [
+                  [
+                    26,
+                    35
+                  ]
+                ],
+                "count": 10
+              }
+            ],
+            "helper_overlap_excluded": 304,
+            "new_cumulative_lines_all_reviewers": 712,
+            "evidence": "2026-12-01-mining/evidence.json",
+            "research": "not scheduled"
           }
         ],
         "history_note": "Prior whole-audit yields retained as legacy; no per-field history invented.",
-        "last_source_sha": "2edd7ae1168eda1192ff73698ba5d42a7c034a41",
-        "last_report": "2026-11-10.md",
-        "last_advance": "Confirmed GA-2026-11-10-1 source-level identity split-read defect with independent review and trusted synthetic control; untouched runtime acceptance remains blocked.",
-        "last_substantive_run_id": "ce5a20ff-64f8-8328-8e15-35e7b449b63c",
+        "last_source_sha": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6",
+        "last_report": "2026-12-01.md",
+        "last_advance": "Confirmed normal-tail cancellation in mining evidence and independently isolated a missing-session verdict contrast.",
+        "last_substantive_run_id": "40ad6228-5ddc-832c-b537-5bb06dde7bcb",
         "completed_advances": [
           "Confirmed GA-2026-11-10-1: search/confirm optional-input rows and recorded hashes can come from different reads; fresh independent source-level review and two-repeat trusted synthetic oracle.",
-          "Corroborated GA-2026-11-10-1 on current main and #51, including why exporter-side paired reads cannot repair the recorded identity. Kept BF-2026-11-14-5 on its post-merge queue."
+          "Corroborated GA-2026-11-10-1 on current main and #51, including why exporter-side paired reads cannot repair the recorded identity. Kept BF-2026-11-14-5 on its post-merge queue.",
+          "Confirmed normal-tail cancellation in mining evidence and independently isolated a missing-session verdict contrast."
         ],
-        "validation_freshness": "current for the documented source invariant and existing CI; runtime replay unavailable",
-        "next_item": "After qualified runtime, add dense and masked synthetic acceptance to REVIEW-57 and test search/confirm export. If unavailable, oldest feasible remaining mining test slice with verified file identities.",
+        "validation_freshness": "current bounded static and standalone numeric checks; existing standard CI; exact product acceptance blocked",
+        "next_item": "Qualified exact-source dense, gapped and constant IC arithmetic at the real confirmation minimum; confirm its semantics through evaluate/search/fixed confirm/export, preserving family count and the evidence boundary.",
         "prior_unread_range_snapshots": [
           {
             "as_of": "2026-11-23",
@@ -4334,6 +4864,283 @@
                 ],
                 "source_sha": "2edd7ae1168eda1192ff73698ba5d42a7c034a41",
                 "blob": "9b801218cd234efcf1b8003739ae772ca9992487"
+              }
+            ]
+          },
+          {
+            "as_of": "2026-12-01",
+            "prior_field_visit": "2026-11-24",
+            "ranges": [
+              {
+                "path": "data-mining-framework/ALPHA_VALIDATION.md",
+                "unread_ranges": [
+                  [
+                    100,
+                    155
+                  ]
+                ],
+                "source_sha": "eb64ad8f317fdb81d652a0c2ac1bbcbedd4b63f2",
+                "blob": "b02bf5478505329027db917222e9b45b1c8221f5"
+              },
+              {
+                "path": "data-mining-framework/LITERATURE_REVIEW.md",
+                "unread_ranges": [
+                  [
+                    1,
+                    282
+                  ]
+                ],
+                "source_sha": "eb64ad8f317fdb81d652a0c2ac1bbcbedd4b63f2",
+                "blob": "b8558ebf9d5567526166a27e86a5baa63fdaea02"
+              },
+              {
+                "path": "data-mining-framework/PRIMARY_SOURCE_CATALOG.md",
+                "unread_ranges": [
+                  [
+                    1,
+                    358
+                  ]
+                ],
+                "source_sha": "eb64ad8f317fdb81d652a0c2ac1bbcbedd4b63f2",
+                "blob": "4d3f1fce77a41493501069a9505e902c45f2bf3a"
+              },
+              {
+                "path": "data-mining-framework/README.md",
+                "unread_ranges": [
+                  [
+                    1,
+                    85
+                  ]
+                ],
+                "source_sha": "eb64ad8f317fdb81d652a0c2ac1bbcbedd4b63f2",
+                "blob": "614ae8e442b63d468a7bb8dd411d57ab05c7d155"
+              },
+              {
+                "path": "data-mining-framework/src/invest_mining/cli.py",
+                "unread_ranges": [
+                  [
+                    1,
+                    49
+                  ],
+                  [
+                    99,
+                    179
+                  ],
+                  [
+                    201,
+                    205
+                  ],
+                  [
+                    224,
+                    267
+                  ],
+                  [
+                    339,
+                    381
+                  ],
+                  [
+                    402,
+                    434
+                  ],
+                  [
+                    436,
+                    440
+                  ],
+                  [
+                    536,
+                    564
+                  ],
+                  [
+                    608,
+                    702
+                  ],
+                  [
+                    724,
+                    762
+                  ],
+                  [
+                    785,
+                    817
+                  ],
+                  [
+                    840,
+                    841
+                  ],
+                  [
+                    857,
+                    1068
+                  ]
+                ],
+                "source_sha": "eb64ad8f317fdb81d652a0c2ac1bbcbedd4b63f2",
+                "blob": "34019f08773791fa45fab181fe5a3794dfadc079"
+              },
+              {
+                "path": "data-mining-framework/src/invest_mining/diagnostics.py",
+                "unread_ranges": [
+                  [
+                    151,
+                    363
+                  ]
+                ],
+                "source_sha": "eb64ad8f317fdb81d652a0c2ac1bbcbedd4b63f2",
+                "blob": "165772e4f27cf7d6d9b288e2bcb6e0f71b3a8857"
+              },
+              {
+                "path": "data-mining-framework/src/invest_mining/expressions.py",
+                "unread_ranges": [
+                  [
+                    1,
+                    694
+                  ],
+                  [
+                    730,
+                    821
+                  ]
+                ],
+                "source_sha": "eb64ad8f317fdb81d652a0c2ac1bbcbedd4b63f2",
+                "blob": "375c8b7467aac46233bcfdc0ab765ecf55d1cbd8"
+              },
+              {
+                "path": "data-mining-framework/src/invest_mining/ledger.py",
+                "unread_ranges": [
+                  [
+                    1,
+                    189
+                  ],
+                  [
+                    258,
+                    259
+                  ],
+                  [
+                    315,
+                    323
+                  ]
+                ],
+                "source_sha": "eb64ad8f317fdb81d652a0c2ac1bbcbedd4b63f2",
+                "blob": "39736206241839563a05402eaedc67abe1f876b3"
+              },
+              {
+                "path": "data-mining-framework/src/invest_mining/search.py",
+                "unread_ranges": [
+                  [
+                    1,
+                    25
+                  ],
+                  [
+                    86,
+                    125
+                  ],
+                  [
+                    186,
+                    197
+                  ],
+                  [
+                    224,
+                    233
+                  ],
+                  [
+                    354,
+                    356
+                  ]
+                ],
+                "source_sha": "eb64ad8f317fdb81d652a0c2ac1bbcbedd4b63f2",
+                "blob": "1c57205909eac9ac78b137c2ecb0105ad14490ad"
+              },
+              {
+                "path": "data-mining-framework/tests/conftest.py",
+                "unread_ranges": [
+                  [
+                    1,
+                    33
+                  ]
+                ],
+                "source_sha": "eb64ad8f317fdb81d652a0c2ac1bbcbedd4b63f2",
+                "blob": "f22892a57326b46fd568301feb5d3adf80ad92c3"
+              },
+              {
+                "path": "data-mining-framework/tests/test_cli.py",
+                "unread_ranges": [
+                  [
+                    1,
+                    338
+                  ]
+                ],
+                "source_sha": "eb64ad8f317fdb81d652a0c2ac1bbcbedd4b63f2",
+                "blob": "7e3e80f125ec4250581fa81e5bd5c77d8279cd2c"
+              },
+              {
+                "path": "data-mining-framework/tests/test_coverage_mining.py",
+                "unread_ranges": [
+                  [
+                    1,
+                    56
+                  ]
+                ],
+                "source_sha": "eb64ad8f317fdb81d652a0c2ac1bbcbedd4b63f2",
+                "blob": "0e298ddb4f6dc6243309362432fa8ea0340db55d"
+              },
+              {
+                "path": "data-mining-framework/tests/test_diagnostics.py",
+                "unread_ranges": [
+                  [
+                    182,
+                    295
+                  ]
+                ],
+                "source_sha": "eb64ad8f317fdb81d652a0c2ac1bbcbedd4b63f2",
+                "blob": "7658cb2a65c0065aae98d4131a0a467e27e1f039"
+              },
+              {
+                "path": "data-mining-framework/tests/test_evidence.py",
+                "unread_ranges": [
+                  [
+                    1,
+                    549
+                  ]
+                ],
+                "source_sha": "eb64ad8f317fdb81d652a0c2ac1bbcbedd4b63f2",
+                "blob": "32849416807e7d9987bbe3c28980e9e8267fad0c"
+              },
+              {
+                "path": "data-mining-framework/tests/test_ledger.py",
+                "unread_ranges": [
+                  [
+                    1,
+                    1179
+                  ]
+                ],
+                "source_sha": "eb64ad8f317fdb81d652a0c2ac1bbcbedd4b63f2",
+                "blob": "4166d4082632d9e37a147dca6b009e7c52d03a24"
+              },
+              {
+                "path": "data-mining-framework/tests/test_scale_check.py",
+                "unread_ranges": [
+                  [
+                    1,
+                    656
+                  ],
+                  [
+                    694,
+                    902
+                  ]
+                ],
+                "source_sha": "eb64ad8f317fdb81d652a0c2ac1bbcbedd4b63f2",
+                "blob": "7402a294974ceb5558703b7c4d39b463add8fe3c"
+              },
+              {
+                "path": "data-mining-framework/tests/test_search_and_inference.py",
+                "unread_ranges": [
+                  [
+                    1,
+                    60
+                  ],
+                  [
+                    99,
+                    124
+                  ]
+                ],
+                "source_sha": "eb64ad8f317fdb81d652a0c2ac1bbcbedd4b63f2",
+                "blob": "de5227893503e6f5af60bcc0eb069773e8dfed3f"
               }
             ]
           }
@@ -7447,8 +8254,8 @@
     "source_sha": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6",
     "migration_base_commit": "606eae209af0d426aaf83280585e1afaca3b4084",
     "migration_is_audit_execution": false,
-    "unread_lines": 39050,
-    "unread_paths": 124,
+    "unread_lines": 38338,
+    "unread_paths": 123,
     "weekly_summaries": [
       {
         "week_id": "2026-W45",
@@ -7705,13 +8512,16 @@
       "oldest_feasible_next": "data CLI/remaining schema validation, subject to primary carried item and runtime prerequisite",
       "blocked_items_retained": true,
       "mining_visit": {
-        "date": "2026-11-24",
-        "fields_14_days": [
-          "Engineering last substantive advance on 2026-11-06 (18 days). Reserve oldest feasible slice on next visit."
+        "date": "2026-12-01",
+        "twice_deferred": [
+          "OPEN-MEMBERSHIP-LABELS-001",
+          "OPEN-MINING-IDENTITY-SAME-READ-001"
         ],
-        "twice_deferred": "Member-label and split-read product acceptance retained. Prerequisites unchanged.",
-        "oldest_feasible_advanced": "ALPHA_VALIDATION.md:81-99 and deterministic search/inference test slice.",
-        "next": "After qualified runtime, add dense and masked synthetic acceptance to REVIEW-57 and test search/confirm export. If unavailable, oldest feasible remaining mining test slice with verified file identities."
+        "oldest_feasible_advanced": "tests/test_diagnostics.py:182–295",
+        "fields_14_days": [
+          "engineering"
+        ],
+        "next": "Qualified exact-source dense, gapped and constant IC arithmetic at the real confirmation minimum; confirm its semantics through evaluate/search/fixed confirm/export, preserving family count and the evidence boundary."
       },
       "evaluation_visit": {
         "date": "2026-11-25",
@@ -8403,6 +9213,42 @@
         "verified_report_commit": "68d3d80e7698cb6ffa30e8721086a5d668cc19cf",
         "completed_utc": "2026-11-30 02:08:13 UTC",
         "publication_receipt": "2026-11-30-data/publication.json"
+      },
+      {
+        "date": "2026-12-01",
+        "field": "mining",
+        "run_id": "40ad6228-5ddc-832c-b537-5bb06dde7bcb",
+        "scheduled_for": "2026-12-01T02:00:00Z",
+        "started_utc": "2026-12-01T01:58:36.039990Z",
+        "source_sha": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6",
+        "source_tree": "5c4c26988f925f4ff919799293cb01169113b109",
+        "output_base": "a681ca4662469678bd08951ebbc239435adbe366",
+        "protocol_commit": "bab6ba12399787496ba1108a9a368e00f8643441",
+        "status": "Bounded mining static and numeric review complete; exact-source runtime acceptance blocked. Audit incomplete.",
+        "reconciliation": "Prior 30 November report and verified publication observed; earlier unknown executions retained. No active run or pending job inferred from missing history.",
+        "started_checkpoint_commit": "1fec2bcc6d915bad33e9941462696ddea77844b7",
+        "actual_runner_sha": null,
+        "peer_sha": "4f1a834c1ad92d9248b6fab13b3f7374189ee520",
+        "model": null,
+        "effort": null,
+        "helper_count": 1,
+        "verifier_b_count": 0,
+        "publication_status": "prepared",
+        "prepared_utc": "2026-12-01T02:08:52.741Z",
+        "new_product_runs": 0,
+        "remote_compute_dispatched": 0,
+        "pending_jobs": [],
+        "scope_counts": {
+          "tracked_files": 159,
+          "added_current_semantic_lines": 712,
+          "known_unread_lines": 38338,
+          "paths_with_known_unread_lines": 123,
+          "unknown_or_nonapplicable_line_counts": 5,
+          "helper_overlap_lines": 304
+        },
+        "evidence": "2026-12-01-mining/evidence.json",
+        "report": "2026-12-01.md",
+        "publication_receipt": "2026-12-01-mining/publication.json"
       }
     ],
     "shared_controls": {
@@ -8558,7 +9404,7 @@
     "current_unread_lines": 17827,
     "current_unread_paths": 69
   },
-  "prepared_utc": "2026-11-28T02:13:01Z",
+  "prepared_utc": "2026-12-01T02:08:52.741Z",
   "elapsed_wall_seconds_from_supplied_run_context": 713,
   "elapsed_clock_limitation": "Wall-clock difference from scheduled run start; not exclusive model/tool CPU.",
   "delivery_observation": {
@@ -9103,50 +9949,86 @@
       "completed_utc": "2026-11-25T02:17:19Z",
       "verified_report_commit": "a50b95ce5c6db60202eb14fc8e1648a5f351ac89",
       "elapsed_to_verified_publication_seconds": 974
+    },
+    {
+      "date": "2026-11-30",
+      "field": "data",
+      "run_id": "GA-2026-11-30-data",
+      "started_utc": "2026-11-30T01:59:01Z",
+      "source_sha": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6",
+      "source_tree": "5c4c26988f925f4ff919799293cb01169113b109",
+      "initial_output": "c8d702a6ad1aa6fdf0df344beda1cd8888e4e09b",
+      "protocol_sha": "bab6ba12399787496ba1108a9a368e00f8643441",
+      "protocol_index_sha256": "6b9898f8c6e9ddbe0d38e38865672b022b52a5d23ae7a7891d776f45ec95ad3f",
+      "baseline_sha256": "d099b81cae1b7f50b6b0a7d448379c88b18a7030614946edec4632f22f1de1fa",
+      "status": "Bounded static data review complete. Qualified runtime acceptance blocked. Audit incomplete.",
+      "pending_jobs": [],
+      "previous": "29 November publication verified; 26 November final unobserved; 27 November execution unobserved.",
+      "budget_minutes": [
+        20,
+        70,
+        30
+      ],
+      "model": null,
+      "effort": null,
+      "started_checkpoint_commit": "a5fa366699d53c71a099376ccc65505df7cd73fe",
+      "evidence": "2026-11-30-data/evidence.json",
+      "report": "2026-11-30.md",
+      "actual_runner_sha": null,
+      "peer_sha": "4f1a834c1ad92d9248b6fab13b3f7374189ee520",
+      "helper_count": 1,
+      "verifier_b_count": 0,
+      "prepared_utc": "2026-11-30 02:07:22 UTC",
+      "publication_status": "published_verified",
+      "new_product_runs": 0,
+      "remote_compute_dispatched": 0,
+      "scope_counts": {
+        "tracked_files": 159,
+        "unread_lines": 39050,
+        "unread_paths": 124,
+        "unknown_line_counts": 5,
+        "added_current_semantic_lines": 391
+      },
+      "verified_report_commit": "68d3d80e7698cb6ffa30e8721086a5d668cc19cf",
+      "completed_utc": "2026-11-30 02:08:13 UTC",
+      "publication_receipt": "2026-11-30-data/publication.json"
     }
   ],
   "current_run": {
-    "date": "2026-11-30",
-    "field": "data",
-    "run_id": "GA-2026-11-30-data",
-    "started_utc": "2026-11-30T01:59:01Z",
+    "date": "2026-12-01",
+    "field": "mining",
+    "run_id": "40ad6228-5ddc-832c-b537-5bb06dde7bcb",
+    "scheduled_for": "2026-12-01T02:00:00Z",
+    "started_utc": "2026-12-01T01:58:36.039990Z",
     "source_sha": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6",
     "source_tree": "5c4c26988f925f4ff919799293cb01169113b109",
-    "initial_output": "c8d702a6ad1aa6fdf0df344beda1cd8888e4e09b",
-    "protocol_sha": "bab6ba12399787496ba1108a9a368e00f8643441",
-    "protocol_index_sha256": "6b9898f8c6e9ddbe0d38e38865672b022b52a5d23ae7a7891d776f45ec95ad3f",
-    "baseline_sha256": "d099b81cae1b7f50b6b0a7d448379c88b18a7030614946edec4632f22f1de1fa",
-    "status": "Bounded static data review complete. Qualified runtime acceptance blocked. Audit incomplete.",
-    "pending_jobs": [],
-    "previous": "29 November publication verified; 26 November final unobserved; 27 November execution unobserved.",
-    "budget_minutes": [
-      20,
-      70,
-      30
-    ],
-    "model": null,
-    "effort": null,
-    "started_checkpoint_commit": "a5fa366699d53c71a099376ccc65505df7cd73fe",
-    "evidence": "2026-11-30-data/evidence.json",
-    "report": "2026-11-30.md",
+    "output_base": "a681ca4662469678bd08951ebbc239435adbe366",
+    "protocol_commit": "bab6ba12399787496ba1108a9a368e00f8643441",
+    "status": "Bounded mining static and numeric review complete; exact-source runtime acceptance blocked. Audit incomplete.",
+    "reconciliation": "Prior 30 November report and verified publication observed; earlier unknown executions retained. No active run or pending job inferred from missing history.",
+    "started_checkpoint_commit": "1fec2bcc6d915bad33e9941462696ddea77844b7",
     "actual_runner_sha": null,
     "peer_sha": "4f1a834c1ad92d9248b6fab13b3f7374189ee520",
+    "model": null,
+    "effort": null,
     "helper_count": 1,
     "verifier_b_count": 0,
-    "prepared_utc": "2026-11-30 02:07:22 UTC",
-    "publication_status": "published_verified",
+    "publication_status": "prepared",
+    "prepared_utc": "2026-12-01T02:08:52.741Z",
     "new_product_runs": 0,
     "remote_compute_dispatched": 0,
+    "pending_jobs": [],
     "scope_counts": {
       "tracked_files": 159,
-      "unread_lines": 39050,
-      "unread_paths": 124,
-      "unknown_line_counts": 5,
-      "added_current_semantic_lines": 391
+      "added_current_semantic_lines": 712,
+      "known_unread_lines": 38338,
+      "paths_with_known_unread_lines": 123,
+      "unknown_or_nonapplicable_line_counts": 5,
+      "helper_overlap_lines": 304
     },
-    "verified_report_commit": "68d3d80e7698cb6ffa30e8721086a5d668cc19cf",
-    "completed_utc": "2026-11-30 02:08:13 UTC",
-    "publication_receipt": "2026-11-30-data/publication.json"
+    "evidence": "2026-12-01-mining/evidence.json",
+    "report": "2026-12-01.md",
+    "publication_receipt": "2026-12-01-mining/publication.json"
   },
   "publication_history": [
     {
@@ -10203,51 +11085,21 @@
     }
   ],
   "publication_current_run": {
-    "report_commit": "68d3d80e7698cb6ffa30e8721086a5d668cc19cf",
-    "first_parent": "a5fa366699d53c71a099376ccc65505df7cd73fe",
-    "verified_paths": [
-      "audits/gpt/2026-11-30-data/evidence.json",
-      "audits/gpt/2026-11-30-data/oracle.py",
-      "audits/gpt/2026-11-30-data/reading.json",
-      "audits/gpt/2026-11-30-data/reviewer1-initial.json",
-      "audits/gpt/2026-11-30-data/reviewer2.md",
-      "audits/gpt/2026-11-30.md",
-      "audits/gpt/checkpoint.json",
-      "audits/gpt/coverage-map.json",
-      "audits/gpt/coverage-map.md",
-      "audits/gpt/coverage.csv",
-      "audits/gpt/cross-check.md",
-      "audits/gpt/exploration.json",
-      "audits/gpt/state.json"
-    ],
-    "outside_audit_path_changes": 0,
-    "readback": [
-      [
-        "audits/gpt/2026-11-30.md",
-        true
-      ],
-      [
-        "audits/gpt/2026-11-30-data/evidence.json",
-        true
-      ],
-      [
-        "audits/gpt/coverage-map.json",
-        true
-      ],
-      [
-        "audits/gpt/state.json",
-        true
-      ],
-      [
-        "audits/gpt/checkpoint.json",
-        true
-      ]
-    ],
-    "source_sha": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6",
-    "remote_verified_utc": "2026-11-30 02:08:13 UTC",
-    "report_url": "https://github.com/sasasqt/invest/blob/68d3d80e7698cb6ffa30e8721086a5d668cc19cf/audits/gpt/2026-11-30.md"
+    "run_id": "40ad6228-5ddc-832c-b537-5bb06dde7bcb",
+    "status": "prepared",
+    "scope": "audits/gpt/ on gpt/repo-audits",
+    "parent": "1fec2bcc6d915bad33e9941462696ddea77844b7"
   },
-  "remaining_work_current_visit": "Run qualified exact-source typed sidecar, explicit cadence and whole-market axis fixtures. If runtime is still blocked, trace the oldest unread data CLI/bundle boundary and compare legacy declarations with documented compatibility.",
+  "remaining_work_current_visit": {
+    "next_item": "Qualified exact-source dense, gapped and constant IC arithmetic at the real confirmation minimum; confirm its semantics through evaluate/search/fixed confirm/export, preserving family count and the evidence boundary.",
+    "blocked_prerequisite": "Qualified isolation, package origins and locked versions.",
+    "historical_carry": [
+      "REVIEW-40",
+      "REVIEW-41",
+      "OPEN-MEMBERSHIP-LABELS-001",
+      "OPEN-MINING-IDENTITY-SAME-READ-001"
+    ]
+  },
   "runtime_validation_history": [
     {
       "superseded_as_latest_on": "2026-11-10",
@@ -10263,6 +11115,14 @@
         "status": "all boundary/lock/gate checks passed; main retains known test failure; control validation all passed",
         "verified_utc": "2026-10-31T14:14:41.347132+00:00"
       }
+    },
+    {
+      "date": "2026-12-01",
+      "source_sha": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6",
+      "standard_ci": 45452913021,
+      "isolated_ci": "no matching authorized result",
+      "local": "blocked",
+      "new_product_runs": 0
     }
   ]
 }

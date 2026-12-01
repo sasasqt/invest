@@ -97,3 +97,7 @@ No new defect confirmed in the bounded static acceptance review at `eb64ad8f317f
 ## 2026-11-28 performance
 
 **GA-2026-11-28-1 · Low/P3 · Open.** Matching nonstandard nonfinite JSON/JSONL can pass benchmark equality, confirmed by code and independent standard-library controls. No product workload or existing artifact was shown affected. [Evidence](2026-11-28-performance/evidence.json) · [Report](2026-11-28.md).
+
+## 2026-12-01 mining
+
+**GA-2026-12-01-1 · Low/P3 · Open.** A rounded normal CDF subtracted from one collapses representable small HAC p-values to zero. Verified at source and standalone arithmetic scope; ordinary 0.05 CLI disposition was unaffected in the control. **GA-2026-11-24-1** retains its ID and gains an independent same-values, different-spacing threshold contrast. **OPEN-MINING-HAC-CONSTANT-001** remains plausible. [Evidence](2026-12-01-mining/evidence.json) · [Independent review](2026-12-01-mining/reviewer2.md)
