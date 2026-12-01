@@ -104,6 +104,7 @@ def map_(
     code, out, err = run(["map", "--repo", str(repo.root), "--target", target, "--backlog", str(f)])
     assert code in (0, 1), err
     res: dict[str, object] = json.loads(out)
+    assert res["source"] == "backlog" and "unparsed" not in res
     return code, res
 
 
@@ -403,21 +404,27 @@ def test_report_input_modes(repo: Repo, tmp_path: Path) -> None:
     code, out, _ = run(["map", "--repo", str(repo.root), "--target", "HEAD", "--report", str(rep)])
     assert code == 0 and json.loads(out) == {
         "target": sh(repo.root, "rev-parse", "HEAD").strip(),
+        "source": "none",
         "items": [],
         "check_order": [],
     }
+    rep.write_bytes(b"# Report\n\xff\xfe not UTF-8\n")
+    code, out, err = run(
+        ["map", "--repo", str(repo.root), "--target", "HEAD", "--report", str(rep)]
+    )
+    assert code == 2 and out == "" and "cannot read" in err
 
 
 @pytest.mark.parametrize(
-    "content,is_report",
+    "content,is_report,why",
     [
-        ("```json 3b-backlog\n[]\n```\n```json 3b-backlog\n[]\n```\n", True),
-        ("```json 3b-backlog\n[oops\n```\n", True),
-        ("{}", False),
-        ("[", False),
+        ("{}", False, "in.txt: backlog is not a JSON array"),
+        ("[", False, "in.txt: backlog is not valid JSON: "),
     ],
 )
-def test_unusable_input_exits_2(repo: Repo, tmp_path: Path, content: str, is_report: bool) -> None:
+def test_unusable_input_exits_2(
+    repo: Repo, tmp_path: Path, content: str, is_report: bool, why: str
+) -> None:
     repo.write({"R.md": BASE})
     f = tmp_path / "in.txt"
     f.write_text(content)
@@ -432,7 +439,7 @@ def test_unusable_input_exits_2(repo: Repo, tmp_path: Path, content: str, is_rep
             str(f),
         ]
     )
-    assert code == 2 and out == "" and err
+    assert code == 2 and out == "" and why in err
 
 
 def test_unusable_repo_target_or_file_exits_2(repo: Repo, tmp_path: Path) -> None:
@@ -454,6 +461,8 @@ def test_unusable_repo_target_or_file_exits_2(repo: Repo, tmp_path: Path) -> Non
     ):
         code, out, err = run(argv)
         assert code == 2 and out == "" and err, argv
+        if argv[4] == "nosuchref":
+            assert f"target 'nosuchref' is not a commit in {str(repo.root)!r}" in err
     (tmp_path / "latin1.json").write_bytes(b'["\xe9"]')
     code, out, _ = run(
         [
@@ -881,7 +890,7 @@ def test_missing_required_arguments_exit_2() -> None:
 # --- findings of the blind second review (2026-11-28) ------------------------------------------
 
 
-def test_indented_block_is_read_and_unreadable_fences_exit_2(repo: Repo, tmp_path: Path) -> None:
+def test_indented_block_is_read_and_unreadable_fences_rebuild(repo: Repo, tmp_path: Path) -> None:
     c = repo.write({"R.md": BASE})
     recs = record(repo, c, ["R.md:30", "R.md:31"])
     rep = tmp_path / "report.md"
@@ -896,10 +905,12 @@ def test_indented_block_is_read_and_unreadable_fences_exit_2(repo: Repo, tmp_pat
         "> ```json 3b-backlog",
     ):
         rep.write_text(f"## Health\n\n{opener}\n{json.dumps(recs)}\n```\n")
-        code, out, err = run(
+        code, out, _err = run(
             ["map", "--repo", str(repo.root), "--target", "HEAD", "--report", str(rep)]
         )
-        assert code == 2 and out == "" and "fence" in err, opener
+        res = json.loads(out)  # 2026-12-01: rebuilt from the 3b-unread lines (none here)
+        assert code == 0 and res["source"] == "health" and "fence" in res["block_problem"], opener
+        assert res["items"] == [] and res["unparsed"] == [], opener
 
 
 def test_path_outside_the_searched_markdown_resyncs(repo: Repo, tmp_path: Path) -> None:
@@ -1169,20 +1180,20 @@ HEAD_33 = "# Invest docs audit 2026-12-05\nMain at abc1234 (3 commits). Run: m, 
 
 
 @pytest.mark.parametrize(
-    "text,code_want",
+    "text,source",
     [
-        (HEAD_33 + "\n## Health\nnothing\n", 2),  # a v3.3 report must have the block
-        (HEAD_33.replace("v3.3", "v3.10") + "\n## Health\n", 2),
-        (HEAD_33.replace("v3.3", "v4.0") + "\n## Health\n", 2),
-        (HEAD_33.replace("v3.3", "v3.2.1") + "\n## Health\n", 0),  # an older report
-        (HEAD_33.replace(", skill v3.3", "") + "\n## Health\n", 0),
-        ("# Report\nThe draft skill v3.3 is proposed.\nMain at abc1234. Run: m, e.\n", 0),
-        (HEAD_33.replace("v3.3", "v3.12345") + "\n", 0),  # not a version this script reads
-        (HEAD_33 + "\n## Health\n```json 3b-backlog\n[]\n```\n", 0),
+        (HEAD_33 + "\n## Health\nnothing\n", "health"),  # a v3.3 report must have the block
+        (HEAD_33.replace("v3.3", "v3.10") + "\n## Health\n", "health"),
+        (HEAD_33.replace("v3.3", "v4.0") + "\n## Health\n", "health"),
+        (HEAD_33.replace("v3.3", "v3.2.1") + "\n## Health\n", "none"),  # an older report
+        (HEAD_33.replace(", skill v3.3", "") + "\n## Health\n", "none"),
+        ("# Report\nThe draft skill v3.3 is proposed.\nMain at abc1234. Run: m, e.\n", "none"),
+        (HEAD_33.replace("v3.3", "v3.12345") + "\n", "none"),  # not a version this script reads
+        (HEAD_33 + "\n## Health\n```json 3b-backlog\n[]\n```\n", "block"),
     ],
 )
-def test_missing_block_in_a_current_report_exits_2(
-    repo: Repo, tmp_path: Path, text: str, code_want: int
+def test_missing_block_in_a_current_report_rebuilds(
+    repo: Repo, tmp_path: Path, text: str, source: str
 ) -> None:
     repo.write({"R.md": BASE})
     rep = tmp_path / "report.md"
@@ -1190,11 +1201,13 @@ def test_missing_block_in_a_current_report_exits_2(
     code, out, err = run(
         ["map", "--repo", str(repo.root), "--target", "HEAD", "--report", str(rep)]
     )
-    assert code == code_want, err
-    if code_want == 2:
-        assert out == "" and "no 3b-backlog block" in err
-    else:
-        assert json.loads(out)["items"] == []
+    res = json.loads(out)
+    assert code == 0 and res["source"] == source and res["items"] == [], err
+    if source == "health":  # 2026-12-01: rebuilt from 3b-unread lines (none here), not exit 2
+        ver = re.search(r"skill (v[0-9.]+)\.", text)
+        assert (
+            ver and f"from skill {ver.group(1)} but has no 3b-backlog block" in res["block_problem"]
+        )
 
 
 # --- blind second review of the spelling-family change (2026-11-29) ----------------------------
@@ -1249,79 +1262,74 @@ def test_record_empty_name_says_name(repo: Repo) -> None:
     assert code == 2 and out == "" and "name is empty" in err
 
 
-# --- ChatGPT review of 2026-11-30: a lost block rebuilt from Health (INV-PR71-002) --------------
+# --- ChatGPT reviews of 2026-11-30 and 2026-12-01: rebuilding the backlog from Health -----------
+# 2026-11-30 (INV-PR71-002): a report that lost its block must still carry every unread passage,
+# alias-only ones included, at its own commit and with all its spellings. 2026-12-01
+# (INV-PR71-003): the same when the block is there but cannot be read; and (optional O3) a
+# multiword name with a path holding spaces must stay apart.
 
 SKILL = Path(__file__).resolve().parent.parent / "SKILL.v3.3.md"
-ENTRY = re.compile(
-    r'- (?P<name>.+?) (?P<path>\S+):(?P<line>[0-9]+)@(?P<commit>[0-9a-f]{7,64}) "(?P<text>.*)"'
-    r" spellings (?P<search>\[.*\])$"
-)
+BLOCK_RE = re.compile(r"```json 3b-backlog\n.*?\n```\n", re.S)
+PROBLEM = {
+    "removed": "the report is from skill v3.3 but has no 3b-backlog block",
+    "cut short": "the report's 3b-backlog block cannot be read: backlog is not valid JSON",
+    "two blocks": "the report has more than one 3b-backlog block",
+    "unreadable fence": (
+        "the report has a 3b-backlog fence this script cannot read, or no closing fence"
+    ),
+    "not an array": "the report's 3b-backlog block cannot be read: backlog is not a JSON array",
+}
+DAMAGE = {
+    "removed": lambda b: "",
+    "cut short": lambda b: b[: len(b) // 2] + "\n```\n",
+    "two blocks": lambda b: b + "\n" + b,
+    "unreadable fence": lambda b: b.replace("```json", "````json", 1),
+    "not an array": lambda b: "```json 3b-backlog\n{}\n```\n",
+}
 
 
-def health_entry(rec: dict[str, object]) -> str:
-    """One Health entry for a record, in the format the skill's report template gives."""
-    line = next(
-        x
-        for x in SKILL.read_text(encoding="utf-8").splitlines()
-        if x.startswith("<sources skipped")
-    )
-    m = re.search(r"unread passages as `([^`]*)`", line)
-    assert m, "the Health template gives no format for unread passages"
-    assert "`text` with the escapes of a JSON string" in line, "the Health text is not escaped"
-    out = m.group(1)
-    for key, val in (
-        ("<name>", str(rec["name"])),
-        ("<path:line>", f"{rec['path']}:{rec['line']}"),
-        ("<commit>", str(rec["commit"])[:12]),
-        ("<line text>", json.dumps(str(rec["text"]))[1:-1]),
-        ("<spellings>", json.dumps(rec["search"])),
-    ):
-        assert key in out, f"the Health format has no {key}"
-        out = out.replace(key, val)
-    return "- " + out
+def health_cmd(tmp: Path, *arrays: object) -> tuple[int, str, str]:
+    argv = ["health"]
+    for i, arr in enumerate(arrays):
+        f = tmp / f"health{i}.json"
+        f.write_text(json.dumps(arr))
+        argv += ["--backlog", str(f)]
+    return run(argv)
 
 
-def lost_report(tmp: Path, commit: str, recs: list[dict[str, object]]) -> Path:
-    """A v3.3 report whose Health lists the records but whose 3b-backlog block was removed."""
-    f = tmp / "lost.md"
-    body = "\n".join(health_entry(r) for r in recs)
+def report(tmp: Path, commit: str, recs: list[dict[str, object]], damage: str = "") -> Path:
+    """A v3.3 report whose Health holds health's output for the records, its block damaged."""
+    code, sec, err = health_cmd(tmp, recs)
+    assert code == 0 and err == "", err
+    if damage:
+        block = BLOCK_RE.findall(sec)[-1]
+        sec = sec.replace(block, DAMAGE[damage](block))
+    f = tmp / "report.md"
     f.write_text(
         f"# Invest docs audit\nMain at {commit[:7]} (1 commits). Run: m, e, skill v3.3. U\n\n"
-        f"## Health\n\n{body}\n"
+        f"## Health\n\n{sec}"
     )
     return f
 
 
-def step_3b() -> str:
-    return next(
-        x
-        for x in SKILL.read_text(encoding="utf-8").splitlines()
-        if x.startswith("- **3b. The week")
+def map_report(repo: Repo, rep: Path) -> tuple[int, dict[str, object]]:
+    code, out, err = run(
+        ["map", "--repo", str(repo.root), "--target", "HEAD", "--report", str(rep)]
     )
+    assert code in (0, 1), err
+    res: dict[str, object] = json.loads(out)
+    return code, res
 
 
-def recover(repo: Repo, report: Path) -> list[object]:
-    """Step 3b's exit-2 recovery: record each Health entry at the commit it names, with its name
-    and one --search= per spelling it lists; nothing else of the report is used."""
-    s3b = step_3b()
-    assert "`--commit <the commit its Health entry names>`" in s3b, (
-        "3b: recover at the entry's commit"
-    )
-    assert "one `--search=` for each spelling the entry lists" in s3b, "3b: recover every spelling"
-    out: list[object] = []
-    for ln in report.read_text().splitlines():
-        m = ENTRY.match(ln)
-        if m:
-            loc = f"{m['path']}:{m['line']}"
-            out += record(repo, m["commit"], [loc], m["name"], json.loads(m["search"]))
-    return out
-
-
-def test_lost_block_alias_only_passage_is_recovered(repo: Repo, tmp_path: Path) -> None:
-    """ChatGPT 2026-11-30: remove only the JSON block from a prior report with an unread
-    alias-only passage, recover against its saved commit, and the carried item stays searchable
-    and counts toward its name's cap; also a full spelling changed to an alias on the new target.
-    45 rows of FULL under a cap of 20, row 45 written only as SHORT; rows 21-45 are unread."""
+@pytest.mark.parametrize("damage", list(DAMAGE))
+def test_lost_or_broken_block_alias_only_passage_is_recovered(
+    repo: Repo, tmp_path: Path, damage: str
+) -> None:
+    """ChatGPT 2026-11-30 and 2026-12-01: remove the block, or leave it there but unreadable, in
+    a prior report with an unread alias-only passage; the backlog comes back at its saved commit
+    with all its spellings, stays searchable and counts toward the name's cap, also with a full
+    spelling changed to an alias on the new target. 45 rows of FULL under a cap of 20, row 45
+    written only as SHORT; rows 21-45 are unread."""
     rows = {k: f"| `invest-mine confirm` | step {k} |" for k in range(45)}
     rows[44] = "| `confirm --run R0` | step 44 |"
     model: list[int | None] = list(range(45))  # identity of each line; None: a filler line
@@ -1331,20 +1339,19 @@ def test_lost_block_alias_only_passage_is_recovered(repo: Repo, tmp_path: Path) 
 
     c1 = repo.write({"README.md": text()})
     unread = record(repo, c1, [f"README.md:{i}" for i in range(21, 46)], FULL, FAMILY)
-    report = lost_report(tmp_path, c1, unread)
+    rep = report(tmp_path, c1, unread, damage)
+    assert co.report_backlog(rep.read_text()).raw == unread  # the same records, own commit
     model.insert(0, None)  # the new target: a line above every row ...
     rows[30] = "| `confirm --run R30` | step 30 |"  # ... and one unread row respelled
     repo.write({"README.md": text()})
-    code, _out, err = run(
-        ["map", "--repo", str(repo.root), "--target", "HEAD", "--report", str(report)]
+    code, res = map_report(repo, rep)
+    assert code == 0 and res["source"] == "health" and res["unparsed"] == []
+    got = str(res["block_problem"])
+    assert (
+        got.startswith(PROBLEM[damage] + ": ") if damage == "cut short" else got == PROBLEM[damage]
     )
-    assert code == 2 and "3b-backlog" in err, "a v3.3 report without its block must be refused"
-    backlog = recover(repo, report)
-    assert len(backlog) == 25
-    assert all(r["search"] == FAMILY for r in backlog)  # type: ignore[index]
     read = set(range(20))  # run 1 read rows 0-19
     for _ in range(2):
-        _, res = map_(repo, backlog, tmp_path)
         order = res["check_order"]
         assert isinstance(order, list)
         assert all(o["name"] == FULL and o["search"] == FAMILY for o in order)
@@ -1352,51 +1359,413 @@ def test_lost_block_alias_only_passage_is_recovered(repo: Repo, tmp_path: Path) 
         assert now and None not in now and not (set(now) & read), now
         read |= set(now)
         head = sh(repo.root, "rev-parse", "HEAD").strip()
-        backlog = []
+        backlog: list[object] = []
         for o in order[20:]:
             backlog += record(repo, head, [f"{o['path']}:{o['line']}"], o["name"], o["search"])
         if not backlog:
             break
-    assert read == set(range(45)) and backlog == [], sorted(set(range(45)) - read)
+        _, res = map_(repo, backlog, tmp_path)
+    assert read == set(range(45)), sorted(set(range(45)) - read)
 
 
-def test_lost_block_record_kept_from_an_older_commit(repo: Repo, tmp_path: Path) -> None:
-    """A record the report kept unchanged (after an error or an exit 2) is listed with its own
-    commit, not the report's: its line number belongs to that commit."""
+def test_intact_block_is_read_and_lines_it_lacks_are_added(repo: Repo, tmp_path: Path) -> None:
+    """Blind review 2026-12-01: a readable block wins, but a 3b-unread line whose record it lacks
+    (an emptied or hand-edited block, lines copied without their block) is added, never dropped."""
+    c = repo.write({"R.md": BASE})
+    recs = record(repo, c, ["R.md:30", "R.md:31"])
+    rep = report(tmp_path, c, recs)
+    code, res = map_report(repo, rep)
+    assert code == 0 and res["source"] == "block" and "lines_added" not in res
+    assert len(res["items"]) == 2  # type: ignore[arg-type]
+    text = rep.read_text()
+    block = BLOCK_RE.findall(text)[-1]
+    rep.write_text(text.replace(block, "```json 3b-backlog\n" + json.dumps(recs[:1]) + "\n```\n"))
+    code, res = map_report(repo, rep)
+    assert code == 0 and res["source"] == "block" and "unparsed" not in res
+    assert locs(res, 0) == [("R.md", 30)] and locs(res, 1) == [("R.md", 31)]
+    assert res["lines_added"] == [7]
+    bad = [{**recs[0], "line": "30"}]  # one record edited by hand: an error, its line added
+    rep.write_text(text.replace(block, "```json 3b-backlog\n" + json.dumps(bad) + "\n```\n"))
+    code, res = map_report(repo, rep)
+    assert code == 1 and [status(res, i) for i in range(3)] == ["error", "mapped", "mapped"]
+
+
+@pytest.mark.parametrize(
+    "header,quote,marker,read",
+    [
+        ("**Main at** abc1234. Run: m, e, skill v3.3.", "", "- ", True),  # header not matched
+        ("", "", "- ", True),  # no header at all
+        ("Main at abc1234. Run: m, e, skill v3.3.", "> ", "- ", True),  # section quoted
+        ("Main at abc1234. Run: m, e, skill v3.3.", "", "+ ", True),
+        ("Main at abc1234. Run: m, e, skill v3.3.", "", "1. ", True),
+        ("Main at abc1234. Run: m, e, skill v3.3.", "", "- `", False),  # in backticks: unparsed
+    ],
+)
+def test_lines_without_a_readable_block_are_never_dropped_silently(
+    repo: Repo, tmp_path: Path, header: str, quote: str, marker: str, read: bool
+) -> None:
+    """Blind review 2026-12-01: with the block lost, 3b-unread lines are rebuilt also when the
+    header is not one this script reads, the section is quoted or the list marker rewritten; a
+    line that holds an entry it cannot read is named under unparsed."""
+    c = repo.write({"R.md": BASE})
+    recs = record(repo, c, ["R.md:30", "R.md:31"])
+    _, sec, _ = health_cmd(tmp_path, recs)
+    lines = [x for x in sec.split("\n") if x.startswith("- 3b-unread")]
+    lines = [quote + marker + x[2:] + ("`" if marker.endswith("`") else "") for x in lines]
+    rep = tmp_path / "report.md"
+    rep.write_text(f"# Invest docs audit\n{header}\n\n## Health\n\n" + "\n".join(lines) + "\n")
+    code, res = map_report(repo, rep)
+    assert res["source"] == "health"
+    assert res["block_problem"] == (
+        "the report is from skill v3.3 but has no 3b-backlog block"
+        if header.startswith("Main at")
+        else "the report has 3b-unread lines but no 3b-backlog block"
+    )
+    if read:
+        assert code == 0 and len(res["items"]) == 2 and res["unparsed"] == []  # type: ignore[arg-type]
+    else:
+        why = "a 3b-unread entry not at the start of the line"
+        assert code == 1 and res["items"] == []
+        assert res["unparsed"] == [{"line": 6, "reason": why}, {"line": 7, "reason": why}]
+
+
+@pytest.mark.parametrize("damage", ["removed", "cut short"])
+def test_rebuilt_record_kept_from_an_older_commit(repo: Repo, tmp_path: Path, damage: str) -> None:
+    """A record the report kept unchanged (after an error or an exit 2) keeps its own commit, not
+    the report's: its line number belongs to that commit."""
     two = ["Run `invest-mine confirm` A.", "Run `invest-mine confirm` B.", "end"]
     c0 = repo.write({"README.md": [*PAD[:9], *two]})
     kept = record(repo, c0, ["README.md:11"], FULL, FAMILY)  # B
     c1 = repo.write({"README.md": ["new", *PAD[:9], *two]})
-    report = lost_report(tmp_path, c1, kept)
-    assert f"@{c0[:12]} " in report.read_text()
-    code, res = map_(repo, recover(repo, report), tmp_path)
-    assert code == 0 and status(res) == "mapped" and locs(res) == [("README.md", 12)]
+    rep = report(tmp_path, c1, kept, damage)
+    code, res = map_report(repo, rep)
+    assert code == 0 and res["source"] == "health"
+    assert status(res) == "mapped" and locs(res) == [("README.md", 12)]
 
 
-def test_lost_block_entry_from_a_crlf_file(repo: Repo, tmp_path: Path) -> None:
-    """A line from a CRLF file ends in a carriage return within the first 80 characters: written
-    raw, it splits the Health entry for any reader with universal newlines, and the passage is
-    silently left out of the rebuilt backlog."""
+def test_rebuilt_entry_from_a_crlf_file(repo: Repo, tmp_path: Path) -> None:
+    """Blind review of 2026-11-30: a line from a CRLF file ends in a carriage return; the 3b-unread
+    line escapes it, so no reader splits the line and the record comes back exactly."""
     c = repo.write({"README.md": ["Run `invest-mine confirm` A.", "end"]}, crlf=True)
     recs = record(repo, c, ["README.md:1"], FULL, FAMILY)
     assert str(recs[0]["text"]).endswith("\r")
-    report = lost_report(tmp_path, c, recs)
-    assert recover(repo, report) == recs
+    rep = report(tmp_path, c, recs, "removed")
+    assert "\r" not in rep.read_text() and rep.read_text().isascii()
+    assert co.report_backlog(rep.read_text()).raw == recs
+    code, res = map_report(repo, rep)
+    assert code == 0 and status(res) == "mapped"
 
 
-def test_lost_block_old_entry_checks_its_text(repo: Repo, tmp_path: Path) -> None:
-    """An entry written without commit and spellings falls back to the header's commit; for a record
-    kept from an older commit that line is another passage, which only its text shows."""
-    two = ["Run `invest-mine confirm` A.", "Run `invest-mine confirm` B.", "end"]
-    c0 = repo.write({"README.md": [*PAD[:9], *two]})
-    kept = record(repo, c0, ["README.md:11"], FULL, FAMILY)  # B
-    c1 = repo.write({"README.md": ["new", *PAD[:9], *two]})
-    old_entry_text = str(kept[0]["text"])
-    at_header = record(repo, c1, ["README.md:11"], FULL, FAMILY)  # exit 0, but A
-    assert not str(at_header[0]["text"]).startswith(old_entry_text)
-    s3b = step_3b()
-    fallback = s3b[s3b.index("for an entry written without them") :]
-    assert "does not start like the entry's line text" in fallback.split("put the records")[0]
+def test_rebuilt_multiword_name_and_paths_with_spaces(repo: Repo, tmp_path: Path) -> None:
+    """ChatGPT 2026-12-01, optional O3: a multiword name with a path holding spaces, and fields
+    holding the line's own separators, come back apart and exactly."""
+    odd = 'docs/a "q" @b: spellings x text y.md'
+    c = repo.write(
+        {
+            "docs/Quick Start.md": ["# Quick", "Run `invest-mine confirm` now.", "end"],
+            odd: ['say " spellings ["y"] text "z" @1: `confirm` here', "end"],
+        }
+    )
+    recs = record(repo, c, ["docs/Quick Start.md:2"], FULL, FAMILY)
+    recs += record(repo, c, [f"{odd}:1"], FULL, FAMILY)
+    rep = report(tmp_path, c, recs, "removed")
+    assert co.report_backlog(rep.read_text()).raw == recs
+    repo.write(
+        {
+            "docs/Quick Start.md": ["new", "# Quick", "Run `invest-mine confirm` now.", "end"],
+            odd: ["new", 'say " spellings ["y"] text "z" @1: `confirm` here', "end"],
+        }
+    )
+    code, res = map_report(repo, rep)
+    assert code == 0 and locs(res, 0) == [("docs/Quick Start.md", 3)] and locs(res, 1) == [(odd, 2)]
+
+
+def test_unreadable_lines_are_named_and_the_rest_rebuilt(repo: Repo, tmp_path: Path) -> None:
+    c = repo.write({"R.md": BASE})
+    recs = (
+        record(repo, c, ["R.md:30"]) + record(repo, c, ["R.md:31"]) + record(repo, c, ["R.md:30"])
+    )
+    rep = report(tmp_path, c, recs, "removed")
+    lines = rep.read_text().split("\n")
+    i = next(k for k, ln in enumerate(lines) if ":31 @" in ln)
+    lines[i] = lines[i][: len(lines[i]) // 2]  # the second line cut short
+    rep.write_text("\n".join(lines))
+    code, res = map_report(repo, rep)
+    unparsed = res["unparsed"]
+    assert isinstance(unparsed, list) and [u["line"] for u in unparsed] == [i + 1]
+    assert set(unparsed[0]) == {"line", "reason"} and "at column" in unparsed[0]["reason"]
+    assert code == 1 and len(res["items"]) == 2  # type: ignore[arg-type]
+    assert locs(res, 0) == [("R.md", 30)] and locs(res, 1) == [("R.md", 30)]
+
+
+def test_health_command(repo: Repo, tmp_path: Path) -> None:
+    c = repo.write({"R.md": [*BASE, "Café `bundle.py`"]})
+    a = record(repo, c, ["R.md:30"])
+    b = record(repo, c, ["R.md:33"])
+    one = {**b[0], "search": NAME}  # one spelling as a string: written as a list
+    code, out, err = health_cmd(tmp_path, a, [one])
+    assert code == 0 and err == "" and out.isascii()
+    lines = out.split("\n")
+    assert lines[0] == "- " + co.entry_line(co.parse_record(a[0])) and lines[2] == ""
+    assert lines[1].startswith("- 3b-unread ") and "Caf\\u00e9" in lines[1]
+    back = co.report_backlog(out)
+    assert back.source == "block" and back.raw == [a[0], b[0]]
+    assert co.health_records(out) == ([a[0], b[0]], [])
+    code, out, err = run(["health", "--backlog", str(tmp_path / "missing.json")])
+    assert code == 2 and out == "" and "cannot read" in err
+    for bad, why in (
+        ({}, "health1.json: backlog is not a JSON array"),
+        ([{**a[0], "line": 0}], "health1.json: record 0: line is not a positive integer"),
+        ([a[0], {**a[0], "search": []}], "health1.json: record 1: search is not a string"),
+        ([{**a[0], "path": "a\nb"}], "health1.json: record 0: path is not a relative"),
+    ):
+        code, out, err = health_cmd(tmp_path, a, bad)
+        assert code == 2 and out == "" and why in err, bad
+
+
+@pytest.mark.parametrize("checks", ["1", ""])
+def test_health_output_is_the_same_with_checks_off(
+    repo: Repo, tmp_path: Path, monkeypatch: pytest.MonkeyPatch, checks: str
+) -> None:
+    c = repo.write({"R.md": BASE})
+    recs = record(repo, c, ["R.md:30", "R.md:31"])
+    monkeypatch.setenv("CONTRACT_CHECKS", checks)
+    code, out, err = health_cmd(tmp_path, recs)
+    lines = "".join(f"- {co.entry_line(co.parse_record(r))}\n" for r in recs)
+    block = "```json 3b-backlog\n" + json.dumps(recs, indent=1) + "\n```\n"
+    assert (code, out, err) == (0, lines + "\n" + block, "")
+
+
+def test_health_with_no_records(tmp_path: Path) -> None:
+    code, out, err = health_cmd(tmp_path, [], [])
+    assert (code, out, err) == (0, "```json 3b-backlog\n[]\n```\n", "")
+    assert run(["health"]) == (0, "```json 3b-backlog\n[]\n```\n", "")  # no file: no records
+
+
+GOOD = co.Record(FULL, (FULL, SHORT), "docs/Quick Start.md", 12, "a95aacc", 'say "hi"')
+
+
+@pytest.mark.parametrize(
+    "line,why",
+    [
+        ("3b-unread", "not a 3b-unread line"),
+        ("- x 3b-unread " + co.entry_line(GOOD)[10:], "not a 3b-unread line"),
+        (co.entry_line(GOOD).replace(" at ", " in "), "'at'"),
+        (co.entry_line(GOOD).replace('"invest-mine confirm" at', "invest-mine at"), "name"),
+        (co.entry_line(GOOD).replace('"docs/Quick Start.md"', "docs/Quick"), "path"),
+        (co.entry_line(GOOD).replace(":12 @", ": @"), "line number"),
+        (co.entry_line(GOOD).replace(":12 @", ":0 @"), "positive"),
+        (co.entry_line(GOOD).replace("@a95aacc", "@A95AACC"), "commit"),
+        (co.entry_line(GOOD).replace(" spellings [", " spelling ["), "'spellings'"),
+        (
+            co.entry_line(GOOD).replace(
+                'spellings ["invest-mine confirm", "`confirm"]', 'spellings "x"'
+            ),
+            "array",
+        ),
+        (
+            co.entry_line(GOOD).replace(
+                'spellings ["invest-mine confirm", "`confirm"]', "spellings " + "[" * 100000
+            ),
+            "spellings",
+        ),
+        (
+            co.entry_line(GOOD).replace(
+                'spellings ["invest-mine confirm", "`confirm"]', "spellings []"
+            ),
+            "search",
+        ),
+        (co.entry_line(GOOD) + " x", "more text"),
+        (co.entry_line(GOOD) + "X", "more text"),
+        (co.entry_line(GOOD) + "\x0b", "more text"),  # only spaces, tabs and a CR may trail
+        (co.entry_line(GOOD).replace(' text "say', " text say"), "text"),
+        (co.entry_line(GOOD).replace('"invest-mine confirm" at', "12 at"), "name"),
+        (co.entry_line(GOOD).replace('"docs/Quick Start.md"', '"../x.md"'), "relative"),
+    ],
+)
+def test_parse_entry_rejects(line: str, why: str) -> None:
+    with pytest.raises(ValueError, match=re.escape(why)):
+        co.parse_entry(line)
+
+
+def test_parse_entry_messages() -> None:
+    line = co.entry_line(GOOD)
+    for bad, msg in (
+        ("3b-unread x", "no JSON name at column 11"),
+        ("- x 3b-unread x", "not a 3b-unread line"),
+        (line.replace(" at ", " in "), "expected 'at' at column 32"),
+        (line.replace(":12 @", ":x @"), "no line number at column 58"),
+        (line.replace("@a95aacc", "@G"), "no commit at column 62"),
+        (line.replace(' text "say', " text say"), "no JSON text at column 121"),
+        (line.replace('"docs/Quick', "docs/Quick"), "no JSON path at column 36"),
+        (
+            line.replace('spellings ["invest-mine confirm", "`confirm"]', "spellings x"),
+            "no JSON spellings at column 80",
+        ),
+        (
+            line.replace('spellings ["invest-mine confirm", "`confirm"]', 'spellings "x"'),
+            "the spellings are not a JSON array",
+        ),
+        (line + " x", f"more text after the record at column {len(line) + 1}"),
+    ):
+        with pytest.raises(ValueError) as e:
+            co.parse_entry(bad)
+        assert str(e.value) == msg, (bad, str(e.value))
+
+
+def test_contract_checks_of_health_and_rebuild(
+    repo: Repo, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """The test mode catches a health output that would not read back, and a rebuilt record that
+    breaks precondition 1; with it off, neither check runs."""
+    c = repo.write({"R.md": BASE})
+    recs = record(repo, c, ["R.md:30"])
+    f = tmp_path / "r.json"
+    f.write_text(json.dumps(recs))
+    real = co.report_backlog
+    monkeypatch.setattr(co, "report_backlog", lambda d: co.Backlog(real(d).raw, "none"))
+    with pytest.raises(AssertionError, match="block reads back"):
+        co.health([str(f)])
+    monkeypatch.setattr(co, "report_backlog", real)
+    monkeypatch.setattr(co, "health_records", lambda d: ([], []))
+    with pytest.raises(AssertionError, match="lines read back"):
+        co.health([str(f)])
+    monkeypatch.setenv("CONTRACT_CHECKS", "")
+    assert co.health([str(f)]).endswith("\n```\n")
+    monkeypatch.setattr(co, "report_backlog", lambda d: co.Backlog([{"name": 1}], "health", "x"))
+    rep = tmp_path / "rep.md"
+    rep.write_text("x\n")
+    argv = ["map", "--repo", str(repo.root), "--target", "HEAD", "--report", str(rep)]
+    assert run(argv)[0] == 1  # checks off: the bad record is an error item
+    monkeypatch.setenv("CONTRACT_CHECKS", "1")
+    with pytest.raises(ValueError, match="name missing"):
+        run(argv)
+
+
+def test_parse_entry_accepts_list_markers_and_trailing_space() -> None:
+    for pre in ("", "- ", "* ", "   - ", "\t* "):
+        assert co.parse_entry(pre + co.entry_line(GOOD) + " \t\r") == GOOD
+    assert co.parse_entry(co.entry_line(GOOD).replace(":12 @", ":012 @")) == GOOD
+    big = co.Record(GOOD.name, GOOD.search, GOOD.path, 10**9, GOOD.commit, GOOD.text)
+    assert co.parse_entry(co.entry_line(big)) == big  # Hypothesis's shrunk case: 10 digits
+    with pytest.raises(ValueError):
+        co.parse_entry(co.entry_line(GOOD).replace(":12 @", ":" + "9" * 5000 + " @"))
+
+
+def test_error_item_gives_its_record(
+    repo: Repo, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """2026-12-01: an error item gives the record to keep (also when the backlog was rebuilt from
+    3b-unread lines, which the reader cannot copy from a block); a bad record gives none."""
+    c = repo.write({"R.md": BASE})
+    recs = record(repo, c, ["R.md:30"])
+
+    def boom(*_a: object) -> None:
+        raise co.GitError("git diff exit 128: boom")
+
+    monkeypatch.setattr(co, "name_status", boom)
+    repo.write({"R.md": ["new", *BASE]})
+    code, res = map_report(repo, report(tmp_path, c, recs, "removed"))
+    items = res["items"]
+    assert isinstance(items, list) and code == 1
+    assert items[0]["status"] == "error" and items[0]["record"] == recs[0]
+    _, res = map_(repo, [{"name": NAME}], tmp_path)
+    items = res["items"]
+    assert isinstance(items, list) and items[0]["status"] == "error" and "record" not in items[0]
+
+
+def test_contract_check_sees_an_error_item_without_its_record(
+    repo: Repo, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    c = repo.write({"R.md": BASE})
+    recs = record(repo, c, ["R.md:30"])
+
+    def boom(*_a: object) -> None:
+        raise co.GitError("git diff exit 128: boom")
+
+    monkeypatch.setattr(co, "name_status", boom)
+    repo.write({"R.md": ["new", *BASE]})
+    real = co.Item
+    monkeypatch.setattr(co, "Item", lambda *a: real(*a[:6]))  # an Item that drops its record
+    with pytest.raises(AssertionError):
+        co.map_backlog(str(repo.root), "HEAD", list(recs), co.PATHSPEC)
+
+
+def test_skill_writes_and_reads_the_section_with_the_helper() -> None:
+    """Lesson L113: the steps these tests model are the skill's own words."""
+    text = SKILL.read_text(encoding="utf-8")
+    step = next(x for x in text.splitlines() if x.startswith("- **3b. The week"))
+    health = next(x for x in text.splitlines() if x.startswith("<sources skipped"))
+    assert "`python3 -I OUT/tools/carry_over.py health --backlog <file> ...`" in step
+    assert "paste what it prints as it is" in step
+    assert "rebuilds the records from the report's `3b-unread` lines" in step
+    assert "Never edit the previous report." in step
+    assert "Keep each `error` item's `record`" in step
+    assert "exactly as `carry_over.py health` prints them" in health
+    assert "lost.json" not in step and "Health entry names" not in step
+
+
+NAMES = st.text(st.characters(blacklist_categories=("Cs",), blacklist_characters="\0"), min_size=1)
+PARTS = st.text(
+    st.characters(blacklist_categories=("Cs",), blacklist_characters="\0\n/"), min_size=1
+).filter(lambda p: p != "..")
+SPELL = st.text(
+    st.characters(blacklist_categories=("Cs",), blacklist_characters="\0\n"), min_size=1
+)
+
+
+@settings(max_examples=int(os.environ.get("CARRY_EXAMPLES", "150")), deadline=None)
+@given(
+    name=NAMES,
+    parts=st.lists(PARTS, min_size=1, max_size=3),
+    line=st.integers(1, 10**12),
+    commit=st.from_regex(r"\A[0-9a-f]{7,64}\Z"),
+    search=st.lists(SPELL, min_size=1, max_size=4),
+    text=st.text(max_size=90),
+    marker=st.sampled_from(["", "- ", "* ", "  - "]),
+)
+def test_generated_entries_read_back(
+    tmp_path_factory: pytest.TempPathFactory,
+    name: str,
+    parts: list[str],
+    line: int,
+    commit: str,
+    search: list[str],
+    text: str,
+    marker: str,
+) -> None:
+    """Rule 19, postconditions 12 and 13: any record precondition 1 accepts reads back from its
+    3b-unread line, and health's output reads back, block and lines alike."""
+    rec = co.parse_record(
+        {
+            "name": name,
+            "search": search,
+            "path": "/".join(parts),
+            "line": line,
+            "commit": commit,
+            "text": text,
+        }
+    )
+    for kind, hit in (
+        ("entry:name with space", " " in name),
+        ("entry:path with space", " " in rec.path),
+        ("entry:quote or backslash", any(c in name + rec.path + text for c in '"\\')),
+        ("entry:carriage return", "\r" in text + name + rec.path),
+        (
+            "entry:separator in a field",
+            any(w in name + rec.path + text for w in (" at ", " spellings ", " text ", "@", ":")),
+        ),
+        ("entry:non-ASCII", not (name + rec.path + text).isascii()),
+    ):
+        if hit:
+            KINDS[kind] = KINDS.get(kind, 0) + 1
+    assert co.parse_entry(marker + co.entry_line(rec)) == rec
+    tmp = tmp_path_factory.mktemp("h")
+    f = tmp / "r.json"
+    f.write_text(json.dumps([co.record_json(rec)]))
+    out = co.health([str(f)])
+    assert out.isascii() and co.report_backlog(out).raw == [co.record_json(rec)]
+    assert co.health_records(out) == ([co.record_json(rec)], [])
 
 
 # --- generated edits (rule 19) -------------------------------------------------------------------

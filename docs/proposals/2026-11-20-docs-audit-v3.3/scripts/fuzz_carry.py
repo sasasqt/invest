@@ -1,8 +1,11 @@
 """Atheris fuzz target for carry_over.py's parsers of untrusted input (rule 19).
 
 Run: CONTRACT_CHECKS=1 .venv/bin/python fuzz_carry.py -atheris_runs=200000 corpus/
-Property: parse_backlog_text returns a list or raises InputError; parse_record returns a Record that
-satisfies CONTRACT.md precondition 1, or raises ValueError. Any other exception is a finding.
+Properties: report_backlog returns a Backlog whose records (from the block, or rebuilt from
+the 3b-unread lines) are a list, and json_array a list or ValueError; parse_record and
+parse_entry return a Record that satisfies CONTRACT.md precondition 1, or raise ValueError; a
+record parse_record accepts reads back from its 3b-unread line unchanged (postcondition 12).
+Any other exception is a finding.
 """
 
 import os
@@ -31,6 +34,7 @@ def check(rec: "co.Record") -> None:
 
 
 KEYS = ["name", "search", "path", "line", "commit", "text"]
+FULL = "invest-mine confirm"
 SEEN: set[str] = set()
 
 
@@ -84,31 +88,86 @@ def structured(fdp: "atheris.FuzzedDataProvider") -> None:
         return
     SEEN.add("record:accepted")
     check(rec)
+    back = co.parse_entry("- " + co.entry_line(rec))  # postcondition 12: the line reads back
+    assert back == rec, (back, rec)
+
+
+def entry(fdp: "atheris.FuzzedDataProvider") -> None:
+    """A 3b-unread line: a real one with a fuzzed cut or splice, or fuzzed text after the mark."""
+    if fdp.ConsumeBool():
+        good = co.Record(
+            "invest-mine confirm",
+            ("invest-mine confirm", "`confirm"),
+            "docs/Quick Start.md",
+            12,
+            "a95aacc",
+            'say "hi" @x: spellings ',
+        )
+        ln = "- " + co.entry_line(good)
+        cut = fdp.ConsumeIntInRange(0, len(ln))
+        ln = ln[:cut] + fdp.ConsumeUnicodeNoSurrogates(fdp.ConsumeIntInRange(0, 8)) + ln[cut:]
+    else:
+        ln = "3b-unread " + fdp.ConsumeUnicodeNoSurrogates(fdp.ConsumeIntInRange(0, 200))
+    try:
+        rec = co.parse_entry(ln)
+    except ValueError:
+        SEEN.add("entry:rejected")
+        return
+    SEEN.add("entry:accepted")
+    check(rec)
 
 
 def one(data: bytes) -> None:
     fdp = atheris.FuzzedDataProvider(data)
-    if fdp.ConsumeBool():
+    pick = fdp.ConsumeIntInRange(0, 3)
+    if pick == 0:
         structured(fdp)
         return
+    if pick == 1:
+        entry(fdp)
+        return
+    # every choice before the text: ConsumeUnicodeNoSurrogates would use up the rest of the input
     is_report = fdp.ConsumeBool()
-    text = fdp.ConsumeUnicodeNoSurrogates(len(data))
-    if fdp.ConsumeBool():
+    wrap = fdp.ConsumeBool()
+    ver = fdp.PickValueInList(["", "3.3", "3.2.1", "3.10", "4.0", "3.99999", "3"])
+    lines = fdp.ConsumeIntInRange(0, 3)  # 3b-unread lines: none, real ones, real cut, fuzzed
+    body = fdp.ConsumeIntInRange(0, 2)  # fuzzed text, "[]", or a real record array
+    text = fdp.ConsumeUnicodeNoSurrogates(fdp.ConsumeIntInRange(0, 300))
+    good = co.Record(FULL, (FULL, "`confirm"), "docs/Quick Start.md", 12, "a95aacc", "x")
+    if body == 1:
+        text = "[]"
+    elif body == 2:
+        text = co.json.dumps([co.record_json(good), text], indent=1)
+    if wrap:
         text = "# r\n```json 3b-backlog\n" + text + "\n```\n"
         is_report = True
-    if fdp.ConsumeBool():  # a report header naming a skill version
-        ver = fdp.PickValueInList(["3.3", "3.2.1", "3.10", "4.0", "3.99999", "3"])
+    if ver:  # a report header naming a skill version
         text = f"Main at abc1234. Run: m, e, skill v{ver}.\n" + text
-    try:
-        items = co.parse_backlog_text(text, is_report)
-    except co.InputError:
-        SEEN.add("backlog:rejected")
-        return
-    SEEN.add(
-        "backlog:accepted"
-        + (":report" if is_report else ":json")
-        + (":nonempty" if items else ":empty")
-    )
+    ln = "- " + co.entry_line(good)
+    if lines == 1:
+        text += f"\n{ln}\n{ln}\n"
+    elif lines == 2:
+        cut = fdp.ConsumeIntInRange(0, len(ln))
+        text += f"\n{ln}\n{ln[:cut]}\n"
+    elif lines == 3:
+        text += "\n- 3b-unread " + fdp.ConsumeUnicodeNoSurrogates(60) + "\n"
+    if is_report:
+        bl = co.report_backlog(text)
+        assert bl.source in ("block", "health", "none")
+        assert (bl.source == "health") == bool(bl.problem)
+        assert bl.source == "health" or not bl.unparsed
+        items = bl.raw
+        if bl.source == "health":
+            for obj in items:
+                check(co.parse_record(obj))  # every rebuilt record meets precondition 1
+        SEEN.add(f"report:{bl.source}" + (":unparsed" if bl.unparsed else ""))
+    else:
+        try:
+            items = co.json_array(text)
+        except ValueError:
+            SEEN.add("backlog:rejected")
+            return
+        SEEN.add("backlog:accepted" + (":nonempty" if items else ":empty"))
     assert isinstance(items, list)
     for obj in items:
         try:
