@@ -1,0 +1,170 @@
+{
+  "date": "2026-12-02",
+  "field": "evaluation",
+  "run_id": "43094bcd-9304-8332-910c-89f2f1573841",
+  "scheduled_for": "2026-12-02T02:00:00Z",
+  "started_utc": "2026-12-02T02:00:25.734158Z",
+  "source_sha": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6",
+  "source_tree": "5c4c26988f925f4ff919799293cb01169113b109",
+  "output_base": "3f7c59e450c19c682c3eac07076c64f214e0baed",
+  "protocol_commit": "bab6ba12399787496ba1108a9a368e00f8643441",
+  "status": "Bounded evaluation source and synthetic arithmetic complete. Qualified product acceptance blocked. Audit incomplete.",
+  "reconciliation": "Prior 1 December publication and terminal checkpoint verified. Earlier missing outcomes retained; no queued remote jobs.",
+  "started_checkpoint_commit": "b2b57d703dc768ded2425d8e6b7319538a22a95f",
+  "actual_runner_sha": null,
+  "peer_sha": "4f1a834c1ad92d9248b6fab13b3f7374189ee520",
+  "model": null,
+  "effort": null,
+  "helper_count": 1,
+  "verifier_b_count": 0,
+  "publication_status": "prepared",
+  "prepared_utc": "2026-12-02T02:08:36.722Z",
+  "new_product_runs": 0,
+  "remote_compute_dispatched": 0,
+  "pending_jobs": [],
+  "scope_counts": {
+    "tracked_files": 159,
+    "added_current_semantic_lines": 427,
+    "known_unread_lines": 37911,
+    "paths_with_known_unread_lines": 123,
+    "unknown_or_nonapplicable_line_counts": 5,
+    "helper_overlap_lines": 445
+  },
+  "evidence": "2026-12-02-evaluation/evidence.json",
+  "report": "2026-12-02.md",
+  "publication_receipt": "2026-12-02-evaluation/publication.json",
+  "stages": [
+    "method and output pin verified",
+    "started checkpoint published",
+    "static and independent arithmetic completed",
+    "exact CI and carry checked",
+    "report prepared"
+  ],
+  "protocol": {
+    "commit": "bab6ba12399787496ba1108a9a368e00f8643441",
+    "index_sha256": "6b9898f8c6e9ddbe0d38e38865672b022b52a5d23ae7a7891d776f45ec95ad3f",
+    "baseline_sha256": "d099b81cae1b7f50b6b0a7d448379c88b18a7030614946edec4632f22f1de1fa",
+    "canonical_verification": "2026-12-02-evaluation/method-verification.json"
+  },
+  "question": "Do nonzero settlements use compatible price units in portfolio accounting and the universe benchmark, with recoverable provenance?",
+  "finding": "GA-2026-12-02-1",
+  "controls": {
+    "command": "python -I settlement-basis.py",
+    "repeats": 2,
+    "exact_output_agreement": true,
+    "independent": "separate fixed-scale derivation with actual mark 10, adjusted 5 and payment 8 or 4",
+    "executed_product": false,
+    "result": "2026-12-02-evaluation/settlement-basis.json",
+    "scopes": "cash/units/benchmark and hypothetical 252-session IR"
+  },
+  "ci": {
+    "run": 45452913021,
+    "source_sha": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6",
+    "jobs": {
+      "138654545799": [
+        "2026-11-24T17:50:13.4756727Z c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6",
+        "2026-11-24T17:50:17.3084626Z ##[group]Run uv run mypy data-pipeline/data-preparation/src data-mining-framework/src strategy-evaluation/src scripts tests/type_checks",
+        "2026-11-24T17:50:21.8569620Z Success: no issues found in 35 source files",
+        "2026-11-24T18:02:49.4060083Z 1269 passed, 1 skipped in 745.52s (0:12:25)",
+        "2026-11-24T18:02:50.3761620Z coverage floors: 0 failure(s), total 96.89%"
+      ],
+      "138654546084": [
+        "2026-11-24T17:50:13.7672970Z c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6",
+        "2026-11-24T17:50:17.7031706Z ##[group]Run uv run mypy data-pipeline/data-preparation/src data-mining-framework/src strategy-evaluation/src scripts tests/type_checks",
+        "2026-11-24T17:50:22.7602081Z Success: no issues found in 35 source files",
+        "2026-11-24T18:01:31.8925946Z 1269 passed, 1 skipped in 666.80s (0:11:06)",
+        "2026-11-24T18:01:32.8164157Z coverage floors: 0 failure(s), total 96.89%"
+      ]
+    },
+    "coverage": "strict mypy, per-file and total branch coverage floors passed",
+    "merge_ancestors": {
+      "39": {
+        "commit": "613ed5b20c27b4bb8dbbeeec49ef0e88acf4c1c8",
+        "status": "ahead",
+        "behind": 0,
+        "merge_base": "613ed5b20c27b4bb8dbbeeec49ef0e88acf4c1c8"
+      },
+      "51": {
+        "commit": "e79f0dcb5b7b9ec7c675e57d806ae4e816521003",
+        "status": "ahead",
+        "behind": 0,
+        "merge_base": "e79f0dcb5b7b9ec7c675e57d806ae4e816521003"
+      },
+      "58": {
+        "commit": "5fca7eb3d19be42d91930faafcd39d2e5c6e8bac",
+        "status": "ahead",
+        "behind": 0,
+        "merge_base": "5fca7eb3d19be42d91930faafcd39d2e5c6e8bac"
+      }
+    },
+    "bf_non_utf8": "three existing synthetic flags in aggregate CI, per-case transcripts absent",
+    "windows": {
+      "run": 45479385159,
+      "job": 138748119619,
+      "preview": "ff626ba1c1c00c2ab4dbea31287966775dc90d2c",
+      "pr_head": "448fa537cc156ff7dfb71e5b9996b690a06208e1",
+      "scope": "existing same target native 3.11.9 product CI; missing successful append byte/date assertions"
+    },
+    "isolated": {
+      "authorized_dispatch": false,
+      "exact_matching": false,
+      "runner_sha": null,
+      "workflow": "https://github.com/sasasqt/invest/blob/c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6/.github/workflows/audit-runtime.yml#L1",
+      "historical_blocker_sha": "a73149d3cf8df7c133ea436a7787c5d5a2dc88b5",
+      "reason": "credential isolation, lock provenance and qualifying exact-source authorized route unavailable"
+    }
+  },
+  "resources": {
+    "budget_minutes": {
+      "total": 120,
+      "setup": 20,
+      "field": 70,
+      "review_report": 30
+    },
+    "helper_limit_minutes": 12,
+    "helpers": 1,
+    "product_runs": 0,
+    "remote_dispatch": 0,
+    "usage": null
+  },
+  "peer": {
+    "sha": "4f1a834c1ad92d9248b6fab13b3f7374189ee520",
+    "last_report": "2026-11-29",
+    "verdict": "historical agreement for direct inclusion/REVIEW-24, no like-root settled basis dispute observed"
+  },
+  "source": {
+    "inventory_count": 159,
+    "symlinks": 0,
+    "submodules": 0,
+    "verified_blobs": {
+      "strategy-evaluation/src/invest_evaluation/engine.py": "ba2bd13960eedf5e742706dde0f90acadb6560d6",
+      "strategy-evaluation/src/invest_evaluation/metrics.py": "fef2c798d20746c2ffff540fb40d3a4755835733",
+      "strategy-evaluation/src/invest_evaluation/stats.py": "29b78494e27dc41cf967332c49084f0e37772aa4",
+      "strategy-evaluation/src/invest_evaluation/validation.py": "0a83f278bb48f1a87f89edf8f7cce1ddc214e9bb",
+      "strategy-evaluation/src/invest_evaluation/cli.py": "fb368d273d0bca62f52ff0ae6bc433764aa40f61",
+      "strategy-evaluation/src/invest_evaluation/reporting.py": "0810f8e8c86dbd645e695b0b9c81f34037138d03",
+      "strategy-evaluation/src/invest_evaluation/config.py": "9e4ad8f597c09dca898f70c1a14c14759aef33dc",
+      "strategy-evaluation/METRICS.md": "5cff2a1e93c457902a6cc1ff8feb3af951e41096",
+      "strategy-evaluation/README.md": "ca93dad0089b3c25e1cdf4370eb43a5c0af08ef4",
+      "docs/DATA_CONTRACT.md": "09b2545f2c3a67c48853005acb86bde393923cf6",
+      "strategy-evaluation/tests/test_benchmark_delistings.py": "54b36f56320d59db9a744c41f0766f5ff096ff39",
+      "strategy-evaluation/tests/test_engine.py": "a9411fc5cb2b3c57fb5f918f7f32c8f4cdafe6c0",
+      "strategy-evaluation/tests/test_metrics.py": "5fbb53ae18eb86c5b9e1d47a9b2808e0b36e7d1f",
+      "strategy-evaluation/tests/test_validation.py": "1fd78c81adf41b20b222fc80eb7e3fbaf7e74820",
+      "strategy-evaluation/tests/test_stats_and_cli.py": "cca968d4819dc078f1775a15d4b24360c4710827",
+      "strategy-evaluation/tests/test_coverage_evaluation.py": "332bd6f387f1101540392d757426de0b6d159723",
+      ".github/workflows/ci.yml": "a23c929a5e146d1695e26a18076ef8dc4b8a008d",
+      ".github/workflows/audit-runtime.yml": "535399e4583266314fcf09a93fca6a61dd341d4d",
+      "scripts/check_coverage_floors.py": "b469ae3184219c852847ac87fe470a8a02900376",
+      "pyproject.toml": "99fb7ad4aa0aa7cc65a2fa880832a1c012fc930e",
+      "data-mining-framework/tests/test_scale_check.py": "7402a294974ceb5558703b7c4d39b463add8fe3c",
+      "GIT_GUIDELINES.md": "9fa23cfd3722d14d1e0634698389621339efc382",
+      "TODO.md": "9ec1bfbbbb4e3e0d905f9c7676b10b4110a4dc90",
+      "data-pipeline/data-preparation/src/invest_data/schemas.py": "a80f904a1fa37da49f61f2087f17b63fdb99c078",
+      "strategy-evaluation/src/invest_evaluation/quantiles.py": "ae9c8f21c27525b99f41e8f48b558d1d439a3324",
+      "strategy-evaluation/src/invest_evaluation/robustness.py": "459f64e681e6c2bbcf24f0ee1c2386646a928f70"
+    },
+    "read_ranges": "2026-12-02-evaluation/reading.json"
+  },
+  "data_restrictions": "Synthetic only. No reserved data or tracked ledger accessed."
+}

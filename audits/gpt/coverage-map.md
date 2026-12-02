@@ -67,3 +67,7 @@ The earlier exact-source Python 3.11 display listed the following ten lowest com
 ## 1 December 2026 · Mining
 
 Exact source `c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6`. The [reading ledger](2026-12-01-mining/reading.json) adds 712 current-blob semantic lines across the two readers. 38,338 known unread lines across 123 paths. 5 counts unknown or nonapplicable. Peer exact ranges unavailable. [Current coverage map](coverage-map.json) and [CSV](coverage.csv).
+
+## 2 December 2026 · Evaluation
+
+[Evaluation reading](2026-12-02-evaluation/reading.json) adds 427 current-blob semantic lines at `c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6`. 37,911 known unread lines across 123 paths. 5 counts unknown/nonapplicable. [Whole-repository map](coverage-map.json) and [CSV](coverage.csv). Exact peer ranges unavailable.

@@ -177,3 +177,10 @@ Peer `4f1a834c1ad92d9248b6fab13b3f7374189ee520` and own source `c6c7191c2c0ed2a7
 |---|---|---|
 | GA-2026-11-24-1 / BH-2026-11-25-2 | Agree | [Peer](https://github.com/sasasqt/invest/blob/4f1a834c1ad92d9248b6fab13b3f7374189ee520/audits/claude/cross-check.md) reported the counts and synthetic calibration limits. [Independent threshold contrast](2026-12-01-mining/reviewer2.md) supports a possible decision effect at `c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6`; the hunt's raw run is unavailable. |
 | GA-2026-12-01-1 | No matching peer claim located | New scoped source/arithmetic finding; no disagreement observed. [Evidence](2026-12-01-mining/evidence.json) |
+
+## 2026-12-02 · Evaluation
+
+| Lead | Verdict | Scope |
+|---|---|---|
+| REVIEW-24 / BH-2026-10-21-2 / GA-2026-10-31-2 | Agree, historical peer | [Peer](https://github.com/sasasqt/invest/blob/4f1a834c1ad92d9248b6fab13b3f7374189ee520/audits/claude/cross-check.md) reported the #58 closure on historical eb64ad8. The direct exact-main fixture remains covered by exact CI. Coupled CLI and verdict acceptance is pending. |
+| GA-2026-12-02-1 | No same-root peer claim located | New scoped settlement-unit contract defect at `c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6`. Two independent source/arithmetic assessments. [Evidence](2026-12-02-evaluation/evidence.json) |

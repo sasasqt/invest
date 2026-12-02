@@ -101,3 +101,7 @@ No new defect confirmed in the bounded static acceptance review at `eb64ad8f317f
 ## 2026-12-01 mining
 
 **GA-2026-12-01-1 · Low/P3 · Open.** A rounded normal CDF subtracted from one collapses representable small HAC p-values to zero. Verified at source and standalone arithmetic scope; ordinary 0.05 CLI disposition was unaffected in the control. **GA-2026-11-24-1** retains its ID and gains an independent same-values, different-spacing threshold contrast. **OPEN-MINING-HAC-CONSTANT-001** remains plausible. [Evidence](2026-12-01-mining/evidence.json) · [Independent review](2026-12-01-mining/reviewer2.md)
+
+## 2026-12-02 evaluation
+
+**GA-2026-12-02-1 · Medium/P2 · Open.** The delisting-event contract and provenance do not identify the nonzero settlement's price basis. Both adjusted-unit strategy cash accounting and the benchmark consume the same number unchanged. Independent source and arithmetic controls confirmed conditional sign reversals. Route to the existing evaluation/bug-fix queue. Preserve the directly fixed scope of REVIEW-24. [Evidence](2026-12-02-evaluation/evidence.json) · [Independent check](2026-12-02-evaluation/reviewer2.md).

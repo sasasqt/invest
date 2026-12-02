@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "run_id": "40ad6228-5ddc-832c-b537-5bb06dde7bcb",
+  "run_id": "43094bcd-9304-8332-910c-89f2f1573841",
   "audited_sha": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6",
   "findings": [
     {
@@ -206,6 +206,14 @@
           "status": "Verified fixed on current main for direct settlement/benchmark scope. Qualified coupled CLI and verdict control pending.",
           "advance": "Merged #58 verified for direct settlement-return fixtures at exact current main CI, independently traced to optional IR and persisted artifacts. Coupled qualified CLI acceptance pending.",
           "evidence": "2026-11-25-evaluation/evidence.json"
+        },
+        {
+          "date": "2026-12-02",
+          "run_id": "43094bcd-9304-8332-910c-89f2f1573841",
+          "source_sha": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6",
+          "status": "Direct verified fix remains. Mixed price-basis case is a distinct defect and does not reopen missing inclusion.",
+          "related": "GA-2026-12-02-1",
+          "evidence": "2026-12-02-evaluation/evidence.json"
         }
       ],
       "first_seen_unpublished": "2026-10-28",
@@ -823,6 +831,55 @@
           "status": "new"
         }
       ]
+    },
+    {
+      "id": "GA-2026-12-02-1",
+      "root_fingerprint": "evaluation-delisting:undeclared-settlement-price-and-adjusted-share-basis",
+      "kind": "input contract and accounting",
+      "title": "Nonzero delisting settlements lack a declared price basis",
+      "status": "open; confirmed static/interface defect and synthetic arithmetic; qualified runtime acceptance pending",
+      "severity": "medium",
+      "priority": "P2",
+      "confidence": "high for pinned source and synthetic conditional effect; unknown real input incidence",
+      "source_sha": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6",
+      "locations": [
+        "https://github.com/sasasqt/invest/blob/c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6/strategy-evaluation/README.md#L71-L83",
+        "https://github.com/sasasqt/invest/blob/c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6/strategy-evaluation/src/invest_evaluation/cli.py#L121-L136",
+        "https://github.com/sasasqt/invest/blob/c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6/strategy-evaluation/src/invest_evaluation/engine.py#L120-L153",
+        "https://github.com/sasasqt/invest/blob/c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6/strategy-evaluation/src/invest_evaluation/engine.py#L433",
+        "https://github.com/sasasqt/invest/blob/c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6/strategy-evaluation/src/invest_evaluation/engine.py#L521-L558",
+        "https://github.com/sasasqt/invest/blob/c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6/strategy-evaluation/src/invest_evaluation/engine.py#L175-L186",
+        "https://github.com/sasasqt/invest/blob/c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6/strategy-evaluation/src/invest_evaluation/cli.py#L280-L304"
+      ],
+      "owner": "evaluation; integration owns artifact chain",
+      "related": [
+        "OPEN-SETTLEMENT-PRICE-BASIS-001",
+        "GA-2026-10-31-2",
+        "REVIEW-24 (distinct, directly fixed)",
+        "REVIEW-33 (separate timing)"
+      ],
+      "expected": "Specify settlement units in the same economic basis as simulated adjusted holdings and comparator; record settlement input and effective basis.",
+      "observed": "Adjusted position units and adjusted prior benchmark marks consume a nonnegative settlement scalar unchanged. The accepted event schema and report provenance carry no basis.",
+      "impact": "Raw nonzero input on another basis can reverse return and P&L signs. Both consumers can agree on the wrong cash basis. Optional benchmark check can change for portfolio with different exposure. No historical incidence established.",
+      "correction": "Declare and validate supported event price basis and provenance. Do not infer universal conversion from a contemporaneous bar ratio across actions in share basis.",
+      "acceptance": "On qualified current source, run synthetic matched-basis and incompatible nonzero, zero and no-event cases through direct API/run/stress/quantiles, daily, trades, metrics, verdict, report and manifest. Until qualified, advance the oldest feasible evaluation accounting place.",
+      "evidence": [
+        "2026-12-02-evaluation/evidence.json",
+        "2026-12-02-evaluation/settlement-basis.json",
+        "2026-12-02-evaluation/reviewer2.md"
+      ],
+      "runtime_repeats": 0,
+      "standalone_repeats": 2,
+      "independent_review_status": "fresh second reviewer corroborated both the contract gap and conditional arithmetic",
+      "history": [
+        {
+          "date": "2026-12-02",
+          "run_id": "43094bcd-9304-8332-910c-89f2f1573841",
+          "source_sha": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6",
+          "status": "confirmed and assigned ID from existing queue",
+          "queued_as": "OPEN-SETTLEMENT-PRICE-BASIS-001"
+        }
+      ]
     }
   ],
   "known_external": [
@@ -1075,6 +1132,14 @@
       "disposition": "Drop claimed removal of inconclusive frozen family member; it stays with internal p=1.",
       "counterfactual": "A two-member [0.03, unavailable] fixture reporting family_size 1 or adjusted p=.03 would support the concern.",
       "evidence": "2026-12-01-mining/reviewer2.md"
+    },
+    {
+      "id": "GA-2026-12-02-D1",
+      "date": "2026-12-02",
+      "source_sha": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6",
+      "disposition": "Drop universal ratio-based conversion for raw payouts",
+      "counterfactual": "An authoritative event/share-basis guarantee with a verified conversion factor on every accepted event could qualify this as one supported conversion route.",
+      "evidence": "2026-12-02-evaluation/reviewer2.md"
     }
   ],
   "run_history": [
@@ -1206,6 +1271,18 @@
       ],
       "new_verified_defects": 1,
       "evidence": "2026-12-01-mining/evidence.json"
+    },
+    {
+      "date": "2026-12-02",
+      "run_id": "43094bcd-9304-8332-910c-89f2f1573841",
+      "field": "evaluation",
+      "source_sha": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6",
+      "findings": [
+        "GA-2026-12-02-1",
+        "GA-2026-10-31-2"
+      ],
+      "new_verified_defects": 1,
+      "evidence": "2026-12-02-evaluation/evidence.json"
     }
   ],
   "carried_cross_checks": [
@@ -1241,16 +1318,14 @@
     }
   ],
   "current_visit": {
-    "date": "2026-12-01",
-    "run_id": "40ad6228-5ddc-832c-b537-5bb06dde7bcb",
-    "field": "mining",
+    "date": "2026-12-02",
+    "run_id": "43094bcd-9304-8332-910c-89f2f1573841",
+    "field": "evaluation",
     "source_sha": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6",
     "new_verified_defects": 1,
-    "plausible": [
-      "OPEN-MINING-HAC-CONSTANT-001"
-    ],
+    "plausible": [],
     "optional_recommendations": 0,
-    "evidence": "2026-12-01-mining/evidence.json"
+    "evidence": "2026-12-02-evaluation/evidence.json"
   },
-  "date": "2026-12-01"
+  "date": "2026-12-02"
 }
