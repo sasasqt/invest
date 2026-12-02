@@ -28,7 +28,7 @@ def check(rec: "co.Record") -> None:
         and ".." not in rec.path.split("/")
     )
     assert "\n" not in rec.path and "\0" not in rec.path
-    assert co.HEX.match(rec.commit)
+    assert co.HEX.fullmatch(rec.commit)
     assert isinstance(rec.search, tuple) and len(set(rec.search)) == len(rec.search)
     assert all(isinstance(s, str) and s and "\n" not in s and "\0" not in s for s in rec.search)
 
@@ -155,7 +155,7 @@ def one(data: bytes) -> None:
         bl = co.report_backlog(text)
         assert bl.source in ("block", "health", "none")
         assert (bl.source == "health") == bool(bl.problem)
-        assert bl.source == "health" or not bl.unparsed
+        assert bl.source != "none" or not bl.unparsed
         items = bl.raw
         if bl.source == "health":
             for obj in items:

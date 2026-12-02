@@ -1381,7 +1381,7 @@ def test_intact_block_is_read_and_lines_it_lacks_are_added(repo: Repo, tmp_path:
     block = BLOCK_RE.findall(text)[-1]
     rep.write_text(text.replace(block, "```json 3b-backlog\n" + json.dumps(recs[:1]) + "\n```\n"))
     code, res = map_report(repo, rep)
-    assert code == 0 and res["source"] == "block" and "unparsed" not in res
+    assert code == 0 and res["source"] == "block" and res["unparsed"] == []
     assert locs(res, 0) == [("R.md", 30)] and locs(res, 1) == [("R.md", 31)]
     assert res["lines_added"] == [7]
     bad = [{**recs[0], "line": "30"}]  # one record edited by hand: an error, its line added
@@ -1548,7 +1548,7 @@ GOOD = co.Record(FULL, (FULL, SHORT), "docs/Quick Start.md", 12, "a95aacc", 'say
 @pytest.mark.parametrize(
     "line,why",
     [
-        ("3b-unread", "not a 3b-unread line"),
+        ("3b-unread", "no record after the 3b-unread mark"),
         ("- x 3b-unread " + co.entry_line(GOOD)[10:], "not a 3b-unread line"),
         (co.entry_line(GOOD).replace(" at ", " in "), "'at'"),
         (co.entry_line(GOOD).replace('"invest-mine confirm" at', "invest-mine at"), "name"),
@@ -1934,6 +1934,251 @@ def test_generated_identical_backlog_drains(
         visits += 1
         assert visits <= -(-n // cap)
     assert seen == set(range(n))
+
+
+# --- ChatGPT review of 2026-12-02: unreadable lines next to a block that reads -------------------
+# INV-PR71-004: a 3b-unread line that cannot be read was dropped when the block itself was read, so
+# a passage missing from an emptied or partial block could vanish with exit 0. Optional O4: a lone
+# mark (a line cut short to "3b-unread") is named too, and a commit must match in full: a trailing
+# newline would split its 3b-unread line.
+
+HEAD_LINES = (
+    "# Invest docs audit\nMain at {c} (1 commits). Run: m, e, skill v3.3. U\n\n## Health\n\n"
+)
+
+
+def health_report(tmp: Path, c: str, lines: list[str], block: str) -> Path:
+    """A report whose Health holds the given lines (from line 6 on) and then the given block."""
+    rep = tmp / "report.md"
+    rep.write_text(HEAD_LINES.format(c=c[:7]) + "\n".join(lines) + "\n\n" + block)
+    return rep
+
+
+@pytest.mark.parametrize("case", ["empty block", "partial block", "unreadable block"])
+def test_unreadable_line_is_named_whether_the_block_reads_or_not(
+    repo: Repo, tmp_path: Path, case: str
+) -> None:
+    """ChatGPT 2026-12-02 (INV-PR71-004): a readable empty block plus a cut-short line for a
+    passage it lacks; a partial block plus an intact duplicate line and a cut-short one; an
+    unreadable block with a recoverable line and a cut-short one. The cut-short line is named
+    under unparsed (exit 1) in every case, and the duplicate is not added twice."""
+    c = repo.write({"R.md": BASE})
+    a, b = record(repo, c, ["R.md:30"]), record(repo, c, ["R.md:31"])
+    _, sec, _ = health_cmd(tmp_path, a + b)
+    line_a, line_b = [x for x in sec.split("\n") if x.startswith("- 3b-unread")]
+    cut_b = line_b[: len(line_b) // 2]
+    if case == "empty block":
+        lines, body = [cut_b], "[]"
+    elif case == "partial block":
+        lines, body = [line_a, cut_b], json.dumps(a, indent=1)
+    else:
+        lines, body = [line_a, cut_b], json.dumps(a, indent=1)[:20]
+    rep = health_report(tmp_path, c, lines, f"```json 3b-backlog\n{body}\n```\n")
+    code, res = map_report(repo, rep)
+    bad = 6 if case == "empty block" else 7
+    unparsed = res["unparsed"]
+    assert isinstance(unparsed, list) and [u["line"] for u in unparsed] == [bad]
+    # cut inside the commit (columns 41 to 80 of 138): the token stops where " spellings " is due
+    assert unparsed[0]["reason"] == "expected 'spellings' at column 70"
+    assert code == 1 and "lines_added" not in res
+    if case == "empty block":
+        assert res["source"] == "block" and res["items"] == []
+    else:
+        assert res["source"] == ("block" if case == "partial block" else "health")
+        assert len(res["items"]) == 1 and locs(res) == [("R.md", 30)]  # type: ignore[arg-type]
+
+
+@pytest.mark.parametrize("mark", ["- 3b-unread", "- 3b-unread \r", "3b-unread", "> 1. 3b-unread\t"])
+@pytest.mark.parametrize("with_block", [True, False])
+def test_lone_mark_is_named(repo: Repo, tmp_path: Path, mark: str, with_block: bool) -> None:
+    """O4: a line cut short down to its mark is named, with the block read or rebuilt."""
+    c = repo.write({"R.md": BASE})
+    rep = health_report(tmp_path, c, [mark], "```json 3b-backlog\n[]\n```\n" if with_block else "")
+    code, res = map_report(repo, rep)
+    assert code == 1 and res["items"] == []
+    assert res["source"] == ("block" if with_block else "health")
+    assert res["unparsed"] == [{"line": 6, "reason": "no record after the 3b-unread mark"}]
+
+
+def test_words_that_only_look_like_a_mark_are_not_entries(repo: Repo, tmp_path: Path) -> None:
+    """Control: prose about the lines, or a longer word, is neither an entry nor unparsed."""
+    c = repo.write({"R.md": BASE})
+    lines = ["- 3b-unreadable passages: none", "the `3b-unread` lines and the block", "3b-unread-x"]
+    rep = health_report(tmp_path, c, lines, "```json 3b-backlog\n[]\n```\n")
+    code, res = map_report(repo, rep)
+    assert code == 0 and res["source"] == "block" and res["unparsed"] == [] and res["items"] == []
+
+
+def test_commit_must_match_in_full(repo: Repo, tmp_path: Path) -> None:
+    """O4: a commit with a trailing newline (which "$" in re.match lets through), another
+    character, a leading space or capitals breaks precondition 1 everywhere: parse_record,
+    health (exit 2, so no line is split) and map (a bad record)."""
+    c = repo.write({"R.md": BASE})
+    good = record(repo, c, ["R.md:30"])[0]
+    for bad in (c[:12] + "\n", c[:12] + "x", " " + c[:12], c[:12].upper()):
+        obj = {**good, "commit": bad}
+        with pytest.raises(ValueError) as e:
+            co.parse_record(obj)
+        assert str(e.value) == "commit is not a hex id"
+        code, out, err = health_cmd(tmp_path, [obj])
+        assert code == 2 and out == "" and "record 0: commit is not a hex id" in err, bad
+        code, res = map_(repo, [obj], tmp_path)
+        assert code == 1 and status(res) == "error" and "record" not in res["items"][0]  # type: ignore[index]
+
+
+def test_hand_written_record_round_trips(repo: Repo, tmp_path: Path) -> None:
+    """O4 control: a record written by hand as JSON (one spelling as a string, an abbreviated
+    commit), not by record, reads back from health's line and block as the same record, and
+    map finds its line with the block read and with it removed."""
+    c = repo.write({"R.md": BASE})
+    hand = json.loads(
+        '{"name": "`bundle.py`", "search": "`bundle.py`", "path": "R.md", "line": 30,'
+        f' "commit": "{c[:12]}", "text": "A uses `bundle.py` here"}}'
+    )
+    want = {**hand, "search": ["`bundle.py`"]}
+    code, sec, err = health_cmd(tmp_path, [hand])
+    assert code == 0 and err == ""
+    line = next(x for x in sec.split("\n") if x.startswith("- 3b-unread"))
+    assert co.record_json(co.parse_entry(line)) == want
+    assert co.report_backlog(sec).raw == [want] and co.health_records(sec) == ([want], [])
+    for damage in ("", "removed"):
+        code, res = map_report(repo, report(tmp_path, c, [hand], damage))
+        assert code == 0 and res["unparsed"] == [] and status(res) == "mapped"
+        assert locs(res) == [("R.md", 30)]
+
+
+@pytest.mark.parametrize(
+    "change,msg",
+    [
+        (None, "record is not an object"),
+        ({"path": 5}, "path missing or not a string"),
+        ({"commit": None}, "commit missing or not a string"),
+        ({"name": "a\0b"}, "name has a NUL"),
+        ({"path": "a\0b"}, "path has a NUL"),
+        ({"name": "a\ud800b"}, "name cannot be passed to git"),
+        ({"path": "a\ud800b"}, "path cannot be passed to git"),
+    ],
+)
+def test_bad_record_messages(change: dict[str, object] | None, msg: str) -> None:
+    """The reason a bad record gives (printed in its error item) names the field exactly."""
+    good = co.record_json(GOOD)
+    obj: object = ["not", "an", "object"] if change is None else {**good, **change}
+    with pytest.raises(ValueError) as e:
+        co.parse_record(obj)
+    assert str(e.value) == msg
+
+
+# --- blind second review of 2026-12-02 ------------------------------------------------------------
+
+
+@pytest.mark.parametrize("sep", ["", " ", "\x0c"])
+@pytest.mark.parametrize("block", ["[]", "unreadable"])
+def test_mark_without_its_space_is_named(repo: Repo, tmp_path: Path, sep: str, block: str) -> None:
+    """A full record whose space after the mark was lost or became a non-breaking space is
+    named under unparsed, next to an empty block or an unreadable one, never dropped."""
+    c = repo.write({"R.md": BASE})
+    _, sec, _ = health_cmd(tmp_path, record(repo, c, ["R.md:30"]))
+    line = next(x for x in sec.split("\n") if x.startswith("- 3b-unread"))
+    body = "[]" if block == "[]" else "[{"
+    rep = health_report(
+        tmp_path,
+        c,
+        [line.replace("3b-unread ", "3b-unread" + sep)],
+        f"```json 3b-backlog\n{body}\n```\n",
+    )
+    code, res = map_report(repo, rep)
+    assert code == 1 and res["items"] == []
+    assert [u["line"] for u in res["unparsed"]] == [6]  # type: ignore[union-attr]
+
+
+def test_text_ending_in_the_mark_reads_back_clean(repo: Repo, tmp_path: Path) -> None:
+    """A passage whose saved text ends in "3b-unread ": health's block line is a JSON string,
+    not an entry, so health's output reads back with nothing unparsed (exit 0)."""
+    c = repo.write({"R.md": [*PAD, "C uses `bundle.py` 3b-unread ", "end"]})
+    recs = record(repo, c, ["R.md:30"])
+    code, sec, err = health_cmd(tmp_path, recs)
+    assert code == 0 and err == ""
+    assert co.health_records(sec) == (recs, [])
+    rep = health_report(tmp_path, c, [], sec)
+    code, res = map_report(repo, rep)
+    assert code == 0 and res["unparsed"] == [] and status(res) == "mapped"
+
+
+def test_line_numbers_ignore_a_lone_carriage_return(repo: Repo, tmp_path: Path) -> None:
+    """A lone CR earlier in the report does not shift unparsed or lines_added numbers: they are
+    the file's LF lines, as sed -n and git grep -n count them."""
+    c = repo.write({"R.md": BASE})
+    _, sec, _ = health_cmd(tmp_path, record(repo, c, ["R.md:30"]))
+    line = next(x for x in sec.split("\n") if x.startswith("- 3b-unread"))
+    rep = tmp_path / "cr.md"
+    rep.write_bytes(
+        (
+            HEAD_LINES.format(c=c[:7])
+            + 'Says "pad 3\r" here\n'
+            + line[:40]
+            + "\n"
+            + line
+            + "\n\n```json 3b-backlog\n[]\n```\n"
+        ).encode()
+    )
+    code, res = map_report(repo, rep)
+    assert code == 1 and [u["line"] for u in res["unparsed"]] == [7]  # type: ignore[union-attr]
+    assert res["lines_added"] == [8]
+    raw = rep.read_bytes().split(b"\n")
+    assert raw[6].startswith(b"- 3b-unread") and raw[7] == line.encode()
+
+
+@pytest.mark.parametrize("loc", ["R.md:³", "R.md:" + "1" * 5000])
+def test_record_location_not_ascii_digits_is_exit_2(repo: Repo, loc: str) -> None:
+    """Postcondition 10: a location that is not PATH:LINE is exit 2, never a traceback."""
+    c = repo.write({"R.md": BASE})
+    code, out, err = run(
+        ["record", "--repo", str(repo.root), "--commit", c, f"--name={NAME}", "--", loc]
+    )
+    assert code == 2 and out == "" and "not PATH:LINE" in err
+
+
+@pytest.mark.parametrize("loc", ["R.md:+30", "R.md: 30", "R.md:3_0", "R.md:30 "])
+def test_record_location_only_plain_digits(repo: Repo, loc: str) -> None:
+    """int() would read these as 30; a location's line is plain ASCII digits only (exit 2)."""
+    c = repo.write({"R.md": BASE})
+    code, out, err = run(
+        ["record", "--repo", str(repo.root), "--commit", c, f"--name={NAME}", "--", loc]
+    )
+    assert (code, out, err) == (2, "", f"carry_over.py: not PATH:LINE: {loc!r}\n")
+
+
+@pytest.mark.parametrize(
+    "name,loc,msg",
+    [
+        ("", "R.md:30", "the name is empty"),
+        ("a\0b", "R.md:30", "name has a NUL"),
+        ("a\ud800b", "R.md:30", "name cannot be passed to git"),
+        (NAME, "R.md:1", "R.md:1 holds none of ['`bundle.py`'] at {c}"),
+    ],
+)
+def test_record_error_messages(repo: Repo, name: str, loc: str, msg: str) -> None:
+    """record's refusals (exit 2) say exactly what is wrong, with the commit to 12 digits."""
+    c = repo.write({"R.md": BASE})
+    code, out, err = run(
+        ["record", "--repo", str(repo.root), "--commit", c, f"--name={name}", "--", loc]
+    )
+    assert (code, out, err) == (2, "", f"carry_over.py: {msg.format(c=c[:12])}\n")
+
+
+@pytest.mark.parametrize("eol", ["\n", "\r\n", "\r"])
+def test_report_line_endings_read_the_same(repo: Repo, tmp_path: Path, eol: str) -> None:
+    """A report saved with LF, CRLF or (old Mac) CR line ends gives the same backlog, the same
+    unparsed line number and the same exit."""
+    c = repo.write({"R.md": BASE})
+    _, sec, _ = health_cmd(tmp_path, record(repo, c, ["R.md:30"]))
+    line = next(x for x in sec.split("\n") if x.startswith("- 3b-unread"))
+    text = HEAD_LINES.format(c=c[:7]) + line[:40] + "\n" + sec
+    rep = tmp_path / "eol.md"
+    rep.write_bytes(text.replace("\n", eol).encode())
+    code, res = map_report(repo, rep)
+    assert code == 1 and res["source"] == "block" and locs(res) == [("R.md", 30)]
+    assert [u["line"] for u in res["unparsed"]] == [6]  # type: ignore[union-attr]
 
 
 def test_zz_report_generated_kinds() -> None:

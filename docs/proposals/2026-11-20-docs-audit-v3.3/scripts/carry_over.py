@@ -19,10 +19,10 @@ Three subcommands, all read-only (they run only read-only git commands and write
       "resync" (search the name afresh); one that hit an error is "error" (keep it listed). When
       the report's block cannot be read (missing from a v3.3 or later report, two blocks, a fence
       this script cannot read, not a JSON array), the backlog is rebuilt from the report's
-      "3b-unread" lines ("source": "health"; lines that cannot be read are listed under
-      "unparsed"); a 3b-unread line whose record a readable block lacks is added after the
-      block's records ("lines_added"); an older report without a block or 3b-unread lines gives
-      an empty backlog. check_order lists the
+      "3b-unread" lines ("source": "health"); a 3b-unread line whose record a readable block
+      lacks is added after the block's records ("lines_added"); 3b-unread lines that cannot be
+      read are listed under "unparsed" whether or not the block is read; an older report
+      without a block or 3b-unread lines gives an empty backlog. check_order lists the
       passages to read (name, search, path, line, text), mapped ones first, in backlog order, each
       (name, path, line) once; the reader applies the cap per name and records the rest again
       with the same name and spellings.
@@ -63,10 +63,17 @@ FENCE = re.compile(r"^[ \t>]*(?:`{3,}|~{3,})[ \t]*json[ \t]+3b-backlog\b", re.M 
 HEADER = re.compile(r"^Main at .*?\bskill v([0-9]{1,4})\.([0-9]{1,4})\b", re.M)
 BLOCK_SINCE = (3, 3)  # the first skill version whose reports always carry the block
 # a Health line carrying one record: "3b-unread", then JSON strings and arrays (postcondition 12)
-# after quote marks and a list marker ("-", "*", "+", "1." or "1)"), as Markdown tools rewrite them
-ENTRY_MARK = re.compile(r"^[ \t>]*(?:(?:[-*+]|[0-9]{1,9}[.)])[ \t]+)?3b-unread ")
+# after quote marks and a list marker ("-", "*", "+", "1." or "1)"), as Markdown tools rewrite them;
+# the mark ends at any whitespace (a non-breaking space included), a quote (the space after it
+# lost) or the line's end, so a lone mark is caught too
+ENTRY_MARK = re.compile(r"^[ \t>]*(?:(?:[-*+]|[0-9]{1,9}[.)])[ \t]+)?3b-unread(?![^\s\"])")
 # a line that holds an entry elsewhere (in backticks, after other text): unparsed, never dropped
-ENTRY_HINT = re.compile(r"3b-unread[ \t]+\"")
+ENTRY_HINT = re.compile(r"3b-unread\s+\"")
+# a whole line that is one JSON string or "key": "string" member (the block's lines): its quotes
+# are a string's own, never an entry's, even for a text that ends in "3b-unread "
+JSON_STRING_LINE = re.compile(
+    r'^[ \t]*"(?:[^"\\]|\\.)*"(?:[ \t]*:[ \t]*"(?:[^"\\]|\\.)*")?[ \t]*,?[ \t]*\r?$'
+)
 ENTRY_LINE_NO = re.compile(r"[0-9]+")  # int() refuses over 4,300 digits: ValueError
 ENTRY_COMMIT = re.compile(r"[0-9a-f]{7,64}")
 DECODER = json.JSONDecoder()
@@ -87,7 +94,7 @@ ENV_DROP = frozenset(
         "GIT_DIFF_OPTS",
     }
 )
-HEX = re.compile(r"^[0-9a-f]{7,64}$")  # SHA-1 or SHA-256, full or abbreviated
+HEX = re.compile(r"[0-9a-f]{7,64}")  # SHA-1 or SHA-256, full or abbreviated; use fullmatch
 
 
 class InputError(Exception):
@@ -182,7 +189,7 @@ def parse_record(obj: object) -> Record:
         git_safe(key, val)
     if path.startswith("/") or ".." in path.split("/") or "\n" in path:
         raise ValueError("path is not a relative repository path")
-    if not HEX.match(commit):
+    if not HEX.fullmatch(commit):  # match() with "$" would let a trailing newline through
         raise ValueError("commit is not a hex id")
     return Record(name, search, path, line, commit, text)
 
@@ -242,11 +249,13 @@ def parse_entry(line: str) -> Record:
         raise ValueError("not a 3b-unread line")
     s = line.rstrip(" \t\r")
     pos = m.end()
+    if pos >= len(s):
+        raise ValueError("no record after the 3b-unread mark")
 
     def lit(word: str) -> None:
         nonlocal pos
         if not s.startswith(word, pos):
-            raise ValueError(f"expected {word.strip()!r} at column {pos + 1}")
+            raise ValueError(f"expected {word.strip() or word!r} at column {pos + 1}")
         pos += len(word)
 
     def value(what: str) -> object:
@@ -265,6 +274,7 @@ def parse_entry(line: str) -> Record:
         pos = t.end()
         return t.group()
 
+    lit(" ")
     name = value("name")
     lit(" at ")
     path = value("path")
@@ -301,7 +311,7 @@ def entries(data: str) -> tuple[list[tuple[int, dict[str, object]]], list[dict[s
                 recs.append((i, record_json(parse_entry(ln))))
             except ValueError as e:
                 unparsed.append({"line": i, "reason": str(e)})
-        elif ENTRY_HINT.search(ln):
+        elif ENTRY_HINT.search(ln) and not JSON_STRING_LINE.match(ln):
             unparsed.append({"line": i, "reason": "a 3b-unread entry not at the start of the line"})
     return recs, unparsed
 
@@ -365,17 +375,30 @@ def report_backlog(data: str) -> Backlog:
                     have.append(record_json(parse_record(obj)))
                 except ValueError:
                     pass
-            recs, _unparsed = entries(data)
+            # a line that cannot be read is named whatever the block holds: the block may lack
+            # its record, and the reader searches its name again
+            recs, unparsed = entries(data)
             added = [(i, r) for i, r in recs if r not in have]
-            return Backlog(raw + [r for _i, r in added], "block", added=[i for i, _r in added])
+            return Backlog(
+                raw + [r for _i, r in added],
+                "block",
+                unparsed=unparsed,
+                added=[i for i, _r in added],
+            )
     raw, unparsed = health_records(data)
     return Backlog(raw, "health", problem, unparsed)
 
 
-def read_text(src: str) -> str:
+def read_text(src: str, lf_lines: bool = False) -> str:
+    """The file's text. With lf_lines, only CRLF becomes LF: a lone carriage return stays inside
+    its line, so report line numbers are those of the file's LF lines (sed -n, git grep -n)."""
     try:
-        with open(src, encoding="utf-8") as f:
-            return f.read()
+        with open(src, encoding="utf-8", newline="" if lf_lines else None) as f:
+            data = f.read()
+        if not lf_lines:
+            return data
+        # CRLF ends a line; so does a lone CR, but only in a file with no LF at all (old Mac)
+        return data.replace("\r\n", "\n") if "\n" in data else data.replace("\r", "\n")
     except (OSError, UnicodeDecodeError) as e:
         raise InputError(f"cannot read {src}: {e}") from e
 
@@ -389,7 +412,7 @@ def read_json_file(src: str) -> list[object]:
 
 def read_backlog(report: str | None, backlog: str | None) -> Backlog:
     if report is not None:
-        return report_backlog(read_text(report))
+        return report_backlog(read_text(report, lf_lines=True))
     assert backlog is not None
     return Backlog(read_json_file(backlog), "backlog")
 
@@ -823,12 +846,15 @@ def record(
     cache: dict[str, list[str]] = {}
     for spec in locs:
         path, sep, num = spec.rpartition(":")
-        if not sep or not num.isdigit() or int(num) < 1 or not path:
+        try:  # int() takes other scripts' digits and refuses over 4,300 digits
+            line = int(num) if num.isascii() and num.isdigit() else 0
+        except ValueError:
+            line = 0
+        if not sep or line < 1 or not path:
             raise InputError(f"not PATH:LINE: {spec!r}")
         if path not in cache:
             cache[path] = lines_of(git(repo, "show", f"{full}:{path}"))
         lines = cache[path]
-        line = int(num)
         if line > len(lines) or not names_any(lines[line - 1], fam):
             raise InputError(f"{spec} holds none of {list(fam)!r} at {full[:12]}")
         rec: dict[str, object] = {
@@ -884,7 +910,7 @@ def main(argv: list[str] | None = None) -> int:
                 parse_record(obj)  # every rebuilt or added record meets precondition 1
             # postcondition 2: what the source says agrees with what was read
             assert (bl.source == "health") == bool(bl.problem), bl
-            assert bl.source == "health" or not bl.unparsed, bl
+            assert bl.source in ("block", "health") or not bl.unparsed, bl
             assert bl.source == "block" or not bl.added, bl
         tsha, items, order = map_backlog(a.repo, a.target, bl.raw, spec)
     except (InputError, GitError) as e:
@@ -892,7 +918,9 @@ def main(argv: list[str] | None = None) -> int:
         return 2
     out: dict[str, object] = {"target": tsha, "source": bl.source}
     if bl.source == "health":
-        out.update(block_problem=bl.problem, unparsed=bl.unparsed)
+        out["block_problem"] = bl.problem
+    if bl.source in ("block", "health"):
+        out["unparsed"] = bl.unparsed
     if bl.added:
         out["lines_added"] = bl.added
     out.update(items=[it.to_json() for it in items], check_order=[o.__dict__ for o in order])
