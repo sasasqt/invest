@@ -58,11 +58,12 @@
       "status": "not scheduled"
     },
     "report": {
-      "status": "prepared",
+      "status": "published",
       "path": "2026-12-02.md"
     },
     "publication": {
-      "status": "prepared"
+      "status": "verified",
+      "commit": "7551f1963eb68dbbadb7602db43164bbcd466adc"
     }
   },
   "status": "Bounded evaluation source and synthetic arithmetic complete. Qualified product acceptance blocked. Audit incomplete.",
@@ -256,7 +257,7 @@
       "ADV-2026-11-29-1"
     ]
   },
-  "total_elapsed_seconds_to_publication_verified": 737,
+  "total_elapsed_seconds_to_publication_verified": 555,
   "execution_recovery": {
     "date": "2026-10-31",
     "report": "audits/gpt/2026-10-31-runtime-validation.md",
@@ -10353,7 +10354,7 @@
         "effort": null,
         "helper_count": 1,
         "verifier_b_count": 0,
-        "publication_status": "prepared",
+        "publication_status": "published_verified",
         "prepared_utc": "2026-12-02T02:08:36.722Z",
         "new_product_runs": 0,
         "remote_compute_dispatched": 0,
@@ -10375,7 +10376,9 @@
           "static and independent arithmetic completed",
           "exact CI and carry checked",
           "report prepared"
-        ]
+        ],
+        "verified_report_commit": "7551f1963eb68dbbadb7602db43164bbcd466adc",
+        "completed_utc": "2026-12-02T02:09:41Z"
       }
     ],
     "shared_controls": {
@@ -11178,7 +11181,7 @@
     "effort": null,
     "helper_count": 1,
     "verifier_b_count": 0,
-    "publication_status": "prepared",
+    "publication_status": "published_verified",
     "prepared_utc": "2026-12-02T02:08:36.722Z",
     "new_product_runs": 0,
     "remote_compute_dispatched": 0,
@@ -11200,7 +11203,9 @@
       "static and independent arithmetic completed",
       "exact CI and carry checked",
       "report prepared"
-    ]
+    ],
+    "verified_report_commit": "7551f1963eb68dbbadb7602db43164bbcd466adc",
+    "completed_utc": "2026-12-02T02:09:41Z"
   },
   "publication_history": [
     {
@@ -12291,13 +12296,75 @@
       "model_effort": "unavailable",
       "product_runtime": "blocked",
       "remote_dispatches": 0
+    },
+    {
+      "run_id": "43094bcd-9304-8332-910c-89f2f1573841",
+      "status": "published_verified",
+      "branch": "gpt/repo-audits",
+      "report_commit": "7551f1963eb68dbbadb7602db43164bbcd466adc",
+      "report_url": "https://github.com/sasasqt/invest/blob/7551f1963eb68dbbadb7602db43164bbcd466adc/audits/gpt/2026-12-02.md",
+      "parent": "b2b57d703dc768ded2425d8e6b7319538a22a95f",
+      "tree": "7ab357e4e2ce8fda78a165b95bea967b63856e37",
+      "verified_utc": "2026-12-02T02:09:41Z",
+      "elapsed_to_report_verification_seconds": 555,
+      "source_final": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6",
+      "audited_sha": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6",
+      "model_effort": "unavailable",
+      "changed_paths": [
+        "audits/gpt/2026-12-02-evaluation/evidence.json",
+        "audits/gpt/2026-12-02-evaluation/method-verification.json",
+        "audits/gpt/2026-12-02-evaluation/reading.json",
+        "audits/gpt/2026-12-02-evaluation/reviewer2.md",
+        "audits/gpt/2026-12-02-evaluation/settlement-basis.json",
+        "audits/gpt/2026-12-02-evaluation/settlement-basis.py",
+        "audits/gpt/2026-12-02.md",
+        "audits/gpt/checkpoint.json",
+        "audits/gpt/coverage-map.json",
+        "audits/gpt/coverage-map.md",
+        "audits/gpt/coverage.csv",
+        "audits/gpt/cross-check.md",
+        "audits/gpt/exploration.json",
+        "audits/gpt/findings.json",
+        "audits/gpt/findings.md",
+        "audits/gpt/state.json",
+        "audits/gpt/validation.csv"
+      ],
+      "verification": "Exact local and remote blob IDs, recursive tree delta and single parent verified before expected-head fast-forward. Report and structured evidence read back."
     }
   ],
   "publication_current_run": {
     "run_id": "43094bcd-9304-8332-910c-89f2f1573841",
-    "status": "prepared",
+    "status": "published_verified",
+    "branch": "gpt/repo-audits",
+    "report_commit": "7551f1963eb68dbbadb7602db43164bbcd466adc",
+    "report_url": "https://github.com/sasasqt/invest/blob/7551f1963eb68dbbadb7602db43164bbcd466adc/audits/gpt/2026-12-02.md",
     "parent": "b2b57d703dc768ded2425d8e6b7319538a22a95f",
-    "branch": "gpt/repo-audits"
+    "tree": "7ab357e4e2ce8fda78a165b95bea967b63856e37",
+    "verified_utc": "2026-12-02T02:09:41Z",
+    "elapsed_to_report_verification_seconds": 555,
+    "source_final": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6",
+    "audited_sha": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6",
+    "model_effort": "unavailable",
+    "changed_paths": [
+      "audits/gpt/2026-12-02-evaluation/evidence.json",
+      "audits/gpt/2026-12-02-evaluation/method-verification.json",
+      "audits/gpt/2026-12-02-evaluation/reading.json",
+      "audits/gpt/2026-12-02-evaluation/reviewer2.md",
+      "audits/gpt/2026-12-02-evaluation/settlement-basis.json",
+      "audits/gpt/2026-12-02-evaluation/settlement-basis.py",
+      "audits/gpt/2026-12-02.md",
+      "audits/gpt/checkpoint.json",
+      "audits/gpt/coverage-map.json",
+      "audits/gpt/coverage-map.md",
+      "audits/gpt/coverage.csv",
+      "audits/gpt/cross-check.md",
+      "audits/gpt/exploration.json",
+      "audits/gpt/findings.json",
+      "audits/gpt/findings.md",
+      "audits/gpt/state.json",
+      "audits/gpt/validation.csv"
+    ],
+    "verification": "Exact local and remote blob IDs, recursive tree delta and single parent verified before expected-head fast-forward. Report and structured evidence read back."
   },
   "remaining_work_current_visit": {
     "next_item": "On qualified current source, run synthetic matched-basis and incompatible nonzero, zero and no-event cases through direct API/run/stress/quantiles, daily, trades, metrics, verdict, report and manifest. Until qualified, advance the oldest feasible evaluation accounting place.",
@@ -12345,5 +12412,6 @@
         138654546084
       ]
     }
-  ]
+  ],
+  "completed_utc": "2026-12-02T02:09:41Z"
 }
