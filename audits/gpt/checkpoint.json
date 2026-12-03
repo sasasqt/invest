@@ -56,12 +56,13 @@
       "status": "not scheduled"
     },
     "report": {
-      "status": "prepared",
+      "status": "done",
       "path": "2026-12-03.md"
     },
     "publication": {
-      "status": "prepared_unpublished",
-      "started_checkpoint_commit": "69747b920cf76bcbba80d8e473948619c14f2ce9"
+      "status": "published_verified",
+      "evidence": "audits/gpt/2026-12-03-integration/publication.json",
+      "report_commit": "16953e46421926331f8c1a0464c2ae1477317a9f"
     }
   },
   "status": "Bounded integration source/metadata review complete. End-to-end RECORD acceptance blocked. Audit incomplete.",
@@ -231,7 +232,8 @@
     "source_sha": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6",
     "source_tree": "5c4c26988f925f4ff919799293cb01169113b109",
     "pending_jobs": [],
-    "next": "On a qualified exact-source runtime, run untouched save_run on a coherent synthetic archive and one-field swaps; assert field-specific refusal before destination creation. Then perform the tracked-ledger commit/retry control on a disposable checkout."
+    "next": "On a qualified exact-source runtime, run untouched save_run on a coherent synthetic archive and one-field swaps; assert field-specific refusal before destination creation. Then perform the tracked-ledger commit/retry control on a disposable checkout.",
+    "publication_verified": true
   },
   "research_state": {
     "0": "r",
@@ -840,6 +842,20 @@
       "last_queued_utc": "2026-12-03T02:08:00Z",
       "next_check": "On a qualified exact-source runtime, run untouched save_run on a coherent synthetic archive and one-field swaps; assert field-specific refusal before destination creation. Then perform the tracked-ledger commit/retry control on a disposable checkout.",
       "deferral_reason": "host credential boundary and installed origins unqualified; no matching independent runtime"
+    },
+    {
+      "id": "OPEN-RECORD-STAGED-CORRESPONDENCE-001",
+      "owner_field": "integration",
+      "priority": "P3",
+      "originating_item": "2026-12-03 Reviewer 2 unchecked places",
+      "path": "scripts/save_run.py:220–249",
+      "source_sha": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6",
+      "source_fingerprint": "recorder:does-staging-bind-copied-bytes-to-readme",
+      "status": "queued investigation, no defect claim",
+      "first_queued_utc": "2026-12-03T02:09:50Z",
+      "last_queued_utc": "2026-12-03T02:09:50Z",
+      "next_check": "Check whether copying or re-reading metadata after source mutation can make the README disagree with staged copies. Check producer atomicity and ordinary default exposure before testing a targeted temporary-source change.",
+      "deferral_reason": "Secondary evidence question outside bounded RECORD correspondence check."
     }
   ],
   "followup_queue_history": [
@@ -11126,7 +11142,7 @@
         "effort": null,
         "helper_count": 1,
         "verifier_b_count": 0,
-        "publication_status": "prepared_unpublished",
+        "publication_status": "published_verified",
         "prepared_utc": "2026-12-03T02:08:00Z",
         "new_product_runs": 0,
         "remote_compute_dispatched": 0,
@@ -11150,7 +11166,9 @@
           "CI and queues refreshed",
           "prepared terminal audit outputs"
         ],
-        "next": "On a qualified exact-source runtime, run untouched save_run on a coherent synthetic archive and one-field swaps; assert field-specific refusal before destination creation. Then perform the tracked-ledger commit/retry control on a disposable checkout."
+        "next": "On a qualified exact-source runtime, run untouched save_run on a coherent synthetic archive and one-field swaps; assert field-specific refusal before destination creation. Then perform the tracked-ledger commit/retry control on a disposable checkout.",
+        "verified_report_commit": "16953e46421926331f8c1a0464c2ae1477317a9f",
+        "completed_utc": "2026-12-03T02:09:50Z"
       }
     ],
     "shared_controls": {
@@ -11995,7 +12013,7 @@
     "effort": null,
     "helper_count": 1,
     "verifier_b_count": 0,
-    "publication_status": "prepared_unpublished",
+    "publication_status": "published_verified",
     "prepared_utc": "2026-12-03T02:08:00Z",
     "new_product_runs": 0,
     "remote_compute_dispatched": 0,
@@ -12019,7 +12037,9 @@
       "CI and queues refreshed",
       "prepared terminal audit outputs"
     ],
-    "next": "On a qualified exact-source runtime, run untouched save_run on a coherent synthetic archive and one-field swaps; assert field-specific refusal before destination creation. Then perform the tracked-ledger commit/retry control on a disposable checkout."
+    "next": "On a qualified exact-source runtime, run untouched save_run on a coherent synthetic archive and one-field swaps; assert field-specific refusal before destination creation. Then perform the tracked-ledger commit/retry control on a disposable checkout.",
+    "verified_report_commit": "16953e46421926331f8c1a0464c2ae1477317a9f",
+    "completed_utc": "2026-12-03T02:09:50Z"
   },
   "publication_history": [
     {
@@ -13144,12 +13164,113 @@
         "audits/gpt/validation.csv"
       ],
       "verification": "Exact local and remote blob IDs, recursive tree delta and single parent verified before expected-head fast-forward. Report and structured evidence read back."
+    },
+    {
+      "run_id": "24209b3e-3684-8324-b0b4-200d85bf2e5e",
+      "status": "published_verified",
+      "branch": "gpt/repo-audits",
+      "report_commit": "16953e46421926331f8c1a0464c2ae1477317a9f",
+      "report_url": "https://github.com/sasasqt/invest/blob/16953e46421926331f8c1a0464c2ae1477317a9f/audits/gpt/2026-12-03.md",
+      "evidence_url": "https://github.com/sasasqt/invest/blob/16953e46421926331f8c1a0464c2ae1477317a9f/audits/gpt/2026-12-03-integration/evidence.json",
+      "parent": "69747b920cf76bcbba80d8e473948619c14f2ce9",
+      "tree": "d4c0aef52eb4106443126247e475f89cccfad97b",
+      "verified_utc": "2026-12-03T02:09:50Z",
+      "elapsed_to_report_verification_seconds": 731,
+      "source_final": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6",
+      "audited_sha": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6",
+      "model_effort": "unavailable",
+      "changed_paths": [
+        "audits/gpt/2026-12-03-integration/evidence.json",
+        "audits/gpt/2026-12-03-integration/method-verification.json",
+        "audits/gpt/2026-12-03-integration/reading.json",
+        "audits/gpt/2026-12-03-integration/record-identity-control.json",
+        "audits/gpt/2026-12-03-integration/record_identity_control.py",
+        "audits/gpt/2026-12-03-integration/reviewer1-initial.json",
+        "audits/gpt/2026-12-03-integration/reviewer2-controls.json",
+        "audits/gpt/2026-12-03-integration/reviewer2-initial.md",
+        "audits/gpt/2026-12-03-integration/reviewer2.md",
+        "audits/gpt/2026-12-03-integration/reviewer2_controls.py",
+        "audits/gpt/2026-12-03.md",
+        "audits/gpt/checkpoint.json",
+        "audits/gpt/coverage-map.json",
+        "audits/gpt/coverage-map.md",
+        "audits/gpt/coverage.csv",
+        "audits/gpt/cross-check.md",
+        "audits/gpt/exploration.json",
+        "audits/gpt/findings.json",
+        "audits/gpt/findings.md",
+        "audits/gpt/state.json",
+        "audits/gpt/validation.csv"
+      ],
+      "verified_blobs": [
+        {
+          "path": "audits/gpt/2026-12-03.md",
+          "sha": "525b70c93b9334728a4543ae72f8ba39b0b1a21b"
+        },
+        {
+          "path": "audits/gpt/2026-12-03-integration/evidence.json",
+          "sha": "53022a0cf1798c7cbeda3ae40cdfb2f6e647e787"
+        },
+        {
+          "path": "audits/gpt/2026-12-03-integration/reviewer2.md",
+          "sha": "c72ade4897650e72287f2e16e904db2fee0d620d"
+        }
+      ],
+      "verification": "Exact local and remote blob IDs, recursive tree delta and single parent verified before guarded fast-forward. Report, evidence and independent review were read back."
     }
   ],
   "publication_current_run": {
     "run_id": "24209b3e-3684-8324-b0b4-200d85bf2e5e",
-    "status": "prepared_unpublished",
-    "started_checkpoint_commit": "69747b920cf76bcbba80d8e473948619c14f2ce9"
+    "status": "published_verified",
+    "branch": "gpt/repo-audits",
+    "report_commit": "16953e46421926331f8c1a0464c2ae1477317a9f",
+    "report_url": "https://github.com/sasasqt/invest/blob/16953e46421926331f8c1a0464c2ae1477317a9f/audits/gpt/2026-12-03.md",
+    "evidence_url": "https://github.com/sasasqt/invest/blob/16953e46421926331f8c1a0464c2ae1477317a9f/audits/gpt/2026-12-03-integration/evidence.json",
+    "parent": "69747b920cf76bcbba80d8e473948619c14f2ce9",
+    "tree": "d4c0aef52eb4106443126247e475f89cccfad97b",
+    "verified_utc": "2026-12-03T02:09:50Z",
+    "elapsed_to_report_verification_seconds": 731,
+    "source_final": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6",
+    "audited_sha": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6",
+    "model_effort": "unavailable",
+    "changed_paths": [
+      "audits/gpt/2026-12-03-integration/evidence.json",
+      "audits/gpt/2026-12-03-integration/method-verification.json",
+      "audits/gpt/2026-12-03-integration/reading.json",
+      "audits/gpt/2026-12-03-integration/record-identity-control.json",
+      "audits/gpt/2026-12-03-integration/record_identity_control.py",
+      "audits/gpt/2026-12-03-integration/reviewer1-initial.json",
+      "audits/gpt/2026-12-03-integration/reviewer2-controls.json",
+      "audits/gpt/2026-12-03-integration/reviewer2-initial.md",
+      "audits/gpt/2026-12-03-integration/reviewer2.md",
+      "audits/gpt/2026-12-03-integration/reviewer2_controls.py",
+      "audits/gpt/2026-12-03.md",
+      "audits/gpt/checkpoint.json",
+      "audits/gpt/coverage-map.json",
+      "audits/gpt/coverage-map.md",
+      "audits/gpt/coverage.csv",
+      "audits/gpt/cross-check.md",
+      "audits/gpt/exploration.json",
+      "audits/gpt/findings.json",
+      "audits/gpt/findings.md",
+      "audits/gpt/state.json",
+      "audits/gpt/validation.csv"
+    ],
+    "verified_blobs": [
+      {
+        "path": "audits/gpt/2026-12-03.md",
+        "sha": "525b70c93b9334728a4543ae72f8ba39b0b1a21b"
+      },
+      {
+        "path": "audits/gpt/2026-12-03-integration/evidence.json",
+        "sha": "53022a0cf1798c7cbeda3ae40cdfb2f6e647e787"
+      },
+      {
+        "path": "audits/gpt/2026-12-03-integration/reviewer2.md",
+        "sha": "c72ade4897650e72287f2e16e904db2fee0d620d"
+      }
+    ],
+    "verification": "Exact local and remote blob IDs, recursive tree delta and single parent verified before guarded fast-forward. Report, evidence and independent review were read back."
   },
   "remaining_work_current_visit": "On a qualified exact-source runtime, run untouched save_run on a coherent synthetic archive and one-field swaps; assert field-specific refusal before destination creation. Then perform the tracked-ledger commit/retry control on a disposable checkout.",
   "runtime_validation_history": [
@@ -13188,5 +13309,6 @@
         138654546084
       ]
     }
-  ]
+  ],
+  "completed_utc": "2026-12-03T02:09:50Z"
 }
