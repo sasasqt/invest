@@ -2181,6 +2181,169 @@ def test_report_line_endings_read_the_same(repo: Repo, tmp_path: Path, eol: str)
     assert [u["line"] for u in res["unparsed"]] == [6]  # type: ignore[union-attr]
 
 
+# --- ChatGPT review of 2026-12-03: the read block's own lines, and fences with longer labels ------
+# INV-PR71-005: a block written as compact JSON on one line, holding a text that ends in
+# "3b-unread ", was scanned as a report line and named under unparsed (exit 1). INV-PR71-006: a
+# fence labelled "json 3b-backlog-example" counted as a 3b-backlog fence, so a good block was
+# called unreadable and a report holding only the block lost its backlog.
+
+LAYOUTS = {
+    "pretty": lambda recs: json.dumps(recs, indent=1),
+    "compact": lambda recs: json.dumps(recs),
+    "tight": lambda recs: json.dumps(recs, separators=(",", ":")),
+}
+
+
+@pytest.mark.parametrize("layout", list(LAYOUTS))
+@pytest.mark.parametrize("bad_row", [False, True])
+def test_block_in_any_json_layout_is_not_scanned(
+    repo: Repo, tmp_path: Path, layout: str, bad_row: bool
+) -> None:
+    """ChatGPT 2026-12-03 (INV-PR71-005): health's round trip with the block in each JSON layout
+    and, outside it, a cut-short row: only that row is named, never a line of the block."""
+    c = repo.write({"R.md": [*PAD, "C uses `bundle.py` 3b-unread ", "end"]})
+    recs = record(repo, c, ["R.md:30"])
+    _, sec, _ = health_cmd(tmp_path, recs)
+    line = next(x for x in sec.split("\n") if x.startswith("- 3b-unread"))
+    lines = [line, line[:40]] if bad_row else [line]
+    block = f"```json 3b-backlog\n{LAYOUTS[layout](recs)}\n```\n"
+    code, res = map_report(repo, health_report(tmp_path, c, lines, block))
+    assert res["source"] == "block" and status(res) == "mapped" and len(res["items"]) == 1  # type: ignore[arg-type]
+    if bad_row:
+        assert code == 1 and [u["line"] for u in res["unparsed"]] == [7]  # type: ignore[union-attr]
+    else:
+        assert code == 0 and res["unparsed"] == []
+
+
+@pytest.mark.parametrize(
+    "other,source,problem",
+    [
+        ("", "block", None),  # control: the block alone
+        ('```json 3b-backlog-example\n[{"x": 1}]\n```\n', "block", None),
+        ("```json 3b-backlog_v2\n[]\n```\n", "block", None),
+        ("~~~JSON 3b-backlog.old\n[]\n~~~\n", "block", None),
+        (None, "health", "the report has more than one 3b-backlog block"),  # the marker twice
+        (
+            "```json 3b-backlog extra\n[]\n```\n",
+            "health",
+            "the report has a 3b-backlog fence this script cannot read, or no closing fence",
+        ),
+    ],
+)
+def test_only_the_full_label_is_a_backlog_fence(
+    repo: Repo, tmp_path: Path, other: str | None, source: str, problem: str | None
+) -> None:
+    """ChatGPT 2026-12-03 (INV-PR71-006): a report holding only the block (no 3b-unread lines)
+    keeps its backlog next to a fence with a longer label; a real second marker, or the marker
+    with other text after it, still makes the block one that cannot be read, and the records of
+    each block that reads are still kept, once (blind review of that fix)."""
+    c = repo.write({"R.md": BASE})
+    recs = record(repo, c, ["R.md:30"])
+    block = f"```json 3b-backlog\n{json.dumps(recs, indent=1)}\n```\n"
+    extra = block if other is None else other
+    code, res = map_report(repo, health_report(tmp_path, c, [], extra + "\n" + block))
+    assert code == 0 and res["source"] == source and res["unparsed"] == []
+    assert res.get("block_problem") == problem and locs(res) == [("R.md", 30)]
+    assert len(res["items"]) == 1  # type: ignore[arg-type]
+
+
+@pytest.mark.parametrize(
+    "case",
+    [
+        "two blocks",
+        "lines and two blocks",
+        "lines and a hand-written block",
+        "a broken block",
+        "a broken block first",
+        "bad records",
+        "compact",
+    ],
+)
+def test_blocks_that_read_keep_their_records(repo: Repo, tmp_path: Path, case: str) -> None:
+    """Blind review of the 2026-12-03 fix: when the blocks cannot be used as one (two markers),
+    the records of each block that reads still join the lines' records, each once (a record
+    written by hand compared as read), and the lines of those blocks are not scanned; a bad
+    record goes to map as an error item. Some cases come from mutation testing."""
+    c = repo.write({"R.md": [*PAD, A, "B uses `bundle.py` 3b-unread ", "end"]})
+    r30, r31 = record(repo, c, ["R.md:30", "R.md:31"])
+    _, sec, _ = health_cmd(tmp_path, [r30])
+    line = next(x for x in sec.split("\n") if x.startswith("- 3b-unread"))
+
+    def fence(body: object) -> str:
+        text = json.dumps(body, indent=None if case == "compact" else 1)
+        return f"```json 3b-backlog\n{text}\n```\n"
+
+    broken = "```json 3b-backlog\n[{\n```\n"
+    lines, first, second, want, extra = [], fence([r30]), fence([r31]), [30, 31], 2
+    if case == "lines and two blocks":
+        lines, first, second, extra = [line], fence([r30, r31]), fence([r31, r30]), 1
+    elif case == "lines and a hand-written block":
+        hand = {**r30, "search": NAME}  # one spelling as a string: the same record once read
+        lines, first, second, extra = [line], fence([hand, r31]), fence([r31, hand]), 1
+    elif case == "a broken block":
+        second, want, extra = broken, [30], 1
+    elif case == "a broken block first":
+        first, second, want, extra = broken, fence([r30, r31]), [30, 31], 2
+    elif case == "bad records":
+        second, extra = fence([r31, {"name": "x"}, {"name": "y"}]), 4
+    elif case == "compact":
+        first = second = fence([r30, r31])
+    rep = health_report(tmp_path, c, lines, first + "\n" + second)
+    assert co.report_backlog(rep.read_text()).from_blocks == extra
+    code, res = map_report(repo, rep)
+    assert res["source"] == "health" and res["unparsed"] == []
+    assert res["block_problem"] == "the report has more than one 3b-backlog block"
+    items = res["items"]
+    assert isinstance(items, list)
+    got = [it["locations"][0]["line"] for it in items if it["status"] != "error"]
+    assert got == want
+    if case == "bad records":
+        assert code == 1 and [it["status"] for it in items] == ["mapped"] * 2 + ["error"] * 2
+    else:
+        assert code == 0 and len(items) == len(want)
+
+
+def test_only_the_block_lines_are_skipped(repo: Repo, tmp_path: Path) -> None:
+    """Mutation testing, 2026-12-03: the lines skipped are the block's own, counted from the
+    report's first line even when that line is blank, so cut-short rows right before the opening
+    fence, right after the closing fence and further down are each named."""
+    c = repo.write({"R.md": BASE})
+    recs = record(repo, c, ["R.md:30"])
+    _, sec, _ = health_cmd(tmp_path, recs)
+    line = next(x for x in sec.split("\n") if x.startswith("- 3b-unread"))
+    block = f"```json 3b-backlog\n{json.dumps(recs, indent=1)}\n```"
+    n = block.count("\n")
+    rep = tmp_path / "report.md"
+    rep.write_text(
+        "\n" + HEAD_LINES.format(c=c[:7]) + "\n".join([line[:40], block, line[:41], "", line[:42]])
+    )
+    code, res = map_report(repo, rep)
+    assert code == 1 and res["source"] == "block" and len(res["items"]) == 1  # type: ignore[arg-type]
+    assert [u["line"] for u in res["unparsed"]] == [7, 9 + n, 11 + n]  # type: ignore[union-attr]
+
+
+@pytest.mark.parametrize("layout", list(LAYOUTS))
+@pytest.mark.parametrize("eol", ["\n", "\r\n"])
+def test_rows_touching_the_read_block_are_still_named(
+    repo: Repo, tmp_path: Path, layout: str, eol: str
+) -> None:
+    """Blind review of the 2026-12-03 fix: only the block's own lines are skipped. A cut-short row
+    on the line right before the opening fence and one right after the closing fence (no blank
+    line between) are both named, with their own line numbers, in each layout and line end."""
+    c = repo.write({"R.md": [*PAD, "C uses `bundle.py` 3b-unread ", "end"]})
+    recs = record(repo, c, ["R.md:30"])
+    _, sec, _ = health_cmd(tmp_path, recs)
+    cut = next(x for x in sec.split("\n") if x.startswith("- 3b-unread"))[:40]
+    body = LAYOUTS[layout](recs).split("\n")
+    lines = [cut, "```json 3b-backlog", *body, "```", cut]
+    rep = tmp_path / "report.md"
+    text = HEAD_LINES.format(c=c[:7]) + "\n".join(lines) + "\n"
+    rep.write_bytes(text.replace("\n", eol).encode())
+    code, res = map_report(repo, rep)
+    assert res["source"] == "block" and status(res) == "mapped"  # type: ignore[arg-type]
+    assert code == 1 and [u["line"] for u in res["unparsed"]] == [6, 5 + len(lines)]  # type: ignore[union-attr]
+
+
 def test_zz_report_generated_kinds() -> None:
     """Rule 19: report which input kinds the generator produced (printed with -s)."""
     print("generated kinds:", json.dumps(dict(sorted(KINDS.items()))))

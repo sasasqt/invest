@@ -2,9 +2,10 @@
 
 Run: CONTRACT_CHECKS=1 .venv/bin/python fuzz_carry.py -atheris_runs=200000 corpus/
 Properties: report_backlog returns a Backlog whose records (from the block, or rebuilt from
-the 3b-unread lines) are a list, and json_array a list or ValueError; parse_record and
-parse_entry return a Record that satisfies CONTRACT.md precondition 1, or raise ValueError; a
-record parse_record accepts reads back from its 3b-unread line unchanged (postcondition 12).
+the 3b-unread lines plus those of any block that reads) are a list, and json_array a list or
+ValueError; parse_record and parse_entry return a Record that satisfies CONTRACT.md
+precondition 1, or raise ValueError; a record parse_record accepts reads back from its 3b-unread
+line unchanged (postcondition 12).
 Any other exception is a finding.
 """
 
@@ -131,15 +132,21 @@ def one(data: bytes) -> None:
     wrap = fdp.ConsumeBool()
     ver = fdp.PickValueInList(["", "3.3", "3.2.1", "3.10", "4.0", "3.99999", "3"])
     lines = fdp.ConsumeIntInRange(0, 3)  # 3b-unread lines: none, real ones, real cut, fuzzed
-    body = fdp.ConsumeIntInRange(0, 2)  # fuzzed text, "[]", or a real record array
+    body = fdp.ConsumeIntInRange(0, 3)  # fuzzed text, "[]", a real record array, or compact JSON
+    other = fdp.ConsumeIntInRange(0, 2)  # 1: a longer-label fence before the block; 2: two blocks
     text = fdp.ConsumeUnicodeNoSurrogates(fdp.ConsumeIntInRange(0, 300))
     good = co.Record(FULL, (FULL, "`confirm"), "docs/Quick Start.md", 12, "a95aacc", "x")
     if body == 1:
         text = "[]"
     elif body == 2:
         text = co.json.dumps([co.record_json(good), text], indent=1)
+    elif body == 3:  # one line, its text ending in the mark (INV-PR71-005)
+        late = co.Record(good.name, good.search, good.path, good.line, good.commit, "x 3b-unread ")
+        text = co.json.dumps([co.record_json(late)])
     if wrap:
-        text = "# r\n```json 3b-backlog\n" + text + "\n```\n"
+        blk = "```json 3b-backlog\n" + text + "\n```\n"
+        fence = "```json 3b-backlog-example\n[{}]\n```\n" if other == 1 else ""  # INV-PR71-006
+        text = "# r\n" + fence + blk + ("\n" + blk if other == 2 else "")
         is_report = True
     if ver:  # a report header naming a skill version
         text = f"Main at abc1234. Run: m, e, skill v{ver}.\n" + text
@@ -158,9 +165,33 @@ def one(data: bytes) -> None:
         assert bl.source != "none" or not bl.unparsed
         items = bl.raw
         if bl.source == "health":
-            for obj in items:
-                check(co.parse_record(obj))  # every rebuilt record meets precondition 1
+            for obj in items[: len(items) - bl.from_blocks]:
+                check(co.parse_record(obj))  # every record rebuilt from a line meets precondition 1
+            for m in co.BLOCK.finditer(text):  # a block that reads keeps its records, and its
+                try:  # own lines are never named
+                    objs = co.json_array(m.group(1))
+                except ValueError:
+                    continue
+                span = range(text.count("\n", 0, m.start()) + 1, text.count("\n", 0, m.end()) + 2)
+                assert not any(u["line"] in span for u in bl.unparsed), (text, bl.unparsed)
+                for obj in objs:
+                    try:
+                        key = co.record_json(co.parse_record(obj))
+                    except ValueError:
+                        key = obj
+                    assert key in items or obj in items, (text, items)
         SEEN.add(f"report:{bl.source}" + (":unparsed" if bl.unparsed else ""))
+        if bl.source == "block":  # the read block's own lines are never named (postcondition 12)
+            m = co.BLOCK.search(text)
+            assert m is not None
+            span = range(text.count("\n", 0, m.start()) + 1, text.count("\n", 0, m.end()) + 2)
+            assert not any(u["line"] in span for u in bl.unparsed), (text, bl.unparsed)
+        if wrap and body == 3 and lines == 0 and other < 2:  # a good block alone is read,
+            assert bl.source == "block" and len(bl.raw) == 1 and not bl.unparsed, bl  # any fence
+            SEEN.add("report:compact-block" + (":other-fence" if other else ""))
+        if wrap and body in (2, 3) and lines < 2 and other == 2:  # two copies: records kept
+            assert bl.source == "health" and len(bl.raw) >= 1 and not bl.unparsed, bl
+            SEEN.add(f"report:two-blocks:{body}")
     else:
         try:
             items = co.json_array(text)

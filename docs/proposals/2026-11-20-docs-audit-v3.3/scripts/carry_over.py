@@ -46,6 +46,7 @@ import os
 import re
 import subprocess
 import sys
+from collections.abc import Container
 from dataclasses import dataclass, field
 from typing import Literal
 
@@ -57,8 +58,10 @@ TIMEOUT = 120
 GIT = ("git", "-c", "core.quotePath=false", "-c", "color.ui=never", "-c", "diff.external=")
 HUNK = re.compile(r"^@@ -(\d+)(?:,(\d+))? \+(\d+)(?:,(\d+))? @@")
 BLOCK = re.compile(r"^[ \t]*```json 3b-backlog[ \t]*\n(.*?)^[ \t]*```[ \t]*$", re.M | re.S)
-# any line that opens a fence naming 3b-backlog, however written: one BLOCK cannot read is exit 2
-FENCE = re.compile(r"^[ \t>]*(?:`{3,}|~{3,})[ \t]*json[ \t]+3b-backlog\b", re.M | re.I)
+# any line that opens a fence naming 3b-backlog, however written (one BLOCK cannot read makes the
+# block unreadable); the label ends at white space or the line's end, so "3b-backlog-example" is
+# another block's label, not this one
+FENCE = re.compile(r"^[ \t>]*(?:`{3,}|~{3,})[ \t]*json[ \t]+3b-backlog(?!\S)", re.M | re.I)
 # the report's header line ("Main at <sha> (...). Run: <model>, <effort>, skill v3.3. ...")
 HEADER = re.compile(r"^Main at .*?\bskill v([0-9]{1,4})\.([0-9]{1,4})\b", re.M)
 BLOCK_SINCE = (3, 3)  # the first skill version whose reports always carry the block
@@ -69,8 +72,9 @@ BLOCK_SINCE = (3, 3)  # the first skill version whose reports always carry the b
 ENTRY_MARK = re.compile(r"^[ \t>]*(?:(?:[-*+]|[0-9]{1,9}[.)])[ \t]+)?3b-unread(?![^\s\"])")
 # a line that holds an entry elsewhere (in backticks, after other text): unparsed, never dropped
 ENTRY_HINT = re.compile(r"3b-unread\s+\"")
-# a whole line that is one JSON string or "key": "string" member (the block's lines): its quotes
-# are a string's own, never an entry's, even for a text that ends in "3b-unread "
+# a whole line that is one JSON string or "key": "string" member (a line of a block that could
+# not be read): its quotes are a string's own, never an entry's, even for a text ending in
+# "3b-unread "
 JSON_STRING_LINE = re.compile(
     r'^[ \t]*"(?:[^"\\]|\\.)*"(?:[ \t]*:[ \t]*"(?:[^"\\]|\\.)*")?[ \t]*,?[ \t]*\r?$'
 )
@@ -301,11 +305,16 @@ def parse_entry(line: str) -> Record:
     return parse_record(obj)
 
 
-def entries(data: str) -> tuple[list[tuple[int, dict[str, object]]], list[dict[str, object]]]:
-    """The 3b-unread lines: (line number, record) in order, and the lines that give none."""
+def entries(
+    data: str, skip: Container[int] = range(0)
+) -> tuple[list[tuple[int, dict[str, object]]], list[dict[str, object]]]:
+    """The 3b-unread lines: (line number, record) in order, and the lines that give none; the
+    line numbers in skip (the lines of a block that was read) are not scanned."""
     recs: list[tuple[int, dict[str, object]]] = []
     unparsed: list[dict[str, object]] = []
     for i, ln in enumerate(data.split("\n"), 1):
+        if i in skip:
+            continue
         if ENTRY_MARK.match(ln):
             try:
                 recs.append((i, record_json(parse_entry(ln))))
@@ -329,6 +338,7 @@ class Backlog:
     problem: str = ""
     unparsed: list[dict[str, object]] = field(default_factory=list)
     added: list[int] = field(default_factory=list)  # lines whose record the read block lacks
+    from_blocks: int = 0  # health: records added, after the lines', from blocks that read
 
 
 def json_array(data: str) -> list[object]:
@@ -341,10 +351,17 @@ def json_array(data: str) -> list[object]:
     return items
 
 
+def block_lines(data: str, m: re.Match[str]) -> range:
+    """The report line numbers of a block, its fences included."""
+    return range(data.count("\n", 0, m.start()) + 1, data.count("\n", 0, m.end()) + 2)
+
+
 def report_backlog(data: str) -> Backlog:
     """A report's backlog: its single 3b-backlog block, or, when that cannot be read, the records
-    of its 3b-unread lines; an empty one for a report from before v3.3 without a block."""
-    blocks = BLOCK.findall(data)
+    of its 3b-unread lines and then of any block that reads; an empty one for a report from
+    before v3.3 without a block."""
+    found = list(BLOCK.finditer(data))
+    blocks = [m.group(1) for m in found]
     if len(FENCE.findall(data)) != len(blocks):
         problem = "the report has a 3b-backlog fence this script cannot read, or no closing fence"
     elif len(blocks) > 1:
@@ -376,8 +393,9 @@ def report_backlog(data: str) -> Backlog:
                 except ValueError:
                     pass
             # a line that cannot be read is named whatever the block holds: the block may lack
-            # its record, and the reader searches its name again
-            recs, unparsed = entries(data)
+            # its record, and the reader searches its name again; the block's own lines (in any
+            # JSON layout) are not scanned, so a text ending in "3b-unread " is no entry
+            recs, unparsed = entries(data, block_lines(data, found[0]))
             added = [(i, r) for i, r in recs if r not in have]
             return Backlog(
                 raw + [r for _i, r in added],
@@ -385,8 +403,28 @@ def report_backlog(data: str) -> Backlog:
                 unparsed=unparsed,
                 added=[i for i, _r in added],
             )
-    raw, unparsed = health_records(data)
-    return Backlog(raw, "health", problem, unparsed)
+    # every block that reads still keeps its records, after the lines' and each record once,
+    # and its lines are not scanned: a backlog held only in its blocks is not lost
+    skip: set[int] = set()
+    extra: list[object] = []
+    for m in found:
+        try:
+            extra += json_array(m.group(1))
+        except ValueError:
+            continue
+        skip.update(block_lines(data, m))
+    recs, unparsed = entries(data, skip)
+    kept: list[object] = [r for _i, r in recs]
+    seen: list[object] = list(kept)
+    for obj in extra:
+        try:
+            key: object = record_json(parse_record(obj))
+        except ValueError:
+            key = obj  # a bad record goes to map, which gives it an error item
+        if key not in seen:
+            seen.append(key)
+            kept.append(obj)
+    return Backlog(kept, "health", problem, unparsed, from_blocks=len(kept) - len(recs))
 
 
 def read_text(src: str, lf_lines: bool = False) -> str:
@@ -905,13 +943,17 @@ def main(argv: list[str] | None = None) -> int:
         if not git_ok(a.repo, "rev-parse", "--verify", "--quiet", f"{a.target}^{{commit}}"):
             raise InputError(f"target {a.target!r} is not a commit in {a.repo!r}")
         if os.environ.get("CONTRACT_CHECKS") == "1":
-            rebuilt = bl.raw if bl.source == "health" else bl.raw[len(bl.raw) - len(bl.added) :]
+            if bl.source == "health":
+                rebuilt = bl.raw[: len(bl.raw) - bl.from_blocks]
+            else:
+                rebuilt = bl.raw[len(bl.raw) - len(bl.added) :]
             for obj in rebuilt:
-                parse_record(obj)  # every rebuilt or added record meets precondition 1
+                parse_record(obj)  # each record rebuilt or added from the lines meets precond. 1
             # postcondition 2: what the source says agrees with what was read
             assert (bl.source == "health") == bool(bl.problem), bl
             assert bl.source in ("block", "health") or not bl.unparsed, bl
             assert bl.source == "block" or not bl.added, bl
+            assert bl.source == "health" or not bl.from_blocks, bl
         tsha, items, order = map_backlog(a.repo, a.target, bl.raw, spec)
     except (InputError, GitError) as e:
         print(f"carry_over.py: {e}", file=sys.stderr)
