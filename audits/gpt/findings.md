@@ -105,3 +105,7 @@ No new defect confirmed in the bounded static acceptance review at `eb64ad8f317f
 ## 2026-12-02 evaluation
 
 **GA-2026-12-02-1 · Medium/P2 · Open.** The delisting-event contract and provenance do not identify the nonzero settlement's price basis. Both adjusted-unit strategy cash accounting and the benchmark consume the same number unchanged. Independent source and arithmetic controls confirmed conditional sign reversals. Route to the existing evaluation/bug-fix queue. Preserve the directly fixed scope of REVIEW-24. [Evidence](2026-12-02-evaluation/evidence.json) · [Independent check](2026-12-02-evaluation/reviewer2.md).
+
+## 2026-12-03 integration
+
+**GA-2026-12-03-1 · Medium/P2 · Open.** A historical run record can preserve a copied factor or diagnostics inconsistent with its signal provenance. Equal factor ID does not imply equal horizon. Independent static review confirmed the archive gate; untouched runtime is pending. [Evidence](2026-12-03-integration/evidence.json).

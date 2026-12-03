@@ -71,3 +71,7 @@ Exact source `c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6`. The [reading ledger](20
 ## 2 December 2026 · Evaluation
 
 [Evaluation reading](2026-12-02-evaluation/reading.json) adds 427 current-blob semantic lines at `c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6`. 37,911 known unread lines across 123 paths. 5 counts unknown/nonapplicable. [Whole-repository map](coverage-map.json) and [CSV](coverage.csv). Exact peer ranges unavailable.
+
+## 2026-12-03 integration inventory
+
+Exact source `c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6`. 159 tracked files, 36987 known unread lines on 120 paths. Added 924 current-blob semantic lines. Independent overlap 973 lines is excluded from discretionary reading. Peer file-level scopes are distinct. [Exact ranges](2026-12-03-integration/reading.json).

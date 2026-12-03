@@ -1,0 +1,51 @@
+{
+  "scope": "standalone synthetic metadata model; no product execution",
+  "source": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6",
+  "cases": [
+    {
+      "case": "coherent",
+      "source_gate_model_accepts": true,
+      "contract_inconsistencies": []
+    },
+    {
+      "case": "same-ID horizon-only frozen factor",
+      "source_gate_model_accepts": true,
+      "contract_inconsistencies": [
+        "full frozen factor",
+        "diagnostics factor settings"
+      ]
+    },
+    {
+      "case": "same-ID new evaluator signal hash",
+      "source_gate_model_accepts": true,
+      "contract_inconsistencies": [
+        "signal input"
+      ]
+    },
+    {
+      "case": "quantiles different backtest config",
+      "source_gate_model_accepts": true,
+      "contract_inconsistencies": [
+        "resolved backtest config"
+      ]
+    },
+    {
+      "case": "diagnostics market hash-only",
+      "source_gate_model_accepts": true,
+      "contract_inconsistencies": [
+        "diagnostics market input"
+      ]
+    },
+    {
+      "case": "benchmark manifest swapped",
+      "source_gate_model_accepts": true,
+      "contract_inconsistencies": [
+        "benchmark input"
+      ]
+    },
+    {
+      "case": "missing required artifact",
+      "source_gate_model_accepts": false
+    }
+  ]
+}

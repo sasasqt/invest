@@ -1,0 +1,27 @@
+{
+  "source": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6",
+  "question": "Can a historical RECORD archive claim one run even when its copied mining and evaluation artifacts carry incompatible identities or configuration?",
+  "candidates": [
+    {
+      "id": "GA-2026-12-03-1",
+      "verdict": "keep",
+      "severity": "medium",
+      "evidence": "Static artifact contract and code trace. save_run checks paths, two clean revision fields and conditional benchmark existence, then copies files. A frozen factor with another horizon can retain the same scoring factor_id, but contradicts the full factor embedded in the signal manifest and the horizon found in mining diagnostics. Evaluator signal hashes and resolved configuration can likewise disagree. The standard shell produces a coherent input family. No product execution or default-workflow failure claimed.",
+      "missing": "Independent check, an isolated save_run fixture, and any evidence of shipped archive incidence."
+    },
+    {
+      "id": "GA-2026-12-03-D1",
+      "verdict": "drop",
+      "severity": "none",
+      "evidence": "A global change to FrozenFactor.factor_id is unnecessary. The existing ID can retain its scoring semantics if the archive checks the full serialized definition and other input evidence.",
+      "keep_if": "An authoritative contract binds factor_id itself to horizon, or an external consumer lacks full provenance and relies on that ID as the only horizon key."
+    }
+  ],
+  "existing_followups": [
+    "OPEN-RECORD-TRACKED-LEDGER-001",
+    "REVIEW-17",
+    "REVIEW-40",
+    "REVIEW-41",
+    "BF-2026-11-14-5"
+  ]
+}

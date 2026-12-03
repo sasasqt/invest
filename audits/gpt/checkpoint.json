@@ -1,7 +1,7 @@
 {
-  "run_id": "43094bcd-9304-8332-910c-89f2f1573841",
-  "start_date": "2026-12-02",
-  "started_utc": "2026-12-02T02:00:25.734158Z",
+  "run_id": "24209b3e-3684-8324-b0b4-200d85bf2e5e",
+  "start_date": "2026-12-03",
+  "started_utc": "2026-12-03T01:57:39.265092Z",
   "audited_sha": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6",
   "tree": "5c4c26988f925f4ff919799293cb01169113b109",
   "profile": "rotating_daily_data_static_slice",
@@ -21,35 +21,33 @@
   "model_effort": "unavailable",
   "preflight": {
     "source_sha": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6",
-    "source_inventory_blobs": 159,
-    "verified_text_blobs": 26,
-    "protocol_identity": "verified canonical index, baseline and loaded modules",
-    "isolation": "not established; no repository execution",
-    "dependencies": "locked installed versions and origins unavailable",
-    "available_platforms": "trusted static, exact standard Linux CI, matching #66 Windows preview only",
-    "data_controls": "only standalone synthetic data used",
-    "durable_started_checkpoint": "b2b57d703dc768ded2425d8e6b7319538a22a95f"
+    "source_tree": "5c4c26988f925f4ff919799293cb01169113b109",
+    "model_effort": "unavailable",
+    "method_identity": "verified",
+    "standard_ci": "same-SHA observed",
+    "qualified_execution": "unavailable",
+    "evidence": "2026-12-03-integration/evidence.json"
   },
   "steps": {
     "preflight": {
       "status": "done",
-      "evidence": "2026-12-02-evaluation/method-verification.json"
+      "evidence": "audits/gpt/2026-12-03-integration/method-verification.json"
     },
     "static_analysis": {
       "status": "done",
-      "evidence": "2026-12-02-evaluation/reading.json"
+      "evidence": "2026-12-03-integration/evidence.json"
     },
     "independent_review": {
       "status": "done",
-      "helpers": 1,
-      "evidence": "2026-12-02-evaluation/reviewer2.md"
+      "evidence": "audits/gpt/2026-12-03-integration/reviewer2.md"
     },
     "tests": {
-      "status": "local blocked; historical exact source CI passed",
-      "evidence": "https://github.com/sasasqt/invest/actions/runs/45452913021/job/138654545799"
+      "status": "qualified product execution blocked; hosted standard CI observed, standalone metadata controls reproduced",
+      "evidence": "2026-12-03-integration/evidence.json"
     },
     "workflows": {
-      "status": "isolated exact source unavailable; none dispatched"
+      "status": "historical production review static; no qualifying isolated audit runtime",
+      "pending_jobs": []
     },
     "benchmarks": {
       "status": "not scheduled"
@@ -58,28 +56,28 @@
       "status": "not scheduled"
     },
     "report": {
-      "status": "published",
-      "path": "2026-12-02.md"
+      "status": "prepared",
+      "path": "2026-12-03.md"
     },
     "publication": {
-      "status": "verified",
-      "commit": "7551f1963eb68dbbadb7602db43164bbcd466adc"
+      "status": "prepared_unpublished",
+      "started_checkpoint_commit": "69747b920cf76bcbba80d8e473948619c14f2ce9"
     }
   },
-  "status": "Bounded evaluation source and synthetic arithmetic complete. Qualified product acceptance blocked. Audit incomplete.",
+  "status": "Bounded integration source/metadata review complete. End-to-end RECORD acceptance blocked. Audit incomplete.",
   "last_audited_sha": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6",
-  "last_audited_date": "2026-12-02",
-  "last_run_id": "43094bcd-9304-8332-910c-89f2f1573841",
+  "last_audited_date": "2026-12-03",
+  "last_run_id": "24209b3e-3684-8324-b0b4-200d85bf2e5e",
   "coverage_counts": {
     "tracked_files": 159,
-    "unread_lines": 37911,
-    "unread_paths": 123,
-    "unknown_line_counts": 5,
-    "added_current_semantic_lines": 427,
-    "known_unread_lines": 37911,
-    "paths_with_known_unread_lines": 123,
+    "added_current_semantic_lines": 924,
+    "known_unread_lines": 36987,
+    "paths_with_known_unread_lines": 120,
     "unknown_or_nonapplicable_line_counts": 5,
-    "helper_overlap_lines": 445
+    "helper_overlap_lines": 973,
+    "unread_lines": 36987,
+    "unread_paths": 120,
+    "unknown_line_counts": 5
   },
   "last_four_completed_runs": [
     {
@@ -228,7 +226,13 @@
     "verified_utc": "2026-11-02T09:34:48Z",
     "note": "This record verifies the substantive report commit; publication receipt itself is appended by a later single-parent scoped commit."
   },
-  "safe_resume": "For this date retain the exact source and merge output append-only. Read back the dated report and guarded commit before any publication retry.",
+  "safe_resume": {
+    "run_id": "24209b3e-3684-8324-b0b4-200d85bf2e5e",
+    "source_sha": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6",
+    "source_tree": "5c4c26988f925f4ff919799293cb01169113b109",
+    "pending_jobs": [],
+    "next": "On a qualified exact-source runtime, run untouched save_run on a coherent synthetic archive and one-field swaps; assert field-specific refusal before destination creation. Then perform the tracked-ledger commit/retry control on a disposable checkout."
+  },
   "research_state": {
     "0": "r",
     "1": "e",
@@ -436,7 +440,7 @@
       "first_queued_utc": "2026-11-05T02:04:36.812376+00:00",
       "last_queued_utc": "2026-11-19T02:17:10Z",
       "originating_item": "REVIEW-17/K3",
-      "next_check": "On qualified exact source, repeat genuine same-checkout tracked synthetic ledger inspect/commit/retry and paired mixed-manifest controls. Reserve a bounded oldest-feasible recovery slice if runtime remains blocked.",
+      "next_check": "On a qualified exact-source runtime, run untouched save_run on a coherent synthetic archive and one-field swaps; assert field-specific refusal before destination creation. Then perform the tracked-ledger commit/retry control on a disposable checkout.",
       "deferral_reason": "Current normal CI covers external-ledger fixture; isolated genuine tracked-ledger case unavailable",
       "last_verified_source_sha": "9e7dd61a679cc567d059ce3ded626f9dec10f3e8",
       "latest_evidence": "2026-11-12-integration/evidence.json",
@@ -446,6 +450,11 @@
           "date": "2026-11-19",
           "evidence": "2026-11-19-integration/evidence.json",
           "status": "source fixed; exact-main CI narrow fixture accepted"
+        },
+        {
+          "date": "2026-12-03",
+          "evidence": "2026-12-03-integration/evidence.json",
+          "status": "Static scope and hosted fixture kept; genuine tracked-ledger runtime remains blocked"
         }
       ]
     },
@@ -817,6 +826,20 @@
       "related": [
         "GA-2026-12-01-1"
       ]
+    },
+    {
+      "id": "OPEN-RECORD-MIXED-ARTIFACT-001",
+      "owner_field": "integration",
+      "priority": "P2",
+      "originating_item": "GA-2026-12-03-1",
+      "source_sha": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6",
+      "path": "scripts/save_run.py:131–152,218–250",
+      "source_fingerprint": "recorder:scripts/save_run.py:missing-mining-factor-diagnostics-to-export-lineage-validation",
+      "status": "source verified; untouched runtime pending",
+      "first_queued_utc": "2026-12-03T02:08:00Z",
+      "last_queued_utc": "2026-12-03T02:08:00Z",
+      "next_check": "On a qualified exact-source runtime, run untouched save_run on a coherent synthetic archive and one-field swaps; assert field-specific refusal before destination creation. Then perform the tracked-ledger commit/retry control on a disposable checkout.",
+      "deferral_reason": "host credential boundary and installed origins unqualified; no matching independent runtime"
     }
   ],
   "followup_queue_history": [
@@ -1325,13 +1348,21 @@
       "source_sha": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6",
       "status": "Bounded evaluation source and synthetic arithmetic complete. Qualified product acceptance blocked. Audit incomplete.",
       "evidence": "2026-12-02-evaluation/evidence.json"
+    },
+    {
+      "date": "2026-12-03",
+      "run_id": "24209b3e-3684-8324-b0b4-200d85bf2e5e",
+      "field": "integration",
+      "source_sha": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6",
+      "status": "Bounded integration source/metadata review complete. End-to-end RECORD acceptance blocked. Audit incomplete.",
+      "evidence": "2026-12-03-integration/evidence.json"
     }
   ],
-  "latest_current_run_evidence": "2026-11-30-data/evidence.json",
+  "latest_current_run_evidence": "2026-12-03-integration/evidence.json",
   "report_summary_counts": {
-    "verified_new": 0,
-    "unverified_new": 0,
-    "optional_new": 0
+    "new_verified_defects": 1,
+    "plausible": 0,
+    "optional_recommendations": 0
   },
   "rotation_v3": {
     "version": 3,
@@ -8034,50 +8065,24 @@
       },
       "integration": {
         "weekday": 3,
-        "last_rotation_visit": "2026-11-19",
-        "last_substantive_advance": "2026-11-19",
+        "last_rotation_visit": "2026-12-03",
+        "last_substantive_advance": "2026-12-03",
         "legacy_evidence_commit": "606eae209af0d426aaf83280585e1afaca3b4084",
         "unread_ranges": [
-          {
-            "path": "docs/HISTORICAL_BASELINE.md",
-            "unread_ranges": [
-              [
-                16,
-                19
-              ],
-              [
-                21,
-                55
-              ],
-              [
-                70,
-                74
-              ]
-            ],
-            "source_sha": "eb64ad8f317fdb81d652a0c2ac1bbcbedd4b63f2",
-            "blob": "baa6e19438c1e67543f6e986230efbae8c520f4e"
-          },
           {
             "path": "scripts/check_coverage_floors.py",
             "unread_ranges": [
               [
                 1,
+                110
+              ],
+              [
+                175,
                 178
               ]
             ],
-            "source_sha": "eb64ad8f317fdb81d652a0c2ac1bbcbedd4b63f2",
+            "source_sha": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6",
             "blob": "b469ae3184219c852847ac87fe470a8a02900376"
-          },
-          {
-            "path": "scripts/synthetic_workflow.sh",
-            "unread_ranges": [
-              [
-                1,
-                9
-              ]
-            ],
-            "source_sha": "eb64ad8f317fdb81d652a0c2ac1bbcbedd4b63f2",
-            "blob": "09a0e78a5428b9a2791dc220b28958c4a3cd485e"
           }
         ],
         "queue_refs": [
@@ -8086,10 +8091,10 @@
         ],
         "deferrals": {
           "custom-record-workflow": {
-            "date": "2026-11-19",
-            "reason": "Same-checkout tracked temporary-ledger acceptance still absent; current host isolation/installed origins unqualified and no authorized Actions dispatch tool",
-            "consecutive_comparable_visits": 3,
-            "next_check": "On qualified exact source, repeat genuine same-checkout tracked synthetic ledger inspect/commit/retry and paired mixed-manifest controls. Reserve a bounded oldest-feasible recovery slice if runtime remains blocked."
+            "date": "2026-12-03",
+            "reason": "Qualified product runtime still unavailable. Static and synthetic model checks completed.",
+            "consecutive_comparable_visits": 4,
+            "next_check": "On a qualified exact-source runtime, run untouched save_run on a coherent synthetic archive and one-field swaps; assert field-specific refusal before destination creation. Then perform the tracked-ledger commit/retry control on a disposable checkout."
           }
         },
         "reading_allocation": [
@@ -8636,18 +8641,732 @@
             ],
             "new_cumulative_semantic_lines": 1477,
             "research": "not scheduled; zero papers and experiments; excluded from code yields"
+          },
+          {
+            "date": "2026-12-03",
+            "field": "integration",
+            "run_id": "24209b3e-3684-8324-b0b4-200d85bf2e5e",
+            "source_sha": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6",
+            "planned_percent": {
+              "exploitation": 30,
+              "exploration": 70
+            },
+            "actual_discretionary_unique_lines": {
+              "exploitation": 59,
+              "exploration": 177
+            },
+            "actual_unique_lines": {
+              "exploitation": 59,
+              "exploration": 177,
+              "mandatory_callers_contracts": 956,
+              "common_gate_checks": 203
+            },
+            "actual_percent": {
+              "exploitation": 25,
+              "exploration": 75
+            },
+            "new_confirmed_distinct_roots": {
+              "exploitation": 0,
+              "exploration": 0,
+              "mandatory_callers_contracts": 1
+            },
+            "new_verified_distinct_roots": {
+              "exploitation": 0,
+              "exploration": 0,
+              "mandatory_callers_contracts": 1
+            },
+            "yield_note": "Newly verified mining correspondence in mandatory producer traversal; evaluator leads recovered and rechecked, zero discretionary yield credit. Prior detached Nov 26 not a completed comparable visit.",
+            "pooled_eligible_visits": 4,
+            "pooled_dates": [
+              "b0aeab97-b1b8-832f-be0b-d1fe80bcfc01",
+              "2026-11-12",
+              "2026-11-19",
+              "2026-12-03"
+            ],
+            "pooled_lines": {
+              "exploitation": 910,
+              "exploration": 1466
+            },
+            "pooled_roots": {
+              "exploitation": 0,
+              "exploration": 0
+            },
+            "pooled_rates_per_1000_lines": {
+              "exploitation": 0,
+              "exploration": 0
+            },
+            "next_percent": {
+              "exploitation": 30,
+              "exploration": 70
+            },
+            "selection": {
+              "seed": "3efe4bf19de852e6d576009d86c39f6573e0ce708b388a3a9bdc73e8f6cab8e5",
+              "eligible": [
+                "docs/HISTORICAL_BASELINE.md",
+                "strategy-evaluation/src/invest_evaluation/quantiles.py"
+              ],
+              "index": 1,
+              "draw": "strategy-evaluation/src/invest_evaluation/quantiles.py",
+              "lens": "Producer identity behind saved quantile tables versus single run record",
+              "rule": "SHA-256 scheduled Berlin date modulo sorted eligible set of unread bounded provenance consumers. No outcome redraw.",
+              "oldest_feasible": "Historical baseline previously unread pre-cutoff narrative ranges and an archive-coherence check; runtime-specific oldest item still gated.",
+              "peer_exact_ranges": "unavailable"
+            },
+            "ranges": [
+              {
+                "path": "scripts/save_run.py",
+                "ranges": [
+                  [
+                    131,
+                    152
+                  ],
+                  [
+                    155,
+                    191
+                  ]
+                ],
+                "bucket": "exploitation",
+                "source_sha": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6",
+                "blob": "d2c33645772df22ad244c7d92cce7c7e7fdf3f88"
+              },
+              {
+                "path": "docs/HISTORICAL_BASELINE.md",
+                "ranges": [
+                  [
+                    16,
+                    19
+                  ],
+                  [
+                    21,
+                    55
+                  ],
+                  [
+                    70,
+                    74
+                  ]
+                ],
+                "bucket": "exploration",
+                "source_sha": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6",
+                "blob": "baa6e19438c1e67543f6e986230efbae8c520f4e"
+              },
+              {
+                "path": "strategy-evaluation/src/invest_evaluation/quantiles.py",
+                "ranges": [
+                  [
+                    306,
+                    438
+                  ]
+                ],
+                "bucket": "exploration",
+                "source_sha": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6",
+                "blob": "ae9c8f21c27525b99f41e8f48b558d1d439a3324"
+              },
+              {
+                "path": "scripts/historical_workflow.sh",
+                "ranges": [
+                  [
+                    169,
+                    233
+                  ]
+                ],
+                "bucket": "mandatory_callers_contracts",
+                "source_sha": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6",
+                "blob": "82055dc6afe2646e23089a2bcdc2b633367dc73a"
+              },
+              {
+                "path": "scripts/save_run.py",
+                "ranges": [
+                  [
+                    35,
+                    87
+                  ],
+                  [
+                    192,
+                    199
+                  ],
+                  [
+                    218,
+                    258
+                  ]
+                ],
+                "bucket": "mandatory_callers_contracts",
+                "source_sha": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6",
+                "blob": "d2c33645772df22ad244c7d92cce7c7e7fdf3f88"
+              },
+              {
+                "path": "data-mining-framework/src/invest_mining/cli.py",
+                "ranges": [
+                  [
+                    308,
+                    378
+                  ]
+                ],
+                "bucket": "mandatory_callers_contracts",
+                "source_sha": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6",
+                "blob": "618af52e4d9c6e926ccc0cbbae2037a3bcb724be"
+              },
+              {
+                "path": "data-mining-framework/src/invest_mining/reporting.py",
+                "ranges": [
+                  [
+                    24,
+                    45
+                  ]
+                ],
+                "bucket": "mandatory_callers_contracts",
+                "source_sha": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6",
+                "blob": "9322b7fb22fb3bffbab3edd3a5e44c665d55dc37"
+              },
+              {
+                "path": "data-mining-framework/src/invest_mining/artifact.py",
+                "ranges": [
+                  [
+                    19,
+                    55
+                  ]
+                ],
+                "bucket": "mandatory_callers_contracts",
+                "source_sha": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6",
+                "blob": "0e6f93023dfbb1fb6bc86495be75f281f0252b26"
+              },
+              {
+                "path": "data-mining-framework/src/invest_mining/inference.py",
+                "ranges": [
+                  [
+                    34,
+                    77
+                  ]
+                ],
+                "bucket": "mandatory_callers_contracts",
+                "source_sha": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6",
+                "blob": "1d3e4137678fba58d31b79566d5cffd338f40a44"
+              },
+              {
+                "path": "strategy-evaluation/src/invest_evaluation/cli.py",
+                "ranges": [
+                  [
+                    194,
+                    261
+                  ],
+                  [
+                    276,
+                    305
+                  ],
+                  [
+                    323,
+                    362
+                  ]
+                ],
+                "bucket": "mandatory_callers_contracts",
+                "source_sha": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6",
+                "blob": "fb368d273d0bca62f52ff0ae6bc433764aa40f61"
+              },
+              {
+                "path": "strategy-evaluation/src/invest_evaluation/reporting.py",
+                "ranges": [
+                  [
+                    43,
+                    72
+                  ]
+                ],
+                "bucket": "mandatory_callers_contracts",
+                "source_sha": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6",
+                "blob": "0810f8e8c86dbd645e695b0b9c81f34037138d03"
+              },
+              {
+                "path": "data-pipeline/data-preparation/src/invest_data/bundle.py",
+                "ranges": [
+                  [
+                    144,
+                    179
+                  ]
+                ],
+                "bucket": "mandatory_callers_contracts",
+                "source_sha": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6",
+                "blob": "d8e9ef90f7ab5440c8a8fc8900469e1005b2b994"
+              },
+              {
+                "path": "README.md",
+                "ranges": [
+                  [
+                    99,
+                    115
+                  ]
+                ],
+                "bucket": "mandatory_callers_contracts",
+                "source_sha": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6",
+                "blob": "ea81a9361789ae760859efda5a30c2c0fd61743d"
+              },
+              {
+                "path": "tests/test_save_run.py",
+                "ranges": [
+                  [
+                    31,
+                    56
+                  ],
+                  [
+                    224,
+                    265
+                  ]
+                ],
+                "bucket": "mandatory_callers_contracts",
+                "source_sha": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6",
+                "blob": "f266a908918ecf4e546185adf269894360f8c092"
+              },
+              {
+                "path": "tests/test_pipeline.py",
+                "ranges": [
+                  [
+                    339,
+                    549
+                  ]
+                ],
+                "bucket": "mandatory_callers_contracts",
+                "source_sha": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6",
+                "blob": "ac828d2d056c1f2608a7fd93e90bfd09bdc91260"
+              },
+              {
+                "path": "scripts/synthetic_workflow.sh",
+                "ranges": [
+                  [
+                    1,
+                    22
+                  ]
+                ],
+                "bucket": "mandatory_callers_contracts",
+                "source_sha": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6",
+                "blob": "09a0e78a5428b9a2791dc220b28958c4a3cd485e"
+              },
+              {
+                "path": "docs/REPORTING.md",
+                "ranges": [
+                  [
+                    1,
+                    46
+                  ]
+                ],
+                "bucket": "mandatory_callers_contracts",
+                "source_sha": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6",
+                "blob": "648df723460b75355cfa274d9fc99f302f0faabd"
+              },
+              {
+                "path": "docs/ARCHITECTURE.md",
+                "ranges": [
+                  [
+                    65,
+                    95
+                  ]
+                ],
+                "bucket": "mandatory_callers_contracts",
+                "source_sha": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6",
+                "blob": "992f90f015c695927f1c8e4bab686fc0bf152f89"
+              },
+              {
+                "path": "docs/DATA_CONTRACT.md",
+                "ranges": [
+                  [
+                    56,
+                    71
+                  ]
+                ],
+                "bucket": "mandatory_callers_contracts",
+                "source_sha": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6",
+                "blob": "09b2545f2c3a67c48853005acb86bde393923cf6"
+              },
+              {
+                "path": ".github/workflows/ci.yml",
+                "ranges": [
+                  [
+                    1,
+                    55
+                  ]
+                ],
+                "bucket": "common_gate_checks",
+                "source_sha": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6",
+                "blob": "a23c929a5e146d1695e26a18076ef8dc4b8a008d"
+              },
+              {
+                "path": "pyproject.toml",
+                "ranges": [
+                  [
+                    41,
+                    87
+                  ]
+                ],
+                "bucket": "common_gate_checks",
+                "source_sha": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6",
+                "blob": "99fb7ad4aa0aa7cc65a2fa880832a1c012fc930e"
+              },
+              {
+                "path": "scripts/check_coverage_floors.py",
+                "ranges": [
+                  [
+                    111,
+                    174
+                  ]
+                ],
+                "bucket": "common_gate_checks",
+                "source_sha": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6",
+                "blob": "b469ae3184219c852847ac87fe470a8a02900376"
+              },
+              {
+                "path": "data-mining-framework/tests/test_scale_check.py",
+                "ranges": [
+                  [
+                    657,
+                    693
+                  ]
+                ],
+                "bucket": "common_gate_checks",
+                "source_sha": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6",
+                "blob": "7402a294974ceb5558703b7c4d39b463add8fe3c"
+              }
+            ],
+            "helper_ranges": [
+              {
+                "path": "scripts/save_run.py",
+                "ranges": [
+                  [
+                    1,
+                    281
+                  ]
+                ],
+                "source_sha": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6",
+                "blob": "d2c33645772df22ad244c7d92cce7c7e7fdf3f88"
+              },
+              {
+                "path": "scripts/historical_workflow.sh",
+                "ranges": [
+                  [
+                    1,
+                    233
+                  ]
+                ],
+                "source_sha": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6",
+                "blob": "82055dc6afe2646e23089a2bcdc2b633367dc73a"
+              },
+              {
+                "path": "data-mining-framework/src/invest_mining/artifact.py",
+                "ranges": [
+                  [
+                    1,
+                    72
+                  ]
+                ],
+                "source_sha": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6",
+                "blob": "0e6f93023dfbb1fb6bc86495be75f281f0252b26"
+              },
+              {
+                "path": "data-mining-framework/src/invest_mining/inference.py",
+                "ranges": [
+                  [
+                    1,
+                    77
+                  ]
+                ],
+                "source_sha": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6",
+                "blob": "1d3e4137678fba58d31b79566d5cffd338f40a44"
+              },
+              {
+                "path": "data-mining-framework/src/invest_mining/cli.py",
+                "ranges": [
+                  [
+                    279,
+                    381
+                  ],
+                  [
+                    692,
+                    879
+                  ],
+                  [
+                    915,
+                    978
+                  ]
+                ],
+                "source_sha": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6",
+                "blob": "618af52e4d9c6e926ccc0cbbae2037a3bcb724be"
+              },
+              {
+                "path": "data-mining-framework/src/invest_mining/reporting.py",
+                "ranges": [
+                  [
+                    1,
+                    114
+                  ]
+                ],
+                "source_sha": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6",
+                "blob": "9322b7fb22fb3bffbab3edd3a5e44c665d55dc37"
+              },
+              {
+                "path": "strategy-evaluation/src/invest_evaluation/cli.py",
+                "ranges": [
+                  [
+                    35,
+                    88
+                  ],
+                  [
+                    139,
+                    164
+                  ],
+                  [
+                    181,
+                    379
+                  ]
+                ],
+                "source_sha": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6",
+                "blob": "fb368d273d0bca62f52ff0ae6bc433764aa40f61"
+              },
+              {
+                "path": "strategy-evaluation/src/invest_evaluation/quantiles.py",
+                "ranges": [
+                  [
+                    208,
+                    438
+                  ]
+                ],
+                "source_sha": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6",
+                "blob": "ae9c8f21c27525b99f41e8f48b558d1d439a3324"
+              },
+              {
+                "path": "strategy-evaluation/src/invest_evaluation/reporting.py",
+                "ranges": [
+                  [
+                    1,
+                    110
+                  ],
+                  [
+                    239,
+                    337
+                  ]
+                ],
+                "source_sha": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6",
+                "blob": "0810f8e8c86dbd645e695b0b9c81f34037138d03"
+              },
+              {
+                "path": "data-pipeline/data-preparation/src/invest_data/bundle.py",
+                "ranges": [
+                  [
+                    143,
+                    178
+                  ],
+                  [
+                    503,
+                    510
+                  ],
+                  [
+                    553,
+                    606
+                  ],
+                  [
+                    776,
+                    802
+                  ]
+                ],
+                "source_sha": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6",
+                "blob": "d8e9ef90f7ab5440c8a8fc8900469e1005b2b994"
+              },
+              {
+                "path": "README.md",
+                "ranges": [
+                  [
+                    95,
+                    117
+                  ],
+                  [
+                    149,
+                    166
+                  ]
+                ],
+                "source_sha": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6",
+                "blob": "ea81a9361789ae760859efda5a30c2c0fd61743d"
+              },
+              {
+                "path": "docs/HISTORICAL_BASELINE.md",
+                "ranges": [
+                  [
+                    4,
+                    18
+                  ],
+                  [
+                    48,
+                    54
+                  ]
+                ],
+                "source_sha": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6",
+                "blob": "baa6e19438c1e67543f6e986230efbae8c520f4e"
+              },
+              {
+                "path": "docs/REPORTING.md",
+                "ranges": [
+                  [
+                    29,
+                    39
+                  ]
+                ],
+                "source_sha": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6",
+                "blob": "648df723460b75355cfa274d9fc99f302f0faabd"
+              },
+              {
+                "path": "docs/ARCHITECTURE.md",
+                "ranges": [
+                  [
+                    36,
+                    60
+                  ]
+                ],
+                "source_sha": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6",
+                "blob": "992f90f015c695927f1c8e4bab686fc0bf152f89"
+              },
+              {
+                "path": "docs/DATA_CONTRACT.md",
+                "ranges": [
+                  [
+                    40,
+                    61
+                  ]
+                ],
+                "source_sha": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6",
+                "blob": "09b2545f2c3a67c48853005acb86bde393923cf6"
+              },
+              {
+                "path": "tests/test_save_run.py",
+                "ranges": [
+                  [
+                    31,
+                    67
+                  ],
+                  [
+                    113,
+                    276
+                  ]
+                ],
+                "source_sha": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6",
+                "blob": "f266a908918ecf4e546185adf269894360f8c092"
+              },
+              {
+                "path": "tests/test_pipeline.py",
+                "ranges": [
+                  [
+                    179,
+                    323
+                  ],
+                  [
+                    406,
+                    475
+                  ]
+                ],
+                "source_sha": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6",
+                "blob": "ac828d2d056c1f2608a7fd93e90bfd09bdc91260"
+              },
+              {
+                "path": "docs/audits/open-bugs.md",
+                "ranges": [
+                  [
+                    19,
+                    19
+                  ],
+                  [
+                    29,
+                    29
+                  ],
+                  [
+                    59,
+                    60
+                  ],
+                  [
+                    77,
+                    77
+                  ],
+                  [
+                    114,
+                    114
+                  ],
+                  [
+                    120,
+                    120
+                  ],
+                  [
+                    122,
+                    122
+                  ],
+                  [
+                    137,
+                    137
+                  ],
+                  [
+                    165,
+                    165
+                  ],
+                  [
+                    168,
+                    168
+                  ]
+                ],
+                "source_sha": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6",
+                "blob": "0c8a824c0bdd03bd8bcf15534fc51c98c20ed5f8"
+              },
+              {
+                "path": "TODO.md",
+                "ranges": [
+                  [
+                    36,
+                    47
+                  ],
+                  [
+                    70,
+                    75
+                  ],
+                  [
+                    100,
+                    106
+                  ]
+                ],
+                "source_sha": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6",
+                "blob": "9ec1bfbbbb4e3e0d905f9c7676b10b4110a4dc90"
+              },
+              {
+                "path": ".github/workflows/ci.yml",
+                "ranges": [
+                  [
+                    1,
+                    55
+                  ]
+                ],
+                "source_sha": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6",
+                "blob": "a23c929a5e146d1695e26a18076ef8dc4b8a008d"
+              },
+              {
+                "path": ".github/workflows/audit-runtime.yml",
+                "ranges": [
+                  [
+                    1,
+                    49
+                  ],
+                  [
+                    97,
+                    135
+                  ]
+                ],
+                "source_sha": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6",
+                "blob": "535399e4583266314fcf09a93fca6a61dd341d4d"
+              }
+            ],
+            "helper_overlap_excluded": 973,
+            "new_cumulative_lines_all_reviewers": 924,
+            "research": "not scheduled; excluded from discretionary code yield"
           }
         ],
         "history_note": "Prior whole-audit yields retained as legacy; no per-field history invented.",
-        "last_source_sha": "eb64ad8f317fdb81d652a0c2ac1bbcbedd4b63f2",
-        "last_substantive_run_id": "8110c723-e0a4-8332-8efe-10b6fbb6b7fa",
-        "validation_freshness": "static named scope current; GitHub hosted same-source synthetic evidence reused; custom RECORD and saved replay unavailable",
+        "last_source_sha": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6",
+        "last_substantive_run_id": "24209b3e-3684-8324-b0b4-200d85bf2e5e",
+        "validation_freshness": "current pinned static scope and metadata controls; existing exact-main standard CI; custom product fixtures blocked",
         "completed_advances": [
           "Known REVIEW17/K3 traced through mining ledger mutation, whole-checkout provenance and recorder refusal; test modified provenance identified. Ordinary cleanup and exact compressed recovery independently reviewed.",
-          "K3 current-main status, PR40 validation-first source verification and known mixed-revision record attribution cross-check."
+          "K3 current-main status, PR40 validation-first source verification and known mixed-revision record attribution cross-check.",
+          "Traced same-ID full frozen-factor horizon mismatch extending the historical RECORD consistency review through mining diagnostics and signal-export provenance."
         ],
-        "next_item": "paired tracked synthetic ledger RECORD test on pinned main and separately pinned fix",
-        "last_report": "2026-11-12.md"
+        "next_item": "On a qualified exact-source runtime, run untouched save_run on a coherent synthetic archive and one-field swaps; assert field-specific refusal before destination creation. Then perform the tracked-ledger commit/retry control on a disposable checkout.",
+        "last_report": "2026-12-03.md"
       },
       "engineering": {
         "weekday": 4,
@@ -9578,8 +10297,10 @@
       {
         "date": "2026-11-26",
         "status": "started record present; final publication not observed",
-        "execution": "terminal outcome unknown",
-        "checkpoint": "2026-11-26-integration/started.json"
+        "execution": "detached static and independent notes recovered; terminal outcome and publication absent",
+        "checkpoint": "2026-11-26-integration/started.json",
+        "same_source_sha": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6",
+        "recovered_lead": "Evaluator manifest and config correspondence. Separately traced in December; no backdating or completed-visit credit."
       },
       {
         "date": "2026-11-27",
@@ -9616,10 +10337,16 @@
         "next": "On qualified current source, run synthetic matched-basis and incompatible nonzero, zero and no-event cases through direct API/run/stress/quantiles, daily, trades, metrics, verdict, report and manifest. Until qualified, advance the oldest feasible evaluation accounting place."
       },
       "integration_visit": {
-        "date": "2026-11-19",
-        "twice_deferred": "custom-record-workflow now three comparable visits; retained prerequisite and oldest-feasible slice required",
-        "oldest_feasible_advanced": "Whole tests/test_pipeline.py synthetic contract and RECORD assertions read",
-        "fourteen_day_flags": "None among known substantive visit dates; engineering13 days; earlier missing executions remain unknown"
+        "date": "2026-12-03",
+        "twice_deferred": [
+          "OPEN-RECORD-TRACKED-LEDGER-001",
+          "custom-record-workflow"
+        ],
+        "oldest_feasible_advanced": "Historical baseline archived-run provenance and quantile report producer; previously uncovered scope recorded",
+        "fields_14_days": [
+          "engineering"
+        ],
+        "next": "On a qualified exact-source runtime, run untouched save_run on a coherent synthetic archive and one-field swaps; assert field-specific refusal before destination creation. Then perform the tracked-ledger commit/retry control on a disposable checkout."
       },
       "performance_visit": {
         "date": "2026-11-28",
@@ -10379,6 +11106,51 @@
         ],
         "verified_report_commit": "7551f1963eb68dbbadb7602db43164bbcd466adc",
         "completed_utc": "2026-12-02T02:09:41Z"
+      },
+      {
+        "date": "2026-12-03",
+        "field": "integration",
+        "run_id": "24209b3e-3684-8324-b0b4-200d85bf2e5e",
+        "scheduled_for": "2026-12-03T02:00:00Z",
+        "started_utc": "2026-12-03T01:57:39.265092Z",
+        "source_sha": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6",
+        "source_tree": "5c4c26988f925f4ff919799293cb01169113b109",
+        "output_base": "b71ea54e0f5d9d34501b15446c3ba8c28095cbd9",
+        "protocol_commit": "bab6ba12399787496ba1108a9a368e00f8643441",
+        "status": "Bounded integration source/metadata review complete. End-to-end RECORD acceptance blocked. Audit incomplete.",
+        "reconciliation": "Prior December 2 verified publication observed. November 26 has started record and detached static scratch notes; no final publication, retain separately. No in-flight remote job evidence.",
+        "started_checkpoint_commit": "69747b920cf76bcbba80d8e473948619c14f2ce9",
+        "actual_runner_sha": null,
+        "peer_sha": "4f1a834c1ad92d9248b6fab13b3f7374189ee520",
+        "model": null,
+        "effort": null,
+        "helper_count": 1,
+        "verifier_b_count": 0,
+        "publication_status": "prepared_unpublished",
+        "prepared_utc": "2026-12-03T02:08:00Z",
+        "new_product_runs": 0,
+        "remote_compute_dispatched": 0,
+        "pending_jobs": [],
+        "scope_counts": {
+          "tracked_files": 159,
+          "added_current_semantic_lines": 924,
+          "known_unread_lines": 36987,
+          "paths_with_known_unread_lines": 120,
+          "unknown_or_nonapplicable_line_counts": 5,
+          "helper_overlap_lines": 973
+        },
+        "evidence": "2026-12-03-integration/evidence.json",
+        "report": "2026-12-03.md",
+        "publication_receipt": "2026-12-03-integration/publication.json",
+        "stages": [
+          "method bytes, source and output verified",
+          "started checkpoint published",
+          "static correspondence trace and standalone controls complete",
+          "fresh independent check complete",
+          "CI and queues refreshed",
+          "prepared terminal audit outputs"
+        ],
+        "next": "On a qualified exact-source runtime, run untouched save_run on a coherent synthetic archive and one-field swaps; assert field-specific refusal before destination creation. Then perform the tracked-ledger commit/retry control on a disposable checkout."
       }
     ],
     "shared_controls": {
@@ -10392,7 +11164,7 @@
         "fixture": "https://github.com/sasasqt/invest/blob/c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6/data-mining-framework/tests/test_scale_check.py#L657-L693",
         "run": 45452913021,
         "scope": "evaluate --data/--universe/--fundamentals with synthetic malformed UTF8; named refusal and no ledger/out; aggregate logs, no individual case transcript; no local repeats",
-        "last_reused_date": "2026-11-30",
+        "last_reused_date": "2026-12-03",
         "reuse_reason": "Same audited SHA as hosted aggregate and unchanged pinned assertions. No isolated rerun.",
         "history": [
           {
@@ -10408,7 +11180,8 @@
             "last_reused_date": "2026-11-24",
             "reuse_reason": "Reused exact-main aggregate standard CI and reread all three synthetic assertions. A flag-specific non-UTF-8 error precedes out/ledger creation for --data, --universe, and --fundamentals. Individual case logs and independent reruns unavailable."
           }
-        ]
+        ],
+        "latest_evidence": "2026-12-03-integration/evidence.json"
       },
       "windows": {
         "date": "2026-11-25",
@@ -10427,9 +11200,9 @@
         "result": "New PR66 head integrates c6 main and the Windows command includes tests/type_checks. Git for Windows Bash and native CPython synthetic replay and refusal proved only by current pinned fixture assertions plus aggregate logs. Ledger remains byte-identical after the invalid benchmark. Successful append and direct captured date bytes still unasserted. Linux main and PR36 host tests do not cover these.",
         "evidence": "2026-11-25-evaluation/ci-observations.json",
         "limits": "Workflow tests use synthetic snapshot and temporary ledger; refusal asserts bytewise no mutation. Successful append LF/CRLF and direct captured date bytes not asserted. Standard CI is not installed-lock attestation. No new policy decision requested.",
-        "pr66_state_rechecked": "2026-11-30",
+        "pr66_state_rechecked": "2026-12-03",
         "latest_review_ref": "https://github.com/sasasqt/invest/pull/66#issuecomment-7261749977",
-        "parents_rechecked_utc": "2026-11-25T02:15:07Z",
+        "parents_rechecked_utc": "2026-12-03T02:08:00Z",
         "job_log_reuse": "New exact PR66 merge jobs compared to the prior source.",
         "history": [
           {
@@ -10454,7 +11227,9 @@
             "parents_rechecked_utc": "2026-11-24T02:08:57Z",
             "job_log_reuse": "Reused exact PR merge CI. Synthetic replay and invalid benchmark refusal without ledger mutation evidenced. Successful append ledger LF/CRLF bytes and direct captured date bytes unasserted. Neither check closed on main. PR36 host tests are a separate scope."
           }
-        ]
+        ],
+        "last_reused_date": "2026-12-03",
+        "latest_evidence": "2026-12-03-integration/evidence.json"
       }
     },
     "peer_leads": [
@@ -10534,7 +11309,7 @@
     "current_unread_lines": 17827,
     "current_unread_paths": 69
   },
-  "prepared_utc": "2026-12-02T02:08:36.722Z",
+  "prepared_utc": "2026-12-03T02:08:00Z",
   "elapsed_wall_seconds_from_supplied_run_context": 713,
   "elapsed_clock_limitation": "Wall-clock difference from scheduled run start; not exclusive model/tool CPU.",
   "delivery_observation": {
@@ -11160,52 +11935,91 @@
       "publication_receipt": "2026-12-01-mining/publication.json",
       "verified_report_commit": "4598deecc881f1ff32bd2df15b299cb6fc6aaf71",
       "completed_utc": "2026-12-01T02:10:53Z"
+    },
+    {
+      "run_id": "43094bcd-9304-8332-910c-89f2f1573841",
+      "source_sha": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6",
+      "status": "Bounded evaluation source and synthetic arithmetic complete. Qualified product acceptance blocked. Audit incomplete.",
+      "publication": {
+        "run_id": "43094bcd-9304-8332-910c-89f2f1573841",
+        "status": "published_verified",
+        "branch": "gpt/repo-audits",
+        "report_commit": "7551f1963eb68dbbadb7602db43164bbcd466adc",
+        "report_url": "https://github.com/sasasqt/invest/blob/7551f1963eb68dbbadb7602db43164bbcd466adc/audits/gpt/2026-12-02.md",
+        "parent": "b2b57d703dc768ded2425d8e6b7319538a22a95f",
+        "tree": "7ab357e4e2ce8fda78a165b95bea967b63856e37",
+        "verified_utc": "2026-12-02T02:09:41Z",
+        "elapsed_to_report_verification_seconds": 555,
+        "source_final": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6",
+        "audited_sha": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6",
+        "model_effort": "unavailable",
+        "changed_paths": [
+          "audits/gpt/2026-12-02-evaluation/evidence.json",
+          "audits/gpt/2026-12-02-evaluation/method-verification.json",
+          "audits/gpt/2026-12-02-evaluation/reading.json",
+          "audits/gpt/2026-12-02-evaluation/reviewer2.md",
+          "audits/gpt/2026-12-02-evaluation/settlement-basis.json",
+          "audits/gpt/2026-12-02-evaluation/settlement-basis.py",
+          "audits/gpt/2026-12-02.md",
+          "audits/gpt/checkpoint.json",
+          "audits/gpt/coverage-map.json",
+          "audits/gpt/coverage-map.md",
+          "audits/gpt/coverage.csv",
+          "audits/gpt/cross-check.md",
+          "audits/gpt/exploration.json",
+          "audits/gpt/findings.json",
+          "audits/gpt/findings.md",
+          "audits/gpt/state.json",
+          "audits/gpt/validation.csv"
+        ],
+        "verification": "Exact local and remote blob IDs, recursive tree delta and single parent verified before expected-head fast-forward. Report and structured evidence read back."
+      }
     }
   ],
   "current_run": {
-    "date": "2026-12-02",
-    "field": "evaluation",
-    "run_id": "43094bcd-9304-8332-910c-89f2f1573841",
-    "scheduled_for": "2026-12-02T02:00:00Z",
-    "started_utc": "2026-12-02T02:00:25.734158Z",
+    "date": "2026-12-03",
+    "field": "integration",
+    "run_id": "24209b3e-3684-8324-b0b4-200d85bf2e5e",
+    "scheduled_for": "2026-12-03T02:00:00Z",
+    "started_utc": "2026-12-03T01:57:39.265092Z",
     "source_sha": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6",
     "source_tree": "5c4c26988f925f4ff919799293cb01169113b109",
-    "output_base": "3f7c59e450c19c682c3eac07076c64f214e0baed",
+    "output_base": "b71ea54e0f5d9d34501b15446c3ba8c28095cbd9",
     "protocol_commit": "bab6ba12399787496ba1108a9a368e00f8643441",
-    "status": "Bounded evaluation source and synthetic arithmetic complete. Qualified product acceptance blocked. Audit incomplete.",
-    "reconciliation": "Prior 1 December publication and terminal checkpoint verified. Earlier missing outcomes retained; no queued remote jobs.",
-    "started_checkpoint_commit": "b2b57d703dc768ded2425d8e6b7319538a22a95f",
+    "status": "Bounded integration source/metadata review complete. End-to-end RECORD acceptance blocked. Audit incomplete.",
+    "reconciliation": "Prior December 2 verified publication observed. November 26 has started record and detached static scratch notes; no final publication, retain separately. No in-flight remote job evidence.",
+    "started_checkpoint_commit": "69747b920cf76bcbba80d8e473948619c14f2ce9",
     "actual_runner_sha": null,
     "peer_sha": "4f1a834c1ad92d9248b6fab13b3f7374189ee520",
     "model": null,
     "effort": null,
     "helper_count": 1,
     "verifier_b_count": 0,
-    "publication_status": "published_verified",
-    "prepared_utc": "2026-12-02T02:08:36.722Z",
+    "publication_status": "prepared_unpublished",
+    "prepared_utc": "2026-12-03T02:08:00Z",
     "new_product_runs": 0,
     "remote_compute_dispatched": 0,
     "pending_jobs": [],
     "scope_counts": {
       "tracked_files": 159,
-      "added_current_semantic_lines": 427,
-      "known_unread_lines": 37911,
-      "paths_with_known_unread_lines": 123,
+      "added_current_semantic_lines": 924,
+      "known_unread_lines": 36987,
+      "paths_with_known_unread_lines": 120,
       "unknown_or_nonapplicable_line_counts": 5,
-      "helper_overlap_lines": 445
+      "helper_overlap_lines": 973
     },
-    "evidence": "2026-12-02-evaluation/evidence.json",
-    "report": "2026-12-02.md",
-    "publication_receipt": "2026-12-02-evaluation/publication.json",
+    "evidence": "2026-12-03-integration/evidence.json",
+    "report": "2026-12-03.md",
+    "publication_receipt": "2026-12-03-integration/publication.json",
     "stages": [
-      "method and output pin verified",
+      "method bytes, source and output verified",
       "started checkpoint published",
-      "static and independent arithmetic completed",
-      "exact CI and carry checked",
-      "report prepared"
+      "static correspondence trace and standalone controls complete",
+      "fresh independent check complete",
+      "CI and queues refreshed",
+      "prepared terminal audit outputs"
     ],
-    "verified_report_commit": "7551f1963eb68dbbadb7602db43164bbcd466adc",
-    "completed_utc": "2026-12-02T02:09:41Z"
+    "next": "On a qualified exact-source runtime, run untouched save_run on a coherent synthetic archive and one-field swaps; assert field-specific refusal before destination creation. Then perform the tracked-ledger commit/retry control on a disposable checkout."
   },
   "publication_history": [
     {
@@ -12333,49 +13147,11 @@
     }
   ],
   "publication_current_run": {
-    "run_id": "43094bcd-9304-8332-910c-89f2f1573841",
-    "status": "published_verified",
-    "branch": "gpt/repo-audits",
-    "report_commit": "7551f1963eb68dbbadb7602db43164bbcd466adc",
-    "report_url": "https://github.com/sasasqt/invest/blob/7551f1963eb68dbbadb7602db43164bbcd466adc/audits/gpt/2026-12-02.md",
-    "parent": "b2b57d703dc768ded2425d8e6b7319538a22a95f",
-    "tree": "7ab357e4e2ce8fda78a165b95bea967b63856e37",
-    "verified_utc": "2026-12-02T02:09:41Z",
-    "elapsed_to_report_verification_seconds": 555,
-    "source_final": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6",
-    "audited_sha": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6",
-    "model_effort": "unavailable",
-    "changed_paths": [
-      "audits/gpt/2026-12-02-evaluation/evidence.json",
-      "audits/gpt/2026-12-02-evaluation/method-verification.json",
-      "audits/gpt/2026-12-02-evaluation/reading.json",
-      "audits/gpt/2026-12-02-evaluation/reviewer2.md",
-      "audits/gpt/2026-12-02-evaluation/settlement-basis.json",
-      "audits/gpt/2026-12-02-evaluation/settlement-basis.py",
-      "audits/gpt/2026-12-02.md",
-      "audits/gpt/checkpoint.json",
-      "audits/gpt/coverage-map.json",
-      "audits/gpt/coverage-map.md",
-      "audits/gpt/coverage.csv",
-      "audits/gpt/cross-check.md",
-      "audits/gpt/exploration.json",
-      "audits/gpt/findings.json",
-      "audits/gpt/findings.md",
-      "audits/gpt/state.json",
-      "audits/gpt/validation.csv"
-    ],
-    "verification": "Exact local and remote blob IDs, recursive tree delta and single parent verified before expected-head fast-forward. Report and structured evidence read back."
+    "run_id": "24209b3e-3684-8324-b0b4-200d85bf2e5e",
+    "status": "prepared_unpublished",
+    "started_checkpoint_commit": "69747b920cf76bcbba80d8e473948619c14f2ce9"
   },
-  "remaining_work_current_visit": {
-    "next_item": "On qualified current source, run synthetic matched-basis and incompatible nonzero, zero and no-event cases through direct API/run/stress/quantiles, daily, trades, metrics, verdict, report and manifest. Until qualified, advance the oldest feasible evaluation accounting place.",
-    "blocked_prerequisite": "Qualified isolation, approved runtime route and installed lock provenance.",
-    "carry": [
-      "REVIEW-40",
-      "REVIEW-41",
-      "OPEN-SETTLEMENT-BENCHMARK-RUNTIME-001",
-      "OPEN-EVALUATION-HAC-TAIL-001"
-    ]
-  },
+  "remaining_work_current_visit": "On a qualified exact-source runtime, run untouched save_run on a coherent synthetic archive and one-field swaps; assert field-specific refusal before destination creation. Then perform the tracked-ledger commit/retry control on a disposable checkout.",
   "runtime_validation_history": [
     {
       "superseded_as_latest_on": "2026-11-10",
@@ -12412,6 +13188,5 @@
         138654546084
       ]
     }
-  ],
-  "completed_utc": "2026-12-02T02:09:41Z"
+  ]
 }

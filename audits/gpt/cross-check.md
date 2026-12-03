@@ -184,3 +184,12 @@ Peer `4f1a834c1ad92d9248b6fab13b3f7374189ee520` and own source `c6c7191c2c0ed2a7
 |---|---|---|
 | REVIEW-24 / BH-2026-10-21-2 / GA-2026-10-31-2 | Agree, historical peer | [Peer](https://github.com/sasasqt/invest/blob/4f1a834c1ad92d9248b6fab13b3f7374189ee520/audits/claude/cross-check.md) reported the #58 closure on historical eb64ad8. The direct exact-main fixture remains covered by exact CI. Coupled CLI and verdict acceptance is pending. |
 | GA-2026-12-02-1 | No same-root peer claim located | New scoped settlement-unit contract defect at `c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6`. Two independent source/arithmetic assessments. [Evidence](2026-12-02-evaluation/evidence.json) |
+
+## 2026-12-03 · Integration
+
+| Lead | Verdict | Scope and evidence |
+|---|---|---|
+| BH-2026-10-12-3 and -4 (hunt) | Agree, static scope | Same gate accepts unrelated clean revisions and unbound optional snapshot. Preserved distinct reported IDs and current trace. [Evidence](2026-12-03-integration/evidence.json) |
+| GA-2026-11-19-1 / DA-2026-11-21-1 | Agree | [Peer](https://github.com/sasasqt/invest/blob/4f1a834c1ad92d9248b6fab13b3f7374189ee520/audits/claude/2026-11-29.md) corroborates known stale status. Current README and TODO text still differ. No user policy decision identified. |
+| RA-2026-11-15-6 | Agree on signed-zero normalization; cannot verify reported historical hash pair this visit | Current bundle code normalizes signed zero and the repository README acknowledges the changed hash. Actual saved export replay and the separate documentation question remain outside the bounded check. [Bundle](https://github.com/sasasqt/invest/blob/c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6/data-pipeline/data-preparation/src/invest_data/bundle.py#L343-L349) · [Peer](https://github.com/sasasqt/invest/blob/4f1a834c1ad92d9248b6fab13b3f7374189ee520/audits/claude/2026-11-29.md) |
+| GA-2026-12-03-1 | No matching peer item located | Current independently reviewed provenance gap with same factor ID and different full frozen definition. [Evidence](2026-12-03-integration/evidence.json) |

@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "run_id": "43094bcd-9304-8332-910c-89f2f1573841",
+  "run_id": "24209b3e-3684-8324-b0b4-200d85bf2e5e",
   "audited_sha": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6",
   "findings": [
     {
@@ -880,6 +880,56 @@
           "queued_as": "OPEN-SETTLEMENT-PRICE-BASIS-001"
         }
       ]
+    },
+    {
+      "id": "GA-2026-12-03-1",
+      "root_fingerprint": "recorder:scripts/save_run.py:missing-mining-factor-diagnostics-to-export-lineage-validation",
+      "kind": "artifact provenance and integration",
+      "title": "A run record can archive a frozen factor or diagnostics from another run",
+      "status": "open; confirmed static artifact-contract mismatch and metadata model; product runtime fixture pending",
+      "severity": "medium",
+      "priority": "P2",
+      "confidence": "high for pinned source and narrow metadata counterexample; production incidence unknown",
+      "source_sha": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6",
+      "locations": [
+        "https://github.com/sasasqt/invest/blob/c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6/scripts/save_run.py#L131-L152",
+        "https://github.com/sasasqt/invest/blob/c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6/scripts/save_run.py#L155-L191",
+        "https://github.com/sasasqt/invest/blob/c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6/scripts/save_run.py#L218-L250",
+        "https://github.com/sasasqt/invest/blob/c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6/scripts/historical_workflow.sh#L209-L232",
+        "https://github.com/sasasqt/invest/blob/c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6/data-mining-framework/src/invest_mining/artifact.py#L19-L50",
+        "https://github.com/sasasqt/invest/blob/c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6/data-mining-framework/src/invest_mining/inference.py#L57-L76",
+        "https://github.com/sasasqt/invest/blob/c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6/data-mining-framework/src/invest_mining/cli.py#L320-L369",
+        "https://github.com/sasasqt/invest/blob/c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6/data-mining-framework/src/invest_mining/reporting.py#L35-L44"
+      ],
+      "owner": "integration, with mining/export and evaluation producers",
+      "related": [
+        "BH-2026-10-12-3: mixed code revisions",
+        "BH-2026-10-12-4: wrong snapshot",
+        "BH-2026-11-10-2: exported market hash gap",
+        "REPORT-03: mining code provenance"
+      ],
+      "expected": "A record presented as one historical workflow preserves the same factor definition, diagnostic configuration, inputs and effective backtest config across the copied artifact families.",
+      "observed": "The recorder tests existence and individual clean evaluator revisions. For example, replacing only the frozen factor with an otherwise identical 10-session definition preserves factor ID while contradicting the 5-session export and diagnostics. Saving an intact second artifact family can also leave a different input hash or resolved settings.",
+      "impact": "Reviewers may attribute mining diagnostics or linked portfolio outputs to a different factor definition, input snapshot or config. No current archived run was shown affected. The sequential workflow supplies matching input paths.",
+      "correction": "Validate cross-references that producers already persist before publication. Compare the full copied frozen definition and signal-export provenance plus diagnostic horizon, orientation, canonical expression and diagnostic market ID/hash. Verify shared input IDs/hashes and comparable effective configs, preserve family-specific fields and retain explicit gaps for older outputs.",
+      "acceptance": "On a qualified exact-source runtime, run untouched save_run on a coherent synthetic archive and one-field swaps; assert field-specific refusal before destination creation. Then perform the tracked-ledger commit/retry control on a disposable checkout. In the qualified fixture, keep both clean code revisions and a fixed synthetic snapshot. Replace only the factor horizon, diagnostic market/horizon, quantiles signal hash/config or benchmark manifest per case. Require the coherent and family-local controls to pass, inconsistent cases to fail before publication, and no mutations. Check substantive ledger, paths and decompressed bytes in any recovery comparison.",
+      "evidence": [
+        "2026-12-03-integration/evidence.json",
+        "2026-12-03-integration/record-identity-control.json",
+        "2026-12-03-integration/reviewer2.md"
+      ],
+      "runtime_repeats": 0,
+      "standalone_repeats": 2,
+      "independent_review_status": "fresh Reviewer 2 corroborated static trace with separately implemented synthetic metadata controls",
+      "history": [
+        {
+          "date": "2026-12-03",
+          "run_id": "24209b3e-3684-8324-b0b4-200d85bf2e5e",
+          "source_sha": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6",
+          "status": "confirmed at source level, runtime acceptance pending",
+          "discovery_bucket": "mandatory_callers_contracts"
+        }
+      ]
     }
   ],
   "known_external": [
@@ -1140,6 +1190,14 @@
       "disposition": "Drop universal ratio-based conversion for raw payouts",
       "counterfactual": "An authoritative event/share-basis guarantee with a verified conversion factor on every accepted event could qualify this as one supported conversion route.",
       "evidence": "2026-12-02-evaluation/reviewer2.md"
+    },
+    {
+      "id": "GA-2026-12-03-D1",
+      "date": "2026-12-03",
+      "source_sha": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6",
+      "disposition": "Drop requiring global factor_id to include the diagnostic horizon",
+      "counterfactual": "Keep if an authoritative ID contract promises horizon-specific experiment identity or an actual consumer has only the ID and relies on it to distinguish horizons. Full serialized provenance is already present for this archive comparison.",
+      "evidence": "2026-12-03-integration/reviewer2.md"
     }
   ],
   "run_history": [
@@ -1283,6 +1341,16 @@
       ],
       "new_verified_defects": 1,
       "evidence": "2026-12-02-evaluation/evidence.json"
+    },
+    {
+      "date": "2026-12-03",
+      "run_id": "24209b3e-3684-8324-b0b4-200d85bf2e5e",
+      "field": "integration",
+      "source_sha": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6",
+      "new_verified_defects": 1,
+      "plausible": [],
+      "optional_recommendations": 0,
+      "evidence": "2026-12-03-integration/evidence.json"
     }
   ],
   "carried_cross_checks": [
@@ -1318,14 +1386,14 @@
     }
   ],
   "current_visit": {
-    "date": "2026-12-02",
-    "run_id": "43094bcd-9304-8332-910c-89f2f1573841",
-    "field": "evaluation",
+    "date": "2026-12-03",
+    "run_id": "24209b3e-3684-8324-b0b4-200d85bf2e5e",
+    "field": "integration",
     "source_sha": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6",
     "new_verified_defects": 1,
     "plausible": [],
     "optional_recommendations": 0,
-    "evidence": "2026-12-02-evaluation/evidence.json"
+    "evidence": "2026-12-03-integration/evidence.json"
   },
-  "date": "2026-12-02"
+  "date": "2026-12-03"
 }

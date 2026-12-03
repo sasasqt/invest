@@ -1,0 +1,104 @@
+{
+  "scope": "Independent analytical model of selected archive predicates, not product execution.",
+  "required_paths": 27,
+  "cases": [
+    {
+      "case": "coherent baseline",
+      "modeled gate": "accept",
+      "coherence disagreements": []
+    },
+    {
+      "case": "quantile signals, same ID and clean revision",
+      "modeled gate": "accept",
+      "coherence disagreements": [
+        "quantiles.signals"
+      ]
+    },
+    {
+      "case": "quantile market, same ID and clean revision",
+      "modeled gate": "accept",
+      "coherence disagreements": [
+        "quantiles.market_dataset"
+      ]
+    },
+    {
+      "case": "copied benchmark, same ID",
+      "modeled gate": "accept",
+      "coherence disagreements": [
+        "eval.external_benchmark"
+      ]
+    },
+    {
+      "case": "quantile backtest, same inputs",
+      "modeled gate": "accept",
+      "coherence disagreements": [
+        "shared.backtest_config"
+      ]
+    },
+    {
+      "case": "copied diagnostics, same market ID",
+      "modeled gate": "accept",
+      "coherence disagreements": [
+        "diagnostics.market"
+      ]
+    },
+    {
+      "case": "copied diagnostics, different forward label horizon",
+      "modeled gate": "accept",
+      "coherence disagreements": [
+        "diagnostics.factor_settings"
+      ]
+    },
+    {
+      "case": "quantile signal metadata, same ID and score hash",
+      "modeled gate": "accept",
+      "coherence disagreements": [
+        "quantiles.signals"
+      ]
+    },
+    {
+      "case": "copied factor, same ID and score hash",
+      "modeled gate": "accept",
+      "coherence disagreements": [
+        "diagnostics.factor_settings",
+        "signals.factor_metadata",
+        "signals.provenance.factor"
+      ]
+    },
+    {
+      "case": "copied factor selection, same ID and horizon",
+      "modeled gate": "accept",
+      "coherence disagreements": [
+        "signals.provenance.factor"
+      ]
+    },
+    {
+      "case": "known duplicate: quantile clean revision differs",
+      "modeled gate": "accept",
+      "coherence disagreements": [
+        "shared.evaluator_revision"
+      ]
+    },
+    {
+      "case": "missing report",
+      "modeled gate": "missing-required-output"
+    },
+    {
+      "case": "missing external benchmark manifest",
+      "modeled gate": "missing-required-output"
+    },
+    {
+      "case": "dirty quantile evaluation",
+      "modeled gate": "unclean-code"
+    },
+    {
+      "case": "missing quantile revision",
+      "modeled gate": "missing-code-revision"
+    },
+    {
+      "case": "coherent baseline without optional benchmark",
+      "modeled gate": "accept",
+      "coherence disagreements": []
+    }
+  ]
+}
