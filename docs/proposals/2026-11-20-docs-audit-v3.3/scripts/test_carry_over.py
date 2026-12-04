@@ -2303,6 +2303,93 @@ def test_blocks_that_read_keep_their_records(repo: Repo, tmp_path: Path, case: s
         assert code == 0 and len(items) == len(want)
 
 
+@pytest.mark.parametrize("bad_first", [True, False])
+def test_a_bad_copy_never_hides_a_good_record(repo: Repo, tmp_path: Path, bad_first: bool) -> None:
+    """ChatGPT 2026-12-04 (INV-PR71-007): two blocks hold the same record, one copy with
+    "line": true for 1 (equal in Python, rejected by precondition 1). In either order the good
+    record is mapped once and the bad copy is an error item; two good copies stay one item."""
+    c = repo.write({"R.md": [A, *PAD, "end"]})
+    (good,) = record(repo, c, ["R.md:1"])
+    bad = {**good, "line": True}
+    blocks = [bad, good] if bad_first else [good, bad]
+    text = "".join(f"```json 3b-backlog\n{json.dumps([b], indent=1)}\n```\n\n" for b in blocks)
+    code, res = map_report(repo, health_report(tmp_path, c, [], text))
+    assert res["source"] == "health" and res["unparsed"] == []
+    items = res["items"]
+    assert isinstance(items, list)
+    got = sorted((it["status"], it.get("reason", "")[:10]) for it in items)
+    assert code == 1 and got == [("error", "bad record"), ("mapped", "")]
+    assert [it["locations"] for it in items if it["status"] == "mapped"] == [
+        [{"path": "R.md", "line": 1, "text": A}]
+    ]
+    twice = f"```json 3b-backlog\n{json.dumps([good])}\n```\n\n" * 2  # control: two good copies
+    code, res = map_report(repo, health_report(tmp_path, c, [], twice))
+    assert code == 0 and len(res["items"]) == 1 and status(res) == "mapped"  # type: ignore[arg-type]
+    # the same bad value with its keys in another order is one value (mutation testing)
+    turned = dict(reversed(list(bad.items())))
+    both = "".join(f"```json 3b-backlog\n{json.dumps([b])}\n```\n\n" for b in (bad, turned))
+    code, res = map_report(repo, health_report(tmp_path, c, [], both))
+    assert code == 1 and [it["status"] for it in res["items"]] == ["error"]  # type: ignore[union-attr]
+
+
+@pytest.mark.parametrize("order", ["unclosed first", "unclosed last", "closed broken first"])
+def test_an_unclosed_fence_does_not_hide_a_whole_block(
+    repo: Repo, tmp_path: Path, order: str
+) -> None:
+    """ChatGPT 2026-12-04 (INV-PR71-008): an opening fence left without its closing fence, before
+    or after a whole block, in a report with no 3b-unread lines: each opening line is tried on
+    its own, so the whole block's records survive; a closed broken block is the control."""
+    c = repo.write({"R.md": BASE})
+    recs = record(repo, c, ["R.md:30", "R.md:31"])
+    whole = f"```json 3b-backlog\n{json.dumps(recs, indent=1)}\n```\n"
+    cut = "```json 3b-backlog\n[{\n" + ("```\n" if order == "closed broken first" else "")
+    text = whole + "\n" + cut if order == "unclosed last" else cut + "\n" + whole
+    code, res = map_report(repo, health_report(tmp_path, c, [], text))
+    problem = (
+        "the report has more than one 3b-backlog block"
+        if order == "closed broken first"
+        else "the report has a 3b-backlog fence this script cannot read, or no closing fence"
+    )
+    assert code == 0 and res["source"] == "health" and res["block_problem"] == problem
+    assert res["unparsed"] == [] and [locs(res, i) for i in (0, 1)] == [
+        [("R.md", 30)],
+        [("R.md", 31)],
+    ]
+
+
+@pytest.mark.parametrize(
+    "obj,name,search",
+    [
+        ({"search": [NAME, "", 5, NAME, "`b"]}, NAME, [NAME, "`b"]),
+        ({"search": "`b"}, NAME, ["`b"]),
+        ({"search": 5}, NAME, [NAME]),
+        ({"search": ["a\nb", "x\0", "\ud800", "`b"]}, NAME, ["`b"]),
+        ({"search": ["a\nb"]}, NAME, [NAME]),
+        ({"name": "a\nb"}, "a\nb", []),
+        ({"name": "a\0b"}, None, None),
+        ({"name": "\ud800"}, None, None),
+        ({"name": ""}, None, None),
+        ({"name": 5}, None, None),
+        ([NAME], None, None),
+    ],
+)
+def test_a_bad_record_still_gives_its_name(
+    repo: Repo, tmp_path: Path, obj: object, name: str | None, search: list[str] | None
+) -> None:
+    """ChatGPT 2026-12-04 (plausible follow-up): a block-only record missing its line is an error
+    item that still gives its name and spellings, so the reader can search the name again; a
+    value with no usable name gives none. Blind review: only a name git can be given and only
+    spellings precondition 1 accepts are given, the name alone when none is left."""
+    c = repo.write({"R.md": BASE})
+    base = {"name": NAME, "path": "R.md", "commit": c, "text": ""}
+    bad = {**base, **obj} if isinstance(obj, dict) else obj
+    code, res = map_(repo, [bad], tmp_path)
+    items = res["items"]
+    assert isinstance(items, list) and code == 1 and items[0]["status"] == "error"
+    assert items[0].get("name") == name and items[0].get("search") == search
+    assert "record" not in items[0] and items[0]["reason"].startswith("bad record: ")
+
+
 def test_only_the_block_lines_are_skipped(repo: Repo, tmp_path: Path) -> None:
     """Mutation testing, 2026-12-03: the lines skipped are the block's own, counted from the
     report's first line even when that line is blank, so cut-short rows right before the opening

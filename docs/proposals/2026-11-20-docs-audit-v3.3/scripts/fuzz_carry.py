@@ -35,6 +35,13 @@ def check(rec: "co.Record") -> None:
 
 
 KEYS = ["name", "search", "path", "line", "commit", "text"]
+OPENING = co.re.compile(r"^[ \t]*```json 3b-backlog[ \t]*\n", co.re.M)
+
+
+def exact(v: object) -> str:
+    return co.json.dumps(v, sort_keys=True)  # JSON types kept apart: true is not 1
+
+
 FULL = "invest-mine confirm"
 SEEN: set[str] = set()
 
@@ -133,7 +140,10 @@ def one(data: bytes) -> None:
     ver = fdp.PickValueInList(["", "3.3", "3.2.1", "3.10", "4.0", "3.99999", "3"])
     lines = fdp.ConsumeIntInRange(0, 3)  # 3b-unread lines: none, real ones, real cut, fuzzed
     body = fdp.ConsumeIntInRange(0, 3)  # fuzzed text, "[]", a real record array, or compact JSON
-    other = fdp.ConsumeIntInRange(0, 2)  # 1: a longer-label fence before the block; 2: two blocks
+    # 1: a longer-label fence before the block; 2: two blocks; 3: an opening fence without its
+    # closing fence before the block (INV-PR71-008); 4: a second block holding a bad copy
+    # (INV-PR71-007)
+    other = fdp.ConsumeIntInRange(0, 4)
     text = fdp.ConsumeUnicodeNoSurrogates(fdp.ConsumeIntInRange(0, 300))
     good = co.Record(FULL, (FULL, "`confirm"), "docs/Quick Start.md", 12, "a95aacc", "x")
     if body == 1:
@@ -143,10 +153,12 @@ def one(data: bytes) -> None:
     elif body == 3:  # one line, its text ending in the mark (INV-PR71-005)
         late = co.Record(good.name, good.search, good.path, good.line, good.commit, "x 3b-unread ")
         text = co.json.dumps([co.record_json(late)])
+    bad = {**co.record_json(good), "line": True}  # equal to line 1 in Python, not a record
     if wrap:
         blk = "```json 3b-backlog\n" + text + "\n```\n"
-        fence = "```json 3b-backlog-example\n[{}]\n```\n" if other == 1 else ""  # INV-PR71-006
-        text = "# r\n" + fence + blk + ("\n" + blk if other == 2 else "")
+        fence = {1: "```json 3b-backlog-example\n[{}]\n```\n", 3: "```json 3b-backlog\n[{\n"}
+        after = {2: "\n" + blk, 4: "\n```json 3b-backlog\n" + co.json.dumps([bad]) + "\n```\n"}
+        text = "# r\n" + fence.get(other, "") + blk + after.get(other, "")
         is_report = True
     if ver:  # a report header naming a skill version
         text = f"Main at abc1234. Run: m, e, skill v{ver}.\n" + text
@@ -167,19 +179,25 @@ def one(data: bytes) -> None:
         if bl.source == "health":
             for obj in items[: len(items) - bl.from_blocks]:
                 check(co.parse_record(obj))  # every record rebuilt from a line meets precondition 1
-            for m in co.BLOCK.finditer(text):  # a block that reads keeps its records, and its
-                try:  # own lines are never named
+            # every block that reads, from any opening line, keeps its records (compared as
+            # exact JSON: true is not 1), and its own lines are never named
+            for o in OPENING.finditer(text):
+                m = co.BLOCK.match(text, o.start())
+                if m is None:
+                    continue
+                try:
                     objs = co.json_array(m.group(1))
                 except ValueError:
                     continue
                 span = range(text.count("\n", 0, m.start()) + 1, text.count("\n", 0, m.end()) + 2)
                 assert not any(u["line"] in span for u in bl.unparsed), (text, bl.unparsed)
+                kept = {exact(x) for x in items}
                 for obj in objs:
                     try:
                         key = co.record_json(co.parse_record(obj))
                     except ValueError:
                         key = obj
-                    assert key in items or obj in items, (text, items)
+                    assert exact(key) in kept or exact(obj) in kept, (text, items)
         SEEN.add(f"report:{bl.source}" + (":unparsed" if bl.unparsed else ""))
         if bl.source == "block":  # the read block's own lines are never named (postcondition 12)
             m = co.BLOCK.search(text)
@@ -189,9 +207,11 @@ def one(data: bytes) -> None:
         if wrap and body == 3 and lines == 0 and other < 2:  # a good block alone is read,
             assert bl.source == "block" and len(bl.raw) == 1 and not bl.unparsed, bl  # any fence
             SEEN.add("report:compact-block" + (":other-fence" if other else ""))
-        if wrap and body in (2, 3) and lines < 2 and other == 2:  # two copies: records kept
+        if wrap and body in (2, 3) and lines < 2 and other in (2, 3, 4):  # records kept
             assert bl.source == "health" and len(bl.raw) >= 1 and not bl.unparsed, bl
-            SEEN.add(f"report:two-blocks:{body}")
+            SEEN.add(f"report:two-blocks:{other}:{body}")
+            if other == 4:  # the bad copy is kept apart from any good record
+                assert exact(bad) in {exact(x) for x in bl.raw}, bl
     else:
         try:
             items = co.json_array(text)

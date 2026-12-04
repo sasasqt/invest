@@ -58,6 +58,8 @@ TIMEOUT = 120
 GIT = ("git", "-c", "core.quotePath=false", "-c", "color.ui=never", "-c", "diff.external=")
 HUNK = re.compile(r"^@@ -(\d+)(?:,(\d+))? \+(\d+)(?:,(\d+))? @@")
 BLOCK = re.compile(r"^[ \t]*```json 3b-backlog[ \t]*\n(.*?)^[ \t]*```[ \t]*$", re.M | re.S)
+# one opening line of such a block: in health mode each is tried on its own (INV-PR71-008)
+OPENER = re.compile(r"^[ \t]*```json 3b-backlog[ \t]*\n", re.M)
 # any line that opens a fence naming 3b-backlog, however written (one BLOCK cannot read makes the
 # block unreadable); the label ends at white space or the line's end, so "3b-backlog-example" is
 # another block's label, not this one
@@ -351,6 +353,40 @@ def json_array(data: str) -> list[object]:
     return items
 
 
+def record_key(obj: object) -> tuple[bool, str]:
+    """What makes two backlog values the same: a good record as it reads, any other value as its
+    exact JSON, types included (true is not 1), and the two kinds never the same (INV-PR71-007)."""
+    try:
+        return True, json.dumps(record_json(parse_record(obj)), sort_keys=True)
+    except ValueError:
+        return False, json.dumps(obj, sort_keys=True)
+
+
+def usable(val: str, newline_ok: bool = False) -> bool:
+    """Whether precondition 1 accepts val as a name (newline_ok) or a spelling: non-empty, no NUL,
+    one git can be given, and for a spelling no newline (git grep would split it)."""
+    try:
+        git_safe("value", val)
+    except ValueError:
+        return False
+    return bool(val) and (newline_ok or "\n" not in val)
+
+
+def salvage(obj: object) -> tuple[str, Spellings]:
+    """The name and spellings a bad record still gives, so the reader can search the name again:
+    a name git can be given, and only the spellings precondition 1 accepts; the name alone when
+    none is left (precondition 1's default), unless the name itself has a newline."""
+    if not isinstance(obj, dict):
+        return "", ()
+    name = obj.get("name")
+    if not isinstance(name, str) or not usable(name, newline_ok=True):
+        return "", ()
+    s = obj.get("search")
+    given = [s] if isinstance(s, str) else s if isinstance(s, list) else []
+    kept = tuple(dict.fromkeys(x for x in given if isinstance(x, str) and usable(x)))
+    return name, kept or ((name,) if usable(name) else ())
+
+
 def block_lines(data: str, m: re.Match[str]) -> range:
     """The report line numbers of a block, its fences included."""
     return range(data.count("\n", 0, m.start()) + 1, data.count("\n", 0, m.end()) + 2)
@@ -386,17 +422,12 @@ def report_backlog(data: str) -> Backlog:
         else:
             # a record in either copy is kept: a 3b-unread line whose record the block lacks
             # (a block edited by hand, or lines copied without their block) is added after it
-            have = []
-            for obj in raw:
-                try:
-                    have.append(record_json(parse_record(obj)))
-                except ValueError:
-                    pass
+            have = {record_key(obj) for obj in raw}
             # a line that cannot be read is named whatever the block holds: the block may lack
             # its record, and the reader searches its name again; the block's own lines (in any
             # JSON layout) are not scanned, so a text ending in "3b-unread " is no entry
             recs, unparsed = entries(data, block_lines(data, found[0]))
-            added = [(i, r) for i, r in recs if r not in have]
+            added = [(i, r) for i, r in recs if record_key(r) not in have]
             return Backlog(
                 raw + [r for _i, r in added],
                 "block",
@@ -405,9 +436,15 @@ def report_backlog(data: str) -> Backlog:
             )
     # every block that reads still keeps its records, after the lines' and each record once,
     # and its lines are not scanned: a backlog held only in its blocks is not lost
+    # each opening line is tried on its own, up to the first closing fence after it, so one left
+    # without its closing fence does not swallow a whole block after it (a span holding another
+    # opening line is never valid JSON)
     skip: set[int] = set()
     extra: list[object] = []
-    for m in found:
+    for o in OPENER.finditer(data):
+        m = BLOCK.match(data, o.start())
+        if m is None:
+            continue
         try:
             extra += json_array(m.group(1))
         except ValueError:
@@ -415,14 +452,11 @@ def report_backlog(data: str) -> Backlog:
         skip.update(block_lines(data, m))
     recs, unparsed = entries(data, skip)
     kept: list[object] = [r for _i, r in recs]
-    seen: list[object] = list(kept)
+    seen = {record_key(r) for r in kept}
     for obj in extra:
-        try:
-            key: object = record_json(parse_record(obj))
-        except ValueError:
-            key = obj  # a bad record goes to map, which gives it an error item
+        key = record_key(obj)
         if key not in seen:
-            seen.append(key)
+            seen.add(key)
             kept.append(obj)
     return Backlog(kept, "health", problem, unparsed, from_blocks=len(kept) - len(recs))
 
@@ -744,7 +778,8 @@ def map_backlog(
         try:
             rec = parse_record(obj)
         except ValueError as e:
-            items.append(Item(idx, "error", [], f"bad record: {e}"))
+            name, search = salvage(obj)  # a name the reader can still search again
+            items.append(Item(idx, "error", [], f"bad record: {e}", name, search))
             continue
         try:
             status, locs, reason = map_one(memo, tsha, rec, spec)
@@ -835,6 +870,20 @@ def check_contract(
             except ValueError:
                 keep = None
             assert it.rec == keep, it
+            if keep is None:  # the name of a bad record, given only when it is one
+                obj = raw[i]
+                given = obj.get("name") if isinstance(obj, dict) else None
+                ok = isinstance(given, str) and usable(given, newline_ok=True)
+                assert it.name == (given if ok else ""), it
+                assert all(isinstance(s, str) and usable(s) for s in it.search), it
+                assert it.search or not it.name or not usable(it.name), it  # name alone at least
+                s = obj.get("search") if isinstance(obj, dict) else None
+                offered = [s] if isinstance(s, str) else s if isinstance(s, list) else []
+                good = [x for x in offered if isinstance(x, str) and usable(x)]
+                if it.name:  # every usable spelling given, and nothing else but the name alone
+                    assert list(it.search) == list(dict.fromkeys(good)) or (
+                        not good and list(it.search) == [it.name]
+                    ), it
     # postcondition 6, worked out apart from check_order(): the mapped items' locations in
     # backlog order, then the changed items' locations by (depth, backlog position); first kept
     keys = [(0, 0, it.index, it.locations[0]) for it in items if it.status == "mapped"]
