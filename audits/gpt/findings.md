@@ -109,3 +109,7 @@ No new defect confirmed in the bounded static acceptance review at `eb64ad8f317f
 ## 2026-12-03 integration
 
 **GA-2026-12-03-1 · Medium/P2 · Open.** A historical run record can preserve a copied factor or diagnostics inconsistent with its signal provenance. Equal factor ID does not imply equal horizon. Independent static review confirmed the archive gate; untouched runtime is pending. [Evidence](2026-12-03-integration/evidence.json).
+
+## 2026-12-04 engineering
+
+**GA-2026-12-04-1 · Medium/P2 · Open.** The three fresh Python 3.11 component-test environments lack their own installed-lock gate. The primary fail-stop ordering is corrected in source. No actual package drift observed. [Evidence](2026-12-04-engineering/evidence.json).

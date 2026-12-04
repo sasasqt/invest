@@ -193,3 +193,12 @@ Peer `4f1a834c1ad92d9248b6fab13b3f7374189ee520` and own source `c6c7191c2c0ed2a7
 | GA-2026-11-19-1 / DA-2026-11-21-1 | Agree | [Peer](https://github.com/sasasqt/invest/blob/4f1a834c1ad92d9248b6fab13b3f7374189ee520/audits/claude/2026-11-29.md) corroborates known stale status. Current README and TODO text still differ. No user policy decision identified. |
 | RA-2026-11-15-6 | Agree on signed-zero normalization; cannot verify reported historical hash pair this visit | Current bundle code normalizes signed zero and the repository README acknowledges the changed hash. Actual saved export replay and the separate documentation question remain outside the bounded check. [Bundle](https://github.com/sasasqt/invest/blob/c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6/data-pipeline/data-preparation/src/invest_data/bundle.py#L343-L349) · [Peer](https://github.com/sasasqt/invest/blob/4f1a834c1ad92d9248b6fab13b3f7374189ee520/audits/claude/2026-11-29.md) |
 | GA-2026-12-03-1 | No matching peer item located | Current independently reviewed provenance gap with same factor ID and different full frozen definition. [Evidence](2026-12-03-integration/evidence.json) |
+
+## 2026-12-04 · Engineering
+
+| Lead | Verdict | Scope |
+|---|---|---|
+| RA-2026-11-29-1 | Agree with scope | Peer installed editable using uv 0.11.32. Exact-main standard jobs used uv 0.13.9; neither mode nor import origin was logged. [Peer](https://github.com/sasasqt/invest/blob/4f1a834c1ad92d9248b6fab13b3f7374189ee520/audits/claude/2026-11-29.md) · [Evidence](2026-12-04-engineering/evidence.json) |
+| RA-2026-11-29-2 | Cannot check on hosted version | Peer `--no-sources` control preserved, matching actual-version rerun unavailable. [Peer](https://github.com/sasasqt/invest/blob/4f1a834c1ad92d9248b6fab13b3f7374189ee520/audits/claude/2026-11-29.md) |
+| RA-2026-11-29-3 | Agree | Standard CI does not specify a uv executable version and logged 0.13.9. Isolated source pins 0.13.6. [Workflow](https://github.com/sasasqt/invest/blob/c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6/.github/workflows/audit-runtime.yml#L140-L143) |
+| GA-2026-12-04-1 | Distinct from INV-PR36-001 | Missing proof on separate interpreters vs former continuation after a recorded primary verifier failure. Reviewer 2 confirmed independently. [Evidence](2026-12-04-engineering/evidence.json) |

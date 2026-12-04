@@ -75,3 +75,7 @@ Exact source `c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6`. The [reading ledger](20
 ## 2026-12-03 integration inventory
 
 Exact source `c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6`. 159 tracked files, 36987 known unread lines on 120 paths. Added 924 current-blob semantic lines. Independent overlap 973 lines is excluded from discretionary reading. Peer file-level scopes are distinct. [Exact ranges](2026-12-03-integration/reading.json).
+
+## 2026-12-04 engineering inventory
+
+Exact source `c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6`. 159 tracked files, 35979 known unread lines on 116 paths. Added 1008 unique current-blob lines. Independent overlap 654 lines is excluded from discretionary reading. [Exact ranges](2026-12-04-engineering/reading.json).

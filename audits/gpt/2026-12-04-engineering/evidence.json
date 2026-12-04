@@ -1,0 +1,349 @@
+{
+  "identity": {
+    "date": "2026-12-04",
+    "field": "engineering",
+    "run_id": "b42607bf-e19c-832a-88be-904470d75618",
+    "scheduled_for": "2026-12-04T02:00:00Z",
+    "started_utc": "2026-12-04T02:02:13.014148Z",
+    "source_sha": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6",
+    "source_tree": "5c4c26988f925f4ff919799293cb01169113b109",
+    "output_base": "1645979e2a90c87a7481a7db47fcd368942c6798",
+    "protocol_commit": "bab6ba12399787496ba1108a9a368e00f8643441",
+    "status": "Bounded engineering source and lock-metadata review complete. Qualified runtime acceptance blocked. Audit incomplete.",
+    "reconciliation": "2026-12-03 terminal output, prior receipt, and matching run ID verified. Earlier gaps remain in state. Pending remote jobs: none recorded.",
+    "started_checkpoint_commit": "25052da5b5a3fc3e25a23e8c1c3f1d660bd33bec",
+    "actual_runner_sha": null,
+    "reviewed_runner_source_sha": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6",
+    "peer_sha": "4f1a834c1ad92d9248b6fab13b3f7374189ee520",
+    "model": null,
+    "effort": null,
+    "helper_count": 1,
+    "verifier_b_count": 0,
+    "publication_status": "prepared_unpublished",
+    "prepared_utc": "2026-12-04T02:11:09Z",
+    "new_product_runs": 0,
+    "remote_compute_dispatched": 0,
+    "pending_jobs": [],
+    "scope_counts": {
+      "tracked_files": 159,
+      "known_unread_lines": 35979,
+      "paths_with_known_unread_lines": 116,
+      "unknown_or_nonapplicable_line_counts": 5,
+      "added_current_semantic_lines": 1008,
+      "helper_overlap_lines": 654
+    },
+    "evidence": "2026-12-04-engineering/evidence.json",
+    "report": "2026-12-04.md",
+    "publication_receipt": "2026-12-04-engineering/publication.json",
+    "stages": [
+      "pinned protocol, source, output and started checkpoint verified",
+      "common CI and lock metadata observed",
+      "fresh static lane trace and independent review complete",
+      "report and queue prepared"
+    ],
+    "next": "On a qualified runner, prove the locked subset and expected workspace origins in each Python 3.11 component environment before invoking its probe or tests. Retain the component-only closure and mining-absence control.",
+    "protocol_index_sha256": "6b9898f8c6e9ddbe0d38e38865672b022b52a5d23ae7a7891d776f45ec95ad3f",
+    "baseline_sha256": "d099b81cae1b7f50b6b0a7d448379c88b18a7030614946edec4632f22f1de1fa"
+  },
+  "question": "Does each isolated audit product-check interpreter prove its own applicable locked versions before execution?",
+  "expected": "Each environment proves applicable locked versions and records package-origin evidence before executing. Stop after the pinned dependency-gate and per-lane call graph and independent comparison.",
+  "finding": {
+    "id": "GA-2026-12-04-1",
+    "root_fingerprint": "runner:audit-workload:independent-component-environment-omits-installed-lock-proof",
+    "kind": "audit tooling contract mismatch",
+    "title": "Three component test environments lack their own lock verification",
+    "owner": "engineering",
+    "severity": "medium",
+    "priority": "P2",
+    "status": "open; confirmed static audit-evidence gap; qualified runtime pending",
+    "confidence": "high for missing pinned source step; unknown actual selection drift",
+    "source_sha": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6",
+    "locations": [
+      "https://github.com/sasasqt/invest/blob/c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6/audits/gpt/runner/runner_workload.py#L474-L546",
+      "https://github.com/sasasqt/invest/blob/c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6/audits/gpt/runner/CONTRACT.md#L153-L161",
+      "https://github.com/sasasqt/invest/blob/c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6/audits/gpt/runner/test_guards.py#L3737-L3817",
+      "https://github.com/sasasqt/invest/blob/c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6/audits/gpt/runner/verify_installed.py#L39-L57"
+    ],
+    "expected": "The environment that executes each product check proves the applicable locked versions before doing so.",
+    "observed": "The Python 3.11 independent-install loop creates each venv, installs from built workspace wheels and the pre-fetched wheelhouse, and immediately probes or executes tests in that venv. The main venv attestation covers a different interpreter environment.",
+    "impact": "A green independent component check cannot document that the actual environment matched the applicable locked closure and package origins. The hash-checked offline wheelhouse limits available inputs. The audit established no actual version or origin mismatch.",
+    "related": [
+      "OPEN-RUNNER-GRAPH-FAILSTOP-001",
+      "INV-PR36-001",
+      "RA-2026-11-29-1 (standard-CI install mode)",
+      "REVIEW-65 (separate standard-CI lock policy)"
+    ],
+    "correction": "Use the same per-lane interpreter to verify its expected lock subset including pytest and platform markers, then attest just the expected workspace package origins without importing them. Refuse product probes/tests on a failed proof and preserve the failed record. Full-workspace proof or system-site inheritance would weaken the component-isolation check.",
+    "acceptance": "On a qualified runner, prove the locked subset and expected workspace origins in each Python 3.11 component environment before invoking its probe or tests. Retain the component-only closure and mining-absence control. Demonstrate a matching scoped graph that reaches both the legitimate tests and the evaluation mining-absence check. A verifier failure in a synthetic controlled lane must record the failure and stop before its product steps. Separately exercise build and primary gates with negative controls on untouched qualified runner bytes.",
+    "main_model_repeats": 2,
+    "untouched_runtime_repeats": 0,
+    "evidence": [
+      "2026-12-04-engineering/evidence.json",
+      "2026-12-04-engineering/runner-lane-static.json",
+      "2026-12-04-engineering/reviewer2.md"
+    ],
+    "history": [
+      {
+        "date": "2026-12-04",
+        "run_id": "b42607bf-e19c-832a-88be-904470d75618",
+        "source_sha": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6",
+        "status": "confirmed in pinned static source and order controls",
+        "discovery_bucket": "exploitation"
+      }
+    ]
+  },
+  "drop": {
+    "id": "GA-2026-12-04-D1",
+    "date": "2026-12-04",
+    "source_sha": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6",
+    "disposition": "Drop assertion of real package drift or contamination. Hash-checked candidate artifacts and offline wheel selection remain effective for their intended scope.",
+    "counterfactual": "An exact qualified lane transcript with an actual applicable lock version/origin mismatch and product test evidence marked eligible would restore a narrower concrete finding.",
+    "evidence": "2026-12-04-engineering/reviewer2.md"
+  },
+  "verification": {
+    "helper": "Fresh Verifier A, engineering_verifier_dec04",
+    "evidence": "2026-12-04-engineering/reviewer2.md",
+    "initial_main": "2026-12-04-engineering/reviewer1-initial.json",
+    "initial_helper": "2026-12-04-engineering/reviewer2-initial.md",
+    "b_needed": false,
+    "main_repeats": 2,
+    "oracle_sha256": "5b530bf4f2ffe71cbf49d8c2d6128e96cfd354a205438e209ad7adf5dc27210b",
+    "actual_runtime_repeats": 0,
+    "checked": [
+      "main workflow matrix",
+      "host frozen export",
+      "hash-verified wheelhouse and build environment",
+      "primary install gate",
+      "fresh component venv calls",
+      "test guard schedule and mocked failures",
+      "scope of workspace origin verifier"
+    ],
+    "unchecked": [
+      "actual per-venv package and marker selection in qualified container",
+      "nested shell and test subprocess environment switching",
+      "exact valid component dependency closure without widening installs"
+    ],
+    "change_condition": "A source gate or exact runtime transcript proving the actual component interpreter is checked before its product commands changes the disposition.",
+    "helper_elapsed_seconds": null
+  },
+  "carried": {
+    "failstop": {
+      "id": "OPEN-RUNNER-GRAPH-FAILSTOP-001",
+      "source_status": "verified corrected build and primary guard ordering",
+      "history": "https://github.com/sasasqt/invest/pull/36#issuecomment-6702696115",
+      "merged_sha": "44aa87557404b0ae29561e82d35f6b46396527be",
+      "guard_tests": "source inspection, mocked; no current real forced failure"
+    },
+    "blocked_runner": {
+      "id": "INV-PR32-001",
+      "prohibited_revision": "a73149d3cf8df7c133ea436a7787c5d5a2dc88b5",
+      "corrected_revision": "44aa87557404b0ae29561e82d35f6b46396527be",
+      "historical_evidence": "https://github.com/sasasqt/invest/actions/runs/42625367619",
+      "current": "no exact run; same collector and workflow blobs as corrected source; other runner tooling changed, no qualification inherited"
+    }
+  },
+  "ci": {
+    "standard": {
+      "jobs": [
+        {
+          "id": 138654545799,
+          "pick": [
+            "2026-11-24T17:50:13.4727994Z [command]/usr/bin/git log -1 --format=%H",
+            "2026-11-24T17:50:15.9300174Z    Building invest-data @ file:///home/runner/work/invest/invest/data-pipeline/data-preparation",
+            "2026-11-24T17:50:17.0245443Z       Built invest-data @ file:///home/runner/work/invest/invest/data-pipeline/data-preparation",
+            "2026-11-24T17:50:21.8569620Z Success: no issues found in 35 source files",
+            "2026-11-24T18:02:49.4060083Z 1269 passed, 1 skipped in 745.52s (0:12:25)",
+            "2026-11-24T18:02:50.3761620Z coverage floors: 0 failure(s), total 96.89%"
+          ],
+          "length": 31210,
+          "exactMain": true,
+          "exactPreview": false,
+          "url": "https://github.com/sasasqt/invest/actions/runs/45452913021/job/138654545799"
+        },
+        {
+          "id": 138654546084,
+          "pick": [
+            "2026-11-24T17:50:13.7647929Z [command]/usr/bin/git log -1 --format=%H",
+            "2026-11-24T17:50:16.3048898Z    Building invest-data @ file:///home/runner/work/invest/invest/data-pipeline/data-preparation",
+            "2026-11-24T17:50:17.4103447Z       Built invest-data @ file:///home/runner/work/invest/invest/data-pipeline/data-preparation",
+            "2026-11-24T17:50:22.7602081Z Success: no issues found in 35 source files",
+            "2026-11-24T18:01:31.8925946Z 1269 passed, 1 skipped in 666.80s (0:11:06)",
+            "2026-11-24T18:01:32.8164157Z coverage floors: 0 failure(s), total 96.89%"
+          ],
+          "length": 31305,
+          "exactMain": true,
+          "exactPreview": false,
+          "url": "https://github.com/sasasqt/invest/actions/runs/45452913021/job/138654546084"
+        }
+      ],
+      "other_jobs": [
+        [
+          "wheels",
+          "https://github.com/sasasqt/invest/actions/runs/45452913021/job/138654545166",
+          "success"
+        ],
+        [
+          "independent-install (data-mining-framework)",
+          "https://github.com/sasasqt/invest/actions/runs/45452913021/job/138654545677",
+          "success"
+        ],
+        [
+          "independent-install (data-pipeline/data-preparation)",
+          "https://github.com/sasasqt/invest/actions/runs/45452913021/job/138654545692",
+          "success"
+        ],
+        [
+          "independent-install (strategy-evaluation)",
+          "https://github.com/sasasqt/invest/actions/runs/45452913021/job/138654545842",
+          "success"
+        ]
+      ],
+      "run": "https://github.com/sasasqt/invest/actions/runs/45452913021",
+      "source": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6",
+      "workflow": "https://github.com/sasasqt/invest/blob/c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6/.github/workflows/ci.yml#L12-L30",
+      "result": "35 strict mypy source files, 1269 passed and one skipped, 96.89% and zero per-file or total floor failures on both Linux interpreters",
+      "uv": "0.13.9 in hosted setup logs"
+    },
+    "isolated": {
+      "status": "not run; no qualifying exact-source run discovered; dispatch route unavailable",
+      "workflow": "https://github.com/sasasqt/invest/blob/c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6/.github/workflows/audit-runtime.yml",
+      "sha": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6",
+      "reason": "This worker's credential and installed origin boundary is unverified. Earlier run at the corrected runner is historical and same-source coverage is absent. Current isolated source mypy runs three src trees and produces coverage JSON only, without executing the standard coverage-floor script.",
+      "pending_jobs": []
+    },
+    "encoding": {
+      "id": "BF-2026-11-14-5",
+      "source_sha": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6",
+      "verified_ancestor_merges": [
+        "613ed5b20c27b4bb8dbbeeec49ef0e88acf4c1c8",
+        "e79f0dcb5b7b9ec7c675e57d806ae4e816521003"
+      ],
+      "fixture": "https://github.com/sasasqt/invest/blob/c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6/data-mining-framework/tests/test_scale_check.py#L657-L693",
+      "result": "Standard CI passed with the pinned three-case synthetic evaluate fixture for --data/--universe/--fundamentals and no ledger/output creation. Aggregate output only, no case-specific transcript or new execution."
+    },
+    "windows": {
+      "ids": [
+        "REVIEW-40",
+        "REVIEW-41"
+      ],
+      "owner": "engineering",
+      "pull_request": 66,
+      "source_sha": "ff626ba1c1c00c2ab4dbea31287966775dc90d2c",
+      "head": "448fa537cc156ff7dfb71e5b9996b690a06208e1",
+      "parents": [
+        "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6",
+        "448fa537cc156ff7dfb71e5b9996b690a06208e1"
+      ],
+      "job": "https://github.com/sasasqt/invest/actions/runs/45479385159/job/138748119619",
+      "native_log": {
+        "id": 138748119619,
+        "pick": [
+          "2026-11-24T20:18:26.0608547Z Microsoft Windows Server 2025",
+          "2026-11-24T20:18:35.7140811Z    Building invest-data @ file:///D:/a/invest/invest/data-pipeline/data-preparation",
+          "2026-11-24T20:18:37.1659307Z       Built invest-data @ file:///D:/a/invest/invest/data-pipeline/data-preparation",
+          "2026-11-24T20:18:40.6300323Z Success: no issues found in 35 source files",
+          "2026-11-24T20:23:21.2785863Z 1269 passed, 7 skipped in 278.42s (0:04:38)"
+        ],
+        "length": 24746,
+        "exactMain": true,
+        "exactPreview": true
+      },
+      "new": "re-read exact jobs and fixture",
+      "fixture": "https://github.com/sasasqt/invest/blob/ff626ba1c1c00c2ab4dbea31287966775dc90d2c/tests/test_pipeline.py#L519-L589",
+      "latest_related_review": "https://github.com/sasasqt/invest/pull/66#issuecomment-7261749977",
+      "result": "Native Git Bash/Windows Python preview has synthetic replay and invalid benchmark refusal with byte-unchanged ledger. Byte-level successful append LF/CRLF and raw captured date output are unasserted. Both remain open on main.",
+      "required_next": "Native Windows Git for Windows Bash, locked Python, synthetic snapshot/temporary ledger with raw byte checks for a successful append and Python date output, plus replay and refusal controls."
+    }
+  },
+  "metadata_lock": {
+    "command": "uv lock --check --no-config --offline --no-build --no-python-downloads --python <current executable> --directory <four manifests + frozen lock>",
+    "uv": "0.13.9",
+    "python": "3.12.16",
+    "status": "exit 0; resolved 35 packages in 5ms (tool-reported)",
+    "sha256": "8f2d3f10fd7b5cb661252ecd801009ef73c12f391b08cb0056f82eba36d2cdcd",
+    "limits": "metadata only; no installed graph, build or dependency egress"
+  },
+  "peer": [
+    {
+      "id": "RA-2026-11-29-1",
+      "verdict": "agree with scope",
+      "reason": "Checked own source and hosted 0.13.9 logs. Peer reports editability with uv 0.11.32; no hosted direct_url/import-origin evidence. Wheels job has a different scope.",
+      "source": "https://github.com/sasasqt/invest/blob/4f1a834c1ad92d9248b6fab13b3f7374189ee520/audits/claude/2026-11-29.md"
+    },
+    {
+      "id": "RA-2026-11-29-2",
+      "verdict": "cannot check on hosted version",
+      "reason": "Peer reports --no-sources normal mode at its version. No qualified matched installer control.",
+      "source": "https://github.com/sasasqt/invest/blob/4f1a834c1ad92d9248b6fab13b3f7374189ee520/audits/claude/2026-11-29.md"
+    },
+    {
+      "id": "RA-2026-11-29-3",
+      "verdict": "agree source and logged version difference",
+      "reason": "Matching standard CI setup selected 0.13.9 while isolated workflow explicitly pins 0.13.6. Source only for isolated current effective version.",
+      "source": "https://github.com/sasasqt/invest/blob/4f1a834c1ad92d9248b6fab13b3f7374189ee520/audits/claude/2026-11-29.md"
+    }
+  ],
+  "continuity": {
+    "eng_days_since_advance_at_start": 28,
+    "missing_prior_days": [
+      {
+        "date": "2026-11-01",
+        "status": "no final report observed in accessible gpt tree",
+        "execution": "unknown/not observed",
+        "note": "Pre-activation legacy day; no allowance-exhaustion or interruption inference, no catch-up field added."
+      },
+      {
+        "date": "2026-11-07",
+        "status": "no final report observed",
+        "execution": "unknown/not observed"
+      },
+      {
+        "date": "2026-11-08",
+        "status": "no final report observed",
+        "execution": "unknown/not observed"
+      },
+      {
+        "date": "2026-11-13",
+        "status": "no final report or started record observed in the audit branch",
+        "execution": "unknown/not observed"
+      },
+      {
+        "date": "2026-11-20",
+        "status": "no final report or started record observed in latest audit output tree",
+        "execution": "unknown/not observed",
+        "note": "No exhaustion/interruption inference; Friday field not added to Saturday."
+      },
+      {
+        "date": "2026-11-26",
+        "status": "started record present; final publication not observed",
+        "execution": "detached static and independent notes recovered; terminal outcome and publication absent",
+        "checkpoint": "2026-11-26-integration/started.json",
+        "same_source_sha": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6",
+        "recovered_lead": "Evaluator manifest and config correspondence. Separately traced in December; no backdating or completed-visit credit."
+      },
+      {
+        "date": "2026-11-27",
+        "status": "No started or final report observed",
+        "execution": "unknown/not observed"
+      }
+    ],
+    "weekly": "W48 terminal present. W49 remains for Sunday. Four-week last assessed 2026-11-29."
+  },
+  "limits": {
+    "planned_stage_minutes": [
+      20,
+      70,
+      30
+    ],
+    "elapsed_at_preparation_seconds": 536,
+    "new_remote_compute": 0,
+    "model": null,
+    "reasoning_effort": null,
+    "helper_usage_metrics": null
+  },
+  "interfaces": [
+    "lock to installed graph",
+    "component package dependency boundary",
+    "isolated runtime vs standard CI gate responsibilities"
+  ]
+}

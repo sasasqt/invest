@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "run_id": "24209b3e-3684-8324-b0b4-200d85bf2e5e",
+  "run_id": "b42607bf-e19c-832a-88be-904470d75618",
   "audited_sha": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6",
   "findings": [
     {
@@ -483,7 +483,7 @@
       "title": "Installed graph failure does not stop repository execution",
       "severity": "high",
       "priority": "P1",
-      "status": "known/open",
+      "status": "former ordering issue corrected in current source; live failure-control evidence pending",
       "confidence": "high static; runtime failure injection unavailable",
       "evidence_label": "confirmed_static_invariant_violation",
       "independent_review_status": "independently reviewed; no technical disagreement",
@@ -511,6 +511,13 @@
           "run_id": "d1cb58c9-11f8-8321-a973-b235c75e81ba",
           "status": "known/open; independently confirmed static",
           "scope": "base and candidate head; no runtime failure injection"
+        },
+        {
+          "date": "2026-12-04",
+          "run_id": "b42607bf-e19c-832a-88be-904470d75618",
+          "source_sha": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6",
+          "status": "Build and primary fail-stop correction independently verified in source. Exact negative runtime verification pending.",
+          "evidence": "2026-12-04-engineering/evidence.json"
         }
       ],
       "freshness_history": [
@@ -930,6 +937,51 @@
           "discovery_bucket": "mandatory_callers_contracts"
         }
       ]
+    },
+    {
+      "id": "GA-2026-12-04-1",
+      "root_fingerprint": "runner:audit-workload:independent-component-environment-omits-installed-lock-proof",
+      "kind": "audit tooling contract mismatch",
+      "title": "Three component test environments lack their own lock verification",
+      "owner": "engineering",
+      "severity": "medium",
+      "priority": "P2",
+      "status": "open; confirmed static audit-evidence gap; qualified runtime pending",
+      "confidence": "high for missing pinned source step; unknown actual selection drift",
+      "source_sha": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6",
+      "locations": [
+        "https://github.com/sasasqt/invest/blob/c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6/audits/gpt/runner/runner_workload.py#L474-L546",
+        "https://github.com/sasasqt/invest/blob/c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6/audits/gpt/runner/CONTRACT.md#L153-L161",
+        "https://github.com/sasasqt/invest/blob/c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6/audits/gpt/runner/test_guards.py#L3737-L3817",
+        "https://github.com/sasasqt/invest/blob/c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6/audits/gpt/runner/verify_installed.py#L39-L57"
+      ],
+      "expected": "The environment that executes each product check proves the applicable locked versions before doing so.",
+      "observed": "The Python 3.11 independent-install loop creates each venv, installs from built workspace wheels and the pre-fetched wheelhouse, and immediately probes or executes tests in that venv. The main venv attestation covers a different interpreter environment.",
+      "impact": "A green independent component check cannot document that the actual environment matched the applicable locked closure and package origins. The hash-checked offline wheelhouse limits available inputs. The audit established no actual version or origin mismatch.",
+      "related": [
+        "OPEN-RUNNER-GRAPH-FAILSTOP-001",
+        "INV-PR36-001",
+        "RA-2026-11-29-1 (standard-CI install mode)",
+        "REVIEW-65 (separate standard-CI lock policy)"
+      ],
+      "correction": "Use the same per-lane interpreter to verify its expected lock subset including pytest and platform markers, then attest just the expected workspace package origins without importing them. Refuse product probes/tests on a failed proof and preserve the failed record. Full-workspace proof or system-site inheritance would weaken the component-isolation check.",
+      "acceptance": "On a qualified runner, prove the locked subset and expected workspace origins in each Python 3.11 component environment before invoking its probe or tests. Retain the component-only closure and mining-absence control. Demonstrate a matching scoped graph that reaches both the legitimate tests and the evaluation mining-absence check. A verifier failure in a synthetic controlled lane must record the failure and stop before its product steps. Separately exercise build and primary gates with negative controls on untouched qualified runner bytes.",
+      "main_model_repeats": 2,
+      "untouched_runtime_repeats": 0,
+      "evidence": [
+        "2026-12-04-engineering/evidence.json",
+        "2026-12-04-engineering/runner-lane-static.json",
+        "2026-12-04-engineering/reviewer2.md"
+      ],
+      "history": [
+        {
+          "date": "2026-12-04",
+          "run_id": "b42607bf-e19c-832a-88be-904470d75618",
+          "source_sha": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6",
+          "status": "confirmed in pinned static source and order controls",
+          "discovery_bucket": "exploitation"
+        }
+      ]
     }
   ],
   "known_external": [
@@ -1198,6 +1250,14 @@
       "disposition": "Drop requiring global factor_id to include the diagnostic horizon",
       "counterfactual": "Keep if an authoritative ID contract promises horizon-specific experiment identity or an actual consumer has only the ID and relies on it to distinguish horizons. Full serialized provenance is already present for this archive comparison.",
       "evidence": "2026-12-03-integration/reviewer2.md"
+    },
+    {
+      "id": "GA-2026-12-04-D1",
+      "date": "2026-12-04",
+      "source_sha": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6",
+      "disposition": "Drop assertion of real package drift or contamination. Hash-checked candidate artifacts and offline wheel selection remain effective for their intended scope.",
+      "counterfactual": "An exact qualified lane transcript with an actual applicable lock version/origin mismatch and product test evidence marked eligible would restore a narrower concrete finding.",
+      "evidence": "2026-12-04-engineering/reviewer2.md"
     }
   ],
   "run_history": [
@@ -1351,6 +1411,16 @@
       "plausible": [],
       "optional_recommendations": 0,
       "evidence": "2026-12-03-integration/evidence.json"
+    },
+    {
+      "date": "2026-12-04",
+      "run_id": "b42607bf-e19c-832a-88be-904470d75618",
+      "field": "engineering",
+      "source_sha": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6",
+      "new_verified_defects": 1,
+      "plausible": [],
+      "optional_recommendations": 0,
+      "evidence": "2026-12-04-engineering/evidence.json"
     }
   ],
   "carried_cross_checks": [
@@ -1386,14 +1456,14 @@
     }
   ],
   "current_visit": {
-    "date": "2026-12-03",
-    "run_id": "24209b3e-3684-8324-b0b4-200d85bf2e5e",
-    "field": "integration",
+    "date": "2026-12-04",
+    "run_id": "b42607bf-e19c-832a-88be-904470d75618",
+    "field": "engineering",
     "source_sha": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6",
     "new_verified_defects": 1,
     "plausible": [],
     "optional_recommendations": 0,
-    "evidence": "2026-12-03-integration/evidence.json"
+    "evidence": "2026-12-04-engineering/evidence.json"
   },
-  "date": "2026-12-03"
+  "date": "2026-12-04"
 }

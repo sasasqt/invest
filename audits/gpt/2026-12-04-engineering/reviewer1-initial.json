@@ -1,0 +1,9 @@
+{
+  "source": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6",
+  "question": "Does each interpreter that executes product code in the isolated audit prove its own applicable locked versions before doing so?",
+  "candidates": [
+    {"id":"OPEN-RUNNER-GRAPH-FAILSTOP-001","verdict":"keep in queue, prior two-phase ordering corrected in source","evidence":"runner_workload 367–446 hard exits for build-environment and primary installed-graph failures; test_guards 3799–3817 models failures and later-call exclusion. Actual installed-version/origin negative controls still missing."},
+    {"id":"GA-2026-12-04-1","verdict":"keep","severity":"medium","evidence":"W6 describes per-executing-environment proof including independent installs. Python 3.11 creates new venvs, installs chosen wheels through an offline wheelhouse, and uses the new interpreter for a probe and tests; no installed graph/export subset or origin proof is executed in any of those venvs. The primary verified graph and offline input hash chain are valuable but do not record actual selected versions/origins there. Existing order test explicitly excludes these interpreters. Independently confirm as static evidence coverage mismatch only. No drift, compromise or product regression asserted."},
+    {"id":"GA-2026-12-04-D1","verdict":"drop","reason":"Existing hashed offline wheelhouse plus absolute venv interpreter reduces uncontrolled package resolution; the omission is missing attestations and compare gate, not evidence that the actual packages drifted or were compromised.","keep_if":"Qualifying lane transcript shows a version or origin mismatch against applicable lock and that the lane still produced eligible test evidence."}
+  ]
+}

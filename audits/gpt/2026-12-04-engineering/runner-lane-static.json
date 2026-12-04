@@ -1,0 +1,36 @@
+{
+  "scope": "static AST only, no execution of pinned source",
+  "full_runtime_and_build_guards": [
+    [
+      373,
+      "execute('build-environment', [BUILD_PYTHON, verifier, '--requirements', BUILD_REQUIREMENTS], source, results)['exit']",
+      "Return"
+    ],
+    [
+      445,
+      "checks[0]['exit']",
+      "Return"
+    ]
+  ],
+  "python_311_component_lane_execute_calls": [
+    [
+      482,
+      "name + '-venv'"
+    ],
+    [
+      500,
+      "name + '-install'"
+    ],
+    [
+      520,
+      "'evaluation-independent-import'"
+    ],
+    [
+      533,
+      "name + '-tests'"
+    ]
+  ],
+  "absent_component_venv_attestation": true,
+  "new_venv_reuses_primary_attestation": false,
+  "observed_dependency_drift": null
+}
