@@ -1,30 +1,30 @@
 {
-  "run_id": "b42607bf-e19c-832a-88be-904470d75618",
-  "planned_percent": {
-    "exploitation": 50,
-    "exploration": 50
-  },
+  "run_id": "b9945942-7fb0-8330-a0e8-1b50b5c6a57e",
+  "planned_percent": [
+    70,
+    30
+  ],
   "actual_primary_unique_lines": {
-    "exploitation": 117,
-    "exploration": 98,
-    "mandatory_callers_contracts": 1009,
-    "common_checks": 203
+    "exploitation": 224,
+    "exploration": 88,
+    "mandatory_callers_contracts": 463,
+    "common_checks": 332
   },
-  "new_verified_distinct_root_causes": {
-    "exploitation": 1,
-    "exploration": 0
-  },
-  "evidence_scope": "2026-11-21-performance/evidence.json",
-  "pooled_rates_per_1000_lines": {
-    "exploitation": 2.100840336134454,
-    "exploration": 0
-  },
+  "new_verified_distinct_root_causes": [
+    1,
+    0
+  ],
+  "evidence_scope": "performance field only; standalone control audit; no runtime or research claims",
+  "pooled_rates_per_1000_lines": [
+    1.75336,
+    0
+  ],
   "runs": 2,
   "completed_full_audits": 0,
-  "next_planned_percent": {
-    "exploitation": 60,
-    "exploration": 40
-  },
+  "next_planned_percent": [
+    70,
+    30
+  ],
   "last_four_completed_runs": [
     {
       "run_id": "GA-2026-10-31T001744Z",
@@ -49,24 +49,26 @@
       "confirmed_scope": "GA-2026-11-02-1 static contract/renderer omission only; peer origin RA4 retained; zero runtime confirmations"
     }
   ],
-  "helper_overlap": null,
+  "helper_overlap": {
+    "overlap_lines": 749,
+    "scope_lines": 2214
+  },
   "selection": {
-    "seed": "e90c73e27bd79b14730c1a372126017313caf42e60233c927616dd8474cdb5f8",
+    "seed": "5f535dda81b1c5d00e384fc73c76a75f4ceab01ca4fe99733eeab8ff91e41496",
     "eligible": [
-      "DESIGN_BY_CONTRACT.md",
-      "PYTHON_GUIDELINES.md"
+      "audits/gpt/runner/test_guards.py",
+      "strategy-evaluation/tests/test_stats_and_cli.py"
     ],
     "index": 0,
-    "draw": "DESIGN_BY_CONTRACT.md",
-    "lens": "same-environment proof before invoking product commands",
-    "oldest_feasible_extra": ".gitignore:1–41 (clean checkout/generated-output boundary)",
-    "peer_exact_ranges": "unavailable"
+    "draw": "audits/gpt/runner/test_guards.py",
+    "rule": "SHA-256 of scheduled Berlin date modulo sorted eligible test files with unread current ranges",
+    "lens": "Substantive-value and format assertions in the nearest semantic-gate tests."
   },
-  "actual_percent": {
-    "exploitation": 54.41860465116279,
-    "exploration": 45.58139534883721
-  },
-  "limitations": "Required producer/consumer tracing expanded exploitation beyond planned70%; actual ranges retained rather than relabelled to meet quota.",
+  "actual_percent": [
+    71.79,
+    28.21
+  ],
+  "limitations": "Primary allocations count main unique ranges for the visit. Independent ranges are tracked separately and excluded. Mandatory lines are outside the split.",
   "rotation_v3_visits": [
     {
       "run_id": "GA-2026-11-02-data-092201Z",
@@ -6881,8 +6883,341 @@
       "helper_overlap_excluded": 654,
       "new_cumulative_lines_all_reviewers": 1008,
       "research": "not scheduled; excluded from code yield"
+    },
+    {
+      "date": "2026-12-05",
+      "field": "performance",
+      "run_id": "b9945942-7fb0-8330-a0e8-1b50b5c6a57e",
+      "source_sha": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6",
+      "planned_percent": [
+        70,
+        30
+      ],
+      "actual_percent": [
+        71.79,
+        28.21
+      ],
+      "primary_discretionary_lines": [
+        224,
+        88
+      ],
+      "mandatory_lines": 463,
+      "common_check_lines": 332,
+      "new_verified_distinct_root_causes": [
+        1,
+        0
+      ],
+      "evidence": "2026-12-05-performance/evidence.json",
+      "selection": {
+        "seed": "5f535dda81b1c5d00e384fc73c76a75f4ceab01ca4fe99733eeab8ff91e41496",
+        "eligible": [
+          "audits/gpt/runner/test_guards.py",
+          "strategy-evaluation/tests/test_stats_and_cli.py"
+        ],
+        "index": 0,
+        "draw": "audits/gpt/runner/test_guards.py",
+        "rule": "SHA-256 of scheduled Berlin date modulo sorted eligible test files with unread current ranges",
+        "lens": "Substantive-value and format assertions in the nearest semantic-gate tests."
+      },
+      "ranges": [
+        {
+          "bucket": "exploitation",
+          "path": "audits/gpt/runner/runner_workload.py",
+          "ranges": [
+            [
+              66,
+              149
+            ],
+            [
+              547,
+              622
+            ]
+          ],
+          "source_sha": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6",
+          "blob": "8a48e64dacc6645cad5a94e13d33de4c8d01aa26"
+        },
+        {
+          "bucket": "exploitation",
+          "path": "data-mining-framework/src/invest_mining/cli.py",
+          "ranges": [
+            [
+              436,
+              499
+            ]
+          ],
+          "source_sha": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6",
+          "blob": "618af52e4d9c6e926ccc0cbbae2037a3bcb724be"
+        },
+        {
+          "bucket": "exploration",
+          "path": "audits/gpt/runner/test_guards.py",
+          "ranges": [
+            [
+              3246,
+              3333
+            ]
+          ],
+          "source_sha": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6",
+          "blob": "e1e3f3e6f751957a923faa853d5283cceb825e8b"
+        },
+        {
+          "bucket": "mandatory_callers_contracts",
+          "path": "audits/gpt/runner/README.md",
+          "ranges": [
+            [
+              62,
+              81
+            ]
+          ],
+          "source_sha": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6",
+          "blob": "c5b197ca2a268f06c24d56ed2429595ba2055e8b"
+        },
+        {
+          "bucket": "mandatory_callers_contracts",
+          "path": "audits/gpt/runner/CONTRACT.md",
+          "ranges": [
+            [
+              139,
+              152
+            ]
+          ],
+          "source_sha": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6",
+          "blob": "cfb25f94de6d731483026570a51ff66a4b6fdecd"
+        },
+        {
+          "bucket": "mandatory_callers_contracts",
+          "path": "audits/gpt/runner/test_guards.py",
+          "ranges": [
+            [
+              3463,
+              3532
+            ],
+            [
+              3847,
+              3857
+            ],
+            [
+              3872,
+              3889
+            ],
+            [
+              3993,
+              4051
+            ]
+          ],
+          "source_sha": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6",
+          "blob": "e1e3f3e6f751957a923faa853d5283cceb825e8b"
+        },
+        {
+          "bucket": "mandatory_callers_contracts",
+          "path": "scripts/synthetic_workflow.sh",
+          "ranges": [
+            [
+              1,
+              37
+            ]
+          ],
+          "source_sha": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6",
+          "blob": "09a0e78a5428b9a2791dc220b28958c4a3cd485e"
+        },
+        {
+          "bucket": "mandatory_callers_contracts",
+          "path": "data-mining-framework/src/invest_mining/ledger.py",
+          "ranges": [
+            [
+              161,
+              191
+            ]
+          ],
+          "source_sha": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6",
+          "blob": "ddff3090752d10c68399cea117d977deeb532543"
+        },
+        {
+          "bucket": "mandatory_callers_contracts",
+          "path": "data-mining-framework/src/invest_mining/cli.py",
+          "ranges": [
+            [
+              413,
+              435
+            ],
+            [
+              504,
+              519
+            ],
+            [
+              820,
+              876
+            ]
+          ],
+          "source_sha": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6",
+          "blob": "618af52e4d9c6e926ccc0cbbae2037a3bcb724be"
+        },
+        {
+          "bucket": "mandatory_callers_contracts",
+          "path": "strategy-evaluation/src/invest_evaluation/cli.py",
+          "ranges": [
+            [
+              270,
+              300
+            ],
+            [
+              330,
+              361
+            ]
+          ],
+          "source_sha": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6",
+          "blob": "fb368d273d0bca62f52ff0ae6bc433764aa40f61"
+        },
+        {
+          "bucket": "mandatory_callers_contracts",
+          "path": "strategy-evaluation/src/invest_evaluation/reporting.py",
+          "ranges": [
+            [
+              19,
+              62
+            ]
+          ],
+          "source_sha": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6",
+          "blob": "0810f8e8c86dbd645e695b0b9c81f34037138d03"
+        },
+        {
+          "bucket": "common_checks",
+          "path": ".github/workflows/ci.yml",
+          "ranges": [
+            [
+              11,
+              30
+            ]
+          ],
+          "source_sha": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6",
+          "blob": "a23c929a5e146d1695e26a18076ef8dc4b8a008d"
+        },
+        {
+          "bucket": "common_checks",
+          "path": "pyproject.toml",
+          "ranges": [
+            [
+              39,
+              48
+            ],
+            [
+              67,
+              78
+            ]
+          ],
+          "source_sha": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6",
+          "blob": "99fb7ad4aa0aa7cc65a2fa880832a1c012fc930e"
+        },
+        {
+          "bucket": "common_checks",
+          "path": "scripts/check_coverage_floors.py",
+          "ranges": [
+            [
+              112,
+              139
+            ],
+            [
+              149,
+              175
+            ]
+          ],
+          "source_sha": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6",
+          "blob": "b469ae3184219c852847ac87fe470a8a02900376"
+        },
+        {
+          "bucket": "common_checks",
+          "path": "data-mining-framework/tests/test_scale_check.py",
+          "ranges": [
+            [
+              657,
+              693
+            ]
+          ],
+          "source_sha": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6",
+          "blob": "7402a294974ceb5558703b7c4d39b463add8fe3c"
+        },
+        {
+          "bucket": "common_checks",
+          "path": ".github/workflows/audit-runtime.yml",
+          "ranges": [
+            [
+              1,
+              35
+            ],
+            [
+              96,
+              167
+            ]
+          ],
+          "source_sha": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6",
+          "blob": "535399e4583266314fcf09a93fca6a61dd341d4d"
+        },
+        {
+          "bucket": "common_checks",
+          "path": "docs/reviews/README.md",
+          "ranges": [
+            [
+              1,
+              12
+            ]
+          ],
+          "source_sha": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6",
+          "blob": "9bd17360f86040cdcfed8d8b4adea50b04c6f64a"
+        },
+        {
+          "bucket": "common_checks",
+          "path": "docs/audits/docs-audit.md",
+          "ranges": [
+            [
+              1,
+              18
+            ]
+          ],
+          "source_sha": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6",
+          "blob": "260ec56f9c9ab463c940b0ac5e4aaa1674dbdfe4"
+        },
+        {
+          "bucket": "common_checks",
+          "path": "docs/audits/claude/findings.md",
+          "ranges": [
+            [
+              1,
+              12
+            ]
+          ],
+          "source_sha": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6",
+          "blob": "107af2c28fe051b7aae59a820573957665286edd"
+        },
+        {
+          "bucket": "common_checks",
+          "path": "docs/audits/bug-fix.md",
+          "ranges": [
+            [
+              1,
+              49
+            ]
+          ],
+          "source_sha": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6",
+          "blob": "35a582346e33b0bfd41e73259c5e2dd8cee39659"
+        }
+      ],
+      "helper_lines_excluded_from_allocation": true,
+      "research": "not scheduled",
+      "pooled_denominators": [
+        1711,
+        538
+      ],
+      "pooled_rates_per_1000_lines": [
+        1.75336,
+        0
+      ],
+      "comparable_visits": 4,
+      "next_planned_percent": [
+        70,
+        30
+      ]
     }
   ],
-  "date": "2026-12-04",
+  "date": "2026-12-05",
   "note": "Wednesday evaluation visit; research not scheduled."
 }

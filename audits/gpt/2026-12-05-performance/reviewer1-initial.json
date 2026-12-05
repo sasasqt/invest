@@ -1,0 +1,20 @@
+{
+  "bounded_question": "Does benchmark semantic gate v2 preserve substantive ledger and report values while normalizing sample-local roots?",
+  "deciding_evidence": "paired artifact-level source trace and independent inert data controls; stop once normalization rule, consumers, and the scope of any alias are established",
+  "candidates": [
+    {
+      "id": "GA-2026-12-05-1",
+      "status": "keep narrowly as static semantic-gate false equality if corroborated",
+      "reason": "The plain $RUN placeholder aliases a literal value with a sample-root path; the individual root substring can also rewrite paths that are siblings rather than children. Both structured and text branches apply the substitution unconditionally. Actual default fixture artifacts exercising either remain unobserved, which limits consequence.",
+      "impact": "False repeatability pass for affected values; no performance measurement invalidated today",
+      "severity": "P3",
+      "unresolved": "Check declared scope, producer reachability and controls. Distinguish aliases from ordinary sample-root differences."
+    },
+    {
+      "id": "PERF-2026-12-05-DROP-01",
+      "status": "drop as an implementation-contract bug",
+      "reason": "README explicitly describes last-wins duplicate keys; ambiguity is a policy choice. Preserve finite-JSON and required artifact checks under their existing IDs.",
+      "counterfactual": "Keep if an authoritative contract requires rejecting duplicates for measured artifacts, or default artifacts contain contradictory repeated substantive keys with a demonstrated downstream discrepancy."
+    }
+  ]
+}

@@ -79,3 +79,7 @@ Exact source `c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6`. 159 tracked files, 3698
 ## 2026-12-04 engineering inventory
 
 Exact source `c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6`. 159 tracked files, 35979 known unread lines on 116 paths. Added 1008 unique current-blob lines. Independent overlap 654 lines is excluded from discretionary reading. [Exact ranges](2026-12-04-engineering/reading.json).
+
+## 2026-12-05 performance inventory
+
+Exact source `c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6`. 159 tracked files, 35,322 known unread lines across 112 paths, and 5 unknown or nonapplicable line counts. 657 current-blob lines added. Independent overlap 749 lines is excluded from discretionary reading. [Exact ranges](2026-12-05-performance/reading.json) · [Structured map](coverage-map.json).

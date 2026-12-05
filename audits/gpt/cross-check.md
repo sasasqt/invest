@@ -202,3 +202,10 @@ Peer `4f1a834c1ad92d9248b6fab13b3f7374189ee520` and own source `c6c7191c2c0ed2a7
 | RA-2026-11-29-2 | Cannot check on hosted version | Peer `--no-sources` control preserved, matching actual-version rerun unavailable. [Peer](https://github.com/sasasqt/invest/blob/4f1a834c1ad92d9248b6fab13b3f7374189ee520/audits/claude/2026-11-29.md) |
 | RA-2026-11-29-3 | Agree | Standard CI does not specify a uv executable version and logged 0.13.9. Isolated source pins 0.13.6. [Workflow](https://github.com/sasasqt/invest/blob/c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6/.github/workflows/audit-runtime.yml#L140-L143) |
 | GA-2026-12-04-1 | Distinct from INV-PR36-001 | Missing proof on separate interpreters vs former continuation after a recorded primary verifier failure. Reviewer 2 confirmed independently. [Evidence](2026-12-04-engineering/evidence.json) |
+
+## 2026-12-05 performance
+
+| Item | Verdict | Scope and evidence |
+| --- | --- | --- |
+| GA-2026-11-28-1 | Agree for the nonfinite parser behavior | Independent peer report and our source/standalone evidence agree. Peer check is its own 29 November environment. [Peer control](https://github.com/sasasqt/invest/blob/4f1a834c1ad92d9248b6fab13b3f7374189ee520/audits/claude/cross-check.md#L33) · [Verification](2026-12-05-performance/evidence.json) |
+| RA-2026-11-29-1 through -4 | Earlier dispositions carried | Source and environment boundaries unchanged on this performance visit. Engineering and evaluation queues retain the next checks. |

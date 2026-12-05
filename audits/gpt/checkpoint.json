@@ -1,7 +1,7 @@
 {
-  "run_id": "b42607bf-e19c-832a-88be-904470d75618",
-  "start_date": "2026-12-04",
-  "started_utc": "2026-12-04T02:02:13.014148Z",
+  "run_id": "b9945942-7fb0-8330-a0e8-1b50b5c6a57e",
+  "start_date": "2026-12-05",
+  "started_utc": "2026-12-05T01:58:57.663891Z",
   "audited_sha": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6",
   "tree": "5c4c26988f925f4ff919799293cb01169113b109",
   "profile": "rotating_daily_data_static_slice",
@@ -65,20 +65,18 @@
       "report_commit": "8bd15e6ec5008a3765f689385f5b84ca253c6bd3"
     }
   },
-  "status": "Bounded engineering source and lock-metadata review complete. Qualified runtime acceptance blocked. Audit incomplete.",
+  "status": "Bounded source and independent synthetic-value controls complete. Exact-source runner acceptance and matched benchmarks blocked. Audit incomplete.",
   "last_audited_sha": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6",
-  "last_audited_date": "2026-12-04",
-  "last_run_id": "b42607bf-e19c-832a-88be-904470d75618",
+  "last_audited_date": "2026-12-05",
+  "last_run_id": "b9945942-7fb0-8330-a0e8-1b50b5c6a57e",
   "coverage_counts": {
     "tracked_files": 159,
-    "known_unread_lines": 35979,
-    "paths_with_known_unread_lines": 116,
+    "known_unread_lines": 35322,
+    "paths_with_known_unread_lines": 112,
     "unknown_or_nonapplicable_line_counts": 5,
-    "added_current_semantic_lines": 1008,
-    "helper_overlap_lines": 654,
-    "unread_lines": 35979,
-    "unread_paths": 116,
-    "unknown_line_counts": 5
+    "added_current_semantic_lines": 657,
+    "helper_scope_lines": 2214,
+    "helper_overlap_lines": 749
   },
   "last_four_completed_runs": [
     {
@@ -228,12 +226,14 @@
     "note": "This record verifies the substantive report commit; publication receipt itself is appended by a later single-parent scoped commit."
   },
   "safe_resume": {
-    "run_id": "b42607bf-e19c-832a-88be-904470d75618",
+    "run_id": "b9945942-7fb0-8330-a0e8-1b50b5c6a57e",
     "source_sha": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6",
     "source_tree": "5c4c26988f925f4ff919799293cb01169113b109",
-    "next_check": "On a qualified runner, prove the locked subset and expected workspace origins in each Python 3.11 component environment before invoking its probe or tests. Retain the component-only closure and mining-absence control.",
+    "next_check": "Use a qualified exact-source runner to compare true root relocation, changed external and literal values, absent required artifacts, malformed JSON/JSONL, zero-byte gzip and substantive trial changes. Reuse an existing qualifying run where applicable. Establish a matched benchmark only after the comparison gate is demonstrated.",
     "pending_jobs": [],
-    "publication_verified": true
+    "publication_verified": false,
+    "current_source_sha": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6",
+    "evidence": "2026-12-05-performance/evidence.json"
   },
   "research_state": {
     "0": "r",
@@ -373,15 +373,21 @@
       "first_queued_utc": "2026-11-02T02:19:56.603239+00:00",
       "last_queued_utc": "2026-11-02T02:19:56.603239+00:00",
       "deferral_reason": "credential-inaccessible locked execution boundary remains unverified",
-      "last_static_checked_date": "2026-11-28",
+      "last_static_checked_date": "2026-12-05",
       "latest_checked_sha": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6",
-      "latest_evidence": "2026-11-28-performance/evidence.json",
+      "latest_evidence": "2026-12-05-performance/evidence.json",
       "history": [
         {
           "date": "2026-11-21",
           "run_id": "73eef481-80fc-832d-907f-3292605f87b8",
           "status": "static acceptance boundary advanced; runtime prerequisite unchanged",
           "evidence": "2026-11-21-performance/evidence.json"
+        },
+        {
+          "date": "2026-12-05",
+          "run_id": "b9945942-7fb0-8330-a0e8-1b50b5c6a57e",
+          "status": "Oldest feasible static slice advanced. Read confirmed creation/config/ledger/consumer contracts and the warm-up comparison. Required artifacts and equal-missing acceptance remain scoped separately.",
+          "evidence": "2026-12-05-performance/evidence.json"
         }
       ]
     },
@@ -692,7 +698,18 @@
       "first_queued_utc": "2026-11-28T02:13:01Z",
       "last_queued_utc": "2026-11-28T02:13:01Z",
       "deferral_reason": "No qualified runtime route",
-      "evidence": "2026-11-28-performance/evidence.json"
+      "evidence": "2026-11-28-performance/evidence.json",
+      "last_static_checked_date": "2026-12-05",
+      "latest_checked_sha": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6",
+      "latest_evidence": "2026-12-05-performance/evidence.json",
+      "history": [
+        {
+          "date": "2026-12-05",
+          "run_id": "b9945942-7fb0-8330-a0e8-1b50b5c6a57e",
+          "status": "Same-sha source continuity, retained independent peer control, fresh carrier review. Untouched exact-main benchmark workload acceptance remains blocked.",
+          "evidence": "2026-12-05-performance/evidence.json"
+        }
+      ]
     },
     {
       "id": "OPEN-RESEARCH-VIX-PIT-001",
@@ -920,6 +937,21 @@
       "last_queued_utc": "2026-12-04T02:12:04Z",
       "next_check": "Trace shell steps and nested test subprocesses into the expected venv interpreter. Require an exact execution identity only after applicable runner qualification.",
       "deferral_reason": "Secondary evidence question outside the bounded component-venv audit."
+    },
+    {
+      "id": "OPEN-PERF-OUTPUT-ROOT-001",
+      "field": "performance",
+      "priority": "P3",
+      "originating_item": "GA-2026-12-05-1",
+      "source_sha": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6",
+      "source_fingerprint": "benchmark:audits/gpt/runner/runner_workload.py:noninjective-unbounded-output-root-canonicalization",
+      "path": "audits/gpt/runner/runner_workload.py:69-119,573-608",
+      "first_queued_utc": "2026-12-05T02:12:22Z",
+      "last_queued_utc": "2026-12-05T02:12:22Z",
+      "risk": "False repeatability pass or false mismatch for affected output strings",
+      "deferral_reason": "No qualified exact-source isolated runner evidence and no callable authorized dispatch",
+      "next_check": "Use a qualified exact-source runner to compare true root relocation, changed external and literal values, absent required artifacts, malformed JSON/JSONL, zero-byte gzip and substantive trial changes. Reuse an existing qualifying run where applicable. Establish a matched benchmark only after the comparison gate is demonstrated.",
+      "evidence": "2026-12-05-performance/evidence.json"
     }
   ],
   "followup_queue_history": [
@@ -1444,11 +1476,19 @@
       "source_sha": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6",
       "status": "Bounded engineering source and lock-metadata review complete. Qualified runtime acceptance blocked. Audit incomplete.",
       "evidence": "2026-12-04-engineering/evidence.json"
+    },
+    {
+      "date": "2026-12-05",
+      "run_id": "b9945942-7fb0-8330-a0e8-1b50b5c6a57e",
+      "field": "performance",
+      "source_sha": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6",
+      "status": "Bounded source and independent synthetic-value controls complete. Exact-source runner acceptance and matched benchmarks blocked. Audit incomplete.",
+      "evidence": "2026-12-05-performance/evidence.json"
     }
   ],
-  "latest_current_run_evidence": "2026-12-04-engineering/evidence.json",
+  "latest_current_run_evidence": "2026-12-05-performance/evidence.json",
   "report_summary_counts": {
-    "new_verified_defects": 1,
+    "new_verified_defects": 2,
     "plausible": 0,
     "optional_recommendations": 0
   },
@@ -10335,8 +10375,8 @@
       },
       "performance": {
         "weekday": 5,
-        "last_rotation_visit": "2026-11-28",
-        "last_substantive_advance": "2026-11-28",
+        "last_rotation_visit": "2026-12-05",
+        "last_substantive_advance": "2026-12-05",
         "legacy_evidence_commit": "606eae209af0d426aaf83280585e1afaca3b4084",
         "unread_ranges": [],
         "queue_refs": [
@@ -10344,12 +10384,13 @@
           "OPEN-AUDIT-FORMAT-GATES-001",
           "remaining-work:M-L-XL-formats-memory-matched-baseline",
           "OPEN-EXPECTED-ARTIFACT-GATE-001",
-          "GA-2026-11-14-1"
+          "GA-2026-11-14-1",
+          "OPEN-PERF-OUTPUT-ROOT-001"
         ],
         "deferrals": {
-          "runtime_comparable_visits": 3,
+          "runtime_comparable_visits": 4,
           "unchanged_blocker": "local credential boundary and installed-lock provenance unverified; no callable authorized dispatch route",
-          "next_oldest_slice": "Finish expected-artifact gate across recorded mining/portfolio and format receipts, subject to qualified runtime."
+          "next_oldest_slice": "Use a qualified exact-source runner to compare true root relocation, changed external and literal values, absent required artifacts, malformed JSON/JSONL, zero-byte gzip and substantive trial changes. Reuse an existing qualifying run where applicable. Establish a matched benchmark only after the comparison gate is demonstrated."
         },
         "reading_allocation": [
           70,
@@ -10739,17 +10780,351 @@
             ],
             "helper_lines": "not counted",
             "research": "not scheduled"
+          },
+          {
+            "date": "2026-12-05",
+            "field": "performance",
+            "run_id": "b9945942-7fb0-8330-a0e8-1b50b5c6a57e",
+            "source_sha": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6",
+            "planned_percent": [
+              70,
+              30
+            ],
+            "actual_percent": [
+              71.79,
+              28.21
+            ],
+            "primary_discretionary_lines": [
+              224,
+              88
+            ],
+            "mandatory_lines": 463,
+            "common_check_lines": 332,
+            "new_verified_distinct_root_causes": [
+              1,
+              0
+            ],
+            "evidence": "2026-12-05-performance/evidence.json",
+            "selection": {
+              "seed": "5f535dda81b1c5d00e384fc73c76a75f4ceab01ca4fe99733eeab8ff91e41496",
+              "eligible": [
+                "audits/gpt/runner/test_guards.py",
+                "strategy-evaluation/tests/test_stats_and_cli.py"
+              ],
+              "index": 0,
+              "draw": "audits/gpt/runner/test_guards.py",
+              "rule": "SHA-256 of scheduled Berlin date modulo sorted eligible test files with unread current ranges",
+              "lens": "Substantive-value and format assertions in the nearest semantic-gate tests."
+            },
+            "ranges": [
+              {
+                "bucket": "exploitation",
+                "path": "audits/gpt/runner/runner_workload.py",
+                "ranges": [
+                  [
+                    66,
+                    149
+                  ],
+                  [
+                    547,
+                    622
+                  ]
+                ],
+                "source_sha": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6",
+                "blob": "8a48e64dacc6645cad5a94e13d33de4c8d01aa26"
+              },
+              {
+                "bucket": "exploitation",
+                "path": "data-mining-framework/src/invest_mining/cli.py",
+                "ranges": [
+                  [
+                    436,
+                    499
+                  ]
+                ],
+                "source_sha": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6",
+                "blob": "618af52e4d9c6e926ccc0cbbae2037a3bcb724be"
+              },
+              {
+                "bucket": "exploration",
+                "path": "audits/gpt/runner/test_guards.py",
+                "ranges": [
+                  [
+                    3246,
+                    3333
+                  ]
+                ],
+                "source_sha": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6",
+                "blob": "e1e3f3e6f751957a923faa853d5283cceb825e8b"
+              },
+              {
+                "bucket": "mandatory_callers_contracts",
+                "path": "audits/gpt/runner/README.md",
+                "ranges": [
+                  [
+                    62,
+                    81
+                  ]
+                ],
+                "source_sha": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6",
+                "blob": "c5b197ca2a268f06c24d56ed2429595ba2055e8b"
+              },
+              {
+                "bucket": "mandatory_callers_contracts",
+                "path": "audits/gpt/runner/CONTRACT.md",
+                "ranges": [
+                  [
+                    139,
+                    152
+                  ]
+                ],
+                "source_sha": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6",
+                "blob": "cfb25f94de6d731483026570a51ff66a4b6fdecd"
+              },
+              {
+                "bucket": "mandatory_callers_contracts",
+                "path": "audits/gpt/runner/test_guards.py",
+                "ranges": [
+                  [
+                    3463,
+                    3532
+                  ],
+                  [
+                    3847,
+                    3857
+                  ],
+                  [
+                    3872,
+                    3889
+                  ],
+                  [
+                    3993,
+                    4051
+                  ]
+                ],
+                "source_sha": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6",
+                "blob": "e1e3f3e6f751957a923faa853d5283cceb825e8b"
+              },
+              {
+                "bucket": "mandatory_callers_contracts",
+                "path": "scripts/synthetic_workflow.sh",
+                "ranges": [
+                  [
+                    1,
+                    37
+                  ]
+                ],
+                "source_sha": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6",
+                "blob": "09a0e78a5428b9a2791dc220b28958c4a3cd485e"
+              },
+              {
+                "bucket": "mandatory_callers_contracts",
+                "path": "data-mining-framework/src/invest_mining/ledger.py",
+                "ranges": [
+                  [
+                    161,
+                    191
+                  ]
+                ],
+                "source_sha": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6",
+                "blob": "ddff3090752d10c68399cea117d977deeb532543"
+              },
+              {
+                "bucket": "mandatory_callers_contracts",
+                "path": "data-mining-framework/src/invest_mining/cli.py",
+                "ranges": [
+                  [
+                    413,
+                    435
+                  ],
+                  [
+                    504,
+                    519
+                  ],
+                  [
+                    820,
+                    876
+                  ]
+                ],
+                "source_sha": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6",
+                "blob": "618af52e4d9c6e926ccc0cbbae2037a3bcb724be"
+              },
+              {
+                "bucket": "mandatory_callers_contracts",
+                "path": "strategy-evaluation/src/invest_evaluation/cli.py",
+                "ranges": [
+                  [
+                    270,
+                    300
+                  ],
+                  [
+                    330,
+                    361
+                  ]
+                ],
+                "source_sha": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6",
+                "blob": "fb368d273d0bca62f52ff0ae6bc433764aa40f61"
+              },
+              {
+                "bucket": "mandatory_callers_contracts",
+                "path": "strategy-evaluation/src/invest_evaluation/reporting.py",
+                "ranges": [
+                  [
+                    19,
+                    62
+                  ]
+                ],
+                "source_sha": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6",
+                "blob": "0810f8e8c86dbd645e695b0b9c81f34037138d03"
+              },
+              {
+                "bucket": "common_checks",
+                "path": ".github/workflows/ci.yml",
+                "ranges": [
+                  [
+                    11,
+                    30
+                  ]
+                ],
+                "source_sha": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6",
+                "blob": "a23c929a5e146d1695e26a18076ef8dc4b8a008d"
+              },
+              {
+                "bucket": "common_checks",
+                "path": "pyproject.toml",
+                "ranges": [
+                  [
+                    39,
+                    48
+                  ],
+                  [
+                    67,
+                    78
+                  ]
+                ],
+                "source_sha": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6",
+                "blob": "99fb7ad4aa0aa7cc65a2fa880832a1c012fc930e"
+              },
+              {
+                "bucket": "common_checks",
+                "path": "scripts/check_coverage_floors.py",
+                "ranges": [
+                  [
+                    112,
+                    139
+                  ],
+                  [
+                    149,
+                    175
+                  ]
+                ],
+                "source_sha": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6",
+                "blob": "b469ae3184219c852847ac87fe470a8a02900376"
+              },
+              {
+                "bucket": "common_checks",
+                "path": "data-mining-framework/tests/test_scale_check.py",
+                "ranges": [
+                  [
+                    657,
+                    693
+                  ]
+                ],
+                "source_sha": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6",
+                "blob": "7402a294974ceb5558703b7c4d39b463add8fe3c"
+              },
+              {
+                "bucket": "common_checks",
+                "path": ".github/workflows/audit-runtime.yml",
+                "ranges": [
+                  [
+                    1,
+                    35
+                  ],
+                  [
+                    96,
+                    167
+                  ]
+                ],
+                "source_sha": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6",
+                "blob": "535399e4583266314fcf09a93fca6a61dd341d4d"
+              },
+              {
+                "bucket": "common_checks",
+                "path": "docs/reviews/README.md",
+                "ranges": [
+                  [
+                    1,
+                    12
+                  ]
+                ],
+                "source_sha": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6",
+                "blob": "9bd17360f86040cdcfed8d8b4adea50b04c6f64a"
+              },
+              {
+                "bucket": "common_checks",
+                "path": "docs/audits/docs-audit.md",
+                "ranges": [
+                  [
+                    1,
+                    18
+                  ]
+                ],
+                "source_sha": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6",
+                "blob": "260ec56f9c9ab463c940b0ac5e4aaa1674dbdfe4"
+              },
+              {
+                "bucket": "common_checks",
+                "path": "docs/audits/claude/findings.md",
+                "ranges": [
+                  [
+                    1,
+                    12
+                  ]
+                ],
+                "source_sha": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6",
+                "blob": "107af2c28fe051b7aae59a820573957665286edd"
+              },
+              {
+                "bucket": "common_checks",
+                "path": "docs/audits/bug-fix.md",
+                "ranges": [
+                  [
+                    1,
+                    49
+                  ]
+                ],
+                "source_sha": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6",
+                "blob": "35a582346e33b0bfd41e73259c5e2dd8cee39659"
+              }
+            ],
+            "helper_lines_excluded_from_allocation": true,
+            "research": "not scheduled",
+            "pooled_denominators": [
+              1711,
+              538
+            ],
+            "pooled_rates_per_1000_lines": [
+              1.75336,
+              0
+            ],
+            "comparable_visits": 4,
+            "next_planned_percent": [
+              70,
+              30
+            ]
           }
         ],
         "history_note": "Prior whole-audit yields retained as legacy; no per-field history invented.",
-        "source_sha": "eb64ad8f317fdb81d652a0c2ac1bbcbedd4b63f2",
-        "next_check": "Run paired invalid JSON/JSONL, zero-byte gzip, equal-missing artifact and consistent-wrong-trial-count controls in a qualified exact-source runtime; then establish matched software performance baseline.",
-        "last_substantive_run_id": "ed541142-44e4-832f-9dc3-e843300677a4",
+        "source_sha": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6",
+        "next_check": "Use a qualified exact-source runner to compare true root relocation, changed external and literal values, absent required artifacts, malformed JSON/JSONL, zero-byte gzip and substantive trial changes. Reuse an existing qualifying run where applicable. Establish a matched benchmark only after the comparison gate is demonstrated.",
+        "last_substantive_run_id": "b9945942-7fb0-8330-a0e8-1b50b5c6a57e",
         "last_source_sha": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6",
-        "last_report": "2026-11-28.md",
-        "validation_freshness": "Current static source and existing standard CI, standalone parser controls only; runtime benchmarks pending.",
+        "last_report": "2026-12-05.md",
+        "validation_freshness": "Current for reviewed static scope plus standalone controls. Same-SHA standard CI reused. No qualified runtime or matched benchmark.",
         "completed_advances": [
-          "Comparator JSON permissiveness isolated and producer budget/typed readback controls mapped."
+          "Comparator JSON permissiveness isolated and producer budget/typed readback controls mapped.",
+          "Output-root comparator false equality and false mismatch isolated with independent paired controls."
         ]
       },
       "research": {
@@ -10834,8 +11209,8 @@
     "source_sha": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6",
     "migration_base_commit": "606eae209af0d426aaf83280585e1afaca3b4084",
     "migration_is_audit_execution": false,
-    "unread_lines": 35979,
-    "unread_paths": 116,
+    "unread_lines": 35322,
+    "unread_paths": 112,
     "weekly_summaries": [
       {
         "week_id": "2026-W45",
@@ -11126,13 +11501,14 @@
         "next": "On a qualified exact-source runtime, run untouched save_run on a coherent synthetic archive and one-field swaps; assert field-specific refusal before destination creation. Then perform the tracked-ledger commit/retry control on a disposable checkout."
       },
       "performance_visit": {
-        "date": "2026-11-28",
-        "twice_deferred": "Three comparable visits of blocked qualified runtime",
-        "oldest_feasible_advanced": "Bundle/export expected schema and evaluation DSR test slice",
-        "fourteen_day_flags": [
-          "Engineering last substantive advance 2026-11-06, 22 days"
+        "date": "2026-12-05",
+        "twice_deferred": [
+          "OPEN-EXPECTED-ARTIFACT-GATE-001 qualified runtime",
+          "OPEN-PERF-JSON-COMPARATOR-001 qualified runtime",
+          "matched latency/memory/scaling comparison"
         ],
-        "next_slice": "Run paired invalid JSON/JSONL, zero-byte gzip, equal-missing artifact and consistent-wrong-trial-count controls in a qualified exact-source runtime; then establish matched software performance baseline."
+        "oldest_feasible_advanced": "Per-file synthetic scope and recorder/manifest contracts traced statically; retained execution gaps.",
+        "next_slice": "Use a qualified exact-source runner to compare true root relocation, changed external and literal values, absent required artifacts, malformed JSON/JSONL, zero-byte gzip and substantive trial changes. Reuse an existing qualifying run where applicable. Establish a matched benchmark only after the comparison gate is demonstrated."
       },
       "research_visit": {
         "date": "2026-11-29",
@@ -11985,6 +12361,52 @@
         "next": "On a qualified runner, prove the locked subset and expected workspace origins in each Python 3.11 component environment before invoking its probe or tests. Retain the component-only closure and mining-absence control.",
         "verified_report_commit": "8bd15e6ec5008a3765f689385f5b84ca253c6bd3",
         "completed_utc": "2026-12-04T02:12:04Z"
+      },
+      {
+        "date": "2026-12-05",
+        "field": "performance",
+        "run_id": "b9945942-7fb0-8330-a0e8-1b50b5c6a57e",
+        "scheduled_for": "2026-12-05T02:00:00Z",
+        "started_utc": "2026-12-05T01:58:57.663891Z",
+        "source_sha": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6",
+        "source_tree": "5c4c26988f925f4ff919799293cb01169113b109",
+        "output_base": "4c36d7306cf9aa8eaffded456d863e26239e07fd",
+        "protocol_commit": "bab6ba12399787496ba1108a9a368e00f8643441",
+        "status": "Bounded source and independent synthetic-value controls complete. Exact-source runner acceptance and matched benchmarks blocked. Audit incomplete.",
+        "reconciliation": "2026-12-04 terminal output and receipt verified. Earlier missing reports retained. No recorded pending remote jobs.",
+        "started_checkpoint_commit": "7fb5163af2ca4c07481b74e5d7074a9c0c12db5f",
+        "actual_runner_sha": null,
+        "reviewed_runner_source_sha": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6",
+        "peer_sha": "4f1a834c1ad92d9248b6fab13b3f7374189ee520",
+        "model": null,
+        "effort": null,
+        "helper_count": 1,
+        "verifier_b_count": 0,
+        "publication_status": "prepared_pending_remote_verification",
+        "prepared_utc": "2026-12-05T02:12:22Z",
+        "new_product_runs": 0,
+        "remote_compute_dispatched": 0,
+        "pending_jobs": [],
+        "scope_counts": {
+          "tracked_files": 159,
+          "known_unread_lines": 35322,
+          "paths_with_known_unread_lines": 112,
+          "unknown_or_nonapplicable_line_counts": 5,
+          "added_current_semantic_lines": 657,
+          "helper_scope_lines": 2214,
+          "helper_overlap_lines": 749
+        },
+        "evidence": "2026-12-05-performance/evidence.json",
+        "report": "2026-12-05.md",
+        "publication_receipt": "2026-12-05-performance/publication.json",
+        "stages": [
+          "pinned verified methods, current main and audit output",
+          "started checkpoint persisted and verified",
+          "original CI and historical/review carry checked",
+          "fresh static trace and independent synthetic-value controls complete",
+          "terminal audit files prepared"
+        ],
+        "next": "Use a qualified exact-source runner to compare true root relocation, changed external and literal values, absent required artifacts, malformed JSON/JSONL, zero-byte gzip and substantive trial changes. Reuse an existing qualifying run where applicable. Establish a matched benchmark only after the comparison gate is demonstrated."
       }
     ],
     "shared_controls": {
@@ -11998,7 +12420,7 @@
         "fixture": "https://github.com/sasasqt/invest/blob/c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6/data-mining-framework/tests/test_scale_check.py#L657-L693",
         "run": 45452913021,
         "scope": "evaluate --data/--universe/--fundamentals with synthetic malformed UTF8; named refusal and no ledger/out; aggregate logs, no individual case transcript; no local repeats",
-        "last_reused_date": "2026-12-04",
+        "last_reused_date": "2026-12-05",
         "reuse_reason": "Same audited SHA as hosted aggregate and unchanged pinned assertions. No isolated rerun.",
         "history": [
           {
@@ -12015,7 +12437,7 @@
             "reuse_reason": "Reused exact-main aggregate standard CI and reread all three synthetic assertions. A flag-specific non-UTF-8 error precedes out/ledger creation for --data, --universe, and --fundamentals. Individual case logs and independent reruns unavailable."
           }
         ],
-        "latest_evidence": "2026-12-04-engineering/evidence.json"
+        "latest_evidence": "2026-12-05-performance/evidence.json"
       },
       "windows": {
         "date": "2026-11-25",
@@ -12034,9 +12456,9 @@
         "result": "New PR66 head integrates c6 main and the Windows command includes tests/type_checks. Git for Windows Bash and native CPython synthetic replay and refusal proved only by current pinned fixture assertions plus aggregate logs. Ledger remains byte-identical after the invalid benchmark. Successful append and direct captured date bytes still unasserted. Linux main and PR36 host tests do not cover these.",
         "evidence": "2026-11-25-evaluation/ci-observations.json",
         "limits": "Workflow tests use synthetic snapshot and temporary ledger; refusal asserts bytewise no mutation. Successful append LF/CRLF and direct captured date bytes not asserted. Standard CI is not installed-lock attestation. No new policy decision requested.",
-        "pr66_state_rechecked": "2026-12-04",
+        "pr66_state_rechecked": "2026-12-05",
         "latest_review_ref": "https://github.com/sasasqt/invest/pull/66#issuecomment-7261749977",
-        "parents_rechecked_utc": "2026-12-04T02:11:09Z",
+        "parents_rechecked_utc": "2026-12-05T02:12:22Z",
         "job_log_reuse": "New exact PR66 merge jobs compared to the prior source.",
         "history": [
           {
@@ -12062,8 +12484,8 @@
             "job_log_reuse": "Reused exact PR merge CI. Synthetic replay and invalid benchmark refusal without ledger mutation evidenced. Successful append ledger LF/CRLF bytes and direct captured date bytes unasserted. Neither check closed on main. PR36 host tests are a separate scope."
           }
         ],
-        "last_reused_date": "2026-12-04",
-        "latest_evidence": "2026-12-04-engineering/evidence.json"
+        "last_reused_date": "2026-12-05",
+        "latest_evidence": "2026-12-05-performance/evidence.json"
       }
     },
     "peer_leads": [
@@ -12143,8 +12565,8 @@
     "current_unread_lines": 17827,
     "current_unread_paths": 69
   },
-  "prepared_utc": "2026-12-04T02:11:09Z",
-  "elapsed_wall_seconds_from_supplied_run_context": 713,
+  "prepared_utc": "2026-12-05T02:12:22Z",
+  "elapsed_wall_seconds_from_supplied_run_context": 804,
   "elapsed_clock_limitation": "Wall-clock difference from scheduled run start; not exclusive model/tool CPU.",
   "delivery_observation": {
     "sha": "18bc3bf4c232816c91ad1b3b2f4e022f35469dde",
@@ -12867,21 +13289,67 @@
         ],
         "verification": "Exact local and remote blob IDs, recursive tree delta and single parent verified before guarded fast-forward. Report, evidence and independent review were read back."
       }
+    },
+    {
+      "date": "2026-12-04",
+      "field": "engineering",
+      "run_id": "b42607bf-e19c-832a-88be-904470d75618",
+      "scheduled_for": "2026-12-04T02:00:00Z",
+      "started_utc": "2026-12-04T02:02:13.014148Z",
+      "source_sha": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6",
+      "source_tree": "5c4c26988f925f4ff919799293cb01169113b109",
+      "output_base": "1645979e2a90c87a7481a7db47fcd368942c6798",
+      "protocol_commit": "bab6ba12399787496ba1108a9a368e00f8643441",
+      "status": "Bounded engineering source and lock-metadata review complete. Qualified runtime acceptance blocked. Audit incomplete.",
+      "reconciliation": "2026-12-03 terminal output, prior receipt, and matching run ID verified. Earlier gaps remain in state. Pending remote jobs: none recorded.",
+      "started_checkpoint_commit": "25052da5b5a3fc3e25a23e8c1c3f1d660bd33bec",
+      "actual_runner_sha": null,
+      "reviewed_runner_source_sha": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6",
+      "peer_sha": "4f1a834c1ad92d9248b6fab13b3f7374189ee520",
+      "model": null,
+      "effort": null,
+      "helper_count": 1,
+      "verifier_b_count": 0,
+      "publication_status": "published_verified",
+      "prepared_utc": "2026-12-04T02:11:09Z",
+      "new_product_runs": 0,
+      "remote_compute_dispatched": 0,
+      "pending_jobs": [],
+      "scope_counts": {
+        "tracked_files": 159,
+        "known_unread_lines": 35979,
+        "paths_with_known_unread_lines": 116,
+        "unknown_or_nonapplicable_line_counts": 5,
+        "added_current_semantic_lines": 1008,
+        "helper_overlap_lines": 654
+      },
+      "evidence": "2026-12-04-engineering/evidence.json",
+      "report": "2026-12-04.md",
+      "publication_receipt": "2026-12-04-engineering/publication.json",
+      "stages": [
+        "pinned protocol, source, output and started checkpoint verified",
+        "common CI and lock metadata observed",
+        "fresh static lane trace and independent review complete",
+        "report and queue prepared"
+      ],
+      "next": "On a qualified runner, prove the locked subset and expected workspace origins in each Python 3.11 component environment before invoking its probe or tests. Retain the component-only closure and mining-absence control.",
+      "verified_report_commit": "8bd15e6ec5008a3765f689385f5b84ca253c6bd3",
+      "completed_utc": "2026-12-04T02:12:04Z"
     }
   ],
   "current_run": {
-    "date": "2026-12-04",
-    "field": "engineering",
-    "run_id": "b42607bf-e19c-832a-88be-904470d75618",
-    "scheduled_for": "2026-12-04T02:00:00Z",
-    "started_utc": "2026-12-04T02:02:13.014148Z",
+    "date": "2026-12-05",
+    "field": "performance",
+    "run_id": "b9945942-7fb0-8330-a0e8-1b50b5c6a57e",
+    "scheduled_for": "2026-12-05T02:00:00Z",
+    "started_utc": "2026-12-05T01:58:57.663891Z",
     "source_sha": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6",
     "source_tree": "5c4c26988f925f4ff919799293cb01169113b109",
-    "output_base": "1645979e2a90c87a7481a7db47fcd368942c6798",
+    "output_base": "4c36d7306cf9aa8eaffded456d863e26239e07fd",
     "protocol_commit": "bab6ba12399787496ba1108a9a368e00f8643441",
-    "status": "Bounded engineering source and lock-metadata review complete. Qualified runtime acceptance blocked. Audit incomplete.",
-    "reconciliation": "2026-12-03 terminal output, prior receipt, and matching run ID verified. Earlier gaps remain in state. Pending remote jobs: none recorded.",
-    "started_checkpoint_commit": "25052da5b5a3fc3e25a23e8c1c3f1d660bd33bec",
+    "status": "Bounded source and independent synthetic-value controls complete. Exact-source runner acceptance and matched benchmarks blocked. Audit incomplete.",
+    "reconciliation": "2026-12-04 terminal output and receipt verified. Earlier missing reports retained. No recorded pending remote jobs.",
+    "started_checkpoint_commit": "7fb5163af2ca4c07481b74e5d7074a9c0c12db5f",
     "actual_runner_sha": null,
     "reviewed_runner_source_sha": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6",
     "peer_sha": "4f1a834c1ad92d9248b6fab13b3f7374189ee520",
@@ -12889,31 +13357,31 @@
     "effort": null,
     "helper_count": 1,
     "verifier_b_count": 0,
-    "publication_status": "published_verified",
-    "prepared_utc": "2026-12-04T02:11:09Z",
+    "publication_status": "prepared_pending_remote_verification",
+    "prepared_utc": "2026-12-05T02:12:22Z",
     "new_product_runs": 0,
     "remote_compute_dispatched": 0,
     "pending_jobs": [],
     "scope_counts": {
       "tracked_files": 159,
-      "known_unread_lines": 35979,
-      "paths_with_known_unread_lines": 116,
+      "known_unread_lines": 35322,
+      "paths_with_known_unread_lines": 112,
       "unknown_or_nonapplicable_line_counts": 5,
-      "added_current_semantic_lines": 1008,
-      "helper_overlap_lines": 654
+      "added_current_semantic_lines": 657,
+      "helper_scope_lines": 2214,
+      "helper_overlap_lines": 749
     },
-    "evidence": "2026-12-04-engineering/evidence.json",
-    "report": "2026-12-04.md",
-    "publication_receipt": "2026-12-04-engineering/publication.json",
+    "evidence": "2026-12-05-performance/evidence.json",
+    "report": "2026-12-05.md",
+    "publication_receipt": "2026-12-05-performance/publication.json",
     "stages": [
-      "pinned protocol, source, output and started checkpoint verified",
-      "common CI and lock metadata observed",
-      "fresh static lane trace and independent review complete",
-      "report and queue prepared"
+      "pinned verified methods, current main and audit output",
+      "started checkpoint persisted and verified",
+      "original CI and historical/review carry checked",
+      "fresh static trace and independent synthetic-value controls complete",
+      "terminal audit files prepared"
     ],
-    "next": "On a qualified runner, prove the locked subset and expected workspace origins in each Python 3.11 component environment before invoking its probe or tests. Retain the component-only closure and mining-absence control.",
-    "verified_report_commit": "8bd15e6ec5008a3765f689385f5b84ca253c6bd3",
-    "completed_utc": "2026-12-04T02:12:04Z"
+    "next": "Use a qualified exact-source runner to compare true root relocation, changed external and literal values, absent required artifacts, malformed JSON/JSONL, zero-byte gzip and substantive trial changes. Reuse an existing qualifying run where applicable. Establish a matched benchmark only after the comparison gate is demonstrated."
   },
   "publication_history": [
     {
@@ -14145,57 +14613,13 @@
     }
   ],
   "publication_current_run": {
-    "run_id": "b42607bf-e19c-832a-88be-904470d75618",
-    "status": "published_verified",
+    "run_id": "b9945942-7fb0-8330-a0e8-1b50b5c6a57e",
+    "status": "prepared_pending_remote_verification",
     "branch": "gpt/repo-audits",
-    "report_commit": "8bd15e6ec5008a3765f689385f5b84ca253c6bd3",
-    "report_url": "https://github.com/sasasqt/invest/blob/8bd15e6ec5008a3765f689385f5b84ca253c6bd3/audits/gpt/2026-12-04.md",
-    "evidence_url": "https://github.com/sasasqt/invest/blob/8bd15e6ec5008a3765f689385f5b84ca253c6bd3/audits/gpt/2026-12-04-engineering/evidence.json",
-    "parent": "25052da5b5a3fc3e25a23e8c1c3f1d660bd33bec",
-    "tree": "59c19b9ce877cc3ab441d55a5b8fe74e7547daa1",
-    "verified_utc": "2026-12-04T02:12:04Z",
-    "elapsed_to_report_verification_seconds": 591,
-    "source_final": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6",
-    "audited_sha": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6",
-    "model_effort": "unavailable",
-    "changed_paths": [
-      "audits/gpt/2026-12-04-engineering/evidence.json",
-      "audits/gpt/2026-12-04-engineering/method-verification.json",
-      "audits/gpt/2026-12-04-engineering/reading.json",
-      "audits/gpt/2026-12-04-engineering/reviewer1-initial.json",
-      "audits/gpt/2026-12-04-engineering/reviewer2-initial.md",
-      "audits/gpt/2026-12-04-engineering/reviewer2.md",
-      "audits/gpt/2026-12-04-engineering/runner-lane-static.json",
-      "audits/gpt/2026-12-04-engineering/runner-lane-static.py",
-      "audits/gpt/2026-12-04.md",
-      "audits/gpt/checkpoint.json",
-      "audits/gpt/coverage-map.json",
-      "audits/gpt/coverage-map.md",
-      "audits/gpt/coverage.csv",
-      "audits/gpt/cross-check.md",
-      "audits/gpt/exploration.json",
-      "audits/gpt/findings.json",
-      "audits/gpt/findings.md",
-      "audits/gpt/state.json",
-      "audits/gpt/validation.csv"
-    ],
-    "verified_blobs": [
-      {
-        "path": "audits/gpt/2026-12-04.md",
-        "sha": "d5d0b2afa846b0a56cb18e3978222a16d4cee29c"
-      },
-      {
-        "path": "audits/gpt/2026-12-04-engineering/evidence.json",
-        "sha": "cf6c667a71a4cc90ffd99d42f33ed6fa1c100bdc"
-      },
-      {
-        "path": "audits/gpt/2026-12-04-engineering/reviewer2.md",
-        "sha": "17c0c4eede1b9949603bd7fc7a3e6278aa71e1ae"
-      }
-    ],
-    "verification": "Exact local and remote blob IDs, recursive tree delta and single parent verified before guarded fast-forward. Report, evidence and independent review were read back."
+    "parent": "7fb5163af2ca4c07481b74e5d7074a9c0c12db5f",
+    "report": "2026-12-05.md"
   },
-  "remaining_work_current_visit": "On a qualified runner, prove the locked subset and expected workspace origins in each Python 3.11 component environment before invoking its probe or tests. Retain the component-only closure and mining-absence control.",
+  "remaining_work_current_visit": "Use a qualified exact-source runner to compare true root relocation, changed external and literal values, absent required artifacts, malformed JSON/JSONL, zero-byte gzip and substantive trial changes. Reuse an existing qualifying run where applicable. Establish a matched benchmark only after the comparison gate is demonstrated.",
   "runtime_validation_history": [
     {
       "superseded_as_latest_on": "2026-11-10",
@@ -14232,6 +14656,5 @@
         138654546084
       ]
     }
-  ],
-  "completed_utc": "2026-12-04T02:12:04Z"
+  ]
 }

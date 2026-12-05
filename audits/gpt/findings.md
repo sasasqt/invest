@@ -113,3 +113,10 @@ No new defect confirmed in the bounded static acceptance review at `eb64ad8f317f
 ## 2026-12-04 engineering
 
 **GA-2026-12-04-1 · Medium/P2 · Open.** The three fresh Python 3.11 component-test environments lack their own installed-lock gate. The primary fail-stop ordering is corrected in source. No actual package drift observed. [Evidence](2026-12-04-engineering/evidence.json).
+
+## 2026-12-05 performance
+
+**GA-2026-12-05-1 · Low/P3 · Open.** Output-root replacement can erase or invent a report difference. Paired standalone controls and two static traces corroborate the comparator mechanism. Default workload occurrence and affected timings remain unverified. [Evidence](2026-12-05-performance/evidence.json).
+
+- **GA-2026-12-05-2.** README says every invocation saves a manifest. Nonzero process exit and errors before the manifest write record an unsuccessful raw row without a manifest. A valid digest mismatch is still written.
+- **PR #36.** Known JSONL comparison label omits applied output-root normalization. Changing the label alters the manifest hash.

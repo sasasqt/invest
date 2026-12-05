@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "sha": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6",
-  "date": "2026-12-04",
+  "date": "2026-12-05",
   "files": [
     {
       "path": ".github/workflows/audit-runtime.yml",
@@ -17,28 +17,16 @@
         ],
         [
           53,
-          95
-        ],
-        [
-          97,
           167
         ]
       ],
       "main_ranges": [
         [
           1,
-          15
-        ],
-        [
-          20,
           51
         ],
         [
           53,
-          95
-        ],
-        [
-          97,
           167
         ]
       ],
@@ -59,61 +47,32 @@
       "status": "partially_reviewed",
       "inventory_sha": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6",
       "inventory_date": "2026-12-04",
-      "bytes_verified_this_run": true,
+      "bytes_verified_this_run": false,
       "this_run_main_ranges": [
         [
           1,
-          15
+          35
         ],
         [
-          20,
-          51
-        ],
-        [
-          53,
-          95
-        ],
-        [
-          97,
+          96,
           167
         ]
       ],
-      "this_run_verifier_ranges": [
-        [
-          36,
-          47
-        ],
-        [
-          65,
-          67
-        ],
-        [
-          109,
-          111
-        ],
-        [
-          119,
-          154
-        ]
-      ],
+      "this_run_verifier_ranges": [],
       "unread_ranges": [
         [
           52,
           52
-        ],
-        [
-          96,
-          96
         ]
       ],
       "audited_sha": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6",
       "prior_evidence_reused": false,
       "prior_ranges": [],
-      "last_review_date": "2026-12-04",
+      "last_review_date": "2026-12-05",
       "checks": [
         "current blob bytes matched"
       ],
-      "evidence": "2026-12-04-engineering/reading.json",
+      "evidence": "2026-12-05-performance/reading.json",
       "review_history": [
         {
           "date": "2026-12-03",
@@ -175,9 +134,27 @@
             ]
           ],
           "evidence": "2026-12-04-engineering/reading.json"
+        },
+        {
+          "date": "2026-12-05",
+          "run_id": "b9945942-7fb0-8330-a0e8-1b50b5c6a57e",
+          "source_sha": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6",
+          "blob": "535399e4583266314fcf09a93fca6a61dd341d4d",
+          "main_ranges": [
+            [
+              1,
+              35
+            ],
+            [
+              96,
+              167
+            ]
+          ],
+          "verifier_ranges": [],
+          "evidence": "2026-12-05-performance/reading.json"
         }
       ],
-      "static_evidence_freshness": "current scoped static check; no new runtime promotion",
+      "static_evidence_freshness": "Current for the exact pinned ranges and demonstrated static scope.",
       "behavioral_evidence_freshness": "Historical or unavailable outside the explicitly observed exact-main standard CI and reviewed chain. Dependency changes require applicability review.",
       "mode": "100644"
     },
@@ -219,10 +196,10 @@
         "time grid and evidence lineage",
         "settlement comparator returns and evidence propagation"
       ],
-      "evidence": "2026-12-04-engineering/reading.json",
+      "evidence": "2026-12-05-performance/reading.json",
       "audited_sha": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6",
       "status": "reviewed",
-      "last_review_date": "2026-12-04",
+      "last_review_date": "2026-12-05",
       "exclusion_reason": null,
       "behavioral_check": "Not executed this run; same-SHA historical CI separately linked",
       "peer_review": "Peer file-level claim at4930f9e; no per-file blob identities/exact ranges, not unioned",
@@ -235,24 +212,11 @@
       ],
       "this_run_main_ranges": [
         [
-          18,
-          79
+          11,
+          30
         ]
       ],
-      "this_run_verifier_ranges": [
-        [
-          20,
-          22
-        ],
-        [
-          37,
-          39
-        ],
-        [
-          57,
-          79
-        ]
-      ],
+      "this_run_verifier_ranges": [],
       "review_history": [
         {
           "date": "2026-11-02",
@@ -384,13 +348,27 @@
             ]
           ],
           "evidence": "2026-12-04-engineering/reading.json"
+        },
+        {
+          "date": "2026-12-05",
+          "run_id": "b9945942-7fb0-8330-a0e8-1b50b5c6a57e",
+          "source_sha": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6",
+          "blob": "a23c929a5e146d1695e26a18076ef8dc4b8a008d",
+          "main_ranges": [
+            [
+              11,
+              30
+            ]
+          ],
+          "verifier_ranges": [],
+          "evidence": "2026-12-05-performance/reading.json"
         }
       ],
       "inventory_sha": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6",
       "inventory_date": "2026-12-04",
-      "bytes_verified_this_run": true,
+      "bytes_verified_this_run": false,
       "behavioral_evidence_freshness": "Static and standalone synthetic arithmetic, with older exact-main CI limited to its executed cases.",
-      "static_evidence_freshness": "current scoped static check; no new runtime promotion",
+      "static_evidence_freshness": "Current for the exact pinned ranges and demonstrated static scope.",
       "unread_ranges": [],
       "mode": "100644",
       "prior_blob_scopes": [
@@ -468,12 +446,7 @@
       "peer_review": "Peer file-level claim at4930f9e; no per-file blob identities/exact ranges, not unioned",
       "prior_evidence_reused": false,
       "prior_ranges": [],
-      "this_run_main_ranges": [
-        [
-          1,
-          41
-        ]
-      ],
+      "this_run_main_ranges": [],
       "this_run_verifier_ranges": [],
       "review_history": [
         {
@@ -500,7 +473,7 @@
       ],
       "inventory_sha": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6",
       "inventory_date": "2026-12-04",
-      "bytes_verified_this_run": true,
+      "bytes_verified_this_run": false,
       "behavioral_evidence_freshness": "Historical or unavailable outside the explicitly observed exact-main standard CI and reviewed chain. Dependency changes require applicability review.",
       "static_evidence_freshness": "current scoped static check; no new runtime promotion",
       "unread_ranges": [],
@@ -565,22 +538,8 @@
       "peer_review": "Peer file-level claim at4930f9e; no per-file blob identities/exact ranges, not unioned",
       "prior_evidence_reused": false,
       "prior_ranges": [],
-      "this_run_main_ranges": [
-        [
-          5,
-          59
-        ]
-      ],
-      "this_run_verifier_ranges": [
-        [
-          9,
-          13
-        ],
-        [
-          52,
-          57
-        ]
-      ],
+      "this_run_main_ranges": [],
+      "this_run_verifier_ranges": [],
       "review_history": [
         {
           "date": "2026-11-02",
@@ -627,7 +586,7 @@
       ],
       "inventory_sha": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6",
       "inventory_date": "2026-12-04",
-      "bytes_verified_this_run": true,
+      "bytes_verified_this_run": false,
       "behavioral_evidence_freshness": "Historical or unavailable outside the explicitly observed exact-main standard CI and reviewed chain. Dependency changes require applicability review.",
       "static_evidence_freshness": "current scoped static check; no new runtime promotion",
       "unread_ranges": [
@@ -717,12 +676,7 @@
       "peer_review": "Peer file-level claim at4930f9e; no per-file blob identities/exact ranges, not unioned",
       "prior_evidence_reused": false,
       "prior_ranges": [],
-      "this_run_main_ranges": [
-        [
-          91,
-          147
-        ]
-      ],
+      "this_run_main_ranges": [],
       "this_run_verifier_ranges": [],
       "review_history": [
         {
@@ -749,7 +703,7 @@
       ],
       "inventory_sha": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6",
       "inventory_date": "2026-12-04",
-      "bytes_verified_this_run": true,
+      "bytes_verified_this_run": false,
       "behavioral_evidence_freshness": "Historical or unavailable outside the explicitly observed exact-main standard CI and reviewed chain. Dependency changes require applicability review.",
       "static_evidence_freshness": "current scoped static check; no new runtime promotion",
       "unread_ranges": [
@@ -860,7 +814,7 @@
       ],
       "inventory_sha": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6",
       "inventory_date": "2026-12-04",
-      "bytes_verified_this_run": true,
+      "bytes_verified_this_run": false,
       "behavioral_evidence_freshness": "Historical or unavailable outside the explicitly observed exact-main standard CI and reviewed chain. Dependency changes require applicability review.",
       "static_evidence_freshness": "new or changed; older blob review retained as historical",
       "unread_ranges": [
@@ -941,7 +895,7 @@
       ],
       "inventory_sha": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6",
       "inventory_date": "2026-12-04",
-      "bytes_verified_this_run": true,
+      "bytes_verified_this_run": false,
       "behavioral_evidence_freshness": "Historical or unavailable outside the explicitly observed exact-main standard CI and reviewed chain. Dependency changes require applicability review.",
       "static_evidence_freshness": "Prior ranges retained on prior blob",
       "unread_ranges": [
@@ -1049,7 +1003,7 @@
       ],
       "inventory_sha": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6",
       "inventory_date": "2026-12-04",
-      "bytes_verified_this_run": true,
+      "bytes_verified_this_run": false,
       "behavioral_evidence_freshness": "Historical or unavailable outside the explicitly observed exact-main standard CI and reviewed chain. Dependency changes require applicability review.",
       "static_evidence_freshness": "invalidated for prior source content; previous ranges preserved in content history",
       "unread_ranges": [
@@ -1273,7 +1227,7 @@
       ],
       "inventory_sha": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6",
       "inventory_date": "2026-12-04",
-      "bytes_verified_this_run": true,
+      "bytes_verified_this_run": false,
       "behavioral_evidence_freshness": "Historical or unavailable outside the explicitly observed exact-main standard CI and reviewed chain. Dependency changes require applicability review.",
       "static_evidence_freshness": "current for reviewed exact ranges; no behavioral promotion",
       "unread_ranges": [
@@ -1755,7 +1709,7 @@
       ],
       "inventory_sha": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6",
       "inventory_date": "2026-12-04",
-      "bytes_verified_this_run": true,
+      "bytes_verified_this_run": false,
       "behavioral_evidence_freshness": "Static and standalone synthetic arithmetic, with older exact-main CI limited to its executed cases.",
       "static_evidence_freshness": "current for reviewed exact ranges; no behavioral promotion",
       "unread_ranges": [
@@ -1831,7 +1785,7 @@
       ],
       "verifier_a_ranges": [
         [
-          153,
+          139,
           161
         ]
       ],
@@ -1841,18 +1795,14 @@
       "bytes_verified_this_run": true,
       "this_run_main_ranges": [
         [
-          94,
-          106
-        ],
-        [
           139,
-          161
+          152
         ]
       ],
       "this_run_verifier_ranges": [
         [
-          153,
-          161
+          139,
+          152
         ]
       ],
       "unread_ranges": [
@@ -1877,12 +1827,12 @@
           162
         ]
       ],
-      "last_review_date": "2026-12-04",
+      "last_review_date": "2026-12-05",
       "checks": [
         "current blob bytes matched",
         "2026-11-21 canonical Git blob identity and static semantic trace"
       ],
-      "evidence": "2026-12-04-engineering/reading.json",
+      "evidence": "2026-12-05-performance/reading.json",
       "review_history": [
         {
           "date": "2026-11-14",
@@ -1943,9 +1893,28 @@
             ]
           ],
           "evidence": "2026-12-04-engineering/reading.json"
+        },
+        {
+          "date": "2026-12-05",
+          "run_id": "b9945942-7fb0-8330-a0e8-1b50b5c6a57e",
+          "source_sha": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6",
+          "blob": "cfb25f94de6d731483026570a51ff66a4b6fdecd",
+          "main_ranges": [
+            [
+              139,
+              152
+            ]
+          ],
+          "verifier_ranges": [
+            [
+              139,
+              152
+            ]
+          ],
+          "evidence": "2026-12-05-performance/reading.json"
         }
       ],
-      "static_evidence_freshness": "current scoped static check; no new runtime promotion",
+      "static_evidence_freshness": "Current for the exact pinned ranges and demonstrated static scope.",
       "behavioral_evidence_freshness": "Scoped exact standard CI and standalone parser controls; full workload acceptance unverified",
       "mode": "100644"
     },
@@ -1977,19 +1946,9 @@
       "status": "reviewed",
       "inventory_sha": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6",
       "inventory_date": "2026-12-04",
-      "bytes_verified_this_run": true,
-      "this_run_main_ranges": [
-        [
-          1,
-          17
-        ]
-      ],
-      "this_run_verifier_ranges": [
-        [
-          7,
-          17
-        ]
-      ],
+      "bytes_verified_this_run": false,
+      "this_run_main_ranges": [],
+      "this_run_verifier_ranges": [],
       "unread_ranges": [],
       "audited_sha": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6",
       "prior_evidence_reused": false,
@@ -2059,26 +2018,36 @@
           156
         ]
       ],
-      "verifier_a_ranges": [],
+      "verifier_a_ranges": [
+        [
+          63,
+          82
+        ],
+        [
+          97,
+          100
+        ]
+      ],
       "status": "partially_reviewed",
       "inventory_sha": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6",
       "inventory_date": "2026-12-04",
       "bytes_verified_this_run": true,
       "this_run_main_ranges": [
         [
-          5,
-          14
-        ],
-        [
-          76,
-          95
-        ],
-        [
-          133,
-          156
+          62,
+          81
         ]
       ],
-      "this_run_verifier_ranges": [],
+      "this_run_verifier_ranges": [
+        [
+          63,
+          82
+        ],
+        [
+          97,
+          100
+        ]
+      ],
       "unread_ranges": [
         [
           1,
@@ -2105,12 +2074,12 @@
           100
         ]
       ],
-      "last_review_date": "2026-12-04",
+      "last_review_date": "2026-12-05",
       "checks": [
         "current blob bytes matched",
         "2026-11-21 canonical Git blob identity and static semantic trace"
       ],
-      "evidence": "2026-12-04-engineering/reading.json",
+      "evidence": "2026-12-05-performance/reading.json",
       "review_history": [
         {
           "date": "2026-11-14",
@@ -2174,9 +2143,32 @@
           ],
           "verifier_ranges": [],
           "evidence": "2026-12-04-engineering/reading.json"
+        },
+        {
+          "date": "2026-12-05",
+          "run_id": "b9945942-7fb0-8330-a0e8-1b50b5c6a57e",
+          "source_sha": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6",
+          "blob": "c5b197ca2a268f06c24d56ed2429595ba2055e8b",
+          "main_ranges": [
+            [
+              62,
+              81
+            ]
+          ],
+          "verifier_ranges": [
+            [
+              63,
+              82
+            ],
+            [
+              97,
+              100
+            ]
+          ],
+          "evidence": "2026-12-05-performance/reading.json"
         }
       ],
-      "static_evidence_freshness": "current scoped static check; no new runtime promotion",
+      "static_evidence_freshness": "Current for the exact pinned ranges and demonstrated static scope.",
       "behavioral_evidence_freshness": "Scoped exact standard CI and standalone parser controls; full workload acceptance unverified",
       "mode": "100644"
     },
@@ -2193,7 +2185,7 @@
       "status": "inventoried",
       "inventory_sha": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6",
       "inventory_date": "2026-12-04",
-      "bytes_verified_this_run": true,
+      "bytes_verified_this_run": false,
       "this_run_main_ranges": [],
       "this_run_verifier_ranges": [],
       "unread_ranges": [
@@ -2263,7 +2255,7 @@
       "status": "inventoried",
       "inventory_sha": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6",
       "inventory_date": "2026-12-04",
-      "bytes_verified_this_run": true,
+      "bytes_verified_this_run": false,
       "this_run_main_ranges": [],
       "this_run_verifier_ranges": [],
       "unread_ranges": [
@@ -2372,31 +2364,9 @@
       "status": "partially_reviewed",
       "inventory_sha": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6",
       "inventory_date": "2026-12-04",
-      "bytes_verified_this_run": true,
-      "this_run_main_ranges": [
-        [
-          721,
-          728
-        ],
-        [
-          776,
-          856
-        ],
-        [
-          871,
-          902
-        ]
-      ],
-      "this_run_verifier_ranges": [
-        [
-          278,
-          339
-        ],
-        [
-          785,
-          856
-        ]
-      ],
+      "bytes_verified_this_run": false,
+      "this_run_main_ranges": [],
+      "this_run_verifier_ranges": [],
       "unread_ranges": [
         [
           1,
@@ -2477,7 +2447,7 @@
       "status": "inventoried",
       "inventory_sha": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6",
       "inventory_date": "2026-12-04",
-      "bytes_verified_this_run": true,
+      "bytes_verified_this_run": false,
       "this_run_main_ranges": [],
       "this_run_verifier_ranges": [],
       "unread_ranges": [
@@ -2528,16 +2498,16 @@
       ],
       "verifier_a_ranges": [
         [
+          20,
+          149
+        ],
+        [
           321,
           337
         ],
         [
           367,
-          546
-        ],
-        [
-          549,
-          561
+          623
         ]
       ],
       "status": "partially_reviewed",
@@ -2546,22 +2516,22 @@
       "bytes_verified_this_run": true,
       "this_run_main_ranges": [
         [
-          317,
-          561
+          66,
+          149
+        ],
+        [
+          547,
+          622
         ]
       ],
       "this_run_verifier_ranges": [
         [
-          321,
-          337
+          20,
+          149
         ],
         [
-          367,
-          546
-        ],
-        [
-          549,
-          561
+          547,
+          623
         ]
       ],
       "unread_ranges": [
@@ -2586,12 +2556,12 @@
           627
         ]
       ],
-      "last_review_date": "2026-12-04",
+      "last_review_date": "2026-12-05",
       "checks": [
         "current blob bytes matched",
         "2026-11-21 canonical Git blob identity and static semantic trace"
       ],
-      "evidence": "2026-12-04-engineering/reading.json",
+      "evidence": "2026-12-05-performance/reading.json",
       "review_history": [
         {
           "date": "2026-11-14",
@@ -2672,9 +2642,36 @@
             ]
           ],
           "evidence": "2026-12-04-engineering/reading.json"
+        },
+        {
+          "date": "2026-12-05",
+          "run_id": "b9945942-7fb0-8330-a0e8-1b50b5c6a57e",
+          "source_sha": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6",
+          "blob": "8a48e64dacc6645cad5a94e13d33de4c8d01aa26",
+          "main_ranges": [
+            [
+              66,
+              149
+            ],
+            [
+              547,
+              622
+            ]
+          ],
+          "verifier_ranges": [
+            [
+              20,
+              149
+            ],
+            [
+              547,
+              623
+            ]
+          ],
+          "evidence": "2026-12-05-performance/reading.json"
         }
       ],
-      "static_evidence_freshness": "current scoped static check; no new runtime promotion",
+      "static_evidence_freshness": "Current for the exact pinned ranges and demonstrated static scope.",
       "behavioral_evidence_freshness": "Scoped exact standard CI and standalone parser controls; full workload acceptance unverified",
       "mode": "100644"
     },
@@ -2691,7 +2688,7 @@
       "status": "inventoried",
       "inventory_sha": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6",
       "inventory_date": "2026-12-04",
-      "bytes_verified_this_run": true,
+      "bytes_verified_this_run": false,
       "this_run_main_ranges": [],
       "this_run_verifier_ranges": [],
       "unread_ranges": [
@@ -2722,28 +2719,32 @@
       "inspection_depth": "exact static semantic source ranges",
       "line_ranges": [
         [
-          3201,
-          3245
+          909,
+          928
         ],
         [
-          3463,
+          3201,
+          3343
+        ],
+        [
+          3370,
           3603
         ],
         [
           3613,
-          3659
-        ],
-        [
-          3668,
-          3679
+          3684
         ],
         [
           3694,
           3845
         ],
         [
-          3859,
-          3900
+          3847,
+          3902
+        ],
+        [
+          3993,
+          4051
         ],
         [
           4152,
@@ -2753,7 +2754,7 @@
       "main_ranges": [
         [
           3201,
-          3245
+          3333
         ],
         [
           3463,
@@ -2768,8 +2769,16 @@
           3845
         ],
         [
+          3847,
+          3857
+        ],
+        [
           3859,
           3900
+        ],
+        [
+          3993,
+          4051
         ],
         [
           4152,
@@ -2778,20 +2787,36 @@
       ],
       "verifier_a_ranges": [
         [
+          909,
+          928
+        ],
+        [
+          3201,
+          3343
+        ],
+        [
+          3370,
+          3564
+        ],
+        [
           3569,
           3601
         ],
         [
           3613,
-          3659
-        ],
-        [
-          3668,
-          3679
+          3684
         ],
         [
           3737,
           3845
+        ],
+        [
+          3847,
+          3902
+        ],
+        [
+          3993,
+          4047
         ],
         [
           4152,
@@ -2804,67 +2829,83 @@
       "bytes_verified_this_run": true,
       "this_run_main_ranges": [
         [
-          3568,
-          3603
+          3246,
+          3333
         ],
         [
-          3694,
-          3845
+          3463,
+          3532
         ],
         [
-          4152,
-          4215
+          3847,
+          3857
+        ],
+        [
+          3872,
+          3889
+        ],
+        [
+          3993,
+          4051
         ]
       ],
       "this_run_verifier_ranges": [
         [
-          3569,
-          3601
+          909,
+          928
         ],
         [
-          3613,
-          3659
+          3201,
+          3343
         ],
         [
-          3668,
-          3679
+          3370,
+          3564
         ],
         [
-          3737,
-          3845
+          3617,
+          3684
         ],
         [
-          4152,
-          4229
+          3847,
+          3902
+        ],
+        [
+          3993,
+          4047
         ]
       ],
       "unread_ranges": [
         [
           1,
+          908
+        ],
+        [
+          929,
           3200
         ],
         [
-          3246,
-          3462
+          3344,
+          3369
         ],
         [
           3604,
           3612
         ],
         [
-          3660,
-          3667
-        ],
-        [
-          3680,
+          3685,
           3693
         ],
         [
           3846,
-          3858
+          3846
         ],
         [
-          3901,
+          3903,
+          3992
+        ],
+        [
+          4052,
           4151
         ],
         [
@@ -2892,12 +2933,12 @@
           3900
         ]
       ],
-      "last_review_date": "2026-12-04",
+      "last_review_date": "2026-12-05",
       "checks": [
         "current blob bytes matched",
         "2026-11-21 canonical Git blob identity and static semantic trace"
       ],
-      "evidence": "2026-12-04-engineering/reading.json",
+      "evidence": "2026-12-05-performance/reading.json",
       "review_history": [
         {
           "date": "2026-11-14",
@@ -2990,9 +3031,64 @@
             ]
           ],
           "evidence": "2026-12-04-engineering/reading.json"
+        },
+        {
+          "date": "2026-12-05",
+          "run_id": "b9945942-7fb0-8330-a0e8-1b50b5c6a57e",
+          "source_sha": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6",
+          "blob": "e1e3f3e6f751957a923faa853d5283cceb825e8b",
+          "main_ranges": [
+            [
+              3246,
+              3333
+            ],
+            [
+              3463,
+              3532
+            ],
+            [
+              3847,
+              3857
+            ],
+            [
+              3872,
+              3889
+            ],
+            [
+              3993,
+              4051
+            ]
+          ],
+          "verifier_ranges": [
+            [
+              909,
+              928
+            ],
+            [
+              3201,
+              3343
+            ],
+            [
+              3370,
+              3564
+            ],
+            [
+              3617,
+              3684
+            ],
+            [
+              3847,
+              3902
+            ],
+            [
+              3993,
+              4047
+            ]
+          ],
+          "evidence": "2026-12-05-performance/reading.json"
         }
       ],
-      "static_evidence_freshness": "current scoped static check; no new runtime promotion",
+      "static_evidence_freshness": "Current for the exact pinned ranges and demonstrated static scope.",
       "behavioral_evidence_freshness": "Scoped exact standard CI and standalone parser controls; full workload acceptance unverified",
       "mode": "100644"
     },
@@ -3009,7 +3105,7 @@
       "status": "inventoried",
       "inventory_sha": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6",
       "inventory_date": "2026-12-04",
-      "bytes_verified_this_run": true,
+      "bytes_verified_this_run": false,
       "this_run_main_ranges": [],
       "this_run_verifier_ranges": [],
       "unread_ranges": [
@@ -3044,7 +3140,7 @@
       "status": "inventoried",
       "inventory_sha": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6",
       "inventory_date": "2026-12-04",
-      "bytes_verified_this_run": true,
+      "bytes_verified_this_run": false,
       "this_run_main_ranges": [],
       "this_run_verifier_ranges": [],
       "unread_ranges": [
@@ -3094,19 +3190,9 @@
       "status": "partially_reviewed",
       "inventory_sha": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6",
       "inventory_date": "2026-12-04",
-      "bytes_verified_this_run": true,
-      "this_run_main_ranges": [
-        [
-          14,
-          57
-        ]
-      ],
-      "this_run_verifier_ranges": [
-        [
-          14,
-          57
-        ]
-      ],
+      "bytes_verified_this_run": false,
+      "this_run_main_ranges": [],
+      "this_run_verifier_ranges": [],
       "unread_ranges": [
         [
           1,
@@ -3651,22 +3737,8 @@
           17
         ]
       ],
-      "this_run_main_ranges": [
-        [
-          1,
-          17
-        ]
-      ],
-      "this_run_verifier_ranges": [
-        [
-          6,
-          7
-        ],
-        [
-          16,
-          17
-        ]
-      ],
+      "this_run_main_ranges": [],
+      "this_run_verifier_ranges": [],
       "review_history": [
         {
           "date": "2026-11-02",
@@ -3706,7 +3778,7 @@
       ],
       "inventory_sha": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6",
       "inventory_date": "2026-12-04",
-      "bytes_verified_this_run": true,
+      "bytes_verified_this_run": false,
       "behavioral_evidence_freshness": "Historical or unavailable outside the explicitly observed exact-main standard CI and reviewed chain. Dependency changes require applicability review.",
       "static_evidence_freshness": "current scoped static check; no new runtime promotion",
       "unread_ranges": [],
@@ -3857,7 +3929,7 @@
       "component": "mining",
       "category": "first_party_source",
       "line_count": 72,
-      "inspection_depth": "Exact semantic source ranges; cumulative current-blob union",
+      "inspection_depth": "exact static semantic source ranges",
       "line_ranges": [
         [
           1,
@@ -3890,10 +3962,10 @@
       "lenses": [
         "inventory"
       ],
-      "evidence": "2026-12-03-integration/reading.json",
+      "evidence": "2026-12-05-performance/reading.json",
       "audited_sha": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6",
       "status": "reviewed",
-      "last_review_date": "2026-12-03",
+      "last_review_date": "2026-12-05",
       "exclusion_reason": null,
       "behavioral_check": "No product execution; static trace and standalone contract arithmetic only",
       "peer_review": "Peer file-level claim at4930f9e; no per-file blob identities/exact ranges, not unioned",
@@ -3905,7 +3977,12 @@
         ]
       ],
       "this_run_main_ranges": [],
-      "this_run_verifier_ranges": [],
+      "this_run_verifier_ranges": [
+        [
+          25,
+          72
+        ]
+      ],
       "review_history": [
         {
           "date": "2026-11-02",
@@ -3955,13 +4032,27 @@
             ]
           ],
           "evidence": "2026-12-03-integration/reading.json"
+        },
+        {
+          "date": "2026-12-05",
+          "run_id": "b9945942-7fb0-8330-a0e8-1b50b5c6a57e",
+          "source_sha": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6",
+          "blob": "0e6f93023dfbb1fb6bc86495be75f281f0252b26",
+          "main_ranges": [],
+          "verifier_ranges": [
+            [
+              25,
+              72
+            ]
+          ],
+          "evidence": "2026-12-05-performance/reading.json"
         }
       ],
       "inventory_sha": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6",
       "inventory_date": "2026-12-04",
-      "bytes_verified_this_run": false,
+      "bytes_verified_this_run": true,
       "behavioral_evidence_freshness": "Historical or unavailable outside the explicitly observed exact-main standard CI and reviewed chain. Dependency changes require applicability review.",
-      "static_evidence_freshness": "current for reviewed exact ranges; no behavioral promotion",
+      "static_evidence_freshness": "Current for the exact pinned ranges and demonstrated static scope.",
       "unread_ranges": [],
       "remote_test_coverage": {
         "source_sha": "eb64ad8f317fdb81d652a0c2ac1bbcbedd4b63f2",
@@ -3997,7 +4088,7 @@
       "component": "mining",
       "category": "first_party_source",
       "line_count": 1070,
-      "inspection_depth": "Exact semantic source ranges; cumulative current-blob union",
+      "inspection_depth": "exact static semantic source ranges",
       "line_ranges": [
         [
           71,
@@ -4008,11 +4099,7 @@
           381
         ],
         [
-          446,
-          506
-        ],
-        [
-          509,
+          383,
           521
         ],
         [
@@ -4029,7 +4116,7 @@
         ],
         [
           692,
-          879
+          885
         ],
         [
           915,
@@ -4046,11 +4133,7 @@
           378
         ],
         [
-          446,
-          506
-        ],
-        [
-          509,
+          413,
           521
         ],
         [
@@ -4067,13 +4150,17 @@
         ],
         [
           820,
-          872
+          876
         ]
       ],
       "verifier_a_ranges": [
         [
           279,
           381
+        ],
+        [
+          383,
+          497
         ],
         [
           619,
@@ -4085,7 +4172,7 @@
         ],
         [
           692,
-          879
+          885
         ],
         [
           915,
@@ -4115,17 +4202,43 @@
         "RECORD preflight, provenance and recovery",
         "time grid and evidence lineage"
       ],
-      "evidence": "2026-12-03-integration/reading.json",
+      "evidence": "2026-12-05-performance/reading.json",
       "audited_sha": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6",
       "status": "partially_reviewed",
-      "last_review_date": "2026-12-03",
+      "last_review_date": "2026-12-05",
       "exclusion_reason": null,
       "behavioral_check": "product runtime unavailable in this audit",
       "peer_review": "Peer file-level claim at4930f9e; no per-file blob identities/exact ranges, not unioned",
       "prior_evidence_reused": true,
       "prior_ranges": [],
-      "this_run_main_ranges": [],
-      "this_run_verifier_ranges": [],
+      "this_run_main_ranges": [
+        [
+          413,
+          499
+        ],
+        [
+          504,
+          519
+        ],
+        [
+          820,
+          876
+        ]
+      ],
+      "this_run_verifier_ranges": [
+        [
+          383,
+          497
+        ],
+        [
+          698,
+          789
+        ],
+        [
+          820,
+          885
+        ]
+      ],
       "review_history": [
         {
           "date": "2026-11-02",
@@ -4566,6 +4679,41 @@
             ]
           ],
           "evidence": "2026-12-03-integration/reading.json"
+        },
+        {
+          "date": "2026-12-05",
+          "run_id": "b9945942-7fb0-8330-a0e8-1b50b5c6a57e",
+          "source_sha": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6",
+          "blob": "618af52e4d9c6e926ccc0cbbae2037a3bcb724be",
+          "main_ranges": [
+            [
+              413,
+              499
+            ],
+            [
+              504,
+              519
+            ],
+            [
+              820,
+              876
+            ]
+          ],
+          "verifier_ranges": [
+            [
+              383,
+              497
+            ],
+            [
+              698,
+              789
+            ],
+            [
+              820,
+              885
+            ]
+          ],
+          "evidence": "2026-12-05-performance/reading.json"
         }
       ],
       "content_history": [
@@ -4839,9 +4987,9 @@
       ],
       "inventory_sha": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6",
       "inventory_date": "2026-12-04",
-      "bytes_verified_this_run": false,
+      "bytes_verified_this_run": true,
       "behavioral_evidence_freshness": "Standalone synthetic arithmetic and scoped historical CI. No qualified runtime acceptance in this visit.",
-      "static_evidence_freshness": "current for reviewed exact ranges; no behavioral promotion",
+      "static_evidence_freshness": "Current for the exact pinned ranges and demonstrated static scope.",
       "unread_ranges": [
         [
           1,
@@ -4853,11 +5001,7 @@
         ],
         [
           382,
-          445
-        ],
-        [
-          507,
-          508
+          382
         ],
         [
           522,
@@ -4876,7 +5020,7 @@
           691
         ],
         [
-          880,
+          886,
           914
         ],
         [
@@ -5471,7 +5615,7 @@
       "component": "mining",
       "category": "first_party_source",
       "line_count": 77,
-      "inspection_depth": "Exact semantic source ranges; cumulative current-blob union",
+      "inspection_depth": "exact static semantic source ranges",
       "line_ranges": [
         [
           1,
@@ -5502,17 +5646,22 @@
         "contract consistency",
         "causality/accounting"
       ],
-      "evidence": "2026-12-03-integration/reading.json",
+      "evidence": "2026-12-05-performance/reading.json",
       "audited_sha": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6",
       "status": "reviewed",
-      "last_review_date": "2026-12-03",
+      "last_review_date": "2026-12-05",
       "exclusion_reason": null,
       "behavioral_check": "No product execution; static trace and standalone contract arithmetic only",
       "peer_review": "Peer file-level claim at4930f9e; no per-file blob identities/exact ranges, not unioned",
       "prior_evidence_reused": true,
       "prior_ranges": [],
       "this_run_main_ranges": [],
-      "this_run_verifier_ranges": [],
+      "this_run_verifier_ranges": [
+        [
+          53,
+          77
+        ]
+      ],
       "review_history": [
         {
           "date": "2026-11-02",
@@ -5597,13 +5746,27 @@
             ]
           ],
           "evidence": "2026-12-03-integration/reading.json"
+        },
+        {
+          "date": "2026-12-05",
+          "run_id": "b9945942-7fb0-8330-a0e8-1b50b5c6a57e",
+          "source_sha": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6",
+          "blob": "1d3e4137678fba58d31b79566d5cffd338f40a44",
+          "main_ranges": [],
+          "verifier_ranges": [
+            [
+              53,
+              77
+            ]
+          ],
+          "evidence": "2026-12-05-performance/reading.json"
         }
       ],
       "inventory_sha": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6",
       "inventory_date": "2026-12-04",
-      "bytes_verified_this_run": false,
+      "bytes_verified_this_run": true,
       "behavioral_evidence_freshness": "Scoped exact standard CI and standalone parser controls; full workload acceptance unverified",
-      "static_evidence_freshness": "current for reviewed exact ranges; no behavioral promotion",
+      "static_evidence_freshness": "Current for the exact pinned ranges and demonstrated static scope.",
       "unread_ranges": [],
       "remote_test_coverage": {
         "source_sha": "eb64ad8f317fdb81d652a0c2ac1bbcbedd4b63f2",
@@ -5671,8 +5834,12 @@
       "inspection_depth": "exact static semantic source ranges",
       "line_ranges": [
         [
-          161,
+          94,
           191
+        ],
+        [
+          313,
+          327
         ]
       ],
       "main_ranges": [
@@ -5681,7 +5848,16 @@
           191
         ]
       ],
-      "verifier_a_ranges": [],
+      "verifier_a_ranges": [
+        [
+          94,
+          191
+        ],
+        [
+          313,
+          327
+        ]
+      ],
       "reviewer_producer": [],
       "checks": [
         "blob_identity",
@@ -5699,10 +5875,10 @@
         "provenance and recovery",
         "RECORD preflight, provenance and recovery"
       ],
-      "evidence": "2026-12-04-engineering/reading.json",
+      "evidence": "2026-12-05-performance/reading.json",
       "audited_sha": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6",
       "status": "partially_reviewed",
-      "last_review_date": "2026-12-04",
+      "last_review_date": "2026-12-05",
       "exclusion_reason": null,
       "behavioral_check": "product runtime unavailable in this audit",
       "peer_review": "Peer file-level claim at4930f9e; no per-file blob identities/exact ranges, not unioned",
@@ -5714,7 +5890,16 @@
           191
         ]
       ],
-      "this_run_verifier_ranges": [],
+      "this_run_verifier_ranges": [
+        [
+          94,
+          191
+        ],
+        [
+          313,
+          327
+        ]
+      ],
       "review_history": [
         {
           "date": "2026-11-02",
@@ -5790,21 +5975,44 @@
           ],
           "verifier_ranges": [],
           "evidence": "2026-12-04-engineering/reading.json"
+        },
+        {
+          "date": "2026-12-05",
+          "run_id": "b9945942-7fb0-8330-a0e8-1b50b5c6a57e",
+          "source_sha": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6",
+          "blob": "ddff3090752d10c68399cea117d977deeb532543",
+          "main_ranges": [
+            [
+              161,
+              191
+            ]
+          ],
+          "verifier_ranges": [
+            [
+              94,
+              191
+            ],
+            [
+              313,
+              327
+            ]
+          ],
+          "evidence": "2026-12-05-performance/reading.json"
         }
       ],
       "inventory_sha": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6",
       "inventory_date": "2026-12-04",
       "bytes_verified_this_run": true,
       "behavioral_evidence_freshness": "Historical or unavailable outside the explicitly observed exact-main standard CI and reviewed chain. Dependency changes require applicability review.",
-      "static_evidence_freshness": "current scoped static check; no new runtime promotion",
+      "static_evidence_freshness": "Current for the exact pinned ranges and demonstrated static scope.",
       "unread_ranges": [
         [
           1,
-          160
+          93
         ],
         [
           192,
-          327
+          312
         ]
       ],
       "remote_test_coverage": {
@@ -5916,7 +6124,7 @@
       "component": "mining",
       "category": "first_party_source",
       "line_count": 114,
-      "inspection_depth": "Exact semantic source ranges; cumulative current-blob union",
+      "inspection_depth": "exact static semantic source ranges",
       "line_ranges": [
         [
           1,
@@ -5947,17 +6155,26 @@
       "lenses": [
         "inventory"
       ],
-      "evidence": "2026-12-03-integration/reading.json",
+      "evidence": "2026-12-05-performance/reading.json",
       "audited_sha": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6",
       "status": "reviewed",
-      "last_review_date": "2026-12-03",
+      "last_review_date": "2026-12-05",
       "exclusion_reason": null,
       "behavioral_check": "Not executed this run; same-SHA historical CI separately linked",
       "peer_review": "Peer file-level claim at4930f9e; no per-file blob identities/exact ranges, not unioned",
       "prior_evidence_reused": true,
       "prior_ranges": [],
       "this_run_main_ranges": [],
-      "this_run_verifier_ranges": [],
+      "this_run_verifier_ranges": [
+        [
+          18,
+          45
+        ],
+        [
+          72,
+          114
+        ]
+      ],
       "review_history": [
         {
           "date": "2026-11-02",
@@ -6023,6 +6240,24 @@
             ]
           ],
           "evidence": "2026-12-03-integration/reading.json"
+        },
+        {
+          "date": "2026-12-05",
+          "run_id": "b9945942-7fb0-8330-a0e8-1b50b5c6a57e",
+          "source_sha": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6",
+          "blob": "9322b7fb22fb3bffbab3edd3a5e44c665d55dc37",
+          "main_ranges": [],
+          "verifier_ranges": [
+            [
+              18,
+              45
+            ],
+            [
+              72,
+              114
+            ]
+          ],
+          "evidence": "2026-12-05-performance/reading.json"
         }
       ],
       "content_history": [
@@ -6068,9 +6303,9 @@
       ],
       "inventory_sha": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6",
       "inventory_date": "2026-12-04",
-      "bytes_verified_this_run": false,
+      "bytes_verified_this_run": true,
       "behavioral_evidence_freshness": "Standalone synthetic arithmetic and scoped historical CI. No qualified runtime acceptance in this visit.",
-      "static_evidence_freshness": "current for reviewed exact ranges; no behavioral promotion",
+      "static_evidence_freshness": "Current for the exact pinned ranges and demonstrated static scope.",
       "unread_ranges": [],
       "remote_test_coverage": {
         "source_sha": "eb64ad8f317fdb81d652a0c2ac1bbcbedd4b63f2",
@@ -6106,7 +6341,7 @@
       "component": "mining",
       "category": "first_party_source",
       "line_count": 375,
-      "inspection_depth": "Current blob, scoped static semantic reading",
+      "inspection_depth": "exact static semantic source ranges",
       "line_ranges": [
         [
           56,
@@ -6114,10 +6349,6 @@
         ],
         [
           143,
-          219
-        ],
-        [
-          221,
           270
         ],
         [
@@ -6153,12 +6384,8 @@
       ],
       "verifier_a_ranges": [
         [
-          198,
-          217
-        ],
-        [
-          221,
-          253
+          143,
+          270
         ],
         [
           273,
@@ -6184,17 +6411,30 @@
         "causality/accounting",
         "time grid and evidence lineage"
       ],
-      "evidence": "2026-12-01-mining/reading.json",
+      "evidence": "2026-12-05-performance/reading.json",
       "audited_sha": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6",
       "status": "partially_reviewed",
-      "last_review_date": "2026-12-01",
+      "last_review_date": "2026-12-05",
       "exclusion_reason": null,
       "behavioral_check": "No product execution; static trace and standalone contract arithmetic only",
       "peer_review": "Peer file-level claim at4930f9e; no per-file blob identities/exact ranges, not unioned",
       "prior_evidence_reused": true,
       "prior_ranges": [],
       "this_run_main_ranges": [],
-      "this_run_verifier_ranges": [],
+      "this_run_verifier_ranges": [
+        [
+          143,
+          221
+        ],
+        [
+          232,
+          270
+        ],
+        [
+          357,
+          375
+        ]
+      ],
       "review_history": [
         {
           "date": "2026-11-02",
@@ -6407,6 +6647,28 @@
           ],
           "new_unique_lines": 133,
           "evidence": "2026-12-01-mining/reading.json"
+        },
+        {
+          "date": "2026-12-05",
+          "run_id": "b9945942-7fb0-8330-a0e8-1b50b5c6a57e",
+          "source_sha": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6",
+          "blob": "a29c456a3d79db924776e7c588c1696582818d81",
+          "main_ranges": [],
+          "verifier_ranges": [
+            [
+              143,
+              221
+            ],
+            [
+              232,
+              270
+            ],
+            [
+              357,
+              375
+            ]
+          ],
+          "evidence": "2026-12-05-performance/reading.json"
         }
       ],
       "content_history": [
@@ -6552,9 +6814,9 @@
       ],
       "inventory_sha": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6",
       "inventory_date": "2026-12-04",
-      "bytes_verified_this_run": false,
+      "bytes_verified_this_run": true,
       "behavioral_evidence_freshness": "Standalone synthetic arithmetic and scoped historical CI. No qualified runtime acceptance in this visit.",
-      "static_evidence_freshness": "Current exact bytes and named ranges",
+      "static_evidence_freshness": "Current for the exact pinned ranges and demonstrated static scope.",
       "unread_ranges": [
         [
           1,
@@ -6563,10 +6825,6 @@
         [
           65,
           142
-        ],
-        [
-          220,
-          220
         ],
         [
           271,
@@ -7454,6 +7712,20 @@
           ],
           "verifier_ranges": [],
           "evidence": "2026-12-04-engineering/reading.json"
+        },
+        {
+          "date": "2026-12-05",
+          "run_id": "b9945942-7fb0-8330-a0e8-1b50b5c6a57e",
+          "source_sha": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6",
+          "blob": "7402a294974ceb5558703b7c4d39b463add8fe3c",
+          "main_ranges": [
+            [
+              657,
+              693
+            ]
+          ],
+          "verifier_ranges": [],
+          "evidence": "2026-12-05-performance/reading.json"
         }
       ],
       "content_history": [],
@@ -7470,7 +7742,7 @@
         "settlement comparator returns and evidence propagation"
       ],
       "status": "partially_reviewed",
-      "last_review_date": "2026-12-04",
+      "last_review_date": "2026-12-05",
       "inventory_sha": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6",
       "inventory_date": "2026-12-04",
       "mode": "100644",
@@ -7481,7 +7753,7 @@
         ]
       ],
       "this_run_verifier_ranges": [],
-      "bytes_verified_this_run": true,
+      "bytes_verified_this_run": false,
       "behavioral_evidence_freshness": "Static and standalone synthetic arithmetic, with older exact-main CI limited to its executed cases.",
       "unread_ranges": [
         [
@@ -7494,8 +7766,8 @@
         ]
       ],
       "audited_sha": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6",
-      "evidence": "2026-12-04-engineering/reading.json",
-      "static_evidence_freshness": "current scoped static check; no new runtime promotion",
+      "evidence": "2026-12-05-performance/reading.json",
+      "static_evidence_freshness": "Current for the exact pinned ranges and demonstrated static scope.",
       "prior_ranges": [
         [
           657,
@@ -7909,12 +8181,7 @@
       "peer_review": "Peer file-level claim at4930f9e; no per-file blob identities/exact ranges, not unioned",
       "prior_evidence_reused": false,
       "prior_ranges": [],
-      "this_run_main_ranges": [
-        [
-          1,
-          13
-        ]
-      ],
+      "this_run_main_ranges": [],
       "this_run_verifier_ranges": [],
       "review_history": [
         {
@@ -7951,7 +8218,7 @@
       ],
       "inventory_sha": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6",
       "inventory_date": "2026-12-04",
-      "bytes_verified_this_run": true,
+      "bytes_verified_this_run": false,
       "behavioral_evidence_freshness": "Historical or unavailable outside the explicitly observed exact-main standard CI and reviewed chain. Dependency changes require applicability review.",
       "static_evidence_freshness": "current scoped static check; no new runtime promotion",
       "unread_ranges": [],
@@ -8118,7 +8385,7 @@
       "component": "preparation",
       "category": "first_party_source",
       "line_count": 954,
-      "inspection_depth": "Exact semantic source ranges; cumulative current-blob union",
+      "inspection_depth": "exact static semantic source ranges",
       "line_ranges": [
         [
           143,
@@ -8139,6 +8406,10 @@
         [
           844,
           854
+        ],
+        [
+          920,
+          929
         ]
       ],
       "main_ranges": [
@@ -8174,11 +8445,19 @@
         ],
         [
           553,
-          606
+          624
+        ],
+        [
+          699,
+          748
         ],
         [
           776,
           802
+        ],
+        [
+          920,
+          929
         ]
       ],
       "reviewer_producer": [],
@@ -8192,17 +8471,34 @@
         "manifest trust boundary and point-in-time identity",
         "RECORD preflight, provenance and recovery"
       ],
-      "evidence": "2026-12-03-integration/reading.json",
+      "evidence": "2026-12-05-performance/reading.json",
       "audited_sha": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6",
       "status": "partially_reviewed",
-      "last_review_date": "2026-12-03",
+      "last_review_date": "2026-12-05",
       "exclusion_reason": null,
       "behavioral_check": "Not executed by this audit",
       "peer_review": "Peer file-level claim at4930f9e; no per-file blob identities/exact ranges, not unioned",
       "prior_evidence_reused": true,
       "prior_ranges": [],
       "this_run_main_ranges": [],
-      "this_run_verifier_ranges": [],
+      "this_run_verifier_ranges": [
+        [
+          143,
+          173
+        ],
+        [
+          566,
+          624
+        ],
+        [
+          699,
+          748
+        ],
+        [
+          920,
+          929
+        ]
+      ],
       "review_history": [
         {
           "date": "2026-11-02",
@@ -8398,13 +8694,39 @@
             ]
           ],
           "evidence": "2026-12-03-integration/reading.json"
+        },
+        {
+          "date": "2026-12-05",
+          "run_id": "b9945942-7fb0-8330-a0e8-1b50b5c6a57e",
+          "source_sha": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6",
+          "blob": "d8e9ef90f7ab5440c8a8fc8900469e1005b2b994",
+          "main_ranges": [],
+          "verifier_ranges": [
+            [
+              143,
+              173
+            ],
+            [
+              566,
+              624
+            ],
+            [
+              699,
+              748
+            ],
+            [
+              920,
+              929
+            ]
+          ],
+          "evidence": "2026-12-05-performance/reading.json"
         }
       ],
       "inventory_sha": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6",
       "inventory_date": "2026-12-04",
-      "bytes_verified_this_run": false,
+      "bytes_verified_this_run": true,
       "behavioral_evidence_freshness": "Static today; exact standard CI is separate and does not exercise the new proposed controls.",
-      "static_evidence_freshness": "current for reviewed exact ranges; no behavioral promotion",
+      "static_evidence_freshness": "Current for the exact pinned ranges and demonstrated static scope.",
       "unread_ranges": [
         [
           1,
@@ -8428,6 +8750,10 @@
         ],
         [
           855,
+          919
+        ],
+        [
+          930,
           954
         ]
       ],
@@ -8733,7 +9059,7 @@
       "component": "preparation",
       "category": "first_party_source",
       "line_count": 296,
-      "inspection_depth": "Exact named source ranges; cumulative current-blob union",
+      "inspection_depth": "exact static semantic source ranges",
       "line_ranges": [
         [
           181,
@@ -8741,10 +9067,6 @@
         ],
         [
           234,
-          260
-        ],
-        [
-          262,
           292
         ]
       ],
@@ -8762,7 +9084,12 @@
           292
         ]
       ],
-      "verifier_a_ranges": [],
+      "verifier_a_ranges": [
+        [
+          234,
+          261
+        ]
+      ],
       "reviewer_producer": [],
       "checks": [
         "recursive Git blob identity",
@@ -8772,17 +9099,22 @@
       "lenses": [
         "RECORD preflight, provenance and recovery"
       ],
-      "evidence": "2026-11-30-data/reading.json",
+      "evidence": "2026-12-05-performance/reading.json",
       "audited_sha": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6",
       "status": "partially_reviewed",
-      "last_review_date": "2026-11-30",
+      "last_review_date": "2026-12-05",
       "exclusion_reason": null,
       "behavioral_check": "No product execution; static trace only; same-SHA GitHub CI reused separately",
       "peer_review": "Peer file-level claim at4930f9e; no per-file blob identities/exact ranges, not unioned",
       "prior_evidence_reused": true,
       "prior_ranges": [],
       "this_run_main_ranges": [],
-      "this_run_verifier_ranges": [],
+      "this_run_verifier_ranges": [
+        [
+          234,
+          261
+        ]
+      ],
       "review_history": [
         {
           "date": "2026-11-02",
@@ -8890,13 +9222,27 @@
           "bucket": "mandatory",
           "evidence": "2026-11-30-data/reading.json",
           "new_unique_lines": 54
+        },
+        {
+          "date": "2026-12-05",
+          "run_id": "b9945942-7fb0-8330-a0e8-1b50b5c6a57e",
+          "source_sha": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6",
+          "blob": "6a0e810bd43914bbc445a11c79c87b396fedda71",
+          "main_ranges": [],
+          "verifier_ranges": [
+            [
+              234,
+              261
+            ]
+          ],
+          "evidence": "2026-12-05-performance/reading.json"
         }
       ],
       "inventory_sha": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6",
       "inventory_date": "2026-12-04",
-      "bytes_verified_this_run": false,
+      "bytes_verified_this_run": true,
       "behavioral_evidence_freshness": "Static today; exact standard CI is separate and does not exercise the new proposed controls.",
-      "static_evidence_freshness": "Current source, named ranges",
+      "static_evidence_freshness": "Current for the exact pinned ranges and demonstrated static scope.",
       "unread_ranges": [
         [
           1,
@@ -8905,10 +9251,6 @@
         [
           204,
           233
-        ],
-        [
-          261,
-          261
         ],
         [
           293,
@@ -12152,21 +12494,31 @@
       "component": "workspace",
       "category": "documentation",
       "line_count": 49,
-      "line_ranges": [],
-      "status": "inventoried",
-      "inspection_depth": "recursive Git inventory; no semantic review of current blob",
-      "unread_ranges": [
+      "line_ranges": [
         [
           1,
           49
         ]
       ],
-      "evidence": null,
+      "status": "reviewed",
+      "inspection_depth": "exact static semantic source ranges",
+      "unread_ranges": [],
+      "evidence": "2026-12-05-performance/reading.json",
       "inventory_sha": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6",
-      "this_run_main_ranges": [],
+      "this_run_main_ranges": [
+        [
+          1,
+          49
+        ]
+      ],
       "this_run_verifier_ranges": [],
       "bytes_verified_this_run": false,
-      "main_ranges": [],
+      "main_ranges": [
+        [
+          1,
+          49
+        ]
+      ],
       "verifier_a_ranges": [],
       "inventory_date": "2026-12-04",
       "prior_evidence_reused": false,
@@ -12174,8 +12526,23 @@
       "checks": [
         "recursive Git blob identity"
       ],
-      "review_history": [],
-      "static_evidence_freshness": "new or changed; older blob review retained as historical",
+      "review_history": [
+        {
+          "date": "2026-12-05",
+          "run_id": "b9945942-7fb0-8330-a0e8-1b50b5c6a57e",
+          "source_sha": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6",
+          "blob": "35a582346e33b0bfd41e73259c5e2dd8cee39659",
+          "main_ranges": [
+            [
+              1,
+              49
+            ]
+          ],
+          "verifier_ranges": [],
+          "evidence": "2026-12-05-performance/reading.json"
+        }
+      ],
+      "static_evidence_freshness": "Current for the exact pinned ranges and demonstrated static scope.",
       "behavioral_evidence_freshness": "Historical or unavailable outside the explicitly observed exact-main standard CI and reviewed chain. Dependency changes require applicability review.",
       "mode": "100644",
       "prior_blob_scopes": [
@@ -12193,8 +12560,8 @@
           "evidence": "2026-11-12-integration/evidence.json"
         }
       ],
-      "audited_sha": null,
-      "last_review_date": null,
+      "audited_sha": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6",
+      "last_review_date": "2026-12-05",
       "lenses": [],
       "reviewer_producer": []
     },
@@ -12270,21 +12637,31 @@
       "component": "workspace",
       "category": "documentation",
       "line_count": 12,
-      "line_ranges": [],
-      "status": "inventoried",
-      "inspection_depth": "inventory",
-      "unread_ranges": [
+      "line_ranges": [
         [
           1,
           12
         ]
       ],
-      "evidence": "2026-11-12-integration/evidence.json",
+      "status": "reviewed",
+      "inspection_depth": "exact static semantic source ranges",
+      "unread_ranges": [],
+      "evidence": "2026-12-05-performance/reading.json",
       "inventory_sha": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6",
-      "this_run_main_ranges": [],
+      "this_run_main_ranges": [
+        [
+          1,
+          12
+        ]
+      ],
       "this_run_verifier_ranges": [],
       "bytes_verified_this_run": false,
-      "main_ranges": [],
+      "main_ranges": [
+        [
+          1,
+          12
+        ]
+      ],
       "verifier_a_ranges": [],
       "inventory_date": "2026-12-04",
       "prior_evidence_reused": false,
@@ -12292,10 +12669,27 @@
       "checks": [
         "recursive Git blob identity"
       ],
-      "review_history": [],
-      "static_evidence_freshness": "historical exact ranges where present; unchanged blob",
+      "review_history": [
+        {
+          "date": "2026-12-05",
+          "run_id": "b9945942-7fb0-8330-a0e8-1b50b5c6a57e",
+          "source_sha": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6",
+          "blob": "107af2c28fe051b7aae59a820573957665286edd",
+          "main_ranges": [
+            [
+              1,
+              12
+            ]
+          ],
+          "verifier_ranges": [],
+          "evidence": "2026-12-05-performance/reading.json"
+        }
+      ],
+      "static_evidence_freshness": "Current for the exact pinned ranges and demonstrated static scope.",
       "behavioral_evidence_freshness": "Historical or unavailable outside the explicitly observed exact-main standard CI and reviewed chain. Dependency changes require applicability review.",
-      "mode": "100644"
+      "mode": "100644",
+      "last_review_date": "2026-12-05",
+      "audited_sha": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6"
     },
     {
       "path": "docs/audits/claude/gpt.md",
@@ -12406,21 +12800,31 @@
       "component": "workspace",
       "category": "documentation",
       "line_count": 18,
-      "line_ranges": [],
-      "status": "inventoried",
-      "inspection_depth": "recursive Git inventory; no semantic review of current blob",
-      "unread_ranges": [
+      "line_ranges": [
         [
           1,
           18
         ]
       ],
-      "evidence": null,
+      "status": "reviewed",
+      "inspection_depth": "exact static semantic source ranges",
+      "unread_ranges": [],
+      "evidence": "2026-12-05-performance/reading.json",
       "inventory_sha": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6",
-      "this_run_main_ranges": [],
+      "this_run_main_ranges": [
+        [
+          1,
+          18
+        ]
+      ],
       "this_run_verifier_ranges": [],
       "bytes_verified_this_run": false,
-      "main_ranges": [],
+      "main_ranges": [
+        [
+          1,
+          18
+        ]
+      ],
       "verifier_a_ranges": [],
       "inventory_date": "2026-12-04",
       "prior_evidence_reused": false,
@@ -12428,8 +12832,23 @@
       "checks": [
         "recursive Git blob identity"
       ],
-      "review_history": [],
-      "static_evidence_freshness": "new or changed; older blob review retained as historical",
+      "review_history": [
+        {
+          "date": "2026-12-05",
+          "run_id": "b9945942-7fb0-8330-a0e8-1b50b5c6a57e",
+          "source_sha": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6",
+          "blob": "260ec56f9c9ab463c940b0ac5e4aaa1674dbdfe4",
+          "main_ranges": [
+            [
+              1,
+              18
+            ]
+          ],
+          "verifier_ranges": [],
+          "evidence": "2026-12-05-performance/reading.json"
+        }
+      ],
+      "static_evidence_freshness": "Current for the exact pinned ranges and demonstrated static scope.",
       "behavioral_evidence_freshness": "Historical or unavailable outside the explicitly observed exact-main standard CI and reviewed chain. Dependency changes require applicability review.",
       "mode": "100644",
       "prior_blob_scopes": [
@@ -12447,8 +12866,8 @@
           "evidence": "2026-11-12-integration/evidence.json"
         }
       ],
-      "audited_sha": null,
-      "last_review_date": null,
+      "audited_sha": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6",
+      "last_review_date": "2026-12-05",
       "lenses": [],
       "reviewer_producer": []
     },
@@ -12616,7 +13035,7 @@
       "inventory_sha": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6",
       "this_run_main_ranges": [],
       "this_run_verifier_ranges": [],
-      "bytes_verified_this_run": true,
+      "bytes_verified_this_run": false,
       "main_ranges": [],
       "verifier_a_ranges": [
         [
@@ -12777,9 +13196,19 @@
       "component": "workspace",
       "category": "documentation",
       "line_count": 12,
-      "inspection_depth": "metadata/hash/parser only",
-      "line_ranges": [],
-      "main_ranges": [],
+      "inspection_depth": "exact static semantic source ranges",
+      "line_ranges": [
+        [
+          1,
+          12
+        ]
+      ],
+      "main_ranges": [
+        [
+          1,
+          12
+        ]
+      ],
       "verifier_a_ranges": [],
       "reviewer_producer": [
         null,
@@ -12794,16 +13223,21 @@
       "lenses": [
         "inventory"
       ],
-      "evidence": "2026-10-31-repro/reading-main.json; verifier-a-ranges.json; static-checks.json; 2026-11-02-repro/reading-main.json; 2026-11-02-repro/verifier-a/read-ranges.json; prior semantic-continuation supplements",
-      "audited_sha": "90b5ca038155b97833b120baa57dfecd05d6f641",
-      "status": "inventoried",
-      "last_review_date": null,
+      "evidence": "2026-12-05-performance/reading.json",
+      "audited_sha": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6",
+      "status": "reviewed",
+      "last_review_date": "2026-12-05",
       "exclusion_reason": null,
       "behavioral_check": "Not executed this run; same-SHA historical CI separately linked",
       "peer_review": "Peer file-level claim at4930f9e; no per-file blob identities/exact ranges, not unioned",
       "prior_evidence_reused": false,
       "prior_ranges": [],
-      "this_run_main_ranges": [],
+      "this_run_main_ranges": [
+        [
+          1,
+          12
+        ]
+      ],
       "this_run_verifier_ranges": [],
       "review_history": [
         {
@@ -12812,19 +13246,28 @@
           "main_ranges": [],
           "verifier_ranges": [],
           "scope": "static semantic inspection only"
+        },
+        {
+          "date": "2026-12-05",
+          "run_id": "b9945942-7fb0-8330-a0e8-1b50b5c6a57e",
+          "source_sha": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6",
+          "blob": "9bd17360f86040cdcfed8d8b4adea50b04c6f64a",
+          "main_ranges": [
+            [
+              1,
+              12
+            ]
+          ],
+          "verifier_ranges": [],
+          "evidence": "2026-12-05-performance/reading.json"
         }
       ],
       "inventory_sha": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6",
       "inventory_date": "2026-12-04",
-      "bytes_verified_this_run": true,
+      "bytes_verified_this_run": false,
       "behavioral_evidence_freshness": "Historical or unavailable outside the explicitly observed exact-main standard CI and reviewed chain. Dependency changes require applicability review.",
-      "static_evidence_freshness": "historical exact ranges where present; unchanged blob",
-      "unread_ranges": [
-        [
-          1,
-          12
-        ]
-      ],
+      "static_evidence_freshness": "Current for the exact pinned ranges and demonstrated static scope.",
+      "unread_ranges": [],
       "mode": "100644"
     },
     {
@@ -12932,10 +13375,10 @@
         "time grid and evidence lineage",
         "settlement comparator returns and evidence propagation"
       ],
-      "evidence": "2026-12-04-engineering/reading.json",
+      "evidence": "2026-12-05-performance/reading.json",
       "audited_sha": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6",
       "status": "reviewed",
-      "last_review_date": "2026-12-04",
+      "last_review_date": "2026-12-05",
       "exclusion_reason": null,
       "behavioral_check": "Not executed this run; same-SHA historical CI separately linked",
       "peer_review": "Peer file-level claim at4930f9e; no per-file blob identities/exact ranges, not unioned",
@@ -12943,12 +13386,12 @@
       "prior_ranges": [],
       "this_run_main_ranges": [
         [
-          1,
-          46
+          39,
+          48
         ],
         [
           67,
-          87
+          78
         ]
       ],
       "this_run_verifier_ranges": [],
@@ -13074,13 +13517,31 @@
           ],
           "verifier_ranges": [],
           "evidence": "2026-12-04-engineering/reading.json"
+        },
+        {
+          "date": "2026-12-05",
+          "run_id": "b9945942-7fb0-8330-a0e8-1b50b5c6a57e",
+          "source_sha": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6",
+          "blob": "99fb7ad4aa0aa7cc65a2fa880832a1c012fc930e",
+          "main_ranges": [
+            [
+              39,
+              48
+            ],
+            [
+              67,
+              78
+            ]
+          ],
+          "verifier_ranges": [],
+          "evidence": "2026-12-05-performance/reading.json"
         }
       ],
       "inventory_sha": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6",
       "inventory_date": "2026-12-04",
-      "bytes_verified_this_run": true,
+      "bytes_verified_this_run": false,
       "behavioral_evidence_freshness": "Static and standalone synthetic arithmetic, with older exact-main CI limited to its executed cases.",
-      "static_evidence_freshness": "current scoped static check; no new runtime promotion",
+      "static_evidence_freshness": "Current for the exact pinned ranges and demonstrated static scope.",
       "unread_ranges": [],
       "mode": "100644",
       "prior_blob_scopes": [
@@ -14385,17 +14846,17 @@
       "line_count": 178,
       "inventory_date": "2026-12-04",
       "inventory_sha": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6",
-      "bytes_verified_this_run": true,
+      "bytes_verified_this_run": false,
       "line_ranges": [
         [
           111,
-          174
+          175
         ]
       ],
       "main_ranges": [
         [
           111,
-          174
+          175
         ]
       ],
       "verifier_a_ranges": [],
@@ -14405,7 +14866,7 @@
           110
         ],
         [
-          175,
+          176,
           178
         ]
       ],
@@ -14422,17 +14883,21 @@
       ],
       "this_run_main_ranges": [
         [
-          111,
-          174
+          112,
+          139
+        ],
+        [
+          149,
+          175
         ]
       ],
       "this_run_verifier_ranges": [],
-      "static_evidence_freshness": "current scoped static check; no new runtime promotion",
+      "static_evidence_freshness": "Current for the exact pinned ranges and demonstrated static scope.",
       "behavioral_evidence_freshness": "Static and standalone synthetic arithmetic, with older exact-main CI limited to its executed cases.",
       "status": "partially_reviewed",
       "inspection_depth": "exact static semantic source ranges",
       "audited_sha": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6",
-      "last_review_date": "2026-12-04",
+      "last_review_date": "2026-12-05",
       "checks": [
         "recursive Git blob identity",
         "current blob identity and scoped static source trace",
@@ -14442,7 +14907,7 @@
         "time grid and evidence lineage",
         "settlement comparator returns and evidence propagation"
       ],
-      "evidence": "2026-12-04-engineering/reading.json",
+      "evidence": "2026-12-05-performance/reading.json",
       "reviewer_producer": [
         "Reviewer 1"
       ],
@@ -14554,6 +15019,24 @@
           ],
           "verifier_ranges": [],
           "evidence": "2026-12-04-engineering/reading.json"
+        },
+        {
+          "date": "2026-12-05",
+          "run_id": "b9945942-7fb0-8330-a0e8-1b50b5c6a57e",
+          "source_sha": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6",
+          "blob": "b469ae3184219c852847ac87fe470a8a02900376",
+          "main_ranges": [
+            [
+              112,
+              139
+            ],
+            [
+              149,
+              175
+            ]
+          ],
+          "verifier_ranges": [],
+          "evidence": "2026-12-05-performance/reading.json"
         }
       ]
     },
@@ -14619,7 +15102,7 @@
       ],
       "inventory_sha": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6",
       "inventory_date": "2026-12-04",
-      "bytes_verified_this_run": true,
+      "bytes_verified_this_run": false,
       "behavioral_evidence_freshness": "Historical or unavailable outside the explicitly observed exact-main standard CI and reviewed chain. Dependency changes require applicability review.",
       "static_evidence_freshness": "historical exact ranges where present; unchanged blob",
       "unread_ranges": [],
@@ -14672,16 +15155,7 @@
       "peer_review": "Peer file-level claim at4930f9e; no per-file blob identities/exact ranges, not unioned",
       "prior_evidence_reused": true,
       "prior_ranges": [],
-      "this_run_main_ranges": [
-        [
-          75,
-          90
-        ],
-        [
-          188,
-          207
-        ]
-      ],
+      "this_run_main_ranges": [],
       "this_run_verifier_ranges": [],
       "review_history": [
         {
@@ -14789,7 +15263,7 @@
       ],
       "inventory_sha": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6",
       "inventory_date": "2026-12-04",
-      "bytes_verified_this_run": true,
+      "bytes_verified_this_run": false,
       "behavioral_evidence_freshness": "Historical or unavailable outside the explicitly observed exact-main standard CI and reviewed chain. Dependency changes require applicability review.",
       "static_evidence_freshness": "current scoped static check; no new runtime promotion",
       "unread_ranges": [],
@@ -15081,7 +15555,7 @@
       "component": "workspace",
       "category": "shell_script",
       "line_count": 37,
-      "inspection_depth": "Exact semantic source ranges; cumulative current-blob union",
+      "inspection_depth": "exact static semantic source ranges",
       "line_ranges": [
         [
           1,
@@ -15094,7 +15568,12 @@
           37
         ]
       ],
-      "verifier_a_ranges": [],
+      "verifier_a_ranges": [
+        [
+          1,
+          37
+        ]
+      ],
       "reviewer_producer": [
         "main",
         null
@@ -15111,10 +15590,10 @@
         "contract consistency",
         "causality/accounting"
       ],
-      "evidence": "2026-12-03-integration/reading.json",
+      "evidence": "2026-12-05-performance/reading.json",
       "audited_sha": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6",
       "status": "reviewed",
-      "last_review_date": "2026-12-03",
+      "last_review_date": "2026-12-05",
       "exclusion_reason": null,
       "behavioral_check": "Not executed this run; same-SHA historical CI separately linked",
       "peer_review": "Peer file-level claim at4930f9e; no per-file blob identities/exact ranges, not unioned",
@@ -15125,8 +15604,18 @@
           37
         ]
       ],
-      "this_run_main_ranges": [],
-      "this_run_verifier_ranges": [],
+      "this_run_main_ranges": [
+        [
+          1,
+          37
+        ]
+      ],
+      "this_run_verifier_ranges": [
+        [
+          1,
+          37
+        ]
+      ],
       "review_history": [
         {
           "date": "2026-11-02",
@@ -15202,13 +15691,32 @@
           ],
           "verifier_ranges": [],
           "evidence": "2026-12-03-integration/reading.json"
+        },
+        {
+          "date": "2026-12-05",
+          "run_id": "b9945942-7fb0-8330-a0e8-1b50b5c6a57e",
+          "source_sha": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6",
+          "blob": "09a0e78a5428b9a2791dc220b28958c4a3cd485e",
+          "main_ranges": [
+            [
+              1,
+              37
+            ]
+          ],
+          "verifier_ranges": [
+            [
+              1,
+              37
+            ]
+          ],
+          "evidence": "2026-12-05-performance/reading.json"
         }
       ],
       "inventory_sha": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6",
       "inventory_date": "2026-12-04",
-      "bytes_verified_this_run": false,
+      "bytes_verified_this_run": true,
       "behavioral_evidence_freshness": "Scoped exact standard CI and standalone parser controls; full workload acceptance unverified",
-      "static_evidence_freshness": "current for reviewed exact ranges; no behavioral promotion",
+      "static_evidence_freshness": "Current for the exact pinned ranges and demonstrated static scope.",
       "unread_ranges": [],
       "content_history": [
         {
@@ -15849,22 +16357,8 @@
           17
         ]
       ],
-      "this_run_main_ranges": [
-        [
-          1,
-          17
-        ]
-      ],
-      "this_run_verifier_ranges": [
-        [
-          6,
-          7
-        ],
-        [
-          16,
-          17
-        ]
-      ],
+      "this_run_main_ranges": [],
+      "this_run_verifier_ranges": [],
       "review_history": [
         {
           "date": "2026-11-02",
@@ -15904,7 +16398,7 @@
       ],
       "inventory_sha": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6",
       "inventory_date": "2026-12-04",
-      "bytes_verified_this_run": true,
+      "bytes_verified_this_run": false,
       "behavioral_evidence_freshness": "Historical or unavailable outside the explicitly observed exact-main standard CI and reviewed chain. Dependency changes require applicability review.",
       "static_evidence_freshness": "current scoped static check; no new runtime promotion",
       "unread_ranges": [],
@@ -15999,7 +16493,7 @@
       "component": "evaluation",
       "category": "first_party_source",
       "line_count": 379,
-      "inspection_depth": "Exact semantic source ranges; cumulative current-blob union",
+      "inspection_depth": "exact static semantic source ranges",
       "line_ranges": [
         [
           35,
@@ -16071,10 +16565,10 @@
         "RECORD preflight, provenance and recovery",
         "settlement comparator returns and evidence propagation"
       ],
-      "evidence": "2026-12-03-integration/reading.json",
+      "evidence": "2026-12-05-performance/reading.json",
       "audited_sha": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6",
       "status": "partially_reviewed",
-      "last_review_date": "2026-12-03",
+      "last_review_date": "2026-12-05",
       "exclusion_reason": null,
       "behavioral_check": "product runtime unavailable in this audit",
       "peer_review": "Peer file-level claim at4930f9e; no per-file blob identities/exact ranges, not unioned",
@@ -16105,8 +16599,26 @@
           362
         ]
       ],
-      "this_run_main_ranges": [],
-      "this_run_verifier_ranges": [],
+      "this_run_main_ranges": [
+        [
+          270,
+          300
+        ],
+        [
+          330,
+          361
+        ]
+      ],
+      "this_run_verifier_ranges": [
+        [
+          217,
+          259
+        ],
+        [
+          265,
+          375
+        ]
+      ],
       "review_history": [
         {
           "date": "2026-11-02",
@@ -16413,13 +16925,40 @@
             ]
           ],
           "evidence": "2026-12-03-integration/reading.json"
+        },
+        {
+          "date": "2026-12-05",
+          "run_id": "b9945942-7fb0-8330-a0e8-1b50b5c6a57e",
+          "source_sha": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6",
+          "blob": "fb368d273d0bca62f52ff0ae6bc433764aa40f61",
+          "main_ranges": [
+            [
+              270,
+              300
+            ],
+            [
+              330,
+              361
+            ]
+          ],
+          "verifier_ranges": [
+            [
+              217,
+              259
+            ],
+            [
+              265,
+              375
+            ]
+          ],
+          "evidence": "2026-12-05-performance/reading.json"
         }
       ],
       "inventory_sha": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6",
       "inventory_date": "2026-12-04",
-      "bytes_verified_this_run": false,
+      "bytes_verified_this_run": true,
       "behavioral_evidence_freshness": "Static and standalone synthetic arithmetic, with older exact-main CI limited to its executed cases.",
-      "static_evidence_freshness": "current for reviewed exact ranges; no behavioral promotion",
+      "static_evidence_freshness": "Current for the exact pinned ranges and demonstrated static scope.",
       "unread_ranges": [
         [
           1,
@@ -17706,7 +18245,7 @@
       "component": "evaluation",
       "category": "first_party_source",
       "line_count": 438,
-      "inspection_depth": "Exact semantic source ranges; cumulative current-blob union",
+      "inspection_depth": "exact static semantic source ranges",
       "line_ranges": [
         [
           208,
@@ -17744,17 +18283,26 @@
         "inventory",
         "cash settlement timing and benchmark consumers"
       ],
-      "evidence": "2026-12-03-integration/reading.json",
+      "evidence": "2026-12-05-performance/reading.json",
       "audited_sha": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6",
       "status": "partially_reviewed",
-      "last_review_date": "2026-12-03",
+      "last_review_date": "2026-12-05",
       "exclusion_reason": null,
       "behavioral_check": "Not executed this run; same-SHA historical CI separately linked",
       "peer_review": "Peer file-level claim at4930f9e; no per-file blob identities/exact ranges, not unioned",
       "prior_evidence_reused": false,
       "prior_ranges": [],
       "this_run_main_ranges": [],
-      "this_run_verifier_ranges": [],
+      "this_run_verifier_ranges": [
+        [
+          306,
+          355
+        ],
+        [
+          405,
+          438
+        ]
+      ],
       "review_history": [
         {
           "date": "2026-11-02",
@@ -17875,13 +18423,31 @@
             ]
           ],
           "evidence": "2026-12-03-integration/reading.json"
+        },
+        {
+          "date": "2026-12-05",
+          "run_id": "b9945942-7fb0-8330-a0e8-1b50b5c6a57e",
+          "source_sha": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6",
+          "blob": "ae9c8f21c27525b99f41e8f48b558d1d439a3324",
+          "main_ranges": [],
+          "verifier_ranges": [
+            [
+              306,
+              355
+            ],
+            [
+              405,
+              438
+            ]
+          ],
+          "evidence": "2026-12-05-performance/reading.json"
         }
       ],
       "inventory_sha": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6",
       "inventory_date": "2026-12-04",
-      "bytes_verified_this_run": false,
+      "bytes_verified_this_run": true,
       "behavioral_evidence_freshness": "Static and standalone synthetic arithmetic, with older exact-main CI limited to its executed cases.",
-      "static_evidence_freshness": "current for reviewed exact ranges; no behavioral promotion",
+      "static_evidence_freshness": "Current for the exact pinned ranges and demonstrated static scope.",
       "unread_ranges": [
         [
           1,
@@ -17967,24 +18533,20 @@
       "component": "evaluation",
       "category": "first_party_source",
       "line_count": 337,
-      "inspection_depth": "Exact semantic source ranges; cumulative current-blob union",
+      "inspection_depth": "exact static semantic source ranges",
       "line_ranges": [
         [
           1,
-          119
+          169
         ],
         [
           174,
-          179
-        ],
-        [
-          232,
           337
         ]
       ],
       "main_ranges": [
         [
-          21,
+          19,
           81
         ],
         [
@@ -17999,14 +18561,10 @@
       "verifier_a_ranges": [
         [
           1,
-          117
+          169
         ],
         [
           174,
-          179
-        ],
-        [
-          232,
           337
         ]
       ],
@@ -18030,10 +18588,10 @@
         "cash settlement timing and benchmark consumers",
         "settlement comparator returns and evidence propagation"
       ],
-      "evidence": "2026-12-03-integration/reading.json",
+      "evidence": "2026-12-05-performance/reading.json",
       "audited_sha": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6",
       "status": "partially_reviewed",
-      "last_review_date": "2026-12-03",
+      "last_review_date": "2026-12-05",
       "exclusion_reason": null,
       "behavioral_check": "Not executed this run; same-SHA historical CI separately linked",
       "peer_review": "Peer file-level claim at4930f9e; no per-file blob identities/exact ranges, not unioned",
@@ -18056,8 +18614,22 @@
           337
         ]
       ],
-      "this_run_main_ranges": [],
-      "this_run_verifier_ranges": [],
+      "this_run_main_ranges": [
+        [
+          19,
+          62
+        ]
+      ],
+      "this_run_verifier_ranges": [
+        [
+          22,
+          169
+        ],
+        [
+          174,
+          337
+        ]
+      ],
       "review_history": [
         {
           "date": "2026-11-02",
@@ -18231,21 +18803,40 @@
             ]
           ],
           "evidence": "2026-12-03-integration/reading.json"
+        },
+        {
+          "date": "2026-12-05",
+          "run_id": "b9945942-7fb0-8330-a0e8-1b50b5c6a57e",
+          "source_sha": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6",
+          "blob": "0810f8e8c86dbd645e695b0b9c81f34037138d03",
+          "main_ranges": [
+            [
+              19,
+              62
+            ]
+          ],
+          "verifier_ranges": [
+            [
+              22,
+              169
+            ],
+            [
+              174,
+              337
+            ]
+          ],
+          "evidence": "2026-12-05-performance/reading.json"
         }
       ],
       "inventory_sha": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6",
       "inventory_date": "2026-12-04",
-      "bytes_verified_this_run": false,
+      "bytes_verified_this_run": true,
       "behavioral_evidence_freshness": "Static and standalone synthetic arithmetic, with older exact-main CI limited to its executed cases.",
-      "static_evidence_freshness": "current for reviewed exact ranges; no behavioral promotion",
+      "static_evidence_freshness": "Current for the exact pinned ranges and demonstrated static scope.",
       "unread_ranges": [
         [
-          120,
+          170,
           173
-        ],
-        [
-          180,
-          231
         ]
       ],
       "remote_test_coverage": {
@@ -20407,7 +20998,7 @@
       ],
       "inventory_sha": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6",
       "inventory_date": "2026-12-04",
-      "bytes_verified_this_run": true,
+      "bytes_verified_this_run": false,
       "behavioral_evidence_freshness": "Historical or unavailable outside the explicitly observed exact-main standard CI and reviewed chain. Dependency changes require applicability review.",
       "static_evidence_freshness": "historical exact ranges where present; unchanged blob",
       "unread_ranges": [
@@ -20581,7 +21172,7 @@
       ],
       "inventory_sha": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6",
       "inventory_date": "2026-12-04",
-      "bytes_verified_this_run": true,
+      "bytes_verified_this_run": false,
       "behavioral_evidence_freshness": "Scoped exact standard CI and standalone parser controls; full workload acceptance unverified",
       "static_evidence_freshness": "current for reviewed exact ranges; no behavioral promotion",
       "unread_ranges": [],
@@ -20920,7 +21511,7 @@
       ],
       "inventory_sha": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6",
       "inventory_date": "2026-12-04",
-      "bytes_verified_this_run": true,
+      "bytes_verified_this_run": false,
       "behavioral_evidence_freshness": "Historical or unavailable outside the explicitly observed exact-main standard CI and reviewed chain. Dependency changes require applicability review.",
       "static_evidence_freshness": "historical exact ranges where present; unchanged blob",
       "unread_ranges": [
@@ -20994,45 +21585,46 @@
       "tests/type_checks/check_closed_sets.py"
     ]
   },
-  "run_id": "b42607bf-e19c-832a-88be-904470d75618",
-  "scope_note": "Bounded daily data scope. Current-blob main ranges added; overlapping helper work recorded separately and not double-counted.",
-  "current_run_new_cumulative_semantic_lines": 1008,
+  "run_id": "b9945942-7fb0-8330-a0e8-1b50b5c6a57e",
+  "scope_note": "Performance comparator source and callers. Exact current-blob semantic ranges unioned once. Independent exact ranges tracked separately from primary reading allocation. Coverage does not establish runtime reachability.",
+  "current_run_new_cumulative_semantic_lines": 657,
   "external_runner_scope": "Runner is a tracked part of this source revision; November 11 run checked a distinct source and runner checkout.",
   "current_component_summary": {
     "audit_runner": {
       "files": 17,
-      "known_unread_lines": 10331,
+      "known_unread_lines": 9170,
       "statuses": {
-        "inventoried": 13,
-        "partially_reviewed": 4
+        "partially_reviewed": 7,
+        "reviewed": 1,
+        "inventoried": 9
       }
     },
     "workspace": {
       "files": 43,
-      "known_unread_lines": 4571,
+      "known_unread_lines": 4137,
       "statuses": {
-        "reviewed": 10,
-        "inventoried": 24,
-        "partially_reviewed": 8,
+        "reviewed": 17,
+        "partially_reviewed": 9,
+        "inventoried": 16,
         "checked_automatically": 1
       }
     },
     "mining": {
       "files": 26,
-      "known_unread_lines": 6269,
+      "known_unread_lines": 5756,
       "statuses": {
-        "partially_reviewed": 9,
-        "inventoried": 10,
-        "reviewed": 6,
+        "partially_reviewed": 8,
+        "inventoried": 9,
+        "reviewed": 8,
         "checked_automatically": 1
       }
     },
     "preparation": {
       "files": 18,
-      "known_unread_lines": 4113,
+      "known_unread_lines": 4020,
       "statuses": {
-        "reviewed": 4,
-        "inventoried": 6,
+        "reviewed": 5,
+        "inventoried": 5,
         "partially_reviewed": 8
       }
     },
@@ -21054,7 +21646,7 @@
     },
     "evaluation": {
       "files": 26,
-      "known_unread_lines": 5414,
+      "known_unread_lines": 5026,
       "statuses": {
         "partially_reviewed": 15,
         "reviewed": 5,
@@ -21070,10 +21662,11 @@
   },
   "today_counts": {
     "tracked_files": 159,
-    "known_unread_lines": 35979,
-    "paths_with_known_unread_lines": 116,
+    "known_unread_lines": 35322,
+    "paths_with_known_unread_lines": 112,
     "unknown_or_nonapplicable_line_counts": 5,
-    "added_current_semantic_lines": 1008,
-    "helper_overlap_lines": 654
+    "added_current_semantic_lines": 657,
+    "helper_scope_lines": 2214,
+    "helper_overlap_lines": 749
   }
 }

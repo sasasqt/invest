@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "run_id": "b42607bf-e19c-832a-88be-904470d75618",
+  "run_id": "b9945942-7fb0-8330-a0e8-1b50b5c6a57e",
   "audited_sha": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6",
   "findings": [
     {
@@ -982,6 +982,118 @@
           "discovery_bucket": "exploitation"
         }
       ]
+    },
+    {
+      "id": "GA-2026-12-05-1",
+      "fingerprint": "benchmark:audits/gpt/runner/runner_workload.py:noninjective-unbounded-output-root-canonicalization",
+      "kind": "benchmark output validation",
+      "severity": "low",
+      "priority": "P3",
+      "status": "new/open",
+      "first_seen": "2026-12-05",
+      "source_sha": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6",
+      "discovery_bucket": "exploitation",
+      "title": "Output-root replacement can erase or invent a report difference",
+      "confidence": "high for pinned transformation. Untouched runner and default synth-S exposure unverified.",
+      "evidence_label": "confirmed_static_and_independent_standalone_controls",
+      "expected": "Only equivalent sample-local paths normalize together. Literal marker strings and paths outside the root preserve identity.",
+      "observed": "Per-root substring replacement with the same literal token is applied to structured strings and selected UTF-8 text. External siblings and an actual path versus a literal marker can become equal. The same external sibling string can normalize differently under two roots.",
+      "impact": "False equality could admit a non-equivalent timing sample. False inequality could terminate a repeat. The current producer uses a true descendant. No affected timing or artifact observed.",
+      "correction": "Represent declared sample-local path references without colliding with literal data. Preserve unrelated values in JSON, JSONL and selected text. Version changes to canonical bytes or labels.",
+      "acceptance": "Verify true relocation, distinct child paths, identical and distinct external sibling paths, and literal marker versus sample-local path across the three branches. Check that the retained raw sample and eligibility reflect a deliberate mismatch, preserving previous v2 results.",
+      "locations": [
+        "https://github.com/sasasqt/invest/blob/c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6/audits/gpt/runner/runner_workload.py#L69-L106",
+        "https://github.com/sasasqt/invest/blob/c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6/audits/gpt/runner/runner_workload.py#L117-L119",
+        "https://github.com/sasasqt/invest/blob/c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6/audits/gpt/runner/runner_workload.py#L573-L609",
+        "https://github.com/sasasqt/invest/blob/c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6/data-mining-framework/src/invest_mining/cli.py#L459-L480",
+        "https://github.com/sasasqt/invest/blob/c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6/audits/gpt/runner/test_guards.py#L3476-L3532"
+      ],
+      "related": [
+        "GA-2026-11-14-1 (compression)",
+        "GA-2026-11-28-1 (numeric syntax)",
+        "OPEN-EXPECTED-ARTIFACT-GATE-001 (presence)",
+        "PR #36 (JSONL metadata label)"
+      ],
+      "reviewer1": "Keep for exact comparator behavior. Current default producer consequences unverified.",
+      "reviewer2": "Keep: blind trace and separate standalone controls include both false equalities and a false mismatch. No Verifier B required.",
+      "controls": {
+        "platform": "Python 3.12.16 standard library, synthetic in-memory values",
+        "repeats": 2,
+        "formats": [
+          "JSON",
+          "JSONL",
+          "selected UTF-8 text"
+        ],
+        "positive": [
+          "true root relocation"
+        ],
+        "negative": [
+          "distinct child",
+          "unrelated distinct outside-root values"
+        ],
+        "failures": [
+          "literal token versus real local path aliases",
+          "distinct external sibling paths alias",
+          "same external sibling path compares differently"
+        ],
+        "evidence": "2026-12-05-performance/comparator-control.json"
+      },
+      "missing": [
+        "qualified untouched runner check",
+        "reachability in output of a current default synth-S writer",
+        "matching hardware/runtime benchmark"
+      ],
+      "change_condition": "A current default artifact with the ambiguous values demonstrates current workflow exposure. A qualified comparison distinguishing both aliases and preserving relocation resolves the source behavior.",
+      "evidence": "2026-12-05-performance/evidence.json",
+      "history": [
+        {
+          "date": "2026-12-05",
+          "source_sha": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6",
+          "status": "new/open",
+          "evidence": "2026-12-05-performance/evidence.json"
+        }
+      ]
+    },
+    {
+      "id": "GA-2026-12-05-2",
+      "fingerprint": "documentation:audits/gpt/runner/README.md:unconditional-per-sample-manifest-claim",
+      "kind": "documentation discrepancy",
+      "severity": "low",
+      "priority": "P3",
+      "status": "new/open",
+      "first_seen": "2026-12-05",
+      "source_sha": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6",
+      "discovery_bucket": "independent review, excluded from main allocation",
+      "title": "Runner README promises a manifest for failed invocations",
+      "confidence": "high for the textual contradiction",
+      "evidence_label": "confirmed_textual_contradiction",
+      "expected": "Explain that raw rows survive failure and per-file manifests are produced after a successful subprocess and manifest construction, including valid mismatches.",
+      "observed": "README says every invocation saves a manifest. Nonzero process exit and errors before the manifest write record an unsuccessful raw row without a manifest. A valid digest mismatch is still written.",
+      "impact": "An investigator may mistake expected absence of a manifest for a collection failure. Timing exclusion follows the code's intended decision path.",
+      "correction": "Qualify when the manifest is written and explain how to recover a failure reason in the raw row.",
+      "acceptance": "README agrees with code and existing tests for nonzero exit, a refused output and a valid differing digest.",
+      "locations": [
+        "https://github.com/sasasqt/invest/blob/c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6/audits/gpt/runner/README.md#L63-L81",
+        "https://github.com/sasasqt/invest/blob/c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6/audits/gpt/runner/runner_workload.py#L573-L600",
+        "https://github.com/sasasqt/invest/blob/c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6/audits/gpt/runner/test_guards.py#L3847-L3889"
+      ],
+      "reviewer1": "Keep on the explicit textual and branch-level evidence.",
+      "reviewer2": "Keep. Separate documentation drift discovered blind.",
+      "duplicate_search": "No equivalent in audited GPT findings, current narrow mirrors or direct semantic-gate PR searches. PR #36 JSONL label is separate.",
+      "checked_siblings": [
+        "https://github.com/sasasqt/invest/blob/c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6/audits/gpt/runner/runner_workload.py#L593-L617",
+        "https://github.com/sasasqt/invest/blob/c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6/audits/gpt/runner/test_guards.py#L3993-L4007"
+      ],
+      "change_condition": "Correct the documentation to distinguish retained raw rows and presence of manifests.",
+      "evidence": "2026-12-05-performance/reviewer2.md",
+      "history": [
+        {
+          "date": "2026-12-05",
+          "source_sha": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6",
+          "status": "new/open",
+          "evidence": "2026-12-05-performance/evidence.json"
+        }
+      ]
     }
   ],
   "known_external": [
@@ -1258,6 +1370,24 @@
       "disposition": "Drop assertion of real package drift or contamination. Hash-checked candidate artifacts and offline wheel selection remain effective for their intended scope.",
       "counterfactual": "An exact qualified lane transcript with an actual applicable lock version/origin mismatch and product test evidence marked eligible would restore a narrower concrete finding.",
       "evidence": "2026-12-04-engineering/reviewer2.md"
+    },
+    {
+      "id": "PERF-2026-12-05-DROP-01",
+      "date": "2026-12-05",
+      "source_sha": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6",
+      "kind": "comparator implementation fault",
+      "disposition": "Both reviewers drop. README declares last-value semantics for repeated JSON keys. RFC 8259 §4 recommends unique keys for interoperability and documents heterogeneous parsers. Typed fundamentals ingress K14 / GA-2026-11-02-3 is a distinct contract.",
+      "counterfactual": "Keep if an authoritative benchmark artifact contract requires rejecting repeats, or a current producer emits conflicting duplicate substantive keys and a downstream comparison or verdict depends on the discarded value.",
+      "evidence": "2026-12-05-performance/reviewer2.md"
+    },
+    {
+      "id": "PERF-2026-12-05-DROP-02",
+      "date": "2026-12-05",
+      "source_sha": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6",
+      "kind": "default producer numeric precision allegation",
+      "disposition": "Both reviewers drop at default synth-S scope. Generic loss in default JSON float conversion retained. Known writers serialize Python finite numbers or strings. Standalone exact-decimal and distinct native-float controls recorded.",
+      "counterfactual": "A traced producer that emits distinct exact numerical JSON decimals with required preservation or a governing precision requirement would reopen.",
+      "evidence": "2026-12-05-performance/reviewer2.md"
     }
   ],
   "run_history": [
@@ -1421,6 +1551,21 @@
       "plausible": [],
       "optional_recommendations": 0,
       "evidence": "2026-12-04-engineering/evidence.json"
+    },
+    {
+      "date": "2026-12-05",
+      "run_id": "b9945942-7fb0-8330-a0e8-1b50b5c6a57e",
+      "field": "performance",
+      "source_sha": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6",
+      "new_verified_defects": 2,
+      "primary_allocation_verified_roots": 1,
+      "plausible": [],
+      "optional_recommendations": 0,
+      "material_observations": [
+        "GA-2026-12-05-2",
+        "PR #36"
+      ],
+      "evidence": "2026-12-05-performance/evidence.json"
     }
   ],
   "carried_cross_checks": [
@@ -1456,14 +1601,19 @@
     }
   ],
   "current_visit": {
-    "date": "2026-12-04",
-    "run_id": "b42607bf-e19c-832a-88be-904470d75618",
-    "field": "engineering",
+    "date": "2026-12-05",
+    "run_id": "b9945942-7fb0-8330-a0e8-1b50b5c6a57e",
+    "field": "performance",
     "source_sha": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6",
-    "new_verified_defects": 1,
+    "new_verified_defects": 2,
+    "primary_allocation_verified_roots": 1,
     "plausible": [],
     "optional_recommendations": 0,
-    "evidence": "2026-12-04-engineering/evidence.json"
+    "material_observations": [
+      "GA-2026-12-05-2",
+      "PR #36"
+    ],
+    "evidence": "2026-12-05-performance/evidence.json"
   },
-  "date": "2026-12-04"
+  "date": "2026-12-05"
 }
