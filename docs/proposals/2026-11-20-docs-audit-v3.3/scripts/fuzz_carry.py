@@ -142,8 +142,9 @@ def one(data: bytes) -> None:
     body = fdp.ConsumeIntInRange(0, 3)  # fuzzed text, "[]", a real record array, or compact JSON
     # 1: a longer-label fence before the block; 2: two blocks; 3: an opening fence without its
     # closing fence before the block (INV-PR71-008); 4: a second block holding a bad copy
-    # (INV-PR71-007)
-    other = fdp.ConsumeIntInRange(0, 4)
+    # (INV-PR71-007); 5: a block opened after a list marker before the block (INV-PR71-010)
+    other = fdp.ConsumeIntInRange(0, 5)
+    marker = fdp.PickValueInList(["- ", "* ", "+ ", "1. ", "9) ", "> - ", "  - 1. ", "-\t"])
     text = fdp.ConsumeUnicodeNoSurrogates(fdp.ConsumeIntInRange(0, 300))
     good = co.Record(FULL, (FULL, "`confirm"), "docs/Quick Start.md", 12, "a95aacc", "x")
     if body == 1:
@@ -156,7 +157,11 @@ def one(data: bytes) -> None:
     bad = {**co.record_json(good), "line": True}  # equal to line 1 in Python, not a record
     if wrap:
         blk = "```json 3b-backlog\n" + text + "\n```\n"
-        fence = {1: "```json 3b-backlog-example\n[{}]\n```\n", 3: "```json 3b-backlog\n[{\n"}
+        fence = {
+            1: "```json 3b-backlog-example\n[{}]\n```\n",
+            3: "```json 3b-backlog\n[{\n",
+            5: marker + "```json 3b-backlog\n  [{}]\n  ```\n",
+        }
         after = {2: "\n" + blk, 4: "\n```json 3b-backlog\n" + co.json.dumps([bad]) + "\n```\n"}
         text = "# r\n" + fence.get(other, "") + blk + after.get(other, "")
         is_report = True
@@ -212,6 +217,10 @@ def one(data: bytes) -> None:
             SEEN.add(f"report:two-blocks:{other}:{body}")
             if other == 4:  # the bad copy is kept apart from any good record
                 assert exact(bad) in {exact(x) for x in bl.raw}, bl
+        if wrap and other == 5:  # a listed fence is one the script cannot read: rebuilt
+            want = "the report has a 3b-backlog fence this script cannot read, or no closing fence"
+            assert bl.source == "health" and bl.problem == want, bl
+            SEEN.add(f"report:listed-fence:{body}")
     else:
         try:
             items = co.json_array(text)

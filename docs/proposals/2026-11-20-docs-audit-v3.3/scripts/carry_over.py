@@ -19,13 +19,15 @@ Three subcommands, all read-only (they run only read-only git commands and write
       "resync" (search the name afresh); one that hit an error is "error" (keep it listed). When
       the report's block cannot be read (missing from a v3.3 or later report, two blocks, a fence
       this script cannot read, not a JSON array), the backlog is rebuilt from the report's
-      "3b-unread" lines ("source": "health"); a 3b-unread line whose record a readable block
-      lacks is added after the block's records ("lines_added"); 3b-unread lines that cannot be
-      read are listed under "unparsed" whether or not the block is read; an older report
-      without a block or 3b-unread lines gives an empty backlog. check_order lists the
+      "3b-unread" lines ("source": "health"), with "unread_fences" giving the report line of
+      each 3b-backlog fence whose block it could not read; a 3b-unread line whose record a
+      readable block lacks is added after the block's records ("lines_added"); 3b-unread lines
+      that cannot be read are listed under "unparsed" whether or not the block is read; an older
+      report without a block or 3b-unread lines gives an empty backlog. check_order lists the
       passages to read (name, search, path, line, text), mapped ones first, in backlog order, each
-      (name, path, line) once; the reader applies the cap per name and records the rest again
-      with the same name and spellings.
+      (name, path, line) once, with every spelling the backlog's readable records give for its
+      name; the reader applies the cap per name and records the rest again with that name and
+      spellings.
 
   health [--backlog FILE ...]
       Print the report's backlog section for the records in the files (JSON arrays, such as
@@ -61,9 +63,12 @@ BLOCK = re.compile(r"^[ \t]*```json 3b-backlog[ \t]*\n(.*?)^[ \t]*```[ \t]*$", r
 # one opening line of such a block: in health mode each is tried on its own (INV-PR71-008)
 OPENER = re.compile(r"^[ \t]*```json 3b-backlog[ \t]*\n", re.M)
 # any line that opens a fence naming 3b-backlog, however written (one BLOCK cannot read makes the
-# block unreadable); the label ends at white space or the line's end, so "3b-backlog-example" is
-# another block's label, not this one
-FENCE = re.compile(r"^[ \t>]*(?:`{3,}|~{3,})[ \t]*json[ \t]+3b-backlog(?!\S)", re.M | re.I)
+# block unreadable), also inside quotes and list items ("- ```json 3b-backlog", INV-PR71-010); the
+# label ends at white space or the line's end, so "3b-backlog-example" is another block's label
+FENCE = re.compile(
+    r"^(?:[ \t>]|[-*+][ \t]|[0-9]{1,9}[.)][ \t])*(?:`{3,}|~{3,})[ \t]*json[ \t]+3b-backlog(?!\S)",
+    re.M | re.I,
+)
 # the report's header line ("Main at <sha> (...). Run: <model>, <effort>, skill v3.3. ...")
 HEADER = re.compile(r"^Main at .*?\bskill v([0-9]{1,4})\.([0-9]{1,4})\b", re.M)
 BLOCK_SINCE = (3, 3)  # the first skill version whose reports always carry the block
@@ -341,6 +346,9 @@ class Backlog:
     unparsed: list[dict[str, object]] = field(default_factory=list)
     added: list[int] = field(default_factory=list)  # lines whose record the read block lacks
     from_blocks: int = 0  # health: records added, after the lines', from blocks that read
+    unread: list[int] = field(
+        default_factory=list
+    )  # health: lines of fences whose block was not read
 
 
 def json_array(data: str) -> list[object]:
@@ -440,6 +448,7 @@ def report_backlog(data: str) -> Backlog:
     # without its closing fence does not swallow a whole block after it (a span holding another
     # opening line is never valid JSON)
     skip: set[int] = set()
+    read_at: set[int] = set()  # the opening lines of the blocks that read
     extra: list[object] = []
     for o in OPENER.finditer(data):
         m = BLOCK.match(data, o.start())
@@ -449,7 +458,17 @@ def report_backlog(data: str) -> Backlog:
             extra += json_array(m.group(1))
         except ValueError:
             continue
-        skip.update(block_lines(data, m))
+        span = block_lines(data, m)
+        skip.update(span)
+        read_at.add(span.start)
+    # every other fence naming 3b-backlog is one the reader reads by hand: its records may be in
+    # no line and no item, also for a name an item gives
+    fences = (data.count("\n", 0, f.start()) + 1 for f in FENCE.finditer(data))
+    unread = [n for n in fences if n not in read_at]
+    if os.environ.get("CONTRACT_CHECKS") == "1":  # postcondition 2: each one a fence's line
+        rows = data.split("\n")
+        assert all(FENCE.match(rows[n - 1]) for n in unread), unread
+        assert unread == sorted(set(unread)), unread
     recs, unparsed = entries(data, skip)
     kept: list[object] = [r for _i, r in recs]
     seen = {record_key(r) for r in kept}
@@ -458,7 +477,9 @@ def report_backlog(data: str) -> Backlog:
         if key not in seen:
             seen.add(key)
             kept.append(obj)
-    return Backlog(kept, "health", problem, unparsed, from_blocks=len(kept) - len(recs))
+    return Backlog(
+        kept, "health", problem, unparsed, from_blocks=len(kept) - len(recs), unread=unread
+    )
 
 
 def read_text(src: str, lf_lines: bool = False) -> str:
@@ -746,14 +767,20 @@ class Memo:
 
 def check_order(items: list[Item]) -> list[Entry]:
     """Mapped passages in backlog order, then the changed items' locations round-robin (every
-    item's first, then every item's second, ...); each (name, path, line) once."""
+    item's first, then every item's second, ...); each (name, path, line) once, with every
+    spelling the backlog's records give for its name, so two records of one passage with
+    different spellings carry both forward (INV-PR71-009)."""
+    known: dict[str, dict[str, None]] = {}  # name -> its spellings, in backlog order
+    for it in items:
+        if it.rec is not None:
+            known.setdefault(it.name, {}).update(dict.fromkeys(it.search))
     order: list[Entry] = []
     seen: set[tuple[str, str, int]] = set()
 
     def add(it: Item, loc: Loc) -> None:
         if (it.name, loc.path, loc.line) not in seen:
             seen.add((it.name, loc.path, loc.line))
-            order.append(Entry(it.name, it.search, loc.path, loc.line, loc.text))
+            order.append(Entry(it.name, tuple(known[it.name]), loc.path, loc.line, loc.text))
 
     for it in items:
         if it.status == "mapped":
@@ -900,18 +927,27 @@ def check_contract(
     assert len({(o.name, o.path, o.line) for o in order}) == len(order), (
         "check_order has duplicates"
     )
+    # each passage's spellings: those of every record of its name that reads, worked out from
+    # the backlog itself, in its order, each once
+    spelled: dict[str, list[str]] = {}
+    for obj in raw:
+        try:
+            rec = parse_record(obj)
+        except ValueError:
+            continue
+        have = spelled.setdefault(rec.name, [])
+        have += [s for s in rec.search if s not in have]
     cache: dict[str, list[str]] = {}
     for o in order:
         if o.path not in cache:
             cache[o.path] = lines_of(git(repo, "show", f"{tsha}:{o.path}"))
         assert cache[o.path][o.line - 1] == o.text, o
         assert any(
-            Loc(o.path, o.line, o.text) in it.locations
-            and it.name == o.name
-            and it.search == o.search
+            Loc(o.path, o.line, o.text) in it.locations and it.name == o.name
             for it in items
             if it.status in ("mapped", "changed")
         ), o
+        assert list(o.search) == spelled.get(o.name), o
         assert names_any(o.text, o.search), o
     for it in items:
         if it.status == "changed":
@@ -1003,6 +1039,7 @@ def main(argv: list[str] | None = None) -> int:
             assert bl.source in ("block", "health") or not bl.unparsed, bl
             assert bl.source == "block" or not bl.added, bl
             assert bl.source == "health" or not bl.from_blocks, bl
+            assert bl.source == "health" or not bl.unread, bl
         tsha, items, order = map_backlog(a.repo, a.target, bl.raw, spec)
     except (InputError, GitError) as e:
         print(f"carry_over.py: {e}", file=sys.stderr)
@@ -1010,6 +1047,7 @@ def main(argv: list[str] | None = None) -> int:
     out: dict[str, object] = {"target": tsha, "source": bl.source}
     if bl.source == "health":
         out["block_problem"] = bl.problem
+        out["unread_fences"] = bl.unread
     if bl.source in ("block", "health"):
         out["unparsed"] = bl.unparsed
     if bl.added:

@@ -545,10 +545,16 @@ def test_contract_mode_does_not_change_output(
     f = tmp_path / "b.json"
     f.write_text(json.dumps(recs))
     argv = ["map", "--repo", str(repo.root), "--target", "HEAD", "--backlog", str(f)]
-    on = run(argv)
+    # a report rebuilt from its lines next to a listed fence and a block that reads (health)
+    lines = unread_lines(tmp_path, recs[:1])
+    listed = "- ```json 3b-backlog\n  []\n  ```\n\n" + backlog_fence(recs[1:2])
+    rep = health_report(tmp_path, c, [*lines, lines[0][:40]], listed)
+    argr = ["map", "--repo", str(repo.root), "--target", "HEAD", "--report", str(rep)]
+    on, on_r = run(argv), run(argr)
     monkeypatch.delenv("CONTRACT_CHECKS")
-    off = run(argv)
+    off, off_r = run(argv), run(argr)
     assert on == off and on[0] == 1
+    assert on_r == off_r and on_r[0] == 1 and '"unread_fences": [\n  9\n ]' in on_r[1]
 
 
 def test_git_process_failures(repo: Repo, monkeypatch: pytest.MonkeyPatch) -> None:
@@ -846,26 +852,65 @@ def test_cli_output_with_undecodable_bytes(repo: Repo, tmp_path: Path) -> None:
 
 @pytest.mark.parametrize(
     "case",
-    ["index", "two_locations", "no_reason", "search_missing", "order_name", "order_search"],
+    [
+        "index",
+        "two_locations",
+        "no_reason",
+        "search_missing",
+        "order_name",
+        "order_search",
+        "order_one_record_spellings",
+        "bad_record_other_name",
+        "bad_record_newline_spelling",
+        "bad_record_no_spelling",
+        "bad_record_other_spelling",
+        "changed_other_record_spelling",
+    ],
 )
 def test_contract_checks_catch_violations(repo: Repo, case: str) -> None:
     repo.write({"R.md": BASE})
     tsha = sh(repo.root, "rev-parse", "HEAD").strip()
     loc = co.Loc("R.md", 31, B)
-    it = co.Item(0, "mapped", [loc], "", NAME, (NAME,))
-    items, raw = [it], [object()]
+    rec = co.Record(NAME, (NAME,), "R.md", 31, tsha, B)
+
+    def item(i: int, st: co.Status, where: list[co.Loc], reason: str = "") -> co.Item:
+        return co.Item(i, st, where, reason, NAME, (NAME,), rec)
+
+    items, raw = [item(0, "mapped", [loc])], [co.record_json(rec)]
     order = co.check_order(items)
     if case == "index":
-        items = [co.Item(1, "mapped", [loc], "", NAME, (NAME,))]
+        items = [item(1, "mapped", [loc])]
     elif case == "two_locations":
-        items = [co.Item(0, "mapped", [loc, co.Loc("R.md", 30, A)], "", NAME, (NAME,))]
+        items = [item(0, "mapped", [loc, co.Loc("R.md", 30, A)])]
     elif case == "no_reason":
-        items, order = [co.Item(0, "error", [], "", NAME, (NAME,))], []
+        items, order = [item(0, "error", [])], []
     elif case == "search_missing":
-        items = [co.Item(0, "changed", [co.Loc("R.md", 1, "pad 1")], "", NAME, (NAME,))]
+        items = [item(0, "changed", [co.Loc("R.md", 1, "pad 1")])]
         order = co.check_order(items)
     elif case == "order_search":  # right name and line, other spellings (still in the text)
         order = [co.Entry(NAME, ("there",), "R.md", 31, B)]
+    elif case == "order_one_record_spellings":  # a second record of the passage adds "`b"
+        wide = co.Record(NAME, (NAME, "`b"), "R.md", 31, tsha, B)
+        raw = [co.record_json(rec), co.record_json(wide)]
+        items = [item(0, "mapped", [loc]), co.Item(1, "mapped", [loc], "", NAME, wide.search, wide)]
+        order = [co.Entry(NAME, (NAME,), "R.md", 31, B)]  # what commit 11 gave
+    elif case == "changed_other_record_spelling":  # its line holds only the name's other spelling
+        own = co.Record(NAME, ("absent",), "R.md", 31, tsha, B)
+        raw = [co.record_json(own), co.record_json(rec)]
+        items = [
+            co.Item(0, "changed", [loc], "", NAME, own.search, own),
+            item(1, "mapped", [co.Loc("R.md", 30, A)]),
+        ]
+        order = co.check_order(items)
+    elif case.startswith("bad_record"):  # an error item that misreports a bad record's name
+        given, name, search = {
+            "bad_record_other_name": ({"name": NAME}, "other", (NAME,)),
+            "bad_record_newline_spelling": ({"name": "a\nb"}, "a\nb", ("a\nb",)),
+            "bad_record_no_spelling": ({"name": NAME}, NAME, ()),
+            "bad_record_other_spelling": ({"name": NAME, "search": ["`b"]}, NAME, (NAME,)),
+        }[case]
+        raw, order = [given], []
+        items = [co.Item(0, "error", [], "bad record: x", name, search)]
     else:
         order = [co.Entry("other", (NAME,), "R.md", 31, B)]
     with pytest.raises(AssertionError):
@@ -2429,6 +2474,240 @@ def test_rows_touching_the_read_block_are_still_named(
     code, res = map_report(repo, rep)
     assert res["source"] == "block" and status(res) == "mapped"  # type: ignore[arg-type]
     assert code == 1 and [u["line"] for u in res["unparsed"]] == [6, 5 + len(lines)]  # type: ignore[union-attr]
+
+
+ROW = "| `invest-mine confirm` | step |"
+
+
+def unread_lines(tmp: Path, recs: list[dict[str, object]]) -> list[str]:
+    _, sec, _ = health_cmd(tmp, recs)
+    return [x for x in sec.split("\n") if x.startswith("- 3b-unread")]
+
+
+def backlog_fence(recs: list[dict[str, object]]) -> str:
+    return f"```json 3b-backlog\n{json.dumps(recs, indent=1)}\n```\n"
+
+
+@pytest.mark.parametrize(
+    "case",
+    [
+        "two blocks, narrow first",
+        "two blocks, wide first",
+        "block narrow, line wide",
+        "block wide, lines narrow",
+        "backlog, narrow first",
+        "two identical blocks",
+    ],
+)
+def test_records_of_one_name_carry_every_spelling(repo: Repo, tmp_path: Path, case: str) -> None:
+    """ChatGPT 2026-12-05 (INV-PR71-009): two records of one passage, one with the alias
+    `confirm the other lacks, in either order and either recovery mode: check_order lists the
+    passage once, and it and every other passage of the name carry both spellings, so the
+    passage the cap leaves unread is recorded again with both and a later rewrite to the alias
+    alone is changed, not closed. Two identical copies stay one record each (control)."""
+    c = repo.write({"README.md": [ROW] * 21})
+    narrow = record(repo, c, [f"README.md:{i}" for i in range(1, 22)], name=FULL, search=[FULL])
+    (wide,) = record(repo, c, ["README.md:21"], name=FULL, search=FAMILY)
+    lines: list[str] = []
+    if case.startswith("two blocks"):
+        first, second = ([wide], narrow) if "wide first" in case else (narrow, [wide])
+        text = backlog_fence(first) + "\n" + backlog_fence(second)
+    elif case == "block narrow, line wide":
+        lines, text = unread_lines(tmp_path, [wide]), backlog_fence(narrow)
+    elif case == "block wide, lines narrow":
+        lines, text = unread_lines(tmp_path, narrow), backlog_fence([wide])
+    elif case == "two identical blocks":
+        text = backlog_fence(narrow) + "\n" + backlog_fence(narrow)
+    if case.startswith("backlog"):
+        code, res = map_(repo, [*narrow, wide], tmp_path)
+    else:
+        code, res = map_report(repo, health_report(tmp_path, c, lines, text))
+    want = [FULL] if case == "two identical blocks" else FAMILY
+    order = res["check_order"]
+    assert isinstance(order, list) and code == 0 and res.get("unparsed", []) == []
+    assert sorted(o["line"] for o in order) == list(range(1, 22))  # each passage once
+    assert all(o["name"] == FULL and o["search"] == want for o in order), order
+    if case == "two identical blocks":
+        assert len(res["items"]) == 21  # type: ignore[arg-type]
+        return
+    # the cap of 20 leaves one passage unread: record it again with check_order's spellings,
+    # then rewrite its line to the alias alone
+    (left,) = order[20:]
+    again = record(repo, c, [f"README.md:{left['line']}"], left["name"], left["search"])
+    rows = [ROW] * 21
+    rows[left["line"] - 1] = "| `confirm --run R1` | step |"
+    repo.write({"README.md": rows})
+    code, res = map_report(repo, report(tmp_path, c, again))
+    assert code == 0 and res["source"] == "block" and status(res) == "changed", res
+    assert locs(res) == [("README.md", left["line"])]
+    assert [o["search"] for o in res["check_order"]] == [FAMILY]  # type: ignore[union-attr]
+
+
+MARKERS = {
+    "dash": ("- ", "health"),
+    "star": ("* ", "health"),
+    "plus": ("+ ", "health"),
+    "number dot": ("1. ", "health"),
+    "number paren": ("12) ", "health"),
+    "dash tab": ("-\t", "health"),
+    "quoted item": ("> - ", "health"),
+    "nested items": ("  - 1. ", "health"),
+    "quote in item": ("- > ", "health"),
+    "dash, no space": ("-", "block"),  # not a list item, so not a fence (control)
+    "number, no space": ("1.", "block"),  # the same (mutation testing)
+    "indented": ("  ", "block"),  # an indented block is read (control)
+}
+
+
+@pytest.mark.parametrize("kind", list(MARKERS))
+@pytest.mark.parametrize("ordinary", [False, True], ids=["empty block", "block with a record"])
+def test_a_backlog_fence_after_a_list_marker_is_flagged(
+    repo: Repo, tmp_path: Path, kind: str, ordinary: bool
+) -> None:
+    """ChatGPT 2026-12-05 (INV-PR71-010): a block opened right after a list marker, next to an
+    ordinary block, in a report with no 3b-unread lines, is a fence the script cannot read: the
+    rebuild runs and says so, and the ordinary block's records are kept. An indented block is
+    read, and a dash with no space after it is no list marker (controls)."""
+    marker, source = MARKERS[kind]
+    c = repo.write({"R.md": BASE})
+    r30, r31 = record(repo, c, ["R.md:30", "R.md:31"])
+    body = "\n".join("  " + x for x in json.dumps([r30], indent=1).split("\n"))
+    listed = f"{marker}```json 3b-backlog\n{body}\n  ```\n"
+    plain = backlog_fence([r31] if ordinary else [])
+    text = listed if kind == "indented" else listed + "\n" + plain
+    code, res = map_report(repo, health_report(tmp_path, c, [], text))
+    assert code == 0 and res["source"] == source and res["unparsed"] == [], res
+    items = res["items"]
+    assert isinstance(items, list)
+    got = [it["locations"][0]["line"] for it in items]
+    if source == "health":
+        problem = "the report has a 3b-backlog fence this script cannot read, or no closing fence"
+        assert res["block_problem"] == problem and got == ([31] if ordinary else [])
+    elif kind == "indented":
+        assert got == [30]
+    else:  # the line is prose: the ordinary block is the backlog
+        assert got == ([31] if ordinary else [])
+
+
+@pytest.mark.parametrize(
+    "case",
+    [
+        "listed fence",
+        "listed fence, blank first line",
+        "unclosed fence",
+        "closed broken block",
+        "four backticks",
+        "not an array",
+        "two good blocks",
+        "no block",
+        "one block",
+    ],
+)
+def test_unread_fences_name_each_block_not_read(repo: Repo, tmp_path: Path, case: str) -> None:
+    """Blind review of the 2026-12-05 fix: a block the script cannot read can hold passages of a
+    name an item already gives, so the reader reads each such block by hand; with health,
+    unread_fences gives the report line of every fence naming 3b-backlog whose block was not
+    read, and only those ([] when every block read)."""
+    c = repo.write({"R.md": BASE})
+    r30, r31 = record(repo, c, ["R.md:30", "R.md:31"])
+    body = "\n".join("  " + x for x in json.dumps([r30], indent=1).split("\n"))
+    other = {
+        "listed fence": f"- ```json 3b-backlog\n{body}\n  ```\n",
+        "listed fence, blank first line": f"- ```json 3b-backlog\n{body}\n  ```\n",
+        "unclosed fence": "```json 3b-backlog\n[{\n",
+        "closed broken block": "```json 3b-backlog\n[{\n```\n",
+        "four backticks": f"````json 3b-backlog\n{json.dumps([r30])}\n````\n",
+        "not an array": "```json 3b-backlog\n{}\n```\n",
+        "two good blocks": backlog_fence([r30]),
+        "no block": "",
+        "one block": "",
+    }[case]
+    lines = unread_lines(tmp_path, [r30]) if case == "no block" else []
+    text = other + "\n" + ("" if case == "no block" else backlog_fence([r31]))
+    rep = health_report(tmp_path, c, lines, text)
+    if "blank first line" in case:  # lines counted from the first, blank or not (mutation testing)
+        rep.write_text("\n" + rep.read_text())
+    code, res = map_report(repo, rep)
+    report_lines = rep.read_text().split("\n")
+    first = next(i for i, x in enumerate(report_lines, 1) if "3b-backlog" in x or "3b-unread" in x)
+    if case == "one block":
+        assert res["source"] == "block" and "unread_fences" not in res
+        return
+    want = [] if case in ("two good blocks", "no block") else [first]
+    assert res["source"] == "health" and res["unread_fences"] == want, res
+    assert code == 0 and res["unparsed"] == []
+
+
+@pytest.mark.parametrize(
+    "line",
+    [
+        "- ```json 3b-backlog-example",
+        "- ```json 3b-backlog_v2",
+        "- ``` `json 3b-backlog`",
+        "- see ```json 3b-backlog",
+        "- `3b-backlog` block",
+    ],
+)
+def test_list_lines_that_only_mention_the_label_are_not_fences(
+    repo: Repo, tmp_path: Path, line: str
+) -> None:
+    """INV-PR71-010's controls: a list item with a longer label, or one that mentions the label
+    in prose or code, is not a backlog fence, so the block is read as usual."""
+    c = repo.write({"R.md": BASE})
+    recs = record(repo, c, ["R.md:30"])
+    text = line + "\n\n" + backlog_fence(recs)
+    code, res = map_report(repo, health_report(tmp_path, c, [], text))
+    assert code == 0 and res["source"] == "block" and locs(res) == [("R.md", 30)]
+
+
+SPELL_POOL = [FULL, SHORT, "`ledger", "invest-mine ledger"]
+LOC_POOL = [co.Loc("R.md", i, f"line {i} {FULL} {SHORT}") for i in range(1, 5)]
+
+
+@settings(max_examples=int(os.environ.get("CARRY_EXAMPLES", "150")) * 2, deadline=None)
+@given(
+    st.lists(
+        st.tuples(
+            st.sampled_from(["n1", "n2"]),
+            st.sampled_from(["mapped", "changed", "closed", "resync", "error", "bad"]),
+            st.lists(st.sampled_from(SPELL_POOL), min_size=1, max_size=3, unique=True),
+            st.lists(st.sampled_from(LOC_POOL), min_size=1, max_size=3, unique=True),
+        ),
+        max_size=8,
+    )
+)
+def test_generated_check_order_spellings(
+    rows: list[tuple[str, str, list[str], list[co.Loc]]],
+) -> None:
+    """Rule 19, postcondition 6 (INV-PR71-009): for generated items, check_order lists each
+    (name, path, line) once, and each with every spelling of every record of its name that reads
+    (any status but a bad record), in backlog order."""
+    items: list[co.Item] = []
+    for i, (name, st_, search, where) in enumerate(rows):
+        KINDS[f"order:{st_}"] = KINDS.get(f"order:{st_}", 0) + 1
+        if st_ == "bad":  # a bad record: a salvaged name and spellings, no record
+            items.append(co.Item(i, "error", [], "bad record: x", name, tuple(search)))
+            continue
+        rec = co.Record(name, tuple(search), "R.md", 1, "abcdef0", "")
+        status_: co.Status = st_  # type: ignore[assignment]
+        got = where[:1] if st_ == "mapped" else where if st_ == "changed" else []
+        items.append(co.Item(i, status_, got, "" if got else "r", name, rec.search, rec))
+    order = co.check_order(items)
+    keys = [(o.name, o.path, o.line) for o in order]
+    assert len(keys) == len(set(keys))
+    reach = {
+        (it.name, loc.path, loc.line)
+        for it in items
+        if it.status in ("mapped", "changed")
+        for loc in it.locations
+    }
+    assert set(keys) == reach
+    for o in order:
+        want: list[str] = []
+        for it in items:
+            if it.rec is not None and it.name == o.name:
+                want += [s for s in it.rec.search if s not in want]
+        assert list(o.search) == want
 
 
 def test_zz_report_generated_kinds() -> None:
