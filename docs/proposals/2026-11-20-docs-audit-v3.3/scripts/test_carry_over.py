@@ -10,6 +10,7 @@ from __future__ import annotations
 import io
 import json
 import os
+import random
 import re
 import subprocess
 import sys
@@ -18,7 +19,7 @@ from pathlib import Path
 
 import carry_over as co
 import pytest
-from hypothesis import HealthCheck, given, settings
+from hypothesis import HealthCheck, example, given, settings
 from hypothesis import strategies as st
 
 ENV = {
@@ -864,7 +865,7 @@ def test_cli_output_with_undecodable_bytes(repo: Repo, tmp_path: Path) -> None:
         "bad_record_newline_spelling",
         "bad_record_no_spelling",
         "bad_record_other_spelling",
-        "changed_other_record_spelling",
+        "changed_text_without_spelling",
     ],
 )
 def test_contract_checks_catch_violations(repo: Repo, case: str) -> None:
@@ -894,13 +895,9 @@ def test_contract_checks_catch_violations(repo: Repo, case: str) -> None:
         raw = [co.record_json(rec), co.record_json(wide)]
         items = [item(0, "mapped", [loc]), co.Item(1, "mapped", [loc], "", NAME, wide.search, wide)]
         order = [co.Entry(NAME, (NAME,), "R.md", 31, B)]  # what commit 11 gave
-    elif case == "changed_other_record_spelling":  # its line holds only the name's other spelling
-        own = co.Record(NAME, ("absent",), "R.md", 31, tsha, B)
-        raw = [co.record_json(own), co.record_json(rec)]
-        items = [
-            co.Item(0, "changed", [loc], "", NAME, own.search, own),
-            item(1, "mapped", [co.Loc("R.md", 30, A)]),
-        ]
+    elif case == "changed_text_without_spelling":  # a changed location naming no spelling
+        raw = [co.record_json(rec), co.record_json(rec)]
+        items = [item(0, "mapped", [loc]), item(1, "changed", [co.Loc("R.md", 31, "no name")])]
         order = co.check_order(items)
     elif case.startswith("bad_record"):  # an error item that misreports a bad record's name
         given, name, search = {
@@ -2543,6 +2540,155 @@ def test_records_of_one_name_carry_every_spelling(repo: Repo, tmp_path: Path, ca
     assert [o["search"] for o in res["check_order"]] == [FAMILY]  # type: ignore[union-attr]
 
 
+# --- ChatGPT review of 2026-12-06: an alias another record holds, on the first map ---------------
+# INV-PR71-011: map looked for a changed passage's successor with only its own record's spellings,
+# so a passage rewritten to an alias only another record of its name held was closed on the first
+# map, before check_order could carry the union forward.
+
+ROW_A = "| `invest-mine confirm` | first step |"
+ROW_B = "| `invest-mine confirm` | second step |"
+ROW_B_ALIAS = "| `confirm --run R1` | second step |"  # the alias `confirm, not the full name
+
+
+def item(res: dict[str, object], i: int) -> dict[str, object]:
+    items = res["items"]
+    assert isinstance(items, list)
+    got: dict[str, object] = items[i]
+    return got
+
+
+@pytest.mark.parametrize(
+    "case",
+    [
+        "backlog, A first",
+        "backlog, B first",
+        "block, A first",
+        "block, B first",
+        "health lines, A first",
+        "health lines, B first",
+        "B holds the alias too",
+        "no record holds the alias",
+        "B's saved line holds only the alias",
+    ],
+)
+def test_alias_of_another_record_is_followed_on_the_first_map(
+    repo: Repo, tmp_path: Path, case: str
+) -> None:
+    """ChatGPT 2026-12-06 (INV-PR71-011): rows A and B of one name; A holds the full name and the
+    alias `confirm, B the full name alone. A commit rewrites B to the alias before the first map,
+    with no added line holding the full name. In either record order and every source, A is mapped,
+    B is changed at its own line, and check_order lists each once with both spellings. Controls:
+    B holds the alias itself (changed); no record holds it (closed); and a record's saved line is
+    checked with its own spellings only, so a line holding only another record's alias is resync."""
+    pad = [f"pad {i}" for i in range(3)]
+    c = repo.write({"README.md": [ROW_A, *pad, ROW_B]})
+    a_search = [FULL] if case == "no record holds the alias" else FAMILY
+    (a,) = record(repo, c, ["README.md:1"], name=FULL, search=a_search)
+    if case == "B's saved line holds only the alias":
+        c2 = repo.write({"README.md": [ROW_A, *pad, ROW_B_ALIAS]})
+        (b,) = record(repo, c2, ["README.md:5"], name=FULL, search=FAMILY)
+        b = {**b, "search": [FULL]}  # edited by hand: its own spellings miss its line
+        pair: list[object] = [a, b]
+        code, res = map_(repo, pair, tmp_path)
+        assert code == 0 and [status(res, i) for i in (0, 1)] == ["mapped", "resync"], res
+        assert item(res, 1)["reason"] == "the record does not match its commit"
+        return
+    b_search = FAMILY if case == "B holds the alias too" else [FULL]
+    (b,) = record(repo, c, ["README.md:5"], name=FULL, search=b_search)
+    repo.write({"README.md": [ROW_A, *pad, ROW_B_ALIAS]})
+    recs = [b, a] if "B first" in case else [a, b]
+    if case.startswith("block"):
+        code, res = map_report(repo, report(tmp_path, c, recs))
+        assert res["source"] == "block"
+    elif case.startswith("health lines"):
+        code, res = map_report(repo, health_report(tmp_path, c, unread_lines(tmp_path, recs), ""))
+        assert res["source"] == "health" and res["unparsed"] == []
+    else:
+        code, res = map_(repo, list(recs), tmp_path)
+    ia, ib = (1, 0) if "B first" in case else (0, 1)
+    assert code == 0 and status(res, ia) == "mapped" and locs(res, ia) == [("README.md", 1)], res
+    order = res["check_order"]
+    assert isinstance(order, list)
+    if case == "no record holds the alias":
+        assert status(res, ib) == "closed", res
+        assert [(o["line"], o["search"]) for o in order] == [(1, [FULL])], order
+        return
+    assert status(res, ib) == "changed" and locs(res, ib) == [("README.md", 5)], res
+    assert [(o["name"], o["path"], o["line"]) for o in order] == [
+        (FULL, "README.md", 1),
+        (FULL, "README.md", 5),
+    ], order
+    assert all(o["search"] == FAMILY for o in order), order
+
+
+def test_a_bad_records_spellings_do_not_widen_its_name(repo: Repo, tmp_path: Path) -> None:
+    """Blind review of 2026-12-06: only records that meet precondition 1 give a name its
+    spellings. A bad record (its line a boolean) holding the alias next to B, rewritten to the
+    alias before the first map: B is closed, and the error item hands the alias to the reader,
+    who searches it again (step 3b)."""
+    pad = [f"pad {i}" for i in range(3)]
+    c = repo.write({"README.md": [ROW_A, *pad, ROW_B]})
+    (a,) = record(repo, c, ["README.md:1"], name=FULL, search=FAMILY)
+    (b,) = record(repo, c, ["README.md:5"], name=FULL, search=[FULL])
+    repo.write({"README.md": [ROW_A, *pad, ROW_B_ALIAS]})
+    bad: list[object] = [{**a, "line": True}, b]
+    code, res = map_(repo, bad, tmp_path)
+    assert code == 1 and [status(res, i) for i in (0, 1)] == ["error", "closed"], res
+    assert item(res, 0)["search"] == FAMILY and res["check_order"] == [], res
+
+
+def test_changed_lines_hold_a_spelling_as_text_not_as_bytes(repo: Repo, tmp_path: Path) -> None:
+    """Blind review of 2026-12-06: a spelling that is an undecodable byte (precondition 1 lets it
+    through) matches inside a valid character for git grep -F, but not for names_any, which record
+    and the test mode use. map must not call such a line changed: record would refuse it, and with
+    CONTRACT_CHECKS=1 the run would stop on an assertion."""
+    (repo.root / "R.md").write_bytes(b"pad\nname \xc3x here\n")
+    c = repo.write({})
+    rec: list[object] = [
+        {
+            "name": "N",
+            "search": ["\udcc3"],
+            "path": "R.md",
+            "line": 2,
+            "commit": c,
+            "text": "name \udcc3x here",
+        }
+    ]
+    (repo.root / "R.md").write_bytes(b"pad\nname \xc3\xa9 here\n")  # valid UTF-8 now
+    repo.write({})
+    code, res = map_(repo, rec, tmp_path)  # conftest sets CONTRACT_CHECKS=1
+    assert code == 0 and status(res) == "closed" and res["check_order"] == [], res
+
+
+def test_each_resync_and_closed_reason_is_stated(repo: Repo, tmp_path: Path) -> None:
+    """Mutation testing of 2026-12-06: each reason map gives a resync or closed item, which the
+    reader reports under Health, is the one for its cause."""
+    c = repo.write({"R.md": BASE, "runs/x.md": [A]})
+    sh(repo.root, "checkout", "-q", "-b", "side")
+    side = repo.write({"S.md": [B]})
+    sh(repo.root, "checkout", "-q", "main")
+    repo.write({"R.md": [*PAD, B, "end"]})  # A removed; nothing added names the name
+
+    def rec(path: str, line: int, commit: str, text: str) -> dict[str, object]:
+        return {"name": NAME, "search": [NAME], "path": path, "line": line, "commit": commit,
+                "text": text}  # fmt: skip
+
+    cases = {
+        "the saved commit is not in this clone": rec("R.md", 30, "0123abc" * 5 + "01234", A),
+        "the saved commit is not an ancestor of the target": rec("S.md", 1, side, B),
+        "the path does not exist at the saved commit": rec("nope.md", 1, c, A),
+        "the line does not exist at the saved commit": rec("R.md", 99, c, A),
+        "the path is not one of the searched Markdown files at the commit": rec(
+            "runs/x.md", 1, c, A
+        ),
+        "the line was changed or removed and no added line names it": rec("R.md", 30, c, A),
+    }
+    code, res = map_(repo, list(cases.values()), tmp_path)
+    got = [(item(res, i)["status"], item(res, i)["reason"]) for i in range(len(cases))]
+    want = [("closed" if "removed" in r else "resync", r) for r in cases]
+    assert code == 0 and got == want, got
+
+
 MARKERS = {
     "dash": ("- ", "health"),
     "star": ("* ", "health"),
@@ -2708,6 +2854,91 @@ def test_generated_check_order_spellings(
             if it.rec is not None and it.name == o.name:
                 want += [s for s in it.rec.search if s not in want]
         assert list(o.search) == want
+
+
+ROW_SPELLS = {"full": [NAME], "alt": [ALT], "both": [NAME, ALT]}
+ROW_REWRITES = {
+    "keep": None,
+    "full": NAME,
+    "alt": ALT,
+    "both": f"{NAME} {ALT}",
+    "neither": "bundle",
+}
+
+
+@settings(
+    max_examples=int(os.environ.get("CARRY_EXAMPLES", "60")) // 2,
+    deadline=None,
+    suppress_health_check=[HealthCheck.function_scoped_fixture, HealthCheck.too_slow],
+)
+@given(
+    rows=st.lists(
+        st.tuples(st.sampled_from(sorted(ROW_SPELLS)), st.sampled_from(sorted(ROW_REWRITES))),
+        min_size=1,
+        max_size=6,
+    ),
+    gaps=st.lists(st.integers(0, 2), min_size=6, max_size=6),
+    perm=st.randoms(use_true_random=False),
+)
+@example(rows=[("alt", "alt"), ("full", "alt")], gaps=[0] * 6, perm=random.Random(0))  # shrunk
+def test_generated_same_name_rewrites_follow_every_spelling(
+    tmp_path_factory: pytest.TempPathFactory,
+    rows: list[tuple[str, str]],
+    gaps: list[int],
+    perm: random.Random,
+) -> None:
+    """Rule 19, postconditions 4 to 6 (INV-PR71-011): records of one name, each on its own line
+    with its own spellings (NAME, ALT or both); one commit rewrites some lines to hold NAME, ALT,
+    both or neither, in a shuffled backlog order. An unchanged line is mapped to itself; any other
+    record is changed at exactly the added lines holding any spelling of any record of the name, or
+    closed when there is none; check_order lists each passage once, with that union."""
+    tmp = tmp_path_factory.mktemp("s")
+    repo = Repo(tmp / "r")
+    lines: list[str] = []
+    where: list[int] = []
+    for i, (sp, _rw) in enumerate(rows):
+        lines += [f"pad {i}.{g}" for g in range(gaps[i])]
+        lines.append(f"row {i} " + " ".join(ROW_SPELLS[sp]))
+        where.append(len(lines))
+    c = repo.write({"R.md": lines})
+    recs = [
+        record(repo, c, [f"R.md:{where[i]}"], name=NAME, search=ROW_SPELLS[sp])[0]
+        for i, (sp, _rw) in enumerate(rows)
+    ]
+    after = list(lines)
+    for i, (_sp, rw) in enumerate(rows):
+        if ROW_REWRITES[rw] is not None:
+            after[where[i] - 1] = f"row {i} now {ROW_REWRITES[rw]}"
+    repo.write({"R.md": after})
+    order_ = list(range(len(rows)))
+    perm.shuffle(order_)
+    _, res = map_(repo, [recs[k] for k in order_], tmp)
+    union = list(dict.fromkeys(s for k in order_ for s in ROW_SPELLS[rows[k][0]]))
+    added = {
+        where[i]
+        for i, (_sp, rw) in enumerate(rows)
+        if ROW_REWRITES[rw] is not None and any(s in after[where[i] - 1] for s in union)
+    }
+    for pos, k in enumerate(order_):
+        sp, rw = rows[k]
+        got = status(res, pos)
+        now = ROW_REWRITES[rw]
+        own = [s for s in ROW_SPELLS[sp] if now is not None and s in now]
+        kind = f"same-name:{got}:{'own' if own else 'other' if added else 'none'}"
+        KINDS[kind] = KINDS.get(kind, 0) + 1
+        if ROW_REWRITES[rw] is None:
+            assert got == "mapped" and locs(res, pos) == [("R.md", where[k])], res
+        elif added:
+            assert got == "changed" and {ln for _p, ln in locs(res, pos)} == added, res
+        else:
+            assert got == "closed", res
+    order = res["check_order"]
+    assert isinstance(order, list)
+    keys = [(o["name"], o["path"], o["line"]) for o in order]
+    assert len(keys) == len(set(keys))
+    assert all(o["search"] == union for o in order), (union, order)
+    reach = {where[k] for k in order_ if ROW_REWRITES[rows[k][1]] is None} | added
+    assert {o["line"] for o in order} == reach
 
 
 def test_zz_report_generated_kinds() -> None:

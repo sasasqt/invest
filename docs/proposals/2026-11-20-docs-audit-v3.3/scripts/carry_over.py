@@ -14,12 +14,13 @@ Three subcommands, all read-only (they run only read-only git commands and write
       Read the backlog (a JSON array, or the single ```json 3b-backlog block of the previous
       report) and print where each passage is now. A passage whose line git's diff leaves
       unchanged maps to exactly one line ("mapped"). A passage whose line was edited, moved or
-      removed gives every line the diff since its commit adds that holds any of its spellings
-      ("changed"), or none ("closed"). A record that cannot be checked against its commit is
-      "resync" (search the name afresh); one that hit an error is "error" (keep it listed). When
-      the report's block cannot be read (missing from a v3.3 or later report, two blocks, a fence
-      this script cannot read, not a JSON array), the backlog is rebuilt from the report's
-      "3b-unread" lines ("source": "health"), with "unread_fences" giving the report line of
+      removed gives every line the diff since its commit adds that holds any spelling the
+      backlog's readable records give its name ("changed"), or none ("closed"). A record that
+      cannot be checked against its commit (with its own spellings) is "resync" (search the name
+      afresh); one that hit an error is "error" (keep it listed). When the report's block cannot
+      be read (missing from a v3.3 or later report, two blocks, a fence this script cannot read,
+      not a JSON array), the backlog is rebuilt from the report's "3b-unread" lines
+      ("source": "health"), with "unread_fences" giving the report line of
       each 3b-backlog fence whose block it could not read; a 3b-unread line whose record a
       readable block lacks is added after the block's records ("lines_added"); 3b-unread lines
       that cannot be read are listed under "unparsed" whether or not the block is read; an older
@@ -651,7 +652,7 @@ def added_lines(
 
 
 def grep_hits(repo: str, target: str, search: Spellings, spec: tuple[str, ...]) -> list[Loc]:
-    """Lines at target, over spec, that hold any of the spellings."""
+    """Lines at target, over spec, that hold any of the spellings as text (names_any)."""
     pats = [arg for s in search for arg in ("-e", s)]
     try:
         r = subprocess.run(
@@ -689,7 +690,10 @@ def grep_hits(repo: str, target: str, search: Spellings, spec: tuple[str, ...]) 
         f = rec.split("\0", 2)
         if len(f) != 3 or not f[0].startswith(prefix) or not f[1].isdigit():
             raise GitError(f"unexpected git grep line {rec[:80]!r}")
-        res.append(Loc(f[0][len(prefix) :], int(f[1]), f[2]))
+        # git grep -F matches bytes, so a spelling holding an undecodable byte can match inside a
+        # valid character; only a line whose text holds it counts, as for record (blind review)
+        if names_any(f[2], search):
+            res.append(Loc(f[0][len(prefix) :], int(f[1]), f[2]))
     return res
 
 
@@ -765,22 +769,27 @@ class Memo:
         return self._hunks[(old, new)]
 
 
+def name_spellings(recs: list[Record]) -> dict[str, Spellings]:
+    """Each name's spellings: every one its records give, in backlog order, each once."""
+    known: dict[str, dict[str, None]] = {}
+    for rec in recs:
+        known.setdefault(rec.name, {}).update(dict.fromkeys(rec.search))
+    return {name: tuple(spelled) for name, spelled in known.items()}
+
+
 def check_order(items: list[Item]) -> list[Entry]:
     """Mapped passages in backlog order, then the changed items' locations round-robin (every
     item's first, then every item's second, ...); each (name, path, line) once, with every
     spelling the backlog's records give for its name, so two records of one passage with
     different spellings carry both forward (INV-PR71-009)."""
-    known: dict[str, dict[str, None]] = {}  # name -> its spellings, in backlog order
-    for it in items:
-        if it.rec is not None:
-            known.setdefault(it.name, {}).update(dict.fromkeys(it.search))
+    known = name_spellings([it.rec for it in items if it.rec is not None])
     order: list[Entry] = []
     seen: set[tuple[str, str, int]] = set()
 
     def add(it: Item, loc: Loc) -> None:
         if (it.name, loc.path, loc.line) not in seen:
             seen.add((it.name, loc.path, loc.line))
-            order.append(Entry(it.name, tuple(known[it.name]), loc.path, loc.line, loc.text))
+            order.append(Entry(it.name, known[it.name], loc.path, loc.line, loc.text))
 
     for it in items:
         if it.status == "mapped":
@@ -801,15 +810,22 @@ def map_backlog(
     tsha = git(repo, "rev-parse", "--verify", "--quiet", f"{target}^{{commit}}").strip()
     items: list[Item] = []
     memo = Memo(repo)
-    for idx, obj in enumerate(raw):
+    parsed: list[Record | ValueError] = []
+    for obj in raw:
         try:
-            rec = parse_record(obj)
+            parsed.append(parse_record(obj))
         except ValueError as e:
+            parsed.append(e)
+    # a changed passage is looked for with every spelling of its name, so a passage rewritten to
+    # an alias only another record of that name holds is followed on the first map (INV-PR71-011)
+    family = name_spellings([r for r in parsed if isinstance(r, Record)])
+    for idx, (obj, rec) in enumerate(zip(raw, parsed, strict=True)):
+        if isinstance(rec, ValueError):
             name, search = salvage(obj)  # a name the reader can still search again
-            items.append(Item(idx, "error", [], f"bad record: {e}", name, search))
+            items.append(Item(idx, "error", [], f"bad record: {rec}", name, search))
             continue
         try:
-            status, locs, reason = map_one(memo, tsha, rec, spec)
+            status, locs, reason = map_one(memo, tsha, rec, family[rec.name], spec)
         except GitError as e:
             status, locs, reason = "error", [], str(e)
         items.append(Item(idx, status, locs, reason, rec.name, rec.search, rec))
@@ -820,8 +836,11 @@ def map_backlog(
 
 
 def map_one(
-    memo: Memo, tsha: str, rec: Record, spec: tuple[str, ...]
+    memo: Memo, tsha: str, rec: Record, family: Spellings, spec: tuple[str, ...]
 ) -> tuple[Status, list[Loc], str]:
+    """Follow one record to the target. Its saved line is checked with its own spellings; an
+    edited, moved or removed line's successors are the added lines holding any spelling of
+    FAMILY (every spelling the backlog gives its name, its own among them)."""
     repo = memo.repo
     if not memo.ok("cat-file", "-e", f"{rec.commit}^{{commit}}"):
         return "resync", [], "the saved commit is not in this clone"
@@ -862,7 +881,7 @@ def map_one(
         return "mapped", [Loc(new_path, new_line, old)], ""
     cands = [
         h
-        for h in memo.grep(tsha, rec.search, spec)
+        for h in memo.grep(tsha, family, spec)
         if h.path in adds and (-1 in adds[h.path] or h.line in adds[h.path])
     ]
 
@@ -949,9 +968,9 @@ def check_contract(
         ), o
         assert list(o.search) == spelled.get(o.name), o
         assert names_any(o.text, o.search), o
-    for it in items:
+    for it in items:  # postcondition 5: a changed location holds a spelling of the item's name
         if it.status == "changed":
-            assert all(names_any(loc.text, it.search) for loc in it.locations), it
+            assert all(names_any(loc.text, tuple(spelled[it.name])) for loc in it.locations), it
 
 
 def record(
