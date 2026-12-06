@@ -209,3 +209,7 @@ Peer `4f1a834c1ad92d9248b6fab13b3f7374189ee520` and own source `c6c7191c2c0ed2a7
 | --- | --- | --- |
 | GA-2026-11-28-1 | Agree for the nonfinite parser behavior | Independent peer report and our source/standalone evidence agree. Peer check is its own 29 November environment. [Peer control](https://github.com/sasasqt/invest/blob/4f1a834c1ad92d9248b6fab13b3f7374189ee520/audits/claude/cross-check.md#L33) · [Verification](2026-12-05-performance/evidence.json) |
 | RA-2026-11-29-1 through -4 | Earlier dispositions carried | Source and environment boundaries unchanged on this performance visit. Engineering and evaluation queues retain the next checks. |
+
+## 2026-12-06 research
+
+Peer `4f1a834c1ad92d9248b6fab13b3f7374189ee520`: exact peer findings and recommendation scope screened. No duplicate establishing a matched buffer Sharpe interval in inspected records. Earlier relevant peer leads retain their owning-field disposition. [Research evidence](2026-12-06-research/evidence.json).

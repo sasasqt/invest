@@ -1,0 +1,28 @@
+{
+  "source_sha": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6",
+  "question": "Can the existing uncertainty outputs support an incremental net-Sharpe claim for the executed-holdings buffer (GA-2026-11-15-1), and what is the smallest paired design that can falsify it?",
+  "candidates": [
+    {
+      "id": "GA-2026-11-15-1 inference revision",
+      "status": "keep existing idea and refine preregistration, no new GA or recommendation",
+      "reason": "The repo explicitly requires paired successive exposure comparison in ALPHA_VALIDATION.md:45, but default stats accept one series, filter its missingness and compute univariate percentile CI. Two reported endpoints or matching per-run seed do not recover joint draws or support interval for difference. Aligned daily net paths can support a separate pair design only after mechanics gate.",
+      "impact": "False evidence promotion if used as incremental advantage; no observed product misuse or finance claim",
+      "test": "Toy equal versus reverse date order has same marginal paths as multisets. A shared contiguous block [0,1,0,1] has daily DDof1 Sharpe difference 0 in same-arrangement and −2√3 in reverse-arrangement. Full sample equal point Sharpes.",
+      "missing": "Runtime, exact native pair outputs, disjoint authorized historic data, coverage calibration"
+    },
+    {
+      "id": "R-2026-12-06-D1",
+      "status": "drop treating zero overlap or overlap of marginal confidence intervals, PSR/DSR as a paired test",
+      "reason": "No paired covariance, separately dropped missing values, and PSR/DSR evaluate single path against threshold. A paired output with shared draws on identical dated intervals and aligned costs would change the verdict."
+    },
+    {
+      "id": "R-2026-12-06-M1",
+      "status": "keep source-quality note for future implementation; do not copy printed gradient; no repository defect inferred",
+      "reason": "On the journal facsimile p. 852, the unnumbered gradient after (4) has +a/2 and -b/2 for c,d. From Eq. (2), holding each mean fixed, larger second moment lowers its positive Sharpe, so ∂c is negative and ∂d positive when a,b>0. January UZH working paper p. 4 matches printed signs. Derive and finite-difference each partial before adopting; official software archives only located, no code use or claims about its signs/results.",
+      "test": "At a=b=1,c=d=2, increasing c decreases the difference, increasing d increases it, and analytic partials are -1/2,+1/2. Reversing the definition changes all partial signs, not only the two.",
+      "missing": "Author clarification/correction and official code versions and license",
+      "decision_note": "Preliminary source-mismatch allegation recorded before independent review. Dropped after native layer check; derivative/transcription check retained."
+    }
+  ],
+  "fit": "New work for current queue, matches existing repository design expectation, distinct from fixed-b rank-IC calibration, no additional strategy tuning."
+}

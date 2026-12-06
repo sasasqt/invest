@@ -1,0 +1,317 @@
+{
+  "identity": {
+    "date": "2026-12-06",
+    "field": "research",
+    "run_id": "197ab679-85c0-8322-a8a1-ad63690e562b",
+    "scheduled_for": "2026-12-06T02:00:00Z",
+    "started_utc": "2026-12-06T02:01:55.903690Z",
+    "source_sha": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6",
+    "source_tree": "5c4c26988f925f4ff919799293cb01169113b109",
+    "output_base": "a18d9c0e8b797b41f1c7e1d492c4c2ccf1e8b14f",
+    "protocol_commit": "bab6ba12399787496ba1108a9a368e00f8643441",
+    "status": "started",
+    "reconciliation": "December 5 terminal report and publication receipt agree. Earlier missing dates retained. No recorded pending jobs.",
+    "started_checkpoint_commit": "5b38440fc6ed91b923a03917c2d02b8866fecf9e",
+    "actual_runner_sha": null,
+    "reviewed_runner_source_sha": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6",
+    "peer_sha": "4f1a834c1ad92d9248b6fab13b3f7374189ee520",
+    "prepared_utc": "2026-12-06T02:14:44Z"
+  },
+  "protocol": {
+    "protocol_commit": "bab6ba12399787496ba1108a9a368e00f8643441",
+    "index": "6b9898f8c6e9ddbe0d38e38865672b022b52a5d23ae7a7891d776f45ec95ad3f",
+    "baseline": "d099b81cae1b7f50b6b0a7d448379c88b18a7030614946edec4632f22f1de1fa",
+    "baseline_original": "606eae209af0d426aaf83280585e1afaca3b4084",
+    "baseline_preserved": "5f1d9004ea5b236b59d29a66bb97ecbdf81b296f",
+    "baseline_check": "Verified archived canonical bytes from prior pinned baseline cache; file rehashed.",
+    "modules": {
+      "overview": "16bd3d3c92332a57df0a4cadf5146cdb9d1da74fa372cd8f591044032f91c848",
+      "00-preflight": "262238ba4c4703109dc4c304cb92e154cb1cec6d53f091c4cdba250558af1b25",
+      "01-scope": "e0d2245c484a7bfc3a3fc24cce1b31ae8db0ed31ebc220294358e35e86b23c90",
+      "13-continuity": "604a8da3e4a1aa645397eefaef1c2a17e3afff9a30429e32aed7db3ad3307457",
+      "action-boundary": "0bc4a6f559ebb7b012a4610bc21fd7db7c65b91d8781c45fd0663485720e52fd",
+      "15-research": "caa548319f4139d96d1d3313d966116c9494c0518bce300d454e88f7971436f3",
+      "02-coverage": "6c107734fc157aff1c4973f9ce264b624049347150d6aeb0f4b6f88b6086fa20",
+      "11-findings-review": "36d9be7c58ca8898d27aa2b39180cf454f8c9eddc0dee6598a98544b10f8af8a",
+      "10-improvements": "81983f4cecb351cd72571a2067879f3c650f2f524abce9db1ff3452f9eca17fb",
+      "12-reporting": "a71902a2512ddaeeadcb525f7898a6f23165d90f1f97514eb62c098153d6a469",
+      "14-crosscheck-publication": "d4237fe9cd6e5c96f52598338bc0a8e4dfd03db75161e648552ab4ed1f6302ea",
+      "03-consistency": "1b0ee142f2a776643a1e443355a279f496a81fe7c505309e634507ac22f85e06",
+      "04-correctness": "74e96e86450dcdc156568a0a142513dc6b014ef938c687eb43d49f288ec70f23",
+      "05-financial-validity": "336c6887e1a60b96a27766328db1115cd3579604f3cf68cfa2287eb32cae0eaf",
+      "07-independent-checks": "d6e744c8516f6bfd74c722abb464c20ee290db87db63f2dfc92b496d03b6e3b0"
+    }
+  },
+  "plan": {
+    "time": "2026-12-06 02:04:19 UTC",
+    "question": "Can the existing uncertainty outputs support an incremental net-Sharpe claim for the executed-holdings buffer (GA-2026-11-15-1), and what is the smallest paired design that can falsify it?",
+    "stopping": "Trace return alignment, cost and uncertainty contracts, derive a paired test or explicitly block it, verify one primary method and a contrasting primary source, independently review. No repository experiments.",
+    "planned_minutes": 70,
+    "split": {
+      "exploitation": 60,
+      "exploration": 40
+    },
+    "exploitation": "Oldest feasible relevant step for GA-2026-11-15-1: identify the paired mechanics gate and current inference coverage.",
+    "exploration": {
+      "seed": "7aa86fb75bec8ea55d1b848d1c95fd5be50355d52667995d3680403dfc981cc7",
+      "eligible": [
+        "execution-timing-placebo",
+        "paired-portfolio-inference"
+      ],
+      "index": 1,
+      "draw": "paired-portfolio-inference",
+      "scope": "Primary robust inference for the difference between dependent strategies. No such dedicated topic in previous four recorded visits."
+    }
+  },
+  "advances": [
+    {
+      "id": "ADV-2026-12-06-1",
+      "candidate": "GA-2026-11-15-1",
+      "date": "2026-12-06",
+      "bucket": "exploitation",
+      "question": "Can separate Sharpe intervals decide the matched buffer comparison?",
+      "resolution": "No. Exact-source producer and an identical-marginal controlled pairing demonstrate the missing joint information.",
+      "evidence": "../2026-12-06-research/evidence.json"
+    },
+    {
+      "id": "ADV-2026-12-06-2",
+      "candidate": "GA-2026-11-15-1",
+      "date": "2026-12-06",
+      "bucket": "exploration",
+      "question": "Which primary paired-inference method, gradient and time horizon can be specified faithfully?",
+      "resolution": "Use shared circular blocks with independent studentization calibration. Native PDF text agrees with independent gradient checks and resolves a misleading transformed search extract. Keep the primary estimand per session.",
+      "evidence": "../2026-12-06-research/evidence.json"
+    }
+  ],
+  "research": {
+    "candidate": "GA-2026-11-15-1",
+    "revision": 2,
+    "trial_attempts": 0,
+    "validated_edge": false,
+    "primary_sources": [
+      {
+        "id": "P17",
+        "title": "Robust performance hypothesis testing with the Sharpe ratio",
+        "authors": [
+          "Oliver Ledoit",
+          "Michael Wolf"
+        ],
+        "online": "2008-03-26",
+        "publication": "2008-12",
+        "venue": "Journal of Empirical Finance 15(5), 850–859",
+        "doi": "10.1016/j.jempfin.2008.03.002",
+        "url": "https://www.ledoit.net/Robust_Sharpe_2008.pdf",
+        "version": "Publisher-layout article; page 852 visually checked in an institutional mirror. January 2008 UZH work paper 320 p. 4 also examined.",
+        "inspected": "§§2–3.2 and Eqs. (2),(5),(8), §4 simulated process assumptions and §5 Table 1 calibration context. Paired circular blocks and bootstrap studentization. Author calibration uses a separate fitted process and does not guarantee validity for this portfolio.",
+        "working_paper": "https://www.econ.uzh.ch/apps/workingpapers/wp/iewwp320.pdf",
+        "facsimile": "https://repec.udesa.edu.ar/pub/Finanzas/Journals/Journal%20of%20Empirical%20Finance/Vol15_2008/Issue%205/Robust-performance-hypothesis-testing-with-the-Sharpe-ratio_Ledoit_2008.pdf#page=3",
+        "official_material": {
+          "url": "https://www.econ.uzh.ch/en/people/faculty/wolf/publications.html",
+          "observed": "R and Matlab archives listed; no code version, redistribution license or code/output independently inspected. No download or execution."
+        },
+        "correction_status": "No linked correction identified. Native PDF text layers for journal page 852 and UZH working-paper page 4 match independently derived signs. A transformed index rendition misread the equation; record a transcription check. Author source archive and results unverified.",
+        "access_date": "2026-12-06",
+        "candidate": "GA-2026-11-15-1"
+      },
+      {
+        "id": "P18",
+        "title": "The Statistics of Sharpe Ratios",
+        "authors": [
+          "Andrew W. Lo"
+        ],
+        "publication": "2002-07",
+        "venue": "Financial Analysts Journal 58(4), 36–52",
+        "doi": "10.2469/faj.v58.n4.2453",
+        "url": "https://rpc.cfainstitute.org/research/financial-analysts-journal/2002/the-statistics-of-sharpe-ratios",
+        "primary_text": "https://traders.studentorg.berkeley.edu/papers/The-Statistics-of-Sharpe-Ratios.pdf",
+        "inspected": "Time Aggregation, Eqs. (17),(19),(20), additive/stationary framework. Serial covariance enters aggregation as well as affecting uncertainty. Supports a one-period primary estimand and a properly labelled display convention.",
+        "official_code": "No official code identified in inspected source",
+        "correction_status": "No correction identified in inspected bibliographic records",
+        "access_date": "2026-12-06",
+        "candidate": "GA-2026-11-15-1"
+      }
+    ],
+    "split": [
+      60,
+      40
+    ],
+    "rates_per_hour": [
+      null,
+      null
+    ],
+    "envelope": {
+      "first": "2026-12-06 02:04:19 UTC",
+      "last": "2026-12-06 02:14:44 UTC",
+      "elapsed_seconds": 625,
+      "exclusive_category_seconds": null,
+      "note": "Common checks, source work, independent review and preparation interleaved. Enclosing duration is not research hours."
+    },
+    "tiers": "literature and hand calculation only"
+  },
+  "controls": {
+    "proof": "inert arithmetic, no repository or experiment execution",
+    "fullSame": [
+      1.9364916731037085,
+      1.9364916731037085,
+      0
+    ],
+    "fullReversed": [
+      1.9364916731037085,
+      1.9364916731037085,
+      0
+    ],
+    "sameSharedBlocks": [
+      2.598076211353316,
+      2.598076211353316,
+      0
+    ],
+    "reverseSharedBlocks": [
+      2.598076211353316,
+      6.062177826491071,
+      -3.4641016151377553
+    ],
+    "gradientFiniteDifferenceAt": [
+      1,
+      1,
+      2,
+      2
+    ],
+    "step": 0.00001,
+    "dc": -0.5000000000365823,
+    "dd": 0.5000000000365823,
+    "expected": [
+      -0.5,
+      0.5
+    ],
+    "family": "positive dimensionless numbers used only as scaled synthetic returns; no time series sample or coverage Monte Carlo"
+  },
+  "review": {
+    "reviewers": 1,
+    "verifier_b": 1,
+    "blind_timed_segment_seconds": 152,
+    "reviewer2_recorded_interval_seconds": 358,
+    "timing_note": "Reviewer 2 measured the blind segment (152 s) and an enclosing 358 s including reconciliation wait. Initial source work untimed. Verifier B completed the deciding raster comparison in one round.",
+    "decider": "2026-12-06-research/verifier-b.md",
+    "initial": "2026-12-06-research/reviewer2-initial.md",
+    "final": "2026-12-06-research/reviewer2.md",
+    "deciding_result": "Journal facsimile p. 852 and UZH working paper p. 4 corroborate −a/2 and +b/2 sign factors with positive denominators. Verifier B visually rasterized both. Original print-error candidate dropped; extraction hazard retained. Direct author-host bytes unavailable to Verifier B.",
+    "adjudication": {
+      "main_initial": "Read the transformed extract and misread the signs in preliminary visual inspection; proposed independently rederiving.",
+      "reviewer2": "Native PDF text layers and asymmetric numerical checks favor correct signs. Keep the transcription control.",
+      "verifier_b": "Both original-format pages visually show correct signs, supported by raw glyphs. No paper defect inferred. Verification notes record the two downloaded PDF digests.",
+      "outcome": "dropped original-paper discrepancy, confirmed extraction risk and independent arithmetic",
+      "change_condition": "A different author-sanctioned version showing different signs would reopen for that version only."
+    }
+  },
+  "coverage": {
+    "tracked_files": 159,
+    "known_unread_lines": 34903,
+    "paths_with_known_unread_lines": 112,
+    "unknown_or_nonapplicable_line_counts": 5,
+    "added_current_semantic_lines": 419,
+    "helper_scope_lines": 1107,
+    "helper_overlap_lines": 455
+  },
+  "known_open_bugs": [
+    {
+      "id": "BH-2026-10-15-3",
+      "scope": "Universe identity absent from standard evaluator manifest; require separate proof of matched input on proposed pair.",
+      "links": [
+        "https://github.com/sasasqt/invest/blob/c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6/docs/audits/open-bugs.md",
+        "https://github.com/sasasqt/invest/blob/c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6/strategy-evaluation/src/invest_evaluation/cli.py#L280-L303"
+      ]
+    }
+  ],
+  "ci": {
+    "ci": 45452913021,
+    "linuxJobs": [
+      138654545799,
+      138654546084
+    ],
+    "windowsRun": 45479385159,
+    "windowsJobs": [
+      138748119619,
+      138748119468
+    ],
+    "gate": "Exact source branch checks pass strict mypy on all three src trees and scripts/type fixtures, branch coverage floors zero failures at 96.89%. Each lane 1269 passed and 1 skipped.",
+    "logs": [
+      [
+        "2026-11-24T17:50:15.9194767Z Using CPython 3.11.18",
+        "2026-11-24T17:50:17.3084626Z ##[group]Run uv run mypy data-pipeline/data-preparation/src data-mining-framework/src strategy-evaluation/src scripts tests/type_checks",
+        "2026-11-24T17:50:21.8569620Z Success: no issues found in 35 source files",
+        "2026-11-24T17:50:21.8822081Z ##[group]Run uv run pytest --cov=invest_data --cov=invest_mining --cov=invest_evaluation --cov-branch --cov-report=term-missing",
+        "2026-11-24T18:02:49.4060083Z 1269 passed, 1 skipped in 745.52s (0:12:25)",
+        "2026-11-24T18:02:50.3761620Z coverage floors: 0 failure(s), total 96.89%"
+      ],
+      [
+        "2026-11-24T17:50:16.2952880Z Using CPython 3.13.18",
+        "2026-11-24T17:50:17.7031706Z ##[group]Run uv run mypy data-pipeline/data-preparation/src data-mining-framework/src strategy-evaluation/src scripts tests/type_checks",
+        "2026-11-24T17:50:22.7602081Z Success: no issues found in 35 source files",
+        "2026-11-24T17:50:22.7848617Z ##[group]Run uv run pytest --cov=invest_data --cov=invest_mining --cov=invest_evaluation --cov-branch --cov-report=term-missing",
+        "2026-11-24T18:01:31.8925946Z 1269 passed, 1 skipped in 666.80s (0:11:06)",
+        "2026-11-24T18:01:32.8164157Z coverage floors: 0 failure(s), total 96.89%"
+      ],
+      [
+        "2026-11-24T20:18:33.1006006Z shell: C:\\Program Files\\Git\\bin\\bash.EXE --noprofile --norc -e -o pipefail {0}",
+        "2026-11-24T20:18:35.6873396Z Using CPython 3.11.9 interpreter at: C:\\hostedtoolcache\\windows\\Python\\3.11.9\\x64\\python.exe",
+        "2026-11-24T20:18:37.5307106Z ##[group]Run uv run mypy data-pipeline/data-preparation/src data-mining-framework/src strategy-evaluation/src scripts tests/type_checks",
+        "2026-11-24T20:18:37.5315449Z shell: C:\\Program Files\\Git\\bin\\bash.EXE --noprofile --norc -e -o pipefail {0}",
+        "2026-11-24T20:18:40.6300323Z Success: no issues found in 35 source files",
+        "2026-11-24T20:18:40.6733846Z ##[group]Run uv run pytest",
+        "2026-11-24T20:18:40.6748080Z shell: C:\\Program Files\\Git\\bin\\bash.EXE --noprofile --norc -e -o pipefail {0}",
+        "2026-11-24T20:23:21.2785863Z 1269 passed, 7 skipped in 278.42s (0:04:38)"
+      ],
+      [
+        "2026-11-24T20:18:30.3782472Z shell: C:\\Program Files\\Git\\bin\\bash.EXE --noprofile --norc -e -o pipefail {0}",
+        "2026-11-24T20:18:32.5015855Z Using CPython 3.13.17 interpreter at: C:\\hostedtoolcache\\windows\\Python\\3.13.17\\x64\\python.exe",
+        "2026-11-24T20:18:34.4141532Z ##[group]Run uv run mypy data-pipeline/data-preparation/src data-mining-framework/src strategy-evaluation/src scripts tests/type_checks",
+        "2026-11-24T20:18:34.4151302Z shell: C:\\Program Files\\Git\\bin\\bash.EXE --noprofile --norc -e -o pipefail {0}",
+        "2026-11-24T20:18:38.3694574Z Success: no issues found in 35 source files",
+        "2026-11-24T20:18:38.4091926Z ##[group]Run uv run pytest",
+        "2026-11-24T20:18:38.4100377Z shell: C:\\Program Files\\Git\\bin\\bash.EXE --noprofile --norc -e -o pipefail {0}",
+        "2026-11-24T20:23:12.3857714Z 1269 passed, 7 skipped in 271.50s (0:04:31)"
+      ]
+    ],
+    "isolated": "Neither callable authorized dispatch nor qualified matching result found. No runtime execution or dispatch.",
+    "workflow": "https://github.com/sasasqt/invest/blob/c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6/.github/workflows/audit-runtime.yml"
+  },
+  "carried": {
+    "encoding": {
+      "id": "BF-2026-11-14-5",
+      "ancestors": [
+        "613ed5b20c27b4bb8dbbeeec49ef0e88acf4c1c8",
+        "e79f0dcb5b7b9ec7c675e57d806ae4e816521003"
+      ],
+      "fixture": "https://github.com/sasasqt/invest/blob/c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6/data-mining-framework/tests/test_scale_check.py#L657-L693",
+      "scope": "evaluate --data/--universe/--fundamentals with synthetic malformed UTF8; named refusal and no ledger/out; aggregate logs, no individual case transcript; no local repeats",
+      "result": "passed exact-main standard aggregate; individual fixture logs unavailable"
+    },
+    "windows": {
+      "ids": [
+        "REVIEW-40",
+        "REVIEW-41"
+      ],
+      "owner": "engineering",
+      "head": "448fa537cc156ff7dfb71e5b9996b690a06208e1",
+      "preview": "ff626ba1c1c00c2ab4dbea31287966775dc90d2c",
+      "parents": [
+        "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6",
+        "448fa537cc156ff7dfb71e5b9996b690a06208e1"
+      ],
+      "state": "open",
+      "known_reply": "https://github.com/sasasqt/invest/pull/66#issuecomment-7261749977",
+      "result": "Existing native Git Bash and CPython preview replay/refusal checks. Successful append LF/CRLF and direct dates still open."
+    },
+    "historical_runner_blocker": "INV-PR32-001 at a73149d3cf8df7c133ea436a7787c5d5a2dc88b5 kept under engineering."
+  },
+  "model_effort": "unavailable",
+  "usage": null,
+  "elapsed_seconds": 768,
+  "budget_minutes": {
+    "common": 20,
+    "field": 70,
+    "verification_reporting": 30
+  },
+  "pending_jobs": [],
+  "next": "On a qualified runner, run the warmed rejection/clipping mechanics first. Then test matched calendar, actual-fill provenance, identical-policy null and paired uncertainty calibration before any research data. Retain the older six-case Decimal oracle and VIX exit controls with their prerequisites."
+}

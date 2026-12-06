@@ -30,3 +30,8 @@ New topic inspected: cost/capacity and contradictory anomaly replication. No ver
 
 - GA-2026-11-29-1: qualify timestamped VIX and synthetic three-state control. Hold/cash/failed exit must diverge, and provenance must survive filtering. No historical evidence claimed. [Plan](scouting-2026-11-29.md)
 - GA-2026-11-15-1: run warmed paired fill and refusal fixture after qualification; corrected no-score versus all-cash controls. Earlier six-case oracle, exact monthly overlay and carry remain blocked at their existing prerequisites.
+
+## 6 December 2026
+
+- GA-2026-11-15-1: qualify warmed rejected/clipped mechanics. Then verify matched date/inputs and identical-policy null before a dependent joint interval. Preserve exposure guards and source-gradient caveat. [Scouting](scouting-2026-12-06.md)
+- Retain the independent Decimal oracle, explicit-off/absent/failed exits, monthly overlay and carry. Their existing execution and data prerequisites still apply, with no attempt counted today.

@@ -29,3 +29,8 @@ Zero experiments declared or attempted today; no real data accessed. Existing GA
 
 - **GA-2026-11-29-1**, fingerprint `research:equities:vix-conditional-reversal-explicit-zero-target`, exploration. First explicit specification of the unnumbered October 28 lead. Literature-only. P15/P16, signed position/cost controls declared. Omitted scores as cash switch and direct return transfer dropped. [Specification](scouting-2026-11-29.md).
 - **GA-2026-11-15-1** retained with a fully enumerated warmup and share/cash control. Status unchanged. [Refinement](scouting-2026-11-29.md#exploitation--ga-2026-11-15-1--warmed-1020-buffer).
+
+## 6 December 2026
+
+- **GA-2026-11-15-1** retains its original discovery and ID. Revision 2 adds a matched per-session net-Sharpe contrast, explicit exposure checks and joint uncertainty controls. Literature and hand calculation only. [Specification](../2026-12-06-research/paired-specification.json)
+- Dropped overlap of marginal intervals or PSR/DSR as evidence of superiority between arms. Keep movement in net equity, fill state and calendar pairing in the test contract. See the [independent review](../2026-12-06-research/reviewer2.md).

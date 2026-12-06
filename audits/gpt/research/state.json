@@ -1,15 +1,15 @@
 {
   "schema_version": 1,
-  "run_id": "GA-2026-11-29-research",
-  "search_cutoff": "2026-11-29",
-  "search_range": "23–29 Nov targeted results, plus two older topical primary anchors",
-  "papers_screened": 3,
-  "primary_bibliographies_verified": 3,
-  "qualified_new_explicit_queue_candidates": 1,
+  "run_id": "197ab679-85c0-8322-a8a1-ad63690e562b",
+  "search_cutoff": "2026-12-06",
+  "search_range": "30 November–6 December targeted, extended to 2002 and 2008 primary method references",
+  "papers_screened": 5,
+  "primary_bibliographies_verified": 2,
+  "qualified_new_explicit_queue_candidates": 0,
   "experiments_run": 0,
   "planned_minutes": 70,
   "actual_exclusive_minutes": null,
-  "actual_timing_limitation": "Research, peer checks and reporting interleaved. Enclosing span measured.",
+  "actual_timing_limitation": "Source, common checks, review and reporting interleaved. Enclosing interval recorded; exclusive research hours unavailable.",
   "planned_split": {
     "exploitation": 60,
     "exploration": 40
@@ -58,6 +58,24 @@
       "question": "Can a lagged reversal allocation encode zero exposure without confusing sparse scores with an exit?",
       "resolution": "Pinned engine and independent review identify distinct absent, explicit-zero and failed-exit branches. Primary working papers motivate a different long/short return proxy; no net result transferred.",
       "evidence": "../2026-11-29-research/evidence.json"
+    },
+    {
+      "id": "ADV-2026-12-06-1",
+      "candidate": "GA-2026-11-15-1",
+      "date": "2026-12-06",
+      "bucket": "exploitation",
+      "question": "Can separate Sharpe intervals decide the matched buffer comparison?",
+      "resolution": "No. Exact-source producer and an identical-marginal controlled pairing demonstrate the missing joint information.",
+      "evidence": "../2026-12-06-research/evidence.json"
+    },
+    {
+      "id": "ADV-2026-12-06-2",
+      "candidate": "GA-2026-11-15-1",
+      "date": "2026-12-06",
+      "bucket": "exploration",
+      "question": "Which primary paired-inference method, gradient and time horizon can be specified faithfully?",
+      "resolution": "Use shared circular blocks with independent studentization calibration. Native PDF text agrees with independent gradient checks and resolves a misleading transformed search extract. Keep the primary estimand per session.",
+      "evidence": "../2026-12-06-research/evidence.json"
     }
   ],
   "rates_advances_per_hour": {
@@ -68,7 +86,7 @@
     "exploitation": 60,
     "exploration": 40
   },
-  "reason": "Exclusive minutes unavailable in either bucket. Retain 60/40 with unknown rates.",
+  "reason": "Missing exclusive per-bucket hours over four comparable visits, so no change to 60/40.",
   "last_four_completed_runs": [
     {
       "date": "2026-11-15",
@@ -100,6 +118,18 @@
       ],
       "exclusive_minutes": null,
       "scouting": "bounded specification complete; no experiments"
+    },
+    {
+      "date": "2026-12-06",
+      "run_id": "197ab679-85c0-8322-a8a1-ad63690e562b",
+      "source_sha": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6",
+      "search_cutoff": "2026-12-06",
+      "advances": [
+        "ADV-2026-12-06-1",
+        "ADV-2026-12-06-2"
+      ],
+      "exclusive_minutes": null,
+      "scouting": "complete for bounded literature and preregistration; experiments blocked"
     }
   ],
   "queued_ids": [
@@ -111,13 +141,13 @@
   ],
   "query_history": "queries.jsonl",
   "source_history": "papers.jsonl",
-  "seed_draw": "86009cc361823fe705c2609f1be27298d949f513fba96aa7114f7b9b79eeffca",
+  "seed_draw": "7aa86fb75bec8ea55d1b848d1c95fd5be50355d52667995d3680403dfc981cc7",
   "preexisting_unpublished_leads": [
     "cohort accounting",
     "lineage balancing",
     "VIX-gated reversal"
   ],
-  "experiments_status": "one new synthetic preregistration, zero attempted",
+  "experiments_status": "One refinement preregistered. Zero attempted.",
   "history": [
     {
       "run_id": "GA-2026-10-31T001744Z",
@@ -143,26 +173,47 @@
       "run_id": "GA-2026-11-29-research",
       "search_cutoff": "2026-11-29",
       "advance": "ADV-2026-11-29-1"
+    },
+    {
+      "date": "2026-12-06",
+      "run_id": "197ab679-85c0-8322-a8a1-ad63690e562b",
+      "search_cutoff": "2026-12-06",
+      "advances": [
+        "ADV-2026-12-06-1",
+        "ADV-2026-12-06-2"
+      ],
+      "evidence": "../2026-12-06-research/evidence.json"
     }
   ],
   "new_advances": [
     {
-      "id": "ADV-2026-11-29-1",
-      "date": "2026-11-29",
-      "candidate": "GA-2026-11-29-1",
+      "id": "ADV-2026-12-06-1",
+      "candidate": "GA-2026-11-15-1",
+      "date": "2026-12-06",
+      "bucket": "exploitation",
+      "question": "Can separate Sharpe intervals decide the matched buffer comparison?",
+      "resolution": "No. Exact-source producer and an identical-marginal controlled pairing demonstrate the missing joint information.",
+      "evidence": "../2026-12-06-research/evidence.json"
+    },
+    {
+      "id": "ADV-2026-12-06-2",
+      "candidate": "GA-2026-11-15-1",
+      "date": "2026-12-06",
       "bucket": "exploration",
-      "question": "Can a lagged reversal allocation encode zero exposure without confusing sparse scores with an exit?",
-      "resolution": "Pinned engine and independent review identify distinct absent, explicit-zero and failed-exit branches. Primary working papers motivate a different long/short return proxy; no net result transferred.",
-      "evidence": "../2026-11-29-research/evidence.json"
+      "question": "Which primary paired-inference method, gradient and time horizon can be specified faithfully?",
+      "resolution": "Use shared circular blocks with independent studentization calibration. Native PDF text agrees with independent gradient checks and resolves a misleading transformed search extract. Keep the primary estimand per session.",
+      "evidence": "../2026-12-06-research/evidence.json"
     }
   ],
-  "topic_draw": "liquidity-reversal: funding and regime",
-  "peer_research": "same-source peer 29 Nov read; no standalone peer research artifact",
+  "topic_draw": "paired-portfolio-inference",
+  "peer_research": "Pinned peer-ledger deduplication only. No paired-Sharpe candidate counterpart in inspected evidence.",
   "research_envelope": {
-    "first": "2026-11-29 02:03:22 UTC",
-    "last": "2026-11-29 02:08:44 UTC",
-    "elapsed_seconds": 322,
-    "exclusive_category_seconds": null
+    "first": "2026-12-06 02:04:19 UTC",
+    "last": "2026-12-06 02:14:44 UTC",
+    "elapsed_seconds": 625,
+    "exclusive_category_seconds": null,
+    "note": "Common checks, source work, independent review and preparation interleaved. Enclosing duration is not research hours."
   },
-  "primary_method_reads": 2
+  "primary_method_reads": 2,
+  "deep_primary_method_reads": 2
 }

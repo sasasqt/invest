@@ -83,3 +83,7 @@ Exact source `c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6`. 159 tracked files, 3597
 ## 2026-12-05 performance inventory
 
 Exact source `c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6`. 159 tracked files, 35,322 known unread lines across 112 paths, and 5 unknown or nonapplicable line counts. 657 current-blob lines added. Independent overlap 749 lines is excluded from discretionary reading. [Exact ranges](2026-12-05-performance/reading.json) · [Structured map](coverage-map.json).
+
+## 2026-12-06 research context
+
+Current source `c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6`. 159 tracked files, 34903 known unread lines across 112 paths. Added 419 current-blob semantic lines from research context. Independent overlap 455 lines is tracked outside repository discretionary yield. [Exact ranges](2026-12-06-research/reading.json).
