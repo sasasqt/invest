@@ -213,3 +213,7 @@ Peer `4f1a834c1ad92d9248b6fab13b3f7374189ee520` and own source `c6c7191c2c0ed2a7
 ## 2026-12-06 research
 
 Peer `4f1a834c1ad92d9248b6fab13b3f7374189ee520`: exact peer findings and recommendation scope screened. No duplicate establishing a matched buffer Sharpe interval in inspected records. Earlier relevant peer leads retain their owning-field disposition. [Research evidence](2026-12-06-research/evidence.json).
+
+## 7 December 2026 · Data integrity
+
+Peer `4f1a834c1ad92d9248b6fab13b3f7374189ee520` reports on the same main source, 29 November. No matching nullable-revision finding or exact peer reading intervals in the accessible scoped material. RA-2026-11-08-1 remains open on main; agree on the demonstrated #66 preview scope. RA-2026-11-08-2 remains cannot check on the unqualified runtime. [Peer report](https://github.com/sasasqt/invest/blob/4f1a834c1ad92d9248b6fab13b3f7374189ee520/audits/claude/2026-11-29.md) · [Evidence](2026-12-07-data/evidence-common.json).

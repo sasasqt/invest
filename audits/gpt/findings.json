@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "run_id": "b9945942-7fb0-8330-a0e8-1b50b5c6a57e",
+  "run_id": "GA-2026-12-07-data-0300-CET",
   "audited_sha": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6",
   "findings": [
     {
@@ -1094,6 +1094,47 @@
           "evidence": "2026-12-05-performance/evidence.json"
         }
       ]
+    },
+    {
+      "id": "GA-2026-12-07-1",
+      "fingerprint": "typed_bundle:fundamentals:value-nullability-not-enforced-on-read",
+      "kind": "typed dataset contract mismatch",
+      "title": "Reject null-valued fundamental revisions at typed ingress",
+      "severity": "medium",
+      "priority": "P2",
+      "status": "new/open",
+      "first_seen": "2026-12-07",
+      "source_sha": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6",
+      "discovery_bucket": "exploitation",
+      "confidence": "high for independently observed reader/writer mismatch and source trace; downstream metrics unmeasured",
+      "evidence_label": "confirmed_static_contract_mismatch; isolated product acceptance pending",
+      "expected": "Every populated fundamentals revision supplies a valid finite value, as required by the canonical non-null writer schema.",
+      "observed": "Generic read enforces declared nullability; typed schema compares names and logical types only. A correctly keyed, declared-nullable null value becomes nan and the selected latest revision replaces a formerly known numeric value.",
+      "impact": "Externally prepared data can remove a known mining feature from the decision panel without a typed input error. Size and frequency of impacts on scoring and saved results are unknown.",
+      "correction": "Enforce non-null payload on the typed fundamentals reader before scoring. Decide separately whether to reject a broader declaration with all valid populated rows. Inspect the shared typed signals score check without disallowing open-ended universe intervals.",
+      "acceptance": "2026-12-07-data/acceptance.json",
+      "conditions": [
+        "valid four-column revision key",
+        "declared-nullable value and null row"
+      ],
+      "locations": [
+        "https://github.com/sasasqt/invest/blob/c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6/data-pipeline/data-preparation/src/invest_data/schemas.py#L87-L97",
+        "https://github.com/sasasqt/invest/blob/c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6/data-pipeline/data-preparation/src/invest_data/schemas.py#L119-L132",
+        "https://github.com/sasasqt/invest/blob/c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6/data-pipeline/data-preparation/src/invest_data/schemas.py#L524-L562",
+        "https://github.com/sasasqt/invest/blob/c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6/data-pipeline/data-preparation/src/invest_data/bundle.py#L513-L534",
+        "https://github.com/sasasqt/invest/blob/c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6/data-pipeline/data-preparation/src/invest_data/pit.py#L53-L72",
+        "https://github.com/sasasqt/invest/blob/c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6/data-mining-framework/src/invest_mining/expressions.py#L732-L739"
+      ],
+      "evidence": "2026-12-07-data/reviewer2.md",
+      "effort_estimate": "S to M, including 3-format and CLI controls",
+      "owner": "data, with mining consumer for acceptance",
+      "history": [
+        {
+          "date": "2026-12-07",
+          "source_sha": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6",
+          "status": "independently corroborated static trace"
+        }
+      ]
     }
   ],
   "known_external": [
@@ -1388,6 +1429,22 @@
       "disposition": "Both reviewers drop at default synth-S scope. Generic loss in default JSON float conversion retained. Known writers serialize Python finite numbers or strings. Standalone exact-decimal and distinct native-float controls recorded.",
       "counterfactual": "A traced producer that emits distinct exact numerical JSON decimals with required preservation or a governing precision requirement would reopen.",
       "evidence": "2026-12-05-performance/reviewer2.md"
+    },
+    {
+      "id": "DATA-2026-12-07-DROP-01",
+      "date": "2026-12-07",
+      "source_sha": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6",
+      "disposition": "No new missing-key bug. K14 correctly rejects malformed declarations and parsed null or duplicate keys in source.",
+      "counterfactual": "A typed reader returns a frame despite wrong, null or duplicated key.",
+      "evidence": "2026-12-07-data/reviewer2.md"
+    },
+    {
+      "id": "DATA-2026-12-07-DROP-02",
+      "date": "2026-12-07",
+      "source_sha": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6",
+      "disposition": "No new newline root. The CRLF key consequence belongs to REVIEW-26 / BH-2026-10-23-1.",
+      "counterfactual": "Distinct value-altering mechanism after newline-preserving canonical read.",
+      "evidence": "2026-12-07-data/csv-control.json"
     }
   ],
   "run_history": [
@@ -1566,6 +1623,25 @@
         "PR #36"
       ],
       "evidence": "2026-12-05-performance/evidence.json"
+    },
+    {
+      "date": "2026-12-07",
+      "run_id": "GA-2026-12-07-data-0300-CET",
+      "field": "data",
+      "source_sha": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6",
+      "new_verified_defects": 1,
+      "primary_allocation_verified_roots": 1,
+      "plausible": [
+        "signals nullable score downstream effects",
+        "SQLite numeric BLOB policy"
+      ],
+      "optional_recommendations": 0,
+      "material_observations": [
+        "REVIEW-26",
+        "REVIEW-59",
+        "GA-2026-11-02-3"
+      ],
+      "evidence": "2026-12-07-data/evidence-common.json"
     }
   ],
   "carried_cross_checks": [
@@ -1601,19 +1677,23 @@
     }
   ],
   "current_visit": {
-    "date": "2026-12-05",
-    "run_id": "b9945942-7fb0-8330-a0e8-1b50b5c6a57e",
-    "field": "performance",
+    "date": "2026-12-07",
+    "run_id": "GA-2026-12-07-data-0300-CET",
+    "field": "data",
     "source_sha": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6",
-    "new_verified_defects": 2,
+    "new_verified_defects": 1,
     "primary_allocation_verified_roots": 1,
-    "plausible": [],
+    "plausible": [
+      "signals nullable score downstream effects",
+      "SQLite numeric BLOB policy"
+    ],
     "optional_recommendations": 0,
     "material_observations": [
-      "GA-2026-12-05-2",
-      "PR #36"
+      "REVIEW-26",
+      "REVIEW-59",
+      "GA-2026-11-02-3"
     ],
-    "evidence": "2026-12-05-performance/evidence.json"
+    "evidence": "2026-12-07-data/evidence-common.json"
   },
-  "date": "2026-12-05"
+  "date": "2026-12-07"
 }

@@ -87,3 +87,7 @@ Exact source `c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6`. 159 tracked files, 35,3
 ## 2026-12-06 research context
 
 Current source `c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6`. 159 tracked files, 34903 known unread lines across 112 paths. Added 419 current-blob semantic lines from research context. Independent overlap 455 lines is tracked outside repository discretionary yield. [Exact ranges](2026-12-06-research/reading.json).
+
+## 7 December 2026 · Data integrity
+
+Source `c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6`. Added **1365** current-blob semantic lines from both readers. **33,538** known unread lines across **110** paths, with **5** unknown/non-applicable line counts. **1021** helper lines overlap main reading and receive no additional discretionary credit. [Exact ranges](2026-12-07-data/reading.json) · [Inventory and coverage](coverage-map.json).

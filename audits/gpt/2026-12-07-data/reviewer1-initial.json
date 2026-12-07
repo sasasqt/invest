@@ -1,0 +1,27 @@
+{
+  "source": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6",
+  "question": "Does the typed fundamentals reader preserve the canonical revision key, finite non-null value, and declared availability through generic adapters and the consuming point-in-time panel?",
+  "acceptance_stop": "Trace CSV, SQLite and Parquet ingress through table/typed checks and the mining consumer, and prepare one independent isolated acceptance packet. Stop at absence of qualified runtime or when controls complete.",
+  "candidates": [
+    {
+      "id": "GA-2026-12-07-1",
+      "initial": "keep; likely confirmed source contract defect, pending independent corroboration; product execution unverified",
+      "severity": "Medium",
+      "evidence": "schemas.py 87–93 declares a non-null value; _check_columns 119–123 projects only names/types; generic validation checks _declared_ nullable at bundle.py 513–534; read_fundamentals 555–562 validates date/field only; a later null is represented as NaN (bundle.py 432–447), displaces prior value in pit.py 58–71, and is consumed at expressions.py 732–739. Canonical published data rejects the null. A valid key does not protect the value because value is not part of the key.",
+      "open": "Check all adapters' null representation, whether repo explicitly permits nullable fundamentals as revocations (would drop or narrow), order of row validation, hash requirement, sibling kinds, existing findings and tests; runtime/control evidence unavailable under current local restriction."
+    },
+    {
+      "id": "REVIEW-59",
+      "initial": "keep existing, no new root",
+      "severity": "existing",
+      "evidence": "Typed temporal declarations are not checked and generic metadata defaults to an empty object. Split omitted legacy field compatibility from explicit unsupported declarations.",
+      "open": "Run exact-source producer/consumer tests before changing policy; carry market-axis work independently."
+    },
+    {
+      "id": "GA-2026-11-02-3",
+      "initial": "keep verified scoped K14 fix; drop claim that a missing or permuted declaration is a new issue; keep residual matrix blocked",
+      "evidence": "Typed _check_key uses sorted lists; generic null/duplicate key assertion across adapters. Absent/mismatched key refuses on typed path; permuted canonical key allowed.",
+      "open": "A typed consumer accepting a missing canonical key, or duplicate/non-null key error after side effects, would change verdict."
+    }
+  ]
+}

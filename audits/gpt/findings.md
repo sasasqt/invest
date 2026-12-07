@@ -120,3 +120,9 @@ No new defect confirmed in the bounded static acceptance review at `eb64ad8f317f
 
 - **GA-2026-12-05-2.** README says every invocation saves a manifest. Nonzero process exit and errors before the manifest write record an unsuccessful raw row without a manifest. A valid digest mismatch is still written.
 - **PR #36.** Known JSONL comparison label omits applied output-root normalization. Changing the label alters the manifest hash.
+
+## 7 December 2026 · GA-2026-12-07-1 — Reject null-valued fundamental revisions at typed ingress
+
+**Medium / P2, new and open.** Independently verified source contract mismatch at `c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6`. A producer can supply a correctly keyed external revision with a null payload by declaring `value` nullable. The generic bundle honors that declaration and the typed reader omits a corresponding check. The PIT consumer treats the malformed newer revision as known and its missing value replaces the usable earlier feature. Scope is the feature input. Actual metric or saved-run changes remain unverified. [Typed reader](https://github.com/sasasqt/invest/blob/c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6/data-pipeline/data-preparation/src/invest_data/schemas.py#L524-L562) · [PIT selection](https://github.com/sasasqt/invest/blob/c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6/data-pipeline/data-preparation/src/invest_data/pit.py#L53-L72) · [Acceptance packet](2026-12-07-data/acceptance.json).
+
+REVIEW-26 / BH-2026-10-23-1 retains its ID. Universal newline translation can also change the instrument key in a hashless fundamentals CSV. REVIEW-59 and the extended K14 matrix remain open within their established scopes. [Independent evidence](2026-12-07-data/reviewer2.md).

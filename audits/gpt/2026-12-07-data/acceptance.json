@@ -1,0 +1,71 @@
+{
+  "source_sha": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6",
+  "verified_product_execution": false,
+  "inputs": "Entirely synthetic. Author valid and malformed fixtures independently from typed publishers, on a temp filesystem with disposable ledger/output. No vendor data, reserved window, or committed ledger.",
+  "question": "Does typed fundamentals ingress preserve the canonical revision key, non-null value, and declared availability through the mining PIT panel?",
+  "checks": [
+    {
+      "case": "canonical values and absent event",
+      "formats": [
+        "CSV",
+        "SQLite",
+        "Parquet"
+      ],
+      "rows": [
+        [
+          "A",
+          "bp",
+          "2023-12-31",
+          "2024-01-02",
+          "2.50"
+        ],
+        [
+          "A",
+          "bp",
+          "2023-12-31",
+          "2024-01-04",
+          "4.25"
+        ]
+      ],
+      "expected": "2024-01-02 to 2024-01-05 shows 2.50, 2.50, 4.25, 4.25. Omitting second row gives 2.50 throughout; adding a genuinely future value leaves earlier panel unchanged."
+    },
+    {
+      "case": "schema mismatch allowing null-valued revision",
+      "formats": [
+        "CSV null token",
+        "SQLite SQL NULL",
+        "Parquet nullable typed Float64"
+      ],
+      "control_modification": "Same two data rows, mark only value nullable and replace 4.25 with null. Keep entire four-column key with no duplicates or null key parts. Use independent foreign fixtures with absent optional content hash and with a truthful hash over declared schema and rows.",
+      "expected": "Typed reader and mining --fundamentals reject a missing value before output, scoring, or ledger mutation. Canonical and row-absent controls pass. On untouched main, source predicts accepted bundle and missing panel value from second revision close.",
+      "repetitions_required": 2
+    },
+    {
+      "case": "K14 independent fixtures",
+      "formats": [
+        "CSV",
+        "SQLite",
+        "Parquet"
+      ],
+      "expected": "Remove or change declared key and refuse at typed schema. Repeat with exact key but null key part or duplicate tuple and refuse generically. Reversed complete key passes. Record both diagnostic and lack of persistence; valid distinct revisions remain valid."
+    },
+    {
+      "case": "REVIEW-59 canonical, absent and unsupported timing metadata",
+      "formats": [
+        "CSV",
+        "SQLite",
+        "Parquet"
+      ],
+      "expected": "Use canonical available_date_close as valid control. Refuse explicit unsupported/ill-typed declaration before scoring or recording; document existing legacy behavior separately and test chosen compatibility. Mirror with canonical universe half-open versus explicit inclusive end. Explicit contrary semantics should never silently proceed under fixed clock."
+    },
+    {
+      "case": "REVIEW-26 quoted CRLF key",
+      "formats": [
+        "CSV",
+        "SQLite and Parquet as value-preserving comparison"
+      ],
+      "expected": "A quoted A CRLF Q remains distinct from A LF Q in raw logical value, including without content_sha256. Check isolated hashed publication succeeds for valid input and duplicate validation remains genuine. Existing issue ID retained."
+    }
+  ],
+  "stop": "Trace is complete. Execute only once credential boundary, installed-lock evidence and authorized runtime exist. Match actual checkout/platform and preserve failure repeats and negative controls separately."
+}
