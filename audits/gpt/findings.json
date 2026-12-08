@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "run_id": "GA-2026-12-07-data-0300-CET",
+  "run_id": "GA-2026-12-08-mining-0300-CET",
   "audited_sha": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6",
   "findings": [
     {
@@ -1135,6 +1135,75 @@
           "status": "independently corroborated static trace"
         }
       ]
+    },
+    {
+      "id": "GA-2026-12-08-1",
+      "fingerprint": "mining:daily_ic:Pearson-absolute-denominator-scale",
+      "kind": "numerical validity",
+      "title": "Pearson IC drops valid dates when a factor is rescaled",
+      "severity": "low",
+      "priority": "P3",
+      "status": "new/open",
+      "first_seen": "2026-12-08",
+      "source_sha": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6",
+      "discovery_bucket": "exploitation",
+      "confidence": "high for source trace and arithmetic; product execution pending",
+      "evidence_label": "confirmed_static_and_arithmetic",
+      "expected": "Positive finite rescaling preserves Pearson IC on identical nonconstant pairs; zero dispersion stays undefined.",
+      "observed": "The 1e-15 absolute denominator rule suppresses a valid date after exact positive rescaling. Larger finite values can also overflow squared deviations. The directional primary rank IC in the chosen control is unchanged.",
+      "impact": "pearson_mean_ic can be null or a biased average over surviving dates, while the Spearman daily table still looks healthy. This does not change confirmation/Spearman in the traced scale pair.",
+      "correction": "Use a scaled, finite centered calculation that distinguishes genuinely constant pairs from small but distinct values. Preserve finite pair counts and rank-IC behavior.",
+      "acceptance": "2026-12-08-mining/acceptance.json",
+      "evidence": "2026-12-08-mining/oracle.json",
+      "locations": [
+        "https://github.com/sasasqt/invest/blob/c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6/data-mining-framework/src/invest_mining/diagnostics.py#L51-L73",
+        "https://github.com/sasasqt/invest/blob/c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6/data-mining-framework/src/invest_mining/diagnostics.py#L127-L141",
+        "https://github.com/sasasqt/invest/blob/c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6/data-mining-framework/src/invest_mining/cli.py#L320-L328",
+        "https://github.com/sasasqt/invest/blob/c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6/data-mining-framework/src/invest_mining/reporting.py#L35-L44"
+      ],
+      "owner": "mining",
+      "effort_estimate": "S to M",
+      "history": [
+        {
+          "date": "2026-12-08",
+          "status": "new; independently corroborated static trace"
+        }
+      ]
+    },
+    {
+      "id": "GA-2026-12-08-2",
+      "fingerprint": "mining:diagnostics:nonfinite-derived-score-counted-as-pair",
+      "kind": "statistical sample validity",
+      "title": "Overflowing derived scores enter rank IC as observed pairs",
+      "severity": "medium",
+      "priority": "P2",
+      "status": "new/open",
+      "first_seen": "2026-12-08",
+      "source_sha": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6",
+      "discovery_bucket": "independent review, excluded from main allocation",
+      "confidence": "high for source and arithmetic; exact runtime reproduction and frequency unknown",
+      "evidence_label": "confirmed_static_and_arithmetic",
+      "expected": "Only finite scores and labels enter the paired diagnostic cohort; policy explicitly refuses or masks non-finite derived values.",
+      "observed": "Finite valid close and volume can overflow their product; bare feature output bypasses cleaning and the pair mask uses notna. The mathematical rank control yields n=6 and rho=1/7 instead of the finite cohort n=5 and rho=1.",
+      "impact": "At these extreme inputs the rank statistic and coverage can be wrong, including on the search/confirmation path. The exact final confirmation verdict and occurrence on real data were not measured.",
+      "correction": "Ensure finite derived scores before ranking, through searched and frozen paths; align eligibility, pair counts, coverage and export validation. Retain the finite-sample and dropped-row controls and inspect intraday_return.",
+      "acceptance": "2026-12-08-mining/acceptance.json",
+      "evidence": "2026-12-08-mining/finite-pairs.json",
+      "locations": [
+        "https://github.com/sasasqt/invest/blob/c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6/data-mining-framework/src/invest_mining/expressions.py#L721-L731",
+        "https://github.com/sasasqt/invest/blob/c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6/data-mining-framework/src/invest_mining/expressions.py#L748-L777",
+        "https://github.com/sasasqt/invest/blob/c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6/data-mining-framework/src/invest_mining/diagnostics.py#L59-L73",
+        "https://github.com/sasasqt/invest/blob/c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6/data-mining-framework/src/invest_mining/search.py#L296-L324",
+        "https://github.com/sasasqt/invest/blob/c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6/data-pipeline/data-preparation/src/invest_data/schemas.py#L408-L434"
+      ],
+      "owner": "mining, with preparation/consumer boundary",
+      "effort_estimate": "M",
+      "history": [
+        {
+          "date": "2026-12-08",
+          "status": "new; independent first discovery and separately corroborated source trace"
+        }
+      ]
     }
   ],
   "known_external": [
@@ -1445,6 +1514,14 @@
       "disposition": "No new newline root. The CRLF key consequence belongs to REVIEW-26 / BH-2026-10-23-1.",
       "counterfactual": "Distinct value-altering mechanism after newline-preserving canonical read.",
       "evidence": "2026-12-07-data/csv-control.json"
+    },
+    {
+      "id": "MINING-2026-12-08-DROP-01",
+      "date": "2026-12-08",
+      "source_sha": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6",
+      "disposition": "Post-decision membership by itself cannot erase an endpoint label in the checked paths; drop proposed endpoint-gating defect. Keep runtime plan and separate known rank-operand policy edge.",
+      "counterfactual": "Code or product trace with fixed decision cohort and complete open endpoints whose label changes only when future membership changes.",
+      "evidence": "2026-12-08-mining/reviewer2.md"
     }
   ],
   "run_history": [
@@ -1642,6 +1719,25 @@
         "GA-2026-11-02-3"
       ],
       "evidence": "2026-12-07-data/evidence-common.json"
+    },
+    {
+      "date": "2026-12-08",
+      "run_id": "GA-2026-12-08-mining-0300-CET",
+      "field": "mining",
+      "source_sha": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6",
+      "new_verified_defects": 2,
+      "primary_allocation_verified_roots": 1,
+      "plausible": [
+        "known REVIEW-73 reference cohort interpretation"
+      ],
+      "optional_recommendations": 0,
+      "material_observations": [
+        "OPEN-MEMBERSHIP-LABELS-001",
+        "REVIEW-73 / BF-2026-11-21-1",
+        "GA-2026-11-24-1",
+        "REVIEW-57"
+      ],
+      "evidence": "2026-12-08-mining/evidence.json"
     }
   ],
   "carried_cross_checks": [
@@ -1677,23 +1773,23 @@
     }
   ],
   "current_visit": {
-    "date": "2026-12-07",
-    "run_id": "GA-2026-12-07-data-0300-CET",
-    "field": "data",
+    "date": "2026-12-08",
+    "run_id": "GA-2026-12-08-mining-0300-CET",
+    "field": "mining",
     "source_sha": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6",
-    "new_verified_defects": 1,
+    "new_verified_defects": 2,
     "primary_allocation_verified_roots": 1,
     "plausible": [
-      "signals nullable score downstream effects",
-      "SQLite numeric BLOB policy"
+      "known REVIEW-73 reference cohort interpretation"
     ],
     "optional_recommendations": 0,
     "material_observations": [
-      "REVIEW-26",
-      "REVIEW-59",
-      "GA-2026-11-02-3"
+      "OPEN-MEMBERSHIP-LABELS-001",
+      "REVIEW-73 / BF-2026-11-21-1",
+      "GA-2026-11-24-1",
+      "REVIEW-57"
     ],
-    "evidence": "2026-12-07-data/evidence-common.json"
+    "evidence": "2026-12-08-mining/evidence.json"
   },
-  "date": "2026-12-07"
+  "date": "2026-12-08"
 }

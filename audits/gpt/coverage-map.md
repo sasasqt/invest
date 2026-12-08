@@ -91,3 +91,7 @@ Current source `c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6`. 159 tracked files, 34
 ## 7 December 2026 · Data integrity
 
 Source `c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6`. Added **1365** current-blob semantic lines from both readers. **33,538** known unread lines across **110** paths, with **5** unknown/non-applicable line counts. **1021** helper lines overlap main reading and receive no additional discretionary credit. [Exact ranges](2026-12-07-data/reading.json) · [Inventory and coverage](coverage-map.json).
+
+## 8 December 2026 · Mining
+
+Source `c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6`. Added **1298** current-blob semantic lines from both readers. **32,240** known unread lines across **109** paths, with **5** unknown/non-applicable line counts. [Exact ranges](2026-12-08-mining/reading.json) · [Structured map](coverage-map.json).

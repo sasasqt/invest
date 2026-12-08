@@ -217,3 +217,7 @@ Peer `4f1a834c1ad92d9248b6fab13b3f7374189ee520`: exact peer findings and recomme
 ## 7 December 2026 · Data integrity
 
 Peer `4f1a834c1ad92d9248b6fab13b3f7374189ee520` reports on the same main source, 29 November. No matching nullable-revision finding or exact peer reading intervals in the accessible scoped material. RA-2026-11-08-1 remains open on main; agree on the demonstrated #66 preview scope. RA-2026-11-08-2 remains cannot check on the unqualified runtime. [Peer report](https://github.com/sasasqt/invest/blob/4f1a834c1ad92d9248b6fab13b3f7374189ee520/audits/claude/2026-11-29.md) · [Evidence](2026-12-07-data/evidence-common.json).
+
+## 8 December 2026 · Mining
+
+Peer `4f1a834c1ad92d9248b6fab13b3f7374189ee520`, audited at `c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6` on 29 November. Agreement on GA-2026-11-24-1 / BH-2026-11-25-2 is carried with the original input and calibration limits. Today's score-scale and finite-pair checks use different inputs. No matching new root in the accessible peer material. REVIEW-73 / BF-2026-11-21-1 in [#73](https://github.com/sasasqt/invest/pull/73) already describes the no-bar membership policy edge. [Peer cross-check](https://github.com/sasasqt/invest/blob/4f1a834c1ad92d9248b6fab13b3f7374189ee520/audits/claude/cross-check.md) · [Dated evidence](2026-12-08-mining/evidence.json).

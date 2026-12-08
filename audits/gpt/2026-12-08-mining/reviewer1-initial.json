@@ -1,0 +1,20 @@
+{
+  "source_sha": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6",
+  "question": "Does the decision-time cohort preserve the intended finite paired sample when scores change only by a positive scale?",
+  "stop": "Trace membership and endpoints through evaluate/search/confirm/export, then independently compare hand-derived Pearson/Spearman and presence controls. Do not execute repository code unless the isolation and lock gates are met.",
+  "candidates": [
+    {
+      "id": "GA-2026-12-08-1",
+      "initial": "Keep if independently confirmed. Low/P3, descriptive Pearson defect",
+      "expected": "Pearson on five finite nonconstant paired values is invariant to positive rescaling and changes sign under reversal",
+      "observed": "diagnostics.py L59–73 masks denominator <=1e-15, so with separately representable dyadic scores/labels and a small positive multiplier it returns undefined for all eligible dates. cli.py L323–328 forwards mean Pearson and primary Spearman on separate paths.",
+      "limits": "Check factor grammar and unit guard, reporting schema, sibling paths, exact ties and small coherent input, relevant PRs. Runtime actual product pending."
+    },
+    {
+      "id": "OPEN-MEMBERSHIP-LABELS-001",
+      "initial": "Drop new endpoint membership-gating defect; keep prior product controls pending",
+      "expected": "Decision-time eligibility, t+1 and t+1+h observable opens, and no use of post-decision membership to erase the outcome",
+      "observed": "restrict() masks by decision row only after forward_returns(), which requires endpoints. Pointwise unary prehistory issue is a separate known finding, not retested."
+    }
+  ]
+}

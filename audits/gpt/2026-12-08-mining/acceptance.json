@@ -1,0 +1,23 @@
+{
+  "source_sha": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6",
+  "scope": "Fixtures planned for a qualified exact-source runtime; no real/reserved data; separate temporary outputs and ledger",
+  "cases": [
+    {
+      "id": "GA-2026-12-08-1",
+      "input": "5 names, synthetic decision open 32 and closes 34/36/38/40/42; entry opens 32 and exit opens 33/34/35/36/37; adjusted metadata; use H=1. Evaluate intraday_return and intraday_return * 5.551115123125783e-17. Add true constant, sign reversal, finite 2^600 scale and tie controls.",
+      "expected": "Both positive forms produce Pearson mean 1 and rank IC 1, n=5. Constant remains undefined, negative orientation reverses sign, no finite-scale overflow. Runtime repeat pinned untouched source twice, then eventual candidate fix.",
+      "output": "metrics.json pearson_mean_ic and tables/daily_ic.csv Spearman/count; absence must mean actually undefined and not score units."
+    },
+    {
+      "id": "GA-2026-12-08-2",
+      "input": "Evaluate bare dollar_volume on the coherent five-name control plus eligible F with finite decision OHLC=1e160 and volume=1e160, later entry and exit opens both 32. Five ordinary scores are increasing and paired with increasing labels.",
+      "expected": "The overflowing derived score is refused or marked unavailable before ranking; if excluded, finite cohort n=5 and rho=1. Source trace with +inf included n=6 and rho=1/7. Repeat and inspect intraday_return division sibling, confirmation counts/coverage, quantile input and signal publication. A real missing or finite replacement F is the control."
+    },
+    {
+      "id": "OPEN-MEMBERSHIP-LABELS-001",
+      "input": "Keep t decision membership fixed. Vary next-day membership, entry and exit openings, and a past member returning on t. Add a member without a decision bar but a known fundamental.",
+      "expected": "Membership at t controls eligibility and later universe changes cannot erase a complete historical label. Missing entry/exit yields no label. For the distinct no-bar rank operand, record and clarify the intended reference cohort before imposing either answer."
+    }
+  ],
+  "release_scope": "Existing saved results remain historical. Do not silently rewrite artifacts; compare versioned outputs after a fix."
+}
