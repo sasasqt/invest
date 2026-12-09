@@ -133,3 +133,7 @@ REVIEW-26 / BH-2026-10-23-1 retains its ID. Universal newline translation can al
 - **GA-2026-12-08-2 · Medium/P2, conditional on overflow.** A bare derived score can retain infinity from finite bars and be ranked as a valid pair, changing the same statistic used in confirmation. No frequency or verdict-level effect was measured. [Rank arithmetic](2026-12-08-mining/finite-pairs.json).
 
 Both independently corroborated in source at `c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6`. Targeted execution remains blocked. [Independent evidence](2026-12-08-mining/reviewer2.md) · [Acceptance packet](2026-12-08-mining/acceptance.json). REVIEW-73 / BF-2026-11-21-1 remains the known no-bar-member policy edge, separate from the endpoint-membership control.
+
+## 9 December 2026 · Evaluation
+
+No new confirmed defect. RA-2026-11-29-4 remains an optional model-convention clarification. GA-2026-12-02-1 remains open with targeted acceptance pending. See [evidence](2026-12-09-evaluation/evidence.json).

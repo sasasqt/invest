@@ -95,3 +95,7 @@ Source `c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6`. Added **1365** current-blob s
 ## 8 December 2026 · Mining
 
 Source `c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6`. Added **1298** current-blob semantic lines from both readers. **32,240** known unread lines across **109** paths, with **5** unknown/non-applicable line counts. [Exact ranges](2026-12-08-mining/reading.json) · [Structured map](coverage-map.json).
+
+## 9 December 2026 · Evaluation increment
+
+Reviewed 603 newly covered unique lines at current main. 31,637 known unread lines across 109 paths remain. See [exact ranges](2026-12-09-evaluation/reading.json) and the [current inventory](coverage-map.json).

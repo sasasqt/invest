@@ -1,0 +1,287 @@
+{
+  "record": {
+    "date": "2026-12-09",
+    "field": "evaluation",
+    "run_id": "GA-2026-12-09-evaluation-0300-CET",
+    "scheduled_for": "2026-12-09T02:00:00Z",
+    "started_utc": "2026-12-09T01:56:16Z",
+    "prepared_utc": "2026-12-09T02:04:24Z",
+    "source_sha": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6",
+    "source_tree": "5c4c26988f925f4ff919799293cb01169113b109",
+    "output_base": "318f43ec227710c6c8843fc33709b2945eb0033e",
+    "started_checkpoint_commit": "6d62fc0bdcc95b44a83e70e9827e449e3738e9b6",
+    "protocol_commit": "bab6ba12399787496ba1108a9a368e00f8643441",
+    "actual_runner_sha": null,
+    "reviewed_runner_source_sha": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6",
+    "helper_count": 1,
+    "verifier_b_count": 0,
+    "pending_jobs": [],
+    "new_product_runs": 0,
+    "remote_compute_dispatched": 0,
+    "peer_sha": "4f1a834c1ad92d9248b6fab13b3f7374189ee520",
+    "status": "Bounded implementation trace and independently checked synthetic arithmetic complete. Targeted product execution blocked. Audit incomplete.",
+    "publication_status": "prepared",
+    "report": "2026-12-09.md",
+    "evidence": "2026-12-09-evaluation/evidence.json",
+    "scope_counts": {
+      "tracked_files": 159,
+      "known_unread_lines": 31637,
+      "paths_with_known_unread_lines": 109,
+      "unknown_or_nonapplicable_line_counts": 5,
+      "added_current_semantic_lines": 603,
+      "helper_scope_lines": 1154,
+      "helper_overlap_lines": 431
+    },
+    "next": "Run a qualified exact-source synthetic open-fill matrix, preserve the peer zero-volume fill case, then resume the blocked settlement-basis and oldest feasible evaluator follow-up.",
+    "model": null,
+    "effort": null
+  },
+  "validation": [
+    [
+      "metadata-lock",
+      "uv lock --check --offline --no-build --no-python-downloads --no-cache --python <actual-interpreter>",
+      "local metadata only",
+      "passed",
+      "CPython 3.12.16; 35 resolved; no install or build"
+    ],
+    [
+      "cost-arithmetic",
+      "python -I cost-oracle.py (twice)",
+      "local stdlib synthetic",
+      "passed",
+      "same SHA-256 both runs; no product import"
+    ],
+    [
+      "mypy",
+      "uv run mypy <three source trees> scripts tests/type_checks",
+      "existing exact-main Linux CI, 3.11 and 3.13",
+      "passed reused",
+      "35 clean files per job"
+    ],
+    [
+      "floors",
+      "uv run pytest --cov=invest_data --cov=invest_mining --cov=invest_evaluation --cov-branch; coverage json; scripts/check_coverage_floors.py",
+      "existing exact-main Linux CI",
+      "passed reused",
+      "1269 passed, 1 skipped per job; 96.89%, zero floor failures"
+    ],
+    [
+      "encoding",
+      "test_a_bundle_that_is_not_utf8_is_refused_with_a_message, parametrize three flags",
+      "existing exact-main aggregate CI",
+      "passed reused",
+      "no individual case transcript"
+    ],
+    [
+      "windows",
+      "native Git Bash and Python synthetic replay and benchmark refusal",
+      "existing #66 exact preview; second parent unmerged",
+      "partial reused",
+      "refusal no mutation; successful append and raw captured date bytes pending"
+    ],
+    [
+      "isolated-target",
+      "focused CLI/API impact and settlement fixtures",
+      "none qualified",
+      "blocked",
+      "credential and installed-lock evidence missing"
+    ]
+  ],
+  "source_final_at_preparation": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6",
+  "control": {
+    "cost_oracle": "cost-oracle.json",
+    "primary_repeats": 2,
+    "sha256": "dc1af8689318aad5c1ac12c9b8a97e0e052db948eb695933d8c9c85379b09e92",
+    "negative_controls": [
+      "volume only",
+      "return only",
+      "missing row",
+      "price jump",
+      "no halt",
+      "default windows"
+    ],
+    "qualifier": "Arithmetic plus independent committed-source trace. No product execution."
+  },
+  "linux": {
+    "run": 45452913021,
+    "source": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6",
+    "jobs": [
+      138654545799,
+      138654546084
+    ],
+    "runner_sha": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6",
+    "platform": "GitHub Ubuntu Linux 3.11 and 3.13"
+  },
+  "windows": {
+    "date": "2026-11-25",
+    "owner_field": "engineering",
+    "ids": [
+      "REVIEW-40",
+      "REVIEW-41"
+    ],
+    "status": "Both native Windows product jobs pass the new preview. REVIEW-40 successful append and REVIEW-41 direct capture bytes remain open.",
+    "current_main_status": "Current main is first parent. The second parent's native Windows implementation is still open PR #66.",
+    "pr66_head": "448fa537cc156ff7dfb71e5b9996b690a06208e1",
+    "merge_sha": "ff626ba1c1c00c2ab4dbea31287966775dc90d2c",
+    "main_parent": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6",
+    "run": 45479385159,
+    "job": 138748119619,
+    "result": "New PR66 head integrates c6 main and the Windows command includes tests/type_checks. Git for Windows Bash and native CPython synthetic replay and refusal proved only by current pinned fixture assertions plus aggregate logs. Ledger remains byte-identical after the invalid benchmark. Successful append and direct captured date bytes still unasserted. Linux main and PR36 host tests do not cover these.",
+    "evidence": "2026-11-25-evaluation/ci-observations.json",
+    "limits": "Workflow tests use synthetic snapshot and temporary ledger; refusal asserts bytewise no mutation. Successful append LF/CRLF and direct captured date bytes not asserted. Standard CI is not installed-lock attestation. No new policy decision requested.",
+    "pr66_state_rechecked": "2026-12-09",
+    "latest_review_ref": "https://github.com/sasasqt/invest/pull/66#issuecomment-7261749977",
+    "parents_rechecked_utc": "2026-12-06T02:14:44Z",
+    "job_log_reuse": "New exact PR66 merge jobs compared to the prior source.",
+    "history": [
+      {
+        "date": "2026-11-21",
+        "owner_field": "engineering",
+        "ids": [
+          "REVIEW-40",
+          "REVIEW-41"
+        ],
+        "status": "REVIEW-40 ledger LF/CRLF remains open; REVIEW-41 not reproduced in demonstrated PR66 native Git Bash/Python workflow, direct date bytes/other shells pending",
+        "current_main_status": "main remains eb64; PR66 unmerged, not current-main validation",
+        "pr66_head": "513470e00dc4a58a7bb65aa3e0a1809dff04149e",
+        "merge_sha": "013791c31ff147ad776a303618618091cc0bc822",
+        "main_parent": "eb64ad8f317fdb81d652a0c2ac1bbcbedd4b63f2",
+        "run": 44802209769,
+        "job": 136516962817,
+        "result": "Python3.11.9 Windows product CI1269passed7skipped; logged native Git Bash, strict mypy command; matching merge parents checked. Python3.13 job success observed, detailed log not reread.",
+        "evidence": "2026-11-21-performance/ci-observations.json",
+        "limits": "Workflow tests use synthetic snapshot and temporary ledger; refusal asserts bytewise no mutation. Successful append LF/CRLF and direct captured date bytes not asserted. Standard CI is not installed-lock attestation. No new policy decision requested.",
+        "pr66_state_rechecked": "2026-11-24",
+        "latest_review_ref": "https://github.com/sasasqt/invest/pull/66#issuecomment-7112622696",
+        "parents_rechecked_utc": "2026-11-24T02:08:57Z",
+        "job_log_reuse": "Reused exact PR merge CI. Synthetic replay and invalid benchmark refusal without ledger mutation evidenced. Successful append ledger LF/CRLF bytes and direct captured date bytes unasserted. Neither check closed on main. PR36 host tests are a separate scope."
+      }
+    ],
+    "last_reused_date": "2026-12-08",
+    "latest_evidence": "2026-12-08-mining/evidence.json"
+  },
+  "encoding": {
+    "date": "2026-11-25",
+    "id": "BF-2026-11-14-5",
+    "source_sha": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6",
+    "status": "Same-SHA CI suite passed the synthetic malformed encoding fixture scope with named refusal before ledger/output creation. Cases only aggregate log evidence.",
+    "merge39": "613ed5b20c27b4bb8dbbeeec49ef0e88acf4c1c8",
+    "merge51": "e79f0dcb5b7b9ec7c675e57d806ae4e816521003",
+    "fixture": "https://github.com/sasasqt/invest/blob/c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6/data-mining-framework/tests/test_scale_check.py#L657-L693",
+    "run": 45452913021,
+    "scope": "evaluate --data/--universe/--fundamentals with synthetic malformed UTF8; named refusal and no ledger/out; aggregate logs, no individual case transcript; no local repeats",
+    "last_reused_date": "2026-12-09",
+    "reuse_reason": "Same audited SHA as hosted aggregate and unchanged pinned assertions. No isolated rerun.",
+    "history": [
+      {
+        "date": "2026-11-19",
+        "id": "BF-2026-11-14-5",
+        "source_sha": "eb64ad8f317fdb81d652a0c2ac1bbcbedd4b63f2",
+        "status": "verified bounded acceptance through existing exact-main normal CI and source assertions",
+        "merge39": "613ed5b20c27b4bb8dbbeeec49ef0e88acf4c1c8",
+        "merge51": "e79f0dcb5b7b9ec7c675e57d806ae4e816521003",
+        "fixture": "https://github.com/sasasqt/invest/blob/eb64ad8f317fdb81d652a0c2ac1bbcbedd4b63f2/data-mining-framework/tests/test_scale_check.py#L657-L693",
+        "run": 44246922942,
+        "scope": "evaluate --data/--universe/--fundamentals with synthetic malformed UTF8; named refusal and no ledger/out; aggregate logs, no individual case transcript; no local repeats",
+        "last_reused_date": "2026-11-24",
+        "reuse_reason": "Reused exact-main aggregate standard CI and reread all three synthetic assertions. A flag-specific non-UTF-8 error precedes out/ledger creation for --data, --universe, and --fundamentals. Individual case logs and independent reruns unavailable."
+      }
+    ],
+    "latest_evidence": "2026-12-09-evaluation/evidence.json"
+  },
+  "peer": {
+    "sha": "4f1a834c1ad92d9248b6fab13b3f7374189ee520",
+    "report": "https://github.com/sasasqt/invest/blob/4f1a834c1ad92d9248b6fab13b3f7374189ee520/audits/claude/2026-11-29.md",
+    "verdict": "agree sensitivity, retain convention clarification; drop defect interpretation",
+    "evidence": "Independently derived arithmetic, peer prior synthetic source read, not rerun."
+  },
+  "related": {
+    "REVIEW_27": {
+      "pr": 64,
+      "head": "bac43f115ff0b7eb49de3fd146d131c02ddbe58c",
+      "state": "open",
+      "author_reply": 7227266883
+    },
+    "REVIEW_55": {
+      "pr": 57,
+      "head": "af026563b2346c8525d48e0a7ff463f1c1c32e83",
+      "state": "open mirror proposal"
+    },
+    "GA_2026_12_02_1": {
+      "status": "open",
+      "evidence": "https://github.com/sasasqt/invest/blob/318f43ec227710c6c8843fc33709b2945eb0033e/audits/gpt/2026-12-02.md"
+    },
+    "REVIEW_24": {
+      "merged_pr": 58,
+      "scope": "direct matched-basis benchmark tests"
+    },
+    "topology": "source, audit branch and runner separately pinned; isolated runner unavailable"
+  },
+  "unresolved": "Run a qualified exact-source synthetic open-fill matrix, preserve the peer zero-volume fill case, then resume the blocked settlement-basis and oldest feasible evaluator follow-up.",
+  "allocations": {
+    "date": "2026-12-09",
+    "field": "evaluation",
+    "run_id": "GA-2026-12-09-evaluation-0300-CET",
+    "source_sha": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6",
+    "planned_percent": {
+      "exploitation": 70,
+      "exploration": 30
+    },
+    "actual_discretionary_unique_lines": {
+      "exploitation": 100,
+      "exploration": 39,
+      "mandatory": 415,
+      "common": 155
+    },
+    "actual_percent": {
+      "exploitation": 71.94244604316546,
+      "exploration": 28.057553956834532
+    },
+    "new_verified_distinct_roots": {
+      "exploitation": 0,
+      "exploration": 0
+    },
+    "pooled_eligible_visits": 4,
+    "pooled_dates": [
+      "2026-11-18",
+      "2026-11-25",
+      "2026-12-02",
+      "2026-12-09"
+    ],
+    "pooled_lines": {
+      "exploitation": 636,
+      "exploration": 332
+    },
+    "pooled_roots": {
+      "exploitation": 1,
+      "exploration": 0
+    },
+    "pooled_rates_per_1000_lines": {
+      "exploitation": 1.5723270440251573,
+      "exploration": 0.0
+    },
+    "next_percent": {
+      "exploitation": 70,
+      "exploration": 30
+    },
+    "selection": {
+      "seed": "53907866408553181858530135583864939316361343051817718194544593760606326230517",
+      "eligible": [
+        "strategy-evaluation/METRICS.md:140-169",
+        "strategy-evaluation/src/invest_evaluation/config.py:29-67",
+        "strategy-evaluation/src/invest_evaluation/reporting.py:120-135"
+      ],
+      "draw": "strategy-evaluation/src/invest_evaluation/config.py:29-67",
+      "lens": "Separate composition changes from notional and censoring in nonlinear impact dollars",
+      "peer_range_freshness": "unknown. Peer reported a focused prior check but has no compatible exact-range coverage denominator."
+    },
+    "evidence": "2026-12-09-evaluation/reading.json",
+    "research": "not scheduled",
+    "evidence_advances": {
+      "independent_peer_reconciliation": 1,
+      "qualified_product_acceptance": 0
+    },
+    "new_cumulative_semantic_lines": 603,
+    "helper_overlap_lines": 431
+  }
+}

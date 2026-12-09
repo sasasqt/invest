@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "run_id": "GA-2026-12-08-mining-0300-CET",
+  "run_id": "GA-2026-12-09-evaluation-0300-CET",
   "audited_sha": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6",
   "findings": [
     {
@@ -1522,6 +1522,15 @@
       "disposition": "Post-decision membership by itself cannot erase an endpoint label in the checked paths; drop proposed endpoint-gating defect. Keep runtime plan and separate known rank-operand policy edge.",
       "counterfactual": "Code or product trace with fixed decision cohort and complete open endpoints whose label changes only when future membership changes.",
       "evidence": "2026-12-08-mining/reviewer2.md"
+    },
+    {
+      "date": "2026-12-09",
+      "id": "RA-2026-11-29-4",
+      "kind": "defect interpretation",
+      "source_sha": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6",
+      "disposition": "drop defect; keep peer optional clarification",
+      "reason": "Declared estimator accepts present data. Independent controls separate nonlinear cost directions, while documentation does not require traded-only estimators.",
+      "evidence": "2026-12-09-evaluation/reviewer2.md"
     }
   ],
   "run_history": [
@@ -1738,6 +1747,13 @@
         "REVIEW-57"
       ],
       "evidence": "2026-12-08-mining/evidence.json"
+    },
+    {
+      "date": "2026-12-09",
+      "run_id": "GA-2026-12-09-evaluation-0300-CET",
+      "audited_sha": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6",
+      "verified_new": 0,
+      "evidence": "2026-12-09-evaluation/evidence.json"
     }
   ],
   "carried_cross_checks": [
@@ -1773,23 +1789,9 @@
     }
   ],
   "current_visit": {
-    "date": "2026-12-08",
-    "run_id": "GA-2026-12-08-mining-0300-CET",
-    "field": "mining",
-    "source_sha": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6",
-    "new_verified_defects": 2,
-    "primary_allocation_verified_roots": 1,
-    "plausible": [
-      "known REVIEW-73 reference cohort interpretation"
-    ],
-    "optional_recommendations": 0,
-    "material_observations": [
-      "OPEN-MEMBERSHIP-LABELS-001",
-      "REVIEW-73 / BF-2026-11-21-1",
-      "GA-2026-11-24-1",
-      "REVIEW-57"
-    ],
-    "evidence": "2026-12-08-mining/evidence.json"
+    "verified_new": 0,
+    "plausible_new": 0,
+    "optional_recommendations_new": 0
   },
-  "date": "2026-12-08"
+  "date": "2026-12-09"
 }

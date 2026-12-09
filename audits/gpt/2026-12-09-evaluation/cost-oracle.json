@@ -1,0 +1,120 @@
+{
+  "default_20_control": {
+    "flat_zero_volume": {
+      "adv": 9500,
+      "impact": 0.09986139979479092,
+      "notional": 100,
+      "participation": 0.010526315789473684,
+      "vol": 0.019466570535691504
+    },
+    "reference": {
+      "adv": 10000,
+      "impact": 0.10259783520851541,
+      "notional": 100,
+      "participation": 0.01,
+      "vol": 0.02051956704170308
+    }
+  },
+  "flat_only": {
+    "100": {
+      "adv": 10000,
+      "impact": 0.08164965809277262,
+      "notional": 100,
+      "participation": 0.01,
+      "vol": 0.016329931618554522
+    },
+    "1000": {
+      "adv": 10000,
+      "impact": 0.9128709291752769,
+      "notional": 500.0,
+      "participation": 0.05,
+      "vol": 0.016329931618554522
+    }
+  },
+  "flat_zero_volume": {
+    "100": {
+      "adv": 7500,
+      "impact": 0.09428090415820636,
+      "notional": 100,
+      "participation": 0.013333333333333334,
+      "vol": 0.016329931618554522
+    },
+    "1000": {
+      "adv": 7500,
+      "impact": 0.6846531968814578,
+      "notional": 375.0,
+      "participation": 0.05,
+      "vol": 0.016329931618554522
+    }
+  },
+  "missing_bar": {
+    "definition": "Replace the penultimate bar in flat_zero_volume with an absent row. Its dollar volume and the adjacent two returns are absent.",
+    "eligible": false,
+    "held_exit": {
+      "100": {
+        "adv": 10000,
+        "impact": 0.14142135623730953,
+        "notional": 100,
+        "participation": 0.01,
+        "vol": 0.0282842712474619
+      },
+      "1000": {
+        "adv": 10000,
+        "impact": 1.5811388300841898,
+        "notional": 500.0,
+        "participation": 0.05,
+        "vol": 0.0282842712474619
+      }
+    },
+    "strict_entry_adv": null,
+    "strict_entry_vol": null
+  },
+  "reference": {
+    "100": {
+      "adv": 10000,
+      "impact": 0.11547005383792516,
+      "notional": 100,
+      "participation": 0.01,
+      "vol": 0.023094010767585032
+    },
+    "1000": {
+      "adv": 10000,
+      "impact": 1.2909944487358056,
+      "notional": 500.0,
+      "participation": 0.05,
+      "vol": 0.023094010767585032
+    }
+  },
+  "resumption_jump": {
+    "100": {
+      "adv": 7500,
+      "impact": 0.24944382578492946,
+      "notional": 100,
+      "participation": 0.013333333333333334,
+      "vol": 0.04320493798938574
+    },
+    "1000": {
+      "adv": 7500,
+      "impact": 1.81142209327368,
+      "notional": 375.0,
+      "participation": 0.05,
+      "vol": 0.04320493798938574
+    }
+  },
+  "volume_only": {
+    "100": {
+      "adv": 7500,
+      "impact": 0.13333333333333336,
+      "notional": 100,
+      "participation": 0.013333333333333334,
+      "vol": 0.023094010767585032
+    },
+    "1000": {
+      "adv": 7500,
+      "impact": 0.9682458365518543,
+      "notional": 375.0,
+      "participation": 0.05,
+      "vol": 0.023094010767585032
+    }
+  }
+}

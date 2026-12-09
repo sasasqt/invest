@@ -221,3 +221,10 @@ Peer `4f1a834c1ad92d9248b6fab13b3f7374189ee520` reports on the same main source,
 ## 8 December 2026 · Mining
 
 Peer `4f1a834c1ad92d9248b6fab13b3f7374189ee520`, audited at `c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6` on 29 November. Agreement on GA-2026-11-24-1 / BH-2026-11-25-2 is carried with the original input and calibration limits. Today's score-scale and finite-pair checks use different inputs. No matching new root in the accessible peer material. REVIEW-73 / BF-2026-11-21-1 in [#73](https://github.com/sasasqt/invest/pull/73) already describes the no-bar membership policy edge. [Peer cross-check](https://github.com/sasasqt/invest/blob/4f1a834c1ad92d9248b6fab13b3f7374189ee520/audits/claude/cross-check.md) · [Dated evidence](2026-12-08-mining/evidence.json).
+
+## 9 December 2026 · Decision-date impact
+
+| Claude ID | Verdict | Concrete reason and evidence | Check path | Date | Main SHA |
+|---|---|---|---|---|---|
+| RA-2026-11-29-4 | agree within the demonstrated scope | Present flat zero-volume bars can lower volatility and ADV. Their effects on total impact depend on notional and clipping, and a resumption jump can reverse the contrast. The policy does not specify a trade-only estimate. Peer ratios remain historical, and no new GA finding was added. [Peer report](https://github.com/sasasqt/invest/blob/4f1a834c1ad92d9248b6fab13b3f7374189ee520/audits/claude/2026-11-29.md) | [2026-12-09-evaluation/cost-oracle.json](2026-12-09-evaluation/cost-oracle.json) | 2026-12-09 | `c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6` |
+| RA-2026-11-15-1 | agree with source mechanism; cannot check product execution | Main consults fill-day open and decision-day estimates, without fill-day volume. The zero-volume fill and API-only NaN sibling remain separate carried items. #57 proposes the REVIEW-55 mirror and #64 proposes stuck-position sizing. Both remain open. | [2026-12-09-evaluation/evidence.json](2026-12-09-evaluation/evidence.json) | 2026-12-09 | `c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6` |
