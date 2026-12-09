@@ -39,7 +39,7 @@ The repo audit and the GPT audit also cross-check each other, and the idea scout
 | Routine | Starts (Europe/Berlin) | Writes to the repository | Main outputs | Runs on, normally |
 |---|---|---|---|---|
 | [Bug hunt](#bug-hunt-weekdays) | Monday to Friday, 01:55 | nothing (report only) | `review/bug-hunt/`: nightly report, saved reproductions, the ledger `findings.md`, the generated `open-bugs.md`, `state.json` | Fable 5.1, xhigh |
-| [Bug fix](#bug-fix-daily) | every day, 04:00 | pull requests from its own branches `claude/project-thread-7rf56w-<topic>` (fixes, docs, mirrors, one coverage and one typing pull request), plus small fixes pushed to other open pull requests; never merges | pull requests; `review/bug-fix/`: report, `decisions.md`, `state.json` | Opus 5.5, xhigh writes; Fable 5.1 reviews |
+| [Bug fix](#bug-fix-daily) | every day, 04:00 | pull requests from its own branches `claude/project-thread-7rf56w-<topic>` (fixes, docs, mirrors, one coverage and one typing pull request), plus small fixes pushed to other open pull requests; never merges | pull requests; `review/bug-fix/`: report, `decisions.md`, `state.json` | Opus 5.5, xhigh writes; review rounds on the ladder's models (Opus 5.5, Fable 5.1), one fresh helper each |
 | [Idea scout](#idea-scout-saturdays) | Saturday, 02:30 | nothing (report only) | `ideas/new-ideas.md` (every scouted idea, never deleted); `ideas/scout/`: weekly report, research tests | Fable 5.1, high |
 | [Docs audit](#docs-audit-saturdays) | Saturday, 05:00 | nothing (report only) | `review/docs-audit/`: weekly report, the ledger `findings.md`, `state.json` | Fable 5.1, high |
 | [Repo audit](#whole-repo-audit-sundays-and-the-gpt-audit) | Sunday, 00:37 | only the folder `audits/claude/` on its branch `claude/repo-audits` | that folder; defect rows in the hunt ledger | Fable 5.1, xhigh |
@@ -105,12 +105,12 @@ A GPT objection to a hunt row (a "disagree" in GPT's `cross-check.md`, or a drop
 
 ## Bug fix (daily)
 
-Turns open ledger rows into pull requests: one coherent group per pull request, every fix proven by a check that fails before it and passes after it, reviewed with the [review ladder](#review-ladder), and left for the user to merge. It reads the open rows of the hunt ledger (`BH-`, `BF-`, the repo audit's `RA-` defect rows and older prefixes) and the open or plausible rows of the docs-audit ledger whose Area is `repo`.
+Turns open ledger rows into pull requests: one coherent group per pull request, every fix proven by a check that fails before it and passes after it, reviewed with the [review ladder](#review-ladder) (docs-only pull requests with a lighter review), and left for the user to merge. It reads the open rows of the hunt ledger (`BH-`, `BF-`, the repo audit's `RA-` defect rows and older prefixes) and the open or plausible rows of the docs-audit ledger whose Area is `repo`.
 
 ```mermaid
 flowchart TD
-  S1["Maintain its own open PRs: CI, conflicts with main,<br/>unanswered review comments, the mirrors PR"] --> S1b["Small, confident fixes on other open PRs,<br/>shared with the thread that opened them"]
-  S1b --> CAP{"Five or more of its own PRs open,<br/>not counting the coverage PR,<br/>the typing PR and held drafts?"}
+  S1["Maintain its own open PRs: CI, conflicts with main,<br/>review comments, unfinished ladders, the mirrors PR"] --> S1b["One-spot fixes on other open PRs,<br/>shared with the thread that opened them"]
+  S1b --> CAP{"Five or more of its own PRs open,<br/>not counting the coverage PR,<br/>the typing PR, held drafts<br/>and new unfinished drafts?"}
   CAP -- yes --> C1["Coverage work: tests only,<br/>in the one coverage PR"]
   C1 --> T1["Typing work: types only,<br/>in the one typing PR"]
   T1 --> S9["Report and state, post, one phone push"]
@@ -119,7 +119,7 @@ flowchart TD
   S4 --> S4b["Fix plan checked by reviewer 2"]
   S4b --> S5["Fix, failing check first"]
   S5 --> S6["CI checks; synthetic workflow and Yahoo replay,<br/>main compared with the branch"]
-  S6 --> S7["Review ladder: always two fresh full-diff rounds"]
+  S6 --> S7["Review: ladder from round 3 for fixes,<br/>one round for docs-only; fresh reviewers"]
   S7 --> S7b["Reviewer 2 checks every judgment call"]
   S7b --> S8["Final overlap check, push, open the PR<br/>(a held draft when it waits on the user), assign the user"]
   S8 --> T2["Typing work: types only,<br/>in the one typing PR"]
@@ -128,7 +128,7 @@ flowchart TD
 ```
 
 - **Never merges.** It never merges, pushes to `main`, approves, enables auto-merge, or closes or reopens a pull request, and never force-pushes; it brings `main` into a branch with a merge commit.
-- **Limits.** At most one new fix pull request and one new docs-only pull request per run, and none while five or more of its own pull requests are open. Three kinds never count toward the five: the one **coverage** pull request, which only adds tests and gets the run's work once the five are reached; the one **typing** pull request, to which every run adds missing types to code on `main` without changing behavior; and **held drafts**, fixes that wait on the user's decision or whose checks still fail, opened as drafts with the question in the description and marked ready only after the user answers in the routine's thread. The coverage and typing pull requests stop growing at about 400 changed lines until the user merges them. It installs nothing and makes no structural change beyond the fix: those go under "Decisions needed" in its report.
+- **Limits.** At most one new fix pull request and one new docs-only pull request per run, and none while five or more of its own pull requests are open. Three kinds never count toward the five: the one **coverage** pull request, which only adds tests and gets the run's work once the five are reached; the one **typing** pull request, to which every run adds missing types to code on `main` without changing behavior; and **held drafts**, fixes that wait on the user's decision or whose checks still fail, opened as drafts with the question in the description and marked ready only after the user answers in the routine's thread (one whose checks still fail is marked ready once a later run fixes them). A new **unfinished draft**, whose review ladder or cut-off run carries over to a later night, does not count either, but while it is open the routine opens no other pull request of its kind. The coverage and typing pull requests stop growing at about 400 changed lines until the user merges them. It installs nothing and makes no structural change beyond the fix: those go under "Decisions needed" in its report.
 - **Overlap filter.** A group is blocked when any line its bugs cite or its fix would change is in the same file as, and within 10 lines of, a line an open pull request changes, or when an open pull request claims one of its bugs. `README.md`, `ROADMAP.md` and `TODO.md` are exempt, except for a docs finding's own lines, and the typing pull request blocks no bug group.
 - **Related and unrelated bugs.** A bug the fix or its tests need counts as related and is fixed in the same pull request, in its own commit with its own failing check. Unrelated bugs found while fixing get a `BF-<date>-<n>` row in the hunt ledger, a `REVIEW-xx` item in `TODO.md` and a "Found, not fixed" line in the pull request ([author steps](../GIT_GUIDELINES.md#before-marking-ready), step 6); an unrelated high-severity bug makes the pull request a held draft that asks the user.
 - **Docs findings.** A docs finding rides in the bug pull request when that pull request edits its lines or changes the behavior it describes; the others go into one docs-only pull request. In the docs-audit ledger it changes only the Status and Resolved by cells of the rows it fixed.
@@ -218,7 +218,7 @@ sequenceDiagram
   PR->>CI: checks
   GPT->>PR: maintained review comment
   opt Changes needed
-    A->>A: a non-trivial fix climbs the ladder again
+    A->>A: a non-trivial fix runs the ladder again
     A->>PR: fix on the same branch, answer each finding in a comment
     GPT->>PR: review the new head
   end
@@ -227,37 +227,43 @@ sequenceDiagram
 
 ### Review ladder
 
-Before a pull request is marked ready, its author runs the [author steps](../GIT_GUIDELINES.md#before-marking-ready), which are the source of truth. Step 1 is a review ladder that starts at round 1 and moves up one round only when the current round earns it (a full-diff round whose verified findings lead to non-trivial fixes, or a fix-commits round that finds a real defect in the fix code), with one exception, the extra full-diff round in the chart below:
+Before a pull request is marked ready, its author runs the [author steps](../GIT_GUIDELINES.md#before-marking-ready), which are the source of truth. Step 1 is a review ladder of up to 13 full-diff, fix-commit and re-review rounds on Opus and Fable. Rounds 1 to 7 always run (a fix-commits round with nothing to review is skipped, and a skipped round never ends the ladder); from round 7 on, the ladder stops after the first round whose verified findings are all low, and the pull request stays a draft until the remaining author steps (2 to 7, with the end-to-end run on the final code) are done; a defect they find counts as a finding of the last round run:
 
-| Round | Model | Effort | Scope |
-|---|---|---|---|
-| 1 | Opus | high | Full diff |
-| 2 | Opus | medium | Fix commits |
-| 3 | Fable | high | Full diff |
-| 4 | Fable | medium | Fix commits |
-| 5 | Fable | xhigh | Full diff |
-| 6 | Fable | high | Fix commits |
-| 7 | Fable | max | Full diff |
-| 8 | Fable | xhigh | Fix commits |
+| Round | Model | Effort | Scope | Context |
+|---|---|---|---|---|
+| 1 | Opus | high | Full diff | Blind |
+| 2 | Opus | medium | Fix commits | Previous round's findings |
+| 3 | Opus | xhigh | Full diff | Blind |
+| 4 | Opus | high | Fix commits | Previous round's findings |
+| 5 | Fable | xhigh | Full diff, then re-review of rounds 1 to 4 and the original request | Blind first, then the records of rounds 1 to 4 |
+| 6 | Fable | xhigh | Fix all issues: every fix commit of rounds 1 to 5 | Every finding and fix commit so far |
+| 7 | Fable | xhigh | Re-review of rounds 1 to 6 and the original request | The records of rounds 1 to 6 |
+| 8 | Opus | xhigh | Fix commits | Round 7's findings |
+| 9 | Opus | xhigh | Full diff | Blind |
+| 10 | Opus | high | Fix commits | Previous round's findings |
+| 11 | Fable | xhigh | Full diff, then re-review of rounds 1 to 10 and the original request | Blind first, then the records of rounds 1 to 10 |
+| 12 | Fable | xhigh | Fix all issues: every fix commit of rounds 1 to 11 | Every finding and fix commit so far |
+| 13 | Fable | xhigh | Final re-review of rounds 1 to 12 and the original request | The records of rounds 1 to 12 |
 
 ```mermaid
 flowchart TD
-  A["Full-diff round 1 (start), 3, 5 or 7, run fresh"] --> B{"Verified findings led to<br/>non-trivial fixes?"}
-  B -- yes --> C["Fix-commits round 2, 4, 6 or 8"]
-  C --> D{"Real defect in the fix code?"}
-  D -- "yes, after round 8" --> K["Checkpoint due:<br/>the requester decides"]
-  D -- "yes: next full-diff round" --> A
-  D -- no --> E{"Only one full-diff round so far, and results<br/>change or over about 100 source lines change?"}
-  B -- no --> E
-  E -- "yes: next full-diff round" --> A
-  E -- no --> R["Ready for review"]
+  A["Rounds 1 to 6 in order:<br/>Opus rounds, then Fable full diff and fix all issues"] --> B["Round 7: Fable re-review of rounds 1 to 6<br/>and the original request"]
+  B --> C{"This round's findings<br/>all low, or none?"}
+  C -- yes --> R["Fix them with checks. The ladder ends;<br/>the pull request stays a draft"]
+  R --> E{"Author steps 2 to 7, end-to-end run<br/>on the final code: a defect above low?"}
+  E -- no --> RR["Mark ready for review"]
+  E -- "yes: it counts as this round's finding" --> C
+  C -- "no, before round 13" --> D["Next round, 8 to 13"]
+  D --> C
+  C -- "no, at round 13" --> K["Fix them, keep the pull request a draft<br/>listing them: the requester decides"]
 ```
 
-- A full-diff round sees earlier findings only after it has reported its own. Docs-, comment-, rename-, test- or formatting-only fixes never move a pull request up.
-- A bug found after a pull request was marked ready (by a reviewer or the bug hunt) means the next review of that area starts at round 3.
+- Severity is rated as in [hardening rounds](../GIT_GUIDELINES.md#hardening-rounds) step 2: a finding is low only when it fails closed or lives only in a test, a document or wording. Disproved findings, findings kept with a checked reason and unrelated bugs recorded in TODO do not keep the rounds going. "Fix all issues" (rounds 6 and 12) first resolves every open finding, low ones included, then reviews all fix commits so far. A re-review reads the whole pull request with the earlier rounds' records and the original request. A full-diff review sees earlier findings only after it has reported its own ("blind"). Every round runs in a fresh reviewer session, never in the author's own, and is shown its scope, the original request and what the Context column names. When Fable is at its usage limit, its rounds may run on Opus 5.5 at xhigh as "Opus stand-in for Fable"; if the ladder stops after an all-low round while none of its Fable rounds ran on Fable, one extra Fable xhigh re-review of every round so far, at the current head, runs before the remaining author steps finish and decides before the pull request is marked ready (the chart above shows the ladder with Fable available).
+- A bug found after a pull request was marked ready (by a reviewer or the bug hunt) means the next review of that area skips rounds 1 and 2 and starts at round 3.
 - The pull request states each round's number, model, effort, scope and finding count, and how each finding was resolved. Green CI alone is not readiness.
-- **In the bug fix:** every fix gets two fresh full-diff rounds (the user's rule of 2026-10-27, stricter than the conditional extra round): rounds 3 and 5 when the area had an escaped bug, and every hunt finding counts as one, otherwise rounds 1 and 3. A docs-only pull request gets one round (round 3), and so does a coverage pull request; a typing pull request gets one, or two when it changes more than about 100 lines of source code; a pull request that carries only mirrors gets none. The fix-commit rounds 4, 6 and 8 always run on Opus 5.5 in the main session, named "Opus stand-in for Fable"; when Fable is at its limit, the full-diff Fable rounds also run on Opus 5.5 at xhigh under that name.
-- **Bug-free requests:** when the user asks for a change to be made bug free or hardened, [hardening rounds](../GIT_GUIDELINES.md#hardening-rounds) replace the ladder and its checkpoint after round 8: rounds of up to three independent reviewers go on until a round finds no real bug (when that round ran below max effort, one more round at max must also be clean), or stop early at a Fable round at max effort whose findings are all low, after one all-low Fable round or three consecutive all-low rounds (Opus-only rounds pause after three all-low rounds and wait for that Fable round); the cap is 10 rounds unless the user sets another for that pull request (a clean round 10 that ran below max effort still gets its confirming round), severity is rated by outcome rather than likelihood, and the pull request stays a draft until a stop (PR #32 ran 19 rounds after the user lifted the cap at round 10 and later set a stop rule).
+- **Reviewer prompts:** a reviewer that runs as a subagent gets the brief that step 1 of the author steps lists. Claude's reviewer prompts also carry the rule blocks the user's rules require for every helper, copied fresh from the skill or profile text that holds them when the prompt is written, never from a saved template: usage limits, deterministic work in code, lessons learnt, the project's internet-access file, the heartbeat block for attended work likely to run over 10 minutes, the reviewer's model and effort label, and that it passes the same rules to any agent it starts. Section 1, "Collect before writing", of the `review-round-prompts` skill (written for hardening rounds) is a usable checklist.
+- **In the bug fix:** since the user's picks of 2026-12-06, the bug fix runs this ladder on its fix pull requests, from round 3: every hunt finding and audit handoff counts as an escaped bug. Every round runs as a fresh helper, one at a time, and a run starts at most 12 helpers, counting every review helper: ladder rounds, the extra Fable round, the docs-only, coverage and typing reviews, reviewer 2 and verifier B. A ladder that does not finish in one run continues in the next, and the pull request stays an unfinished draft, titled "; unfinished", until then. Round 13 not all low makes it a held draft for the user's decision. A non-trivial fix that answers a review comment on one of its own fix pull requests marked ready converts it back to a draft and runs the ladder again from round 3; on other threads' pull requests it pushes only one-spot fixes whose failing check proves them and lists anything larger for the user. Its docs-only pull request (the user's pick of 2026-12-06), tests-only coverage pull request and types-only typing pull request keep a lighter review: one fresh full-diff round on Fable high, two for a typing pull request that changes more than about 100 lines of source code (the second at xhigh), and one more when a round is not all low. A pull request that carries only mirrors gets none.
+- **Bug-free requests:** when the user asks for a change to be made bug free or hardened, [hardening rounds](../GIT_GUIDELINES.md#hardening-rounds) replace the ladder and its draft rule after round 13: rounds of up to three independent reviewers go on until a round finds no real bug (when that round ran below max effort, one more round at max must also be clean), or stop early at a Fable round at max effort whose findings are all low, after one all-low Fable round or three consecutive all-low rounds (Opus-only rounds pause after three all-low rounds and wait for that Fable round); the cap is 10 rounds unless the user sets another for that pull request (a clean round 10 that ran below max effort still gets its confirming round), severity is rated by outcome rather than likelihood, and the pull request stays a draft until a stop (PR #32 ran 19 rounds after the user lifted the cap at round 10 and later set a stop rule).
 - Before a milestone closes, or earlier when the same kind of defect keeps recurring, a [checkpoint review](../RAPID_DEVELOPMENT.md#11-step-back-between-milestones) of the whole system comes before the next feature.
 
 ### ChatGPT review
