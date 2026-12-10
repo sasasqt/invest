@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "run_id": "GA-2026-12-09-evaluation-0300-CET",
-  "audited_sha": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6",
+  "run_id": "GA-2026-12-10-integration-0300-CET",
+  "audited_sha": "0c11f751f01c2b4c08b85d2b1e3a9f356a9a083f",
   "findings": [
     {
       "id": "GA-2026-10-31-1",
@@ -1204,6 +1204,33 @@
           "status": "new; independent first discovery and separately corroborated source trace"
         }
       ]
+    },
+    {
+      "id": "GA-2026-12-10-1",
+      "kind": "defect",
+      "category": "integration and provenance",
+      "severity": "Medium",
+      "status": "open",
+      "evidence_label": "Independently confirmed at static contract scope, conditional runtime incidence unverified",
+      "fingerprint": "record:scripts/save_run.py:qualification-and-readme-use-other-bytes-than-stage",
+      "source_sha": "0c11f751f01c2b4c08b85d2b1e3a9f356a9a083f",
+      "first_seen": "2026-12-10",
+      "summary": "Recorder can check or describe metadata from a different source generation than the bytes it publishes.",
+      "scope": "Conditional on source replacement during a documented direct recorder invocation; uninterrupted historical script sequences its own producers and fresh destinations.",
+      "evidence": "2026-12-10-integration/evidence.json",
+      "verification": "Independent static corroboration and deterministic synthetic models; untouched product run unavailable.",
+      "acceptance": "On a qualified runner, repeat the coherent RECORD case and separately change source metadata between qualification, staging and summary. Require one coherent archive or refusal. Keep static mixed-input and tracked-ledger retry tests separate.",
+      "related": [
+        "GA-2026-12-03-1",
+        "BH-2026-10-12-3",
+        "BH-2026-10-12-4"
+      ],
+      "history": [
+        {
+          "date": "2026-12-10",
+          "status": "Independently confirmed at static contract scope, conditional runtime incidence unverified"
+        }
+      ]
     }
   ],
   "known_external": [
@@ -1754,6 +1781,13 @@
       "audited_sha": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6",
       "verified_new": 0,
       "evidence": "2026-12-09-evaluation/evidence.json"
+    },
+    {
+      "date": "2026-12-10",
+      "run_id": "GA-2026-12-10-integration-0300-CET",
+      "audited_sha": "0c11f751f01c2b4c08b85d2b1e3a9f356a9a083f",
+      "verified_new": 1,
+      "evidence": "2026-12-10-integration/evidence.json"
     }
   ],
   "carried_cross_checks": [
@@ -1789,9 +1823,9 @@
     }
   ],
   "current_visit": {
-    "verified_new": 0,
+    "verified_new": 1,
     "plausible_new": 0,
     "optional_recommendations_new": 0
   },
-  "date": "2026-12-09"
+  "date": "2026-12-10"
 }

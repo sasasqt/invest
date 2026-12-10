@@ -1,0 +1,483 @@
+{
+  "visit": {
+    "date": "2026-12-10",
+    "run_id": "GA-2026-12-10-integration-0300-CET",
+    "field": "integration",
+    "source_sha": "0c11f751f01c2b4c08b85d2b1e3a9f356a9a083f",
+    "planned_percent": {
+      "exploitation": 30,
+      "exploration": 70
+    },
+    "actual_discretionary_unique_lines": {
+      "exploitation": 41,
+      "exploration": 94,
+      "mandatory": 871,
+      "common": 190
+    },
+    "actual_percent": {
+      "exploitation": 30.37037037037037,
+      "exploration": 69.62962962962963
+    },
+    "selection": {
+      "seed": "41002600606316304518665388086275214009938806345967584276243626655778344521042",
+      "eligible": [
+        "strategy-evaluation/src/invest_evaluation/quantiles.py:146-207",
+        "strategy-evaluation/src/invest_evaluation/quantiles.py:99-145",
+        "strategy-evaluation/src/invest_evaluation/reporting.py:170-173"
+      ],
+      "draw": "strategy-evaluation/src/invest_evaluation/quantiles.py:99-145",
+      "lens": "agreement of qualifications and summary with captured files across staged handoff",
+      "peer_exact_range_age": "unavailable",
+      "oldest_feasible": "OPEN-RECORD-STAGED-CORRESPONDENCE-001 after retaining blocked tracked-ledger and mixed-input runtime checks"
+    },
+    "new_verified_distinct_roots": {
+      "exploitation": 1,
+      "exploration": 0
+    },
+    "evidence": "2026-12-10-integration/reading.json",
+    "evidence_advances": {
+      "independent_source_handoff": 1,
+      "qualified_product_acceptance": 0
+    },
+    "research": "not scheduled",
+    "pooled_eligible_visits": 4,
+    "pooled_dates": [
+      "2026-11-12",
+      "2026-11-19",
+      "2026-12-03",
+      "2026-12-10"
+    ],
+    "pooled_lines": {
+      "exploitation": 542,
+      "exploration": 1146
+    },
+    "pooled_roots": {
+      "exploitation": 1,
+      "exploration": 0
+    },
+    "pooled_rates_per_1000_lines": {
+      "exploitation": 1.845018450184502,
+      "exploration": 0.0
+    },
+    "next_percent": {
+      "exploitation": 40,
+      "exploration": 60
+    },
+    "new_cumulative_semantic_lines": 236,
+    "helper_overlap_lines": 747
+  },
+  "primary": [
+    {
+      "path": "scripts/save_run.py",
+      "bucket": "exploitation",
+      "ranges": [
+        [
+          131,
+          152
+        ],
+        [
+          239,
+          257
+        ]
+      ],
+      "count": 41,
+      "source_sha": "0c11f751f01c2b4c08b85d2b1e3a9f356a9a083f",
+      "blob": "d2c33645772df22ad244c7d92cce7c7e7fdf3f88"
+    },
+    {
+      "path": "strategy-evaluation/src/invest_evaluation/quantiles.py",
+      "bucket": "exploration",
+      "ranges": [
+        [
+          99,
+          192
+        ]
+      ],
+      "count": 94,
+      "source_sha": "0c11f751f01c2b4c08b85d2b1e3a9f356a9a083f",
+      "blob": "ae9c8f21c27525b99f41e8f48b558d1d439a3324"
+    },
+    {
+      "path": "scripts/save_run.py",
+      "bucket": "mandatory",
+      "ranges": [
+        [
+          1,
+          21
+        ],
+        [
+          35,
+          90
+        ],
+        [
+          93,
+          128
+        ],
+        [
+          155,
+          215
+        ],
+        [
+          218,
+          238
+        ],
+        [
+          258,
+          276
+        ]
+      ],
+      "count": 214,
+      "source_sha": "0c11f751f01c2b4c08b85d2b1e3a9f356a9a083f",
+      "blob": "d2c33645772df22ad244c7d92cce7c7e7fdf3f88"
+    },
+    {
+      "path": "tests/test_save_run.py",
+      "bucket": "mandatory",
+      "ranges": [
+        [
+          31,
+          115
+        ],
+        [
+          132,
+          265
+        ]
+      ],
+      "count": 219,
+      "source_sha": "0c11f751f01c2b4c08b85d2b1e3a9f356a9a083f",
+      "blob": "f266a908918ecf4e546185adf269894360f8c092"
+    },
+    {
+      "path": "scripts/historical_workflow.sh",
+      "bucket": "mandatory",
+      "ranges": [
+        [
+          29,
+          91
+        ],
+        [
+          167,
+          233
+        ]
+      ],
+      "count": 130,
+      "source_sha": "0c11f751f01c2b4c08b85d2b1e3a9f356a9a083f",
+      "blob": "82055dc6afe2646e23089a2bcdc2b633367dc73a"
+    },
+    {
+      "path": "scripts/synthetic_workflow.sh",
+      "bucket": "mandatory",
+      "ranges": [
+        [
+          12,
+          37
+        ]
+      ],
+      "count": 26,
+      "source_sha": "0c11f751f01c2b4c08b85d2b1e3a9f356a9a083f",
+      "blob": "09a0e78a5428b9a2791dc220b28958c4a3cd485e"
+    },
+    {
+      "path": "strategy-evaluation/src/invest_evaluation/reporting.py",
+      "bucket": "mandatory",
+      "ranges": [
+        [
+          22,
+          62
+        ],
+        [
+          152,
+          182
+        ],
+        [
+          208,
+          235
+        ]
+      ],
+      "count": 100,
+      "source_sha": "0c11f751f01c2b4c08b85d2b1e3a9f356a9a083f",
+      "blob": "0810f8e8c86dbd645e695b0b9c81f34037138d03"
+    },
+    {
+      "path": "strategy-evaluation/src/invest_evaluation/quantiles.py",
+      "bucket": "mandatory",
+      "ranges": [
+        [
+          306,
+          383
+        ]
+      ],
+      "count": 78,
+      "source_sha": "0c11f751f01c2b4c08b85d2b1e3a9f356a9a083f",
+      "blob": "ae9c8f21c27525b99f41e8f48b558d1d439a3324"
+    },
+    {
+      "path": "strategy-evaluation/src/invest_evaluation/cli.py",
+      "bucket": "mandatory",
+      "ranges": [
+        [
+          270,
+          305
+        ]
+      ],
+      "count": 36,
+      "source_sha": "0c11f751f01c2b4c08b85d2b1e3a9f356a9a083f",
+      "blob": "fb368d273d0bca62f52ff0ae6bc433764aa40f61"
+    },
+    {
+      "path": "docs/REPORTING.md",
+      "bucket": "mandatory",
+      "ranges": [
+        [
+          18,
+          46
+        ]
+      ],
+      "count": 29,
+      "source_sha": "0c11f751f01c2b4c08b85d2b1e3a9f356a9a083f",
+      "blob": "648df723460b75355cfa274d9fc99f302f0faabd"
+    },
+    {
+      "path": "docs/HISTORICAL_BASELINE.md",
+      "bucket": "mandatory",
+      "ranges": [
+        [
+          1,
+          14
+        ]
+      ],
+      "count": 14,
+      "source_sha": "0c11f751f01c2b4c08b85d2b1e3a9f356a9a083f",
+      "blob": "baa6e19438c1e67543f6e986230efbae8c520f4e"
+    },
+    {
+      "path": "README.md",
+      "bucket": "mandatory",
+      "ranges": [
+        [
+          91,
+          115
+        ]
+      ],
+      "count": 25,
+      "source_sha": "0c11f751f01c2b4c08b85d2b1e3a9f356a9a083f",
+      "blob": "c2a64a832ce17a7c6e73eb09270c737c91df321d"
+    },
+    {
+      "path": "README.md",
+      "bucket": "common",
+      "ranges": [
+        [
+          22,
+          30
+        ]
+      ],
+      "count": 9,
+      "source_sha": "0c11f751f01c2b4c08b85d2b1e3a9f356a9a083f",
+      "blob": "c2a64a832ce17a7c6e73eb09270c737c91df321d"
+    },
+    {
+      "path": "GIT_GUIDELINES.md",
+      "bucket": "common",
+      "ranges": [
+        [
+          1,
+          12
+        ],
+        [
+          62,
+          69
+        ],
+        [
+          97,
+          112
+        ]
+      ],
+      "count": 36,
+      "source_sha": "0c11f751f01c2b4c08b85d2b1e3a9f356a9a083f",
+      "blob": "bd796e6f096b936ca6116bbf9f422bad6468638a"
+    },
+    {
+      "path": "docs/CLAUDE_WORKFLOW.md",
+      "bucket": "common",
+      "ranges": [
+        [
+          1,
+          11
+        ],
+        [
+          46,
+          50
+        ],
+        [
+          137,
+          147
+        ]
+      ],
+      "count": 27,
+      "source_sha": "0c11f751f01c2b4c08b85d2b1e3a9f356a9a083f",
+      "blob": "f52ffe51f9461ad6d80b4ae8cffeb70ce025e51b"
+    },
+    {
+      "path": ".github/workflows/ci.yml",
+      "bucket": "common",
+      "ranges": [
+        [
+          1,
+          30
+        ]
+      ],
+      "count": 30,
+      "source_sha": "0c11f751f01c2b4c08b85d2b1e3a9f356a9a083f",
+      "blob": "a23c929a5e146d1695e26a18076ef8dc4b8a008d"
+    },
+    {
+      "path": "pyproject.toml",
+      "bucket": "common",
+      "ranges": [
+        [
+          37,
+          48
+        ],
+        [
+          67,
+          105
+        ]
+      ],
+      "count": 51,
+      "source_sha": "0c11f751f01c2b4c08b85d2b1e3a9f356a9a083f",
+      "blob": "99fb7ad4aa0aa7cc65a2fa880832a1c012fc930e"
+    },
+    {
+      "path": "data-mining-framework/tests/test_scale_check.py",
+      "bucket": "common",
+      "ranges": [
+        [
+          657,
+          693
+        ]
+      ],
+      "count": 37,
+      "source_sha": "0c11f751f01c2b4c08b85d2b1e3a9f356a9a083f",
+      "blob": "7402a294974ceb5558703b7c4d39b463add8fe3c"
+    }
+  ],
+  "verifier": [
+    {
+      "path": "README.md",
+      "ranges": [
+        [
+          85,
+          120
+        ]
+      ],
+      "blob": "c2a64a832ce17a7c6e73eb09270c737c91df321d",
+      "source_sha": "0c11f751f01c2b4c08b85d2b1e3a9f356a9a083f"
+    },
+    {
+      "path": "docs/audits/open-bugs.md",
+      "ranges": [
+        [
+          55,
+          64
+        ]
+      ],
+      "blob": "0c8a824c0bdd03bd8bcf15534fc51c98c20ed5f8",
+      "source_sha": "0c11f751f01c2b4c08b85d2b1e3a9f356a9a083f"
+    },
+    {
+      "path": "scripts/historical_workflow.sh",
+      "ranges": [
+        [
+          1,
+          233
+        ]
+      ],
+      "blob": "82055dc6afe2646e23089a2bcdc2b633367dc73a",
+      "source_sha": "0c11f751f01c2b4c08b85d2b1e3a9f356a9a083f"
+    },
+    {
+      "path": "scripts/save_run.py",
+      "ranges": [
+        [
+          1,
+          281
+        ]
+      ],
+      "blob": "d2c33645772df22ad244c7d92cce7c7e7fdf3f88",
+      "source_sha": "0c11f751f01c2b4c08b85d2b1e3a9f356a9a083f"
+    },
+    {
+      "path": "strategy-evaluation/src/invest_evaluation/cli.py",
+      "ranges": [
+        [
+          30,
+          105
+        ],
+        [
+          140,
+          156
+        ],
+        [
+          185,
+          373
+        ],
+        [
+          375,
+          379
+        ]
+      ],
+      "blob": "fb368d273d0bca62f52ff0ae6bc433764aa40f61",
+      "source_sha": "0c11f751f01c2b4c08b85d2b1e3a9f356a9a083f"
+    },
+    {
+      "path": "strategy-evaluation/src/invest_evaluation/quantiles.py",
+      "ranges": [
+        [
+          300,
+          346
+        ]
+      ],
+      "blob": "ae9c8f21c27525b99f41e8f48b558d1d439a3324",
+      "source_sha": "0c11f751f01c2b4c08b85d2b1e3a9f356a9a083f"
+    },
+    {
+      "path": "strategy-evaluation/src/invest_evaluation/reporting.py",
+      "ranges": [
+        [
+          20,
+          69
+        ]
+      ],
+      "blob": "0810f8e8c86dbd645e695b0b9c81f34037138d03",
+      "source_sha": "0c11f751f01c2b4c08b85d2b1e3a9f356a9a083f"
+    },
+    {
+      "path": "tests/test_save_run.py",
+      "ranges": [
+        [
+          1,
+          276
+        ]
+      ],
+      "blob": "f266a908918ecf4e546185adf269894360f8c092",
+      "source_sha": "0c11f751f01c2b4c08b85d2b1e3a9f356a9a083f"
+    }
+  ],
+  "verifier_b": [],
+  "coverage_counts": {
+    "tracked_files": 159,
+    "known_unread_lines": 31458,
+    "paths_with_known_unread_lines": 108,
+    "unknown_or_nonapplicable_line_counts": 5,
+    "added_current_semantic_lines": 236,
+    "helper_scope_lines": 1220,
+    "helper_overlap_lines": 747
+  },
+  "changed_paths": [
+    "GIT_GUIDELINES.md",
+    "README.md",
+    "docs/CLAUDE_WORKFLOW.md"
+  ],
+  "closing": "Read recorder precheck, copy, summary and publish boundaries; independently separate stable vs timing controls and inspect affected producer flow. Runtime remains separately gated."
+}

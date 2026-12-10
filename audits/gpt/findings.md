@@ -137,3 +137,7 @@ Both independently corroborated in source at `c6c7191c2c0ed2a79bdfdaa02b9cec9c96
 ## 9 December 2026 · Evaluation
 
 No new confirmed defect. RA-2026-11-29-4 remains an optional model-convention clarification. GA-2026-12-02-1 remains open with targeted acceptance pending. See [evidence](2026-12-09-evaluation/evidence.json).
+
+## 10 December 2026 · Integration
+
+**GA-2026-12-10-1 · Medium · Open.** Independently confirmed at static contract scope, conditional runtime incidence unverified. The RECORD handoff can qualify or summarize a different generation than the bytes it publishes. Independently traced; untouched CLI acceptance pending. [Evidence](2026-12-10-integration/evidence.json).
