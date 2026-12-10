@@ -24,7 +24,7 @@
     "execution": "blocked",
     "lock": "metadata only passed",
     "platforms": "exact Linux CI and historical #66 native preview",
-    "publication": "started checkpoint verified"
+    "publication": "report and commit verified"
   },
   "steps": {
     "preflight": "complete for static scope",
@@ -34,8 +34,8 @@
     "workflows": "none dispatched",
     "benchmarks": "not scheduled",
     "research": "not scheduled",
-    "report": "prepared",
-    "publication": "prepared"
+    "report": "done",
+    "publication": "published_verified"
   },
   "status": "Bounded integration source trace and independent synthetic handoff analysis complete. Product acceptance blocked. Audit incomplete.",
   "last_audited_sha": "0c11f751f01c2b4c08b85d2b1e3a9f356a9a083f",
@@ -1354,14 +1354,124 @@
   ],
   "publication": {
     "run_id": "GA-2026-12-10-integration-0300-CET",
-    "status": "prepared"
+    "status": "published_verified",
+    "branch": "gpt/repo-audits",
+    "report_commit": "63cb9c05470267903661a0b48e86ed59d3c1a61e",
+    "report_url": "https://github.com/sasasqt/invest/blob/63cb9c05470267903661a0b48e86ed59d3c1a61e/audits/gpt/2026-12-10.md",
+    "evidence_url": "https://github.com/sasasqt/invest/blob/63cb9c05470267903661a0b48e86ed59d3c1a61e/audits/gpt/2026-12-10-integration/evidence.json",
+    "parent": "e971ff484308843b3927efe3466a2ae2bcaa468d",
+    "tree": "d5c697f9a1e2bc2326a16af7fdbf6b93c5af838d",
+    "verified_utc": "2026-12-10T02:04:12Z",
+    "elapsed_to_report_verification_seconds": 545,
+    "audited_sha": "0c11f751f01c2b4c08b85d2b1e3a9f356a9a083f",
+    "source_final": "0c11f751f01c2b4c08b85d2b1e3a9f356a9a083f",
+    "changed_paths": [
+      "audits/gpt/2026-12-10-integration/evidence.json",
+      "audits/gpt/2026-12-10-integration/methods.json",
+      "audits/gpt/2026-12-10-integration/reading.json",
+      "audits/gpt/2026-12-10-integration/reviewer1-initial.md",
+      "audits/gpt/2026-12-10-integration/reviewer2-initial.md",
+      "audits/gpt/2026-12-10-integration/reviewer2.md",
+      "audits/gpt/2026-12-10-integration/staged-correspondence.json",
+      "audits/gpt/2026-12-10-integration/staged-correspondence.py",
+      "audits/gpt/2026-12-10.md",
+      "audits/gpt/checkpoint.json",
+      "audits/gpt/coverage-map.json",
+      "audits/gpt/coverage-map.md",
+      "audits/gpt/coverage.csv",
+      "audits/gpt/cross-check.md",
+      "audits/gpt/exploration.json",
+      "audits/gpt/findings.json",
+      "audits/gpt/findings.md",
+      "audits/gpt/state.json",
+      "audits/gpt/validation.csv"
+    ],
+    "verified_blobs": [
+      [
+        "audits/gpt/2026-12-10-integration/evidence.json",
+        "ac6c8973f54d17382fdb1fac8598e6bf277a1f7d"
+      ],
+      [
+        "audits/gpt/2026-12-10-integration/methods.json",
+        "e8ae151fbb37d9a10c4a21ad7e6cbb6a6ca0591c"
+      ],
+      [
+        "audits/gpt/2026-12-10-integration/reading.json",
+        "34e64ec04aaab1ed4933cbb6b80ed8e070749bdb"
+      ],
+      [
+        "audits/gpt/2026-12-10-integration/reviewer1-initial.md",
+        "60c11f8eb5da70b6dc6f9776e31145630a39a84e"
+      ],
+      [
+        "audits/gpt/2026-12-10-integration/reviewer2-initial.md",
+        "9431c1d0243ce3762f12a98c866492e0942d33a1"
+      ],
+      [
+        "audits/gpt/2026-12-10-integration/reviewer2.md",
+        "a018245e9427aff101e5f497280064a8d96fa7e9"
+      ],
+      [
+        "audits/gpt/2026-12-10-integration/staged-correspondence.json",
+        "e6eb0ac8e2580b29e4f23191108e355072c06019"
+      ],
+      [
+        "audits/gpt/2026-12-10-integration/staged-correspondence.py",
+        "9c263d3b65d79fe82d9128d68261b45d6ef0ee9a"
+      ],
+      [
+        "audits/gpt/2026-12-10.md",
+        "f49b202fd81fc6faa6a3f80325ce98e3d347b92e"
+      ],
+      [
+        "audits/gpt/checkpoint.json",
+        "5c2f6e4a0bbf2e6a63e1b7a024d228adf32eceed"
+      ],
+      [
+        "audits/gpt/coverage-map.json",
+        "561f2418f212e8e1b985ba1b314ade6f8bfa7a63"
+      ],
+      [
+        "audits/gpt/coverage-map.md",
+        "bb450a3ef80050a769717d38c6185c93f6fb562a"
+      ],
+      [
+        "audits/gpt/coverage.csv",
+        "1f3307047d1fb2eff29fa106a1b0fb8fce490d78"
+      ],
+      [
+        "audits/gpt/cross-check.md",
+        "97bbef36a44b18dfb1643002731987f0599f41f4"
+      ],
+      [
+        "audits/gpt/exploration.json",
+        "8efd8a33a2405ce009ce7e95738bef2016256cfb"
+      ],
+      [
+        "audits/gpt/findings.json",
+        "c616768dcfe9e8a35ba4f9c97a4fde148fd15041"
+      ],
+      [
+        "audits/gpt/findings.md",
+        "7fb9a0c30ddd3e905c5b1251fc78fa68f21e8d85"
+      ],
+      [
+        "audits/gpt/state.json",
+        "5c2f6e4a0bbf2e6a63e1b7a024d228adf32eceed"
+      ],
+      [
+        "audits/gpt/validation.csv",
+        "6cf102d9e0d488072a249074ac0b8f30badc08d9"
+      ]
+    ],
+    "verification": "Single-parent audit commit. Exact leaf delta, local blob IDs, out-of-scope preservation and non-forced expected-head ref update verified."
   },
   "safe_resume": {
-    "scope": "evaluation",
-    "source_sha": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6",
-    "report": "https://github.com/sasasqt/invest/blob/c8244952bbbbf27849be1220423805b2d7727612/audits/gpt/2026-12-09.md",
-    "next": "Run a qualified exact-source synthetic open-fill matrix, preserve the peer zero-volume fill case, then resume the blocked settlement-basis and oldest feasible evaluator follow-up.",
-    "report_commit": "c8244952bbbbf27849be1220423805b2d7727612",
+    "scope": "integration",
+    "source_sha": "0c11f751f01c2b4c08b85d2b1e3a9f356a9a083f",
+    "report": "https://github.com/sasasqt/invest/blob/63cb9c05470267903661a0b48e86ed59d3c1a61e/audits/gpt/2026-12-10.md",
+    "next": "On a qualified runner, repeat the coherent RECORD case and separately change source metadata between qualification, staging and summary. Require one coherent archive or refusal. Keep static mixed-input and tracked-ledger retry tests separate.",
+    "report_commit": "63cb9c05470267903661a0b48e86ed59d3c1a61e",
     "current_runner_sha": null,
     "remaining_job_ids": [],
     "data": "synthetic only unless expressly permitted under existing gates"
@@ -1394,7 +1504,7 @@
       "ADV-2026-11-29-1"
     ]
   },
-  "total_elapsed_seconds_to_publication_verified": 616,
+  "total_elapsed_seconds_to_publication_verified": 545,
   "execution_recovery": {
     "date": "2026-10-31",
     "report": "audits/gpt/2026-10-31-runtime-validation.md",
@@ -2865,7 +2975,7 @@
       "remote_compute_dispatched": 0,
       "peer_sha": "4f1a834c1ad92d9248b6fab13b3f7374189ee520",
       "status": "Bounded integration source trace and independent synthetic handoff analysis complete. Product acceptance blocked. Audit incomplete.",
-      "publication_status": "prepared",
+      "publication_status": "published_verified",
       "report": "2026-12-10.md",
       "evidence": "2026-12-10-integration/evidence.json",
       "scope_counts": {
@@ -2879,12 +2989,15 @@
       },
       "next": "On a qualified runner, repeat the coherent RECORD case and separately change source metadata between qualification, staging and summary. Require one coherent archive or refusal. Keep static mixed-input and tracked-ledger retry tests separate.",
       "model": null,
-      "effort": null
+      "effort": null,
+      "publication_receipt": "2026-12-10-integration/publication.json",
+      "verified_report_commit": "63cb9c05470267903661a0b48e86ed59d3c1a61e",
+      "completed_utc": "2026-12-10T02:04:12Z"
     }
   ],
   "latest_current_run_evidence": "2026-12-10-integration/evidence.json",
   "report_summary_counts": {
-    "verified_new": 0,
+    "verified_new": 1,
     "plausible_new": 0,
     "optional_recommendations_new": 0,
     "helper_count": 1,
@@ -16704,7 +16817,7 @@
     "remote_compute_dispatched": 0,
     "peer_sha": "4f1a834c1ad92d9248b6fab13b3f7374189ee520",
     "status": "Bounded integration source trace and independent synthetic handoff analysis complete. Product acceptance blocked. Audit incomplete.",
-    "publication_status": "prepared",
+    "publication_status": "published_verified",
     "report": "2026-12-10.md",
     "evidence": "2026-12-10-integration/evidence.json",
     "scope_counts": {
@@ -16718,7 +16831,10 @@
     },
     "next": "On a qualified runner, repeat the coherent RECORD case and separately change source metadata between qualification, staging and summary. Require one coherent archive or refusal. Keep static mixed-input and tracked-ledger retry tests separate.",
     "model": null,
-    "effort": null
+    "effort": null,
+    "publication_receipt": "2026-12-10-integration/publication.json",
+    "verified_report_commit": "63cb9c05470267903661a0b48e86ed59d3c1a61e",
+    "completed_utc": "2026-12-10T02:04:12Z"
   },
   "publication_history": [
     {
@@ -18324,11 +18440,235 @@
         ]
       ],
       "verification": "Single-parent audit commit. Exact leaf delta, local blob IDs, out-of-scope preservation and non-forced expected-head ref update verified."
+    },
+    {
+      "run_id": "GA-2026-12-10-integration-0300-CET",
+      "status": "published_verified",
+      "branch": "gpt/repo-audits",
+      "report_commit": "63cb9c05470267903661a0b48e86ed59d3c1a61e",
+      "report_url": "https://github.com/sasasqt/invest/blob/63cb9c05470267903661a0b48e86ed59d3c1a61e/audits/gpt/2026-12-10.md",
+      "evidence_url": "https://github.com/sasasqt/invest/blob/63cb9c05470267903661a0b48e86ed59d3c1a61e/audits/gpt/2026-12-10-integration/evidence.json",
+      "parent": "e971ff484308843b3927efe3466a2ae2bcaa468d",
+      "tree": "d5c697f9a1e2bc2326a16af7fdbf6b93c5af838d",
+      "verified_utc": "2026-12-10T02:04:12Z",
+      "elapsed_to_report_verification_seconds": 545,
+      "audited_sha": "0c11f751f01c2b4c08b85d2b1e3a9f356a9a083f",
+      "source_final": "0c11f751f01c2b4c08b85d2b1e3a9f356a9a083f",
+      "changed_paths": [
+        "audits/gpt/2026-12-10-integration/evidence.json",
+        "audits/gpt/2026-12-10-integration/methods.json",
+        "audits/gpt/2026-12-10-integration/reading.json",
+        "audits/gpt/2026-12-10-integration/reviewer1-initial.md",
+        "audits/gpt/2026-12-10-integration/reviewer2-initial.md",
+        "audits/gpt/2026-12-10-integration/reviewer2.md",
+        "audits/gpt/2026-12-10-integration/staged-correspondence.json",
+        "audits/gpt/2026-12-10-integration/staged-correspondence.py",
+        "audits/gpt/2026-12-10.md",
+        "audits/gpt/checkpoint.json",
+        "audits/gpt/coverage-map.json",
+        "audits/gpt/coverage-map.md",
+        "audits/gpt/coverage.csv",
+        "audits/gpt/cross-check.md",
+        "audits/gpt/exploration.json",
+        "audits/gpt/findings.json",
+        "audits/gpt/findings.md",
+        "audits/gpt/state.json",
+        "audits/gpt/validation.csv"
+      ],
+      "verified_blobs": [
+        [
+          "audits/gpt/2026-12-10-integration/evidence.json",
+          "ac6c8973f54d17382fdb1fac8598e6bf277a1f7d"
+        ],
+        [
+          "audits/gpt/2026-12-10-integration/methods.json",
+          "e8ae151fbb37d9a10c4a21ad7e6cbb6a6ca0591c"
+        ],
+        [
+          "audits/gpt/2026-12-10-integration/reading.json",
+          "34e64ec04aaab1ed4933cbb6b80ed8e070749bdb"
+        ],
+        [
+          "audits/gpt/2026-12-10-integration/reviewer1-initial.md",
+          "60c11f8eb5da70b6dc6f9776e31145630a39a84e"
+        ],
+        [
+          "audits/gpt/2026-12-10-integration/reviewer2-initial.md",
+          "9431c1d0243ce3762f12a98c866492e0942d33a1"
+        ],
+        [
+          "audits/gpt/2026-12-10-integration/reviewer2.md",
+          "a018245e9427aff101e5f497280064a8d96fa7e9"
+        ],
+        [
+          "audits/gpt/2026-12-10-integration/staged-correspondence.json",
+          "e6eb0ac8e2580b29e4f23191108e355072c06019"
+        ],
+        [
+          "audits/gpt/2026-12-10-integration/staged-correspondence.py",
+          "9c263d3b65d79fe82d9128d68261b45d6ef0ee9a"
+        ],
+        [
+          "audits/gpt/2026-12-10.md",
+          "f49b202fd81fc6faa6a3f80325ce98e3d347b92e"
+        ],
+        [
+          "audits/gpt/checkpoint.json",
+          "5c2f6e4a0bbf2e6a63e1b7a024d228adf32eceed"
+        ],
+        [
+          "audits/gpt/coverage-map.json",
+          "561f2418f212e8e1b985ba1b314ade6f8bfa7a63"
+        ],
+        [
+          "audits/gpt/coverage-map.md",
+          "bb450a3ef80050a769717d38c6185c93f6fb562a"
+        ],
+        [
+          "audits/gpt/coverage.csv",
+          "1f3307047d1fb2eff29fa106a1b0fb8fce490d78"
+        ],
+        [
+          "audits/gpt/cross-check.md",
+          "97bbef36a44b18dfb1643002731987f0599f41f4"
+        ],
+        [
+          "audits/gpt/exploration.json",
+          "8efd8a33a2405ce009ce7e95738bef2016256cfb"
+        ],
+        [
+          "audits/gpt/findings.json",
+          "c616768dcfe9e8a35ba4f9c97a4fde148fd15041"
+        ],
+        [
+          "audits/gpt/findings.md",
+          "7fb9a0c30ddd3e905c5b1251fc78fa68f21e8d85"
+        ],
+        [
+          "audits/gpt/state.json",
+          "5c2f6e4a0bbf2e6a63e1b7a024d228adf32eceed"
+        ],
+        [
+          "audits/gpt/validation.csv",
+          "6cf102d9e0d488072a249074ac0b8f30badc08d9"
+        ]
+      ],
+      "verification": "Single-parent audit commit. Exact leaf delta, local blob IDs, out-of-scope preservation and non-forced expected-head ref update verified."
     }
   ],
   "publication_current_run": {
     "run_id": "GA-2026-12-10-integration-0300-CET",
-    "status": "prepared"
+    "status": "published_verified",
+    "branch": "gpt/repo-audits",
+    "report_commit": "63cb9c05470267903661a0b48e86ed59d3c1a61e",
+    "report_url": "https://github.com/sasasqt/invest/blob/63cb9c05470267903661a0b48e86ed59d3c1a61e/audits/gpt/2026-12-10.md",
+    "evidence_url": "https://github.com/sasasqt/invest/blob/63cb9c05470267903661a0b48e86ed59d3c1a61e/audits/gpt/2026-12-10-integration/evidence.json",
+    "parent": "e971ff484308843b3927efe3466a2ae2bcaa468d",
+    "tree": "d5c697f9a1e2bc2326a16af7fdbf6b93c5af838d",
+    "verified_utc": "2026-12-10T02:04:12Z",
+    "elapsed_to_report_verification_seconds": 545,
+    "audited_sha": "0c11f751f01c2b4c08b85d2b1e3a9f356a9a083f",
+    "source_final": "0c11f751f01c2b4c08b85d2b1e3a9f356a9a083f",
+    "changed_paths": [
+      "audits/gpt/2026-12-10-integration/evidence.json",
+      "audits/gpt/2026-12-10-integration/methods.json",
+      "audits/gpt/2026-12-10-integration/reading.json",
+      "audits/gpt/2026-12-10-integration/reviewer1-initial.md",
+      "audits/gpt/2026-12-10-integration/reviewer2-initial.md",
+      "audits/gpt/2026-12-10-integration/reviewer2.md",
+      "audits/gpt/2026-12-10-integration/staged-correspondence.json",
+      "audits/gpt/2026-12-10-integration/staged-correspondence.py",
+      "audits/gpt/2026-12-10.md",
+      "audits/gpt/checkpoint.json",
+      "audits/gpt/coverage-map.json",
+      "audits/gpt/coverage-map.md",
+      "audits/gpt/coverage.csv",
+      "audits/gpt/cross-check.md",
+      "audits/gpt/exploration.json",
+      "audits/gpt/findings.json",
+      "audits/gpt/findings.md",
+      "audits/gpt/state.json",
+      "audits/gpt/validation.csv"
+    ],
+    "verified_blobs": [
+      [
+        "audits/gpt/2026-12-10-integration/evidence.json",
+        "ac6c8973f54d17382fdb1fac8598e6bf277a1f7d"
+      ],
+      [
+        "audits/gpt/2026-12-10-integration/methods.json",
+        "e8ae151fbb37d9a10c4a21ad7e6cbb6a6ca0591c"
+      ],
+      [
+        "audits/gpt/2026-12-10-integration/reading.json",
+        "34e64ec04aaab1ed4933cbb6b80ed8e070749bdb"
+      ],
+      [
+        "audits/gpt/2026-12-10-integration/reviewer1-initial.md",
+        "60c11f8eb5da70b6dc6f9776e31145630a39a84e"
+      ],
+      [
+        "audits/gpt/2026-12-10-integration/reviewer2-initial.md",
+        "9431c1d0243ce3762f12a98c866492e0942d33a1"
+      ],
+      [
+        "audits/gpt/2026-12-10-integration/reviewer2.md",
+        "a018245e9427aff101e5f497280064a8d96fa7e9"
+      ],
+      [
+        "audits/gpt/2026-12-10-integration/staged-correspondence.json",
+        "e6eb0ac8e2580b29e4f23191108e355072c06019"
+      ],
+      [
+        "audits/gpt/2026-12-10-integration/staged-correspondence.py",
+        "9c263d3b65d79fe82d9128d68261b45d6ef0ee9a"
+      ],
+      [
+        "audits/gpt/2026-12-10.md",
+        "f49b202fd81fc6faa6a3f80325ce98e3d347b92e"
+      ],
+      [
+        "audits/gpt/checkpoint.json",
+        "5c2f6e4a0bbf2e6a63e1b7a024d228adf32eceed"
+      ],
+      [
+        "audits/gpt/coverage-map.json",
+        "561f2418f212e8e1b985ba1b314ade6f8bfa7a63"
+      ],
+      [
+        "audits/gpt/coverage-map.md",
+        "bb450a3ef80050a769717d38c6185c93f6fb562a"
+      ],
+      [
+        "audits/gpt/coverage.csv",
+        "1f3307047d1fb2eff29fa106a1b0fb8fce490d78"
+      ],
+      [
+        "audits/gpt/cross-check.md",
+        "97bbef36a44b18dfb1643002731987f0599f41f4"
+      ],
+      [
+        "audits/gpt/exploration.json",
+        "8efd8a33a2405ce009ce7e95738bef2016256cfb"
+      ],
+      [
+        "audits/gpt/findings.json",
+        "c616768dcfe9e8a35ba4f9c97a4fde148fd15041"
+      ],
+      [
+        "audits/gpt/findings.md",
+        "7fb9a0c30ddd3e905c5b1251fc78fa68f21e8d85"
+      ],
+      [
+        "audits/gpt/state.json",
+        "5c2f6e4a0bbf2e6a63e1b7a024d228adf32eceed"
+      ],
+      [
+        "audits/gpt/validation.csv",
+        "6cf102d9e0d488072a249074ac0b8f30badc08d9"
+      ]
+    ],
+    "verification": "Single-parent audit commit. Exact leaf delta, local blob IDs, out-of-scope preservation and non-forced expected-head ref update verified."
   },
   "remaining_work_current_visit": [
     "On a qualified runner, repeat the coherent RECORD case and separately change source metadata between qualification, staging and summary. Require one coherent archive or refusal. Keep static mixed-input and tracked-ledger retry tests separate."
@@ -18370,11 +18710,11 @@
       ]
     }
   ],
-  "completed_utc": "2026-12-09T02:06:32Z",
+  "completed_utc": "2026-12-10T02:04:12Z",
   "current_standard_ci": {
-    "run": 45452913021,
-    "source_sha": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6",
-    "observed_date": "2026-12-09",
+    "run": 48236362040,
+    "source_sha": "0c11f751f01c2b4c08b85d2b1e3a9f356a9a083f",
+    "observed_date": "2026-12-10",
     "outcome": "Exact-main Linux CI reused; mypy 35 clean files on each interpreter, 1269 passed and 1 skipped per job, 96.89% total with zero coverage floor failures."
   }
 }
