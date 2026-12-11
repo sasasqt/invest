@@ -1070,7 +1070,8 @@ def _unicode_path(name: bytes, shown: bytes) -> bytes:
         ("dangling-comment-length", "does not end with one plain end-of-central-directory record"),
         ("spanned-disk-numbers", "does not end with one plain end-of-central-directory record"),
         ("archive-comment", "does not end with one plain end-of-central-directory record"),
-        ("prepended-bytes", ""),
+        ("prepended-bytes", "bytes at 0 that only a streaming zip reader reads"),
+        ("encrypted-entry", "is encrypted"),
     ],
 )
 def test_wheel_that_a_streaming_zip_reader_reads_differently_fails(
@@ -1105,13 +1106,21 @@ def test_wheel_that_a_streaming_zip_reader_reads_differently_fails(
         count = 1
     elif case == "archive-comment":
         comment = b"PK\x05\x06" + b"\0" * 18
-    else:
+    elif case == "prepended-bytes":
         head = b"#!/bin/sh\n"
     _raw_wheel(dist, entries, head=head, comment=comment, count=count)
     wheel = dist / f"pkg_a-{VERSION}-py3-none-any.whl"
     if case == "dangling-comment-length":
         # Python's zipfile opens an end record that announces a comment the file lacks.
         wheel.write_bytes(wheel.read_bytes()[:-2] + struct.pack("<H", 5))
+    elif case == "encrypted-entry":
+        # Python's zipfile refuses to read an entry flagged as encrypted (a RuntimeError).
+        flagged = bytearray(wheel.read_bytes())
+        local_at = len(entries[0][0])
+        central_at = flagged.index(b"PK\x01\x02", flagged.index(b"PK\x01\x02") + 4)
+        flagged[local_at + 6] |= 0x01
+        flagged[central_at + 8] |= 0x01
+        wheel.write_bytes(bytes(flagged))
     elif case == "spanned-disk-numbers":
         # Python's zipfile ignores the disk numbers; a reader of split archives does not.
         data = wheel.read_bytes()

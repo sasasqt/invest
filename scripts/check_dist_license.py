@@ -82,6 +82,7 @@ READABLE_ERRORS = (
 LIB_SCHEMES = ("purelib", "platlib")
 UNICODE_PATH_FIELD = 0x7075
 DATA_DESCRIPTOR_FLAG = 0x08
+ENCRYPTED_FLAGS = 0x41  # traditional (bit 0) and strong (bit 6) encryption
 END_OF_CENTRAL_DIRECTORY = struct.Struct("<4s4H2LH")
 LOCAL_HEADER = struct.Struct("<4s5H3L2H")
 POSIX_MAGIC = b"ustar\x0000"
@@ -289,9 +290,10 @@ def zip_layout_problems(label: str, path: Path, infos: list[zipfile.ZipInfo]) ->
     not the central directory, could see differently: bytes before, between or after the
     entries (such as a local entry the central directory leaves out, or an archive
     comment that could hide a second end record), a local header whose name, sizes,
-    checksum or method differ from the central directory, a local Unicode Path field, or
-    a data descriptor. The archive must be exactly the entries, the central directory and
-    one end record, as Python's zipfile writes it."""
+    checksum or method differ from the central directory, a local Unicode Path field, a
+    data descriptor, or an encrypted entry (which Python's zipfile refuses to read). The
+    archive must be exactly the entries, the central directory and one end record, as
+    Python's zipfile writes it."""
     with path.open("rb") as handle:
         end = handle.seek(0, io.SEEK_END) - END_OF_CENTRAL_DIRECTORY.size
         handle.seek(max(end, 0))
@@ -317,6 +319,8 @@ def zip_layout_problems(label: str, path: Path, infos: list[zipfile.ZipInfo]) ->
             )
             name = handle.read(name_size)
             extra = handle.read(extra_size)
+            if (flags | info.flag_bits) & ENCRYPTED_FLAGS:
+                return [f"{label}: entry {info.orig_filename!r} is encrypted"]
             if (
                 signature != b"PK\x03\x04"
                 or (flags | info.flag_bits) & DATA_DESCRIPTOR_FLAG
