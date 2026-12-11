@@ -1,0 +1,245 @@
+"""Check that every built wheel and source archive carries invest's license.
+
+CI's ``wheels`` job runs it on the build output::
+
+    uv build --all-packages --out-dir dist
+    uv run --no-project python scripts/check_dist_license.py dist
+
+Hatchling writes the license metadata from ``license`` and ``license-files`` in each
+package's ``pyproject.toml``, but it does not fail when a listed license file is
+missing, so this check reads the built archives themselves. For every workspace member
+named in the root ``pyproject.toml`` it expects exactly one wheel and one source archive
+in the folder, and checks in each: core metadata version 2.4 or later (the first that
+has ``License-Expression``), the member's ``Name``, ``License-Expression`` equal to the
+member's declared ``license``, a ``License-File: LICENSE`` entry, and a ``LICENSE`` file
+(``<name>-<version>.dist-info/licenses/LICENSE`` in the wheel,
+``<name>-<version>/LICENSE`` in the source archive) whose bytes equal the root
+``LICENSE``. Other files in the folder, such as the ``.gitignore`` that uv writes there,
+are ignored; a wheel or source archive that belongs to no member is reported. The
+archives are read, never extracted.
+
+The exit status is 1 when any check fails, 2 when the folder, the root ``LICENSE`` or
+the workspace configuration cannot be read, and 0 otherwise.
+"""
+
+from __future__ import annotations
+
+import argparse
+import re
+import sys
+import tarfile
+import tomllib
+import zipfile
+from dataclasses import dataclass
+from email.message import Message
+from email.parser import HeaderParser
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+LICENSE_FILE = "LICENSE"
+MIN_METADATA_VERSION = (2, 4)
+WHEEL_SUFFIX = ".whl"
+SDIST_SUFFIX = ".tar.gz"
+
+
+class ConfigError(Exception):
+    """The dist folder, the root LICENSE or the workspace configuration cannot be read."""
+
+
+@dataclass(frozen=True)
+class Member:
+    """A workspace member: its normalized project name and its declared license."""
+
+    name: str
+    license: str
+
+
+def normalize(name: str) -> str:
+    """Return a distribution name as wheel and source archive file names spell it."""
+    return re.sub(r"[-_.]+", "_", name).lower()
+
+
+def _table(value: object, what: str) -> dict[str, object]:
+    if not isinstance(value, dict):
+        raise ConfigError(f"{what} is missing or not a table")
+    return value
+
+
+def _read_toml(path: Path) -> dict[str, object]:
+    try:
+        return tomllib.loads(path.read_text(encoding="utf-8"))
+    except (OSError, UnicodeDecodeError, tomllib.TOMLDecodeError) as error:
+        raise ConfigError(f"cannot read {path}: {error}") from error
+
+
+def workspace_members(root: Path) -> list[Member]:
+    """Read the members of the uv workspace at ``root`` and their declared licenses."""
+    tool = _table(_read_toml(root / "pyproject.toml").get("tool"), "[tool]")
+    uv = _table(tool.get("uv"), "[tool.uv]")
+    workspace = _table(uv.get("workspace"), "[tool.uv.workspace]")
+    folders = workspace.get("members")
+    if not isinstance(folders, list) or not folders:
+        raise ConfigError("[tool.uv.workspace] members is missing or empty")
+    members: list[Member] = []
+    for folder in folders:
+        if not isinstance(folder, str):
+            raise ConfigError(f"workspace member {folder!r} is not a string")
+        project = _table(
+            _read_toml(root / folder / "pyproject.toml").get("project"), f"[project] of {folder}"
+        )
+        name = project.get("name")
+        declared = project.get("license")
+        if not isinstance(name, str) or not isinstance(declared, str):
+            raise ConfigError(f"[project] of {folder} has no string name and license")
+        members.append(Member(normalize(name), declared))
+    if len({member.name for member in members}) != len(members):
+        raise ConfigError("two workspace members have the same name")
+    return members
+
+
+def _headers(data: bytes) -> Message:
+    return HeaderParser().parsestr(data.decode("utf-8"))
+
+
+def _version_tuple(text: str) -> tuple[int, ...] | None:
+    if not re.fullmatch(r"\d+(\.\d+)*", text):
+        return None
+    return tuple(int(part) for part in text.split("."))
+
+
+def check_metadata(label: str, metadata: Message, member: Member) -> list[str]:
+    """Check one archive's core metadata against the member's declaration."""
+    problems: list[str] = []
+    version_text = str(metadata.get("Metadata-Version", "")).strip()
+    version = _version_tuple(version_text)
+    if version is None or version < MIN_METADATA_VERSION:
+        problems.append(
+            f"{label}: Metadata-Version {version_text!r} is older than 2.4,"
+            " the first version with License-Expression"
+        )
+    name = str(metadata.get("Name", "")).strip()
+    if normalize(name) != member.name:
+        problems.append(f"{label}: Name {name!r} is not {member.name!r}")
+    expressions = [str(value).strip() for value in metadata.get_all("License-Expression") or []]
+    if expressions != [member.license]:
+        problems.append(f"{label}: License-Expression {expressions} is not [{member.license!r}]")
+    files = [str(value).strip() for value in metadata.get_all("License-File") or []]
+    if LICENSE_FILE not in files:
+        problems.append(f"{label}: no License-File: {LICENSE_FILE} entry (found {files})")
+    return problems
+
+
+def check_wheel(path: Path, member: Member, license_bytes: bytes) -> list[str]:
+    """Check a wheel's metadata and its bundled license file."""
+    label = path.name
+    try:
+        with zipfile.ZipFile(path) as wheel:
+            names = set(wheel.namelist())
+            metadata_names = sorted(
+                n for n in names if re.fullmatch(r"[^/]+\.dist-info/METADATA", n)
+            )
+            if len(metadata_names) != 1:
+                return [f"{label}: expected one .dist-info/METADATA, found {metadata_names}"]
+            dist_info = metadata_names[0].rsplit("/", 1)[0]
+            problems = check_metadata(label, _headers(wheel.read(metadata_names[0])), member)
+            license_name = f"{dist_info}/licenses/{LICENSE_FILE}"
+            if license_name not in names:
+                problems.append(f"{label}: no {license_name}")
+            elif wheel.read(license_name) != license_bytes:
+                problems.append(f"{label}: {license_name} differs from the root {LICENSE_FILE}")
+            return problems
+    except (OSError, zipfile.BadZipFile, UnicodeDecodeError) as error:
+        return [f"{label}: cannot read the wheel: {error}"]
+
+
+def _regular_file(archive: tarfile.TarFile, name: str) -> bytes | None:
+    try:
+        handle = archive.extractfile(name)
+    except KeyError:
+        return None
+    if handle is None:
+        return None
+    with handle:
+        return handle.read()
+
+
+def check_sdist(path: Path, member: Member, license_bytes: bytes) -> list[str]:
+    """Check a source archive's metadata and its license file."""
+    label = path.name
+    prefix = path.name[: -len(SDIST_SUFFIX)]
+    try:
+        with tarfile.open(path, "r:gz") as sdist:
+            pkg_info = _regular_file(sdist, f"{prefix}/PKG-INFO")
+            if pkg_info is None:
+                return [f"{label}: no regular file {prefix}/PKG-INFO"]
+            problems = check_metadata(label, _headers(pkg_info), member)
+            license_text = _regular_file(sdist, f"{prefix}/{LICENSE_FILE}")
+            if license_text is None:
+                problems.append(f"{label}: no regular file {prefix}/{LICENSE_FILE}")
+            elif license_text != license_bytes:
+                problems.append(
+                    f"{label}: {prefix}/{LICENSE_FILE} differs from the root {LICENSE_FILE}"
+                )
+            return problems
+    except (OSError, tarfile.TarError, UnicodeDecodeError) as error:
+        return [f"{label}: cannot read the source archive: {error}"]
+
+
+def check(dist: Path, root: Path) -> tuple[list[str], list[str]]:
+    """Return the archives that passed and the problems found, in file name order."""
+    members = {member.name: member for member in workspace_members(root)}
+    try:
+        license_bytes = (root / LICENSE_FILE).read_bytes()
+        files = sorted(p for p in dist.iterdir() if p.is_file())
+    except OSError as error:
+        raise ConfigError(str(error)) from error
+    passed: list[str] = []
+    problems: list[str] = []
+    found: dict[tuple[str, str], list[Path]] = {
+        (name, kind): [] for name in members for kind in ("wheel", "sdist")
+    }
+    for path in files:
+        if path.name.endswith(WHEEL_SUFFIX):
+            kind = "wheel"
+        elif path.name.endswith(SDIST_SUFFIX):
+            kind = "sdist"
+        else:
+            continue
+        name = normalize(path.name.split("-", 1)[0])
+        if name not in members:
+            problems.append(f"{path.name}: belongs to no workspace member ({sorted(members)})")
+            continue
+        found[(name, kind)].append(path)
+        checker = check_wheel if kind == "wheel" else check_sdist
+        archive_problems = checker(path, members[name], license_bytes)
+        problems.extend(archive_problems)
+        if not archive_problems:
+            passed.append(path.name)
+    for (name, kind), paths in found.items():
+        if len(paths) != 1:
+            problems.append(f"{name}: expected one {kind}, found {[p.name for p in paths]}")
+    return passed, problems
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(description=__doc__.split("\n\n")[0] if __doc__ else None)
+    parser.add_argument("dist", type=Path, help="folder with the built wheels and source archives")
+    parser.add_argument(
+        "--root", type=Path, default=ROOT, help="repository root (default: this checkout)"
+    )
+    args = parser.parse_args(argv)
+    try:
+        passed, problems = check(args.dist, args.root)
+    except ConfigError as error:
+        print(f"error: {error}", file=sys.stderr)
+        return 2
+    for name in passed:
+        print(f"ok   {name}")
+    for problem in problems:
+        print(f"FAIL {problem}")
+    print(f"{len(passed)} archive(s) passed, {len(problems)} problem(s)")
+    return 1 if problems else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

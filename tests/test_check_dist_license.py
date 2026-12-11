@@ -1,0 +1,283 @@
+"""The built-archive license check used by CI fails on every way a license can go missing."""
+
+from __future__ import annotations
+
+import importlib.util
+import io
+import sys
+import tarfile
+import zipfile
+from pathlib import Path
+
+import pytest
+
+ROOT = Path(__file__).resolve().parents[1]
+_spec = importlib.util.spec_from_file_location(
+    "dist_license", ROOT / "scripts/check_dist_license.py"
+)
+assert _spec and _spec.loader
+dist_license = importlib.util.module_from_spec(_spec)
+sys.modules[_spec.name] = dist_license  # dataclasses look the module up by name
+_spec.loader.exec_module(dist_license)
+
+LICENSE_TEXT = b"GNU AFFERO GENERAL PUBLIC LICENSE\nVersion 3\n"
+EXPRESSION = "AGPL-3.0-or-later"
+MEMBERS = {"pkg-a": "pkg_a", "pkg-b": "pkg_b"}
+VERSION = "0.1.0"
+
+
+def _metadata(project: str, **override: str | None) -> bytes:
+    fields: dict[str, str | None] = {
+        "Metadata-Version": "2.4",
+        "Name": project,
+        "Version": VERSION,
+        "License-Expression": EXPRESSION,
+        "License-File": "LICENSE",
+    }
+    fields.update(override)
+    lines = [f"{key}: {value}" for key, value in fields.items() if value is not None]
+    return ("\n".join(lines) + "\n\nLong description: License-File: LICENSE\n").encode()
+
+
+def _repo(tmp_path: Path) -> Path:
+    root = tmp_path / "repo"
+    root.mkdir()
+    members = ", ".join(f'"{folder}"' for folder in MEMBERS)
+    (root / "pyproject.toml").write_text(
+        f'[project]\nname = "root"\n\n[tool.uv.workspace]\nmembers = [{members}]\n',
+        encoding="utf-8",
+    )
+    for project in MEMBERS:
+        (root / project).mkdir()
+        (root / project / "pyproject.toml").write_text(
+            f'[project]\nname = "{project}"\nlicense = "{EXPRESSION}"\n'
+            'license-files = ["LICENSE"]\n',
+            encoding="utf-8",
+        )
+    (root / "LICENSE").write_bytes(LICENSE_TEXT)
+    return root
+
+
+def _wheel(
+    dist: Path, name: str, metadata: bytes, license_bytes: bytes | None = LICENSE_TEXT
+) -> Path:
+    path = dist / f"{name}-{VERSION}-py3-none-any.whl"
+    dist_info = f"{name}-{VERSION}.dist-info"
+    with zipfile.ZipFile(path, "w") as wheel:
+        wheel.writestr(f"{name}/__init__.py", "")
+        wheel.writestr(f"{dist_info}/METADATA", metadata)
+        if license_bytes is not None:
+            wheel.writestr(f"{dist_info}/licenses/LICENSE", license_bytes)
+    return path
+
+
+def _add(archive: tarfile.TarFile, name: str, data: bytes) -> None:
+    info = tarfile.TarInfo(name)
+    info.size = len(data)
+    archive.addfile(info, io.BytesIO(data))
+
+
+def _sdist(
+    dist: Path, name: str, metadata: bytes, license_bytes: bytes | None = LICENSE_TEXT
+) -> Path:
+    path = dist / f"{name}-{VERSION}.tar.gz"
+    prefix = f"{name}-{VERSION}"
+    with tarfile.open(path, "w:gz") as sdist:
+        _add(sdist, f"{prefix}/PKG-INFO", metadata)
+        _add(sdist, f"{prefix}/pyproject.toml", b"[project]\n")
+        if license_bytes is not None:
+            _add(sdist, f"{prefix}/LICENSE", license_bytes)
+    return path
+
+
+def _good_dist(tmp_path: Path) -> Path:
+    dist = tmp_path / "dist"
+    dist.mkdir()
+    for project, name in MEMBERS.items():
+        _wheel(dist, name, _metadata(project))
+        _sdist(dist, name, _metadata(project))
+    (dist / ".gitignore").write_text("*\n", encoding="utf-8")
+    return dist
+
+
+def _run(dist: Path, root: Path, capsys: pytest.CaptureFixture[str]) -> tuple[int, str]:
+    status = dist_license.main([str(dist), "--root", str(root)])
+    return status, capsys.readouterr().out
+
+
+def test_good_archives_pass_and_other_files_are_ignored(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    root = _repo(tmp_path)
+    status, out = _run(_good_dist(tmp_path), root, capsys)
+    assert status == 0, out
+    assert "4 archive(s) passed, 0 problem(s)" in out
+
+
+@pytest.mark.parametrize("build", [_wheel, _sdist])
+@pytest.mark.parametrize(
+    ("override", "message"),
+    [
+        ({"License-Expression": None}, "License-Expression [] is not"),
+        ({"License-Expression": "MIT"}, "License-Expression ['MIT'] is not"),
+        ({"License-File": None}, "no License-File: LICENSE entry"),
+        ({"License-File": "COPYING"}, "no License-File: LICENSE entry"),
+        ({"Metadata-Version": "2.3"}, "older than 2.4"),
+        ({"Metadata-Version": "2.x"}, "older than 2.4"),
+        ({"Name": "other"}, "Name 'other' is not 'pkg_a'"),
+    ],
+)
+def test_wrong_metadata_fails(
+    tmp_path: Path,
+    capsys: pytest.CaptureFixture[str],
+    build: object,
+    override: dict[str, str | None],
+    message: str,
+) -> None:
+    root = _repo(tmp_path)
+    dist = _good_dist(tmp_path)
+    assert callable(build)
+    build(dist, "pkg_a", _metadata("pkg-a", **override))
+    status, out = _run(dist, root, capsys)
+    assert status == 1
+    assert message in out
+
+
+def test_duplicate_license_expression_fails(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    root = _repo(tmp_path)
+    dist = _good_dist(tmp_path)
+    doubled = _metadata("pkg-a").replace(
+        b"License-File", f"License-Expression: {EXPRESSION}\nLicense-File".encode(), 1
+    )
+    _wheel(dist, "pkg_a", doubled)
+    status, out = _run(dist, root, capsys)
+    assert status == 1
+    assert "License-Expression ['AGPL-3.0-or-later', 'AGPL-3.0-or-later'] is not" in out
+
+
+@pytest.mark.parametrize("build", [_wheel, _sdist])
+def test_missing_license_file_fails(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str], build: object
+) -> None:
+    root = _repo(tmp_path)
+    dist = _good_dist(tmp_path)
+    assert callable(build)
+    build(dist, "pkg_b", _metadata("pkg-b"), license_bytes=None)
+    status, out = _run(dist, root, capsys)
+    assert status == 1
+    assert "/LICENSE" in out and ("no pkg_b" in out or "no regular file pkg_b" in out)
+
+
+@pytest.mark.parametrize("build", [_wheel, _sdist])
+def test_changed_license_text_fails(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str], build: object
+) -> None:
+    root = _repo(tmp_path)
+    dist = _good_dist(tmp_path)
+    assert callable(build)
+    build(dist, "pkg_b", _metadata("pkg-b"), license_bytes=LICENSE_TEXT[:-1])
+    status, out = _run(dist, root, capsys)
+    assert status == 1
+    assert "differs from the root LICENSE" in out
+
+
+def test_license_entry_that_is_not_a_regular_file_fails(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    root = _repo(tmp_path)
+    dist = _good_dist(tmp_path)
+    path = _sdist(dist, "pkg_a", _metadata("pkg-a"), license_bytes=None)
+    with tarfile.open(path, "w:gz") as sdist:
+        _add(sdist, f"pkg_a-{VERSION}/PKG-INFO", _metadata("pkg-a"))
+        link = tarfile.TarInfo(f"pkg_a-{VERSION}/LICENSE")
+        link.type = tarfile.SYMTYPE
+        link.linkname = "../../outside"
+        sdist.addfile(link)
+    status, out = _run(dist, root, capsys)
+    assert status == 1
+    assert f"no regular file pkg_a-{VERSION}/LICENSE" in out
+
+
+@pytest.mark.parametrize("suffix", [f"-{VERSION}-py3-none-any.whl", f"-{VERSION}.tar.gz"])
+def test_missing_or_extra_archive_fails(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str], suffix: str
+) -> None:
+    root = _repo(tmp_path)
+    dist = _good_dist(tmp_path)
+    kind = "wheel" if suffix.endswith(".whl") else "sdist"
+    (dist / f"pkg_a{suffix}").unlink()
+    status, out = _run(dist, root, capsys)
+    assert status == 1
+    assert f"pkg_a: expected one {kind}, found []" in out
+
+
+def test_second_wheel_for_a_member_fails(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    root = _repo(tmp_path)
+    dist = _good_dist(tmp_path)
+    second = dist / "pkg_a-0.2.0-py3-none-any.whl"
+    second.write_bytes((dist / f"pkg_a-{VERSION}-py3-none-any.whl").read_bytes())
+    status, out = _run(dist, root, capsys)
+    assert status == 1
+    assert "pkg_a: expected one wheel, found" in out
+
+
+def test_archive_of_no_member_fails(tmp_path: Path, capsys: pytest.CaptureFixture[str]) -> None:
+    root = _repo(tmp_path)
+    dist = _good_dist(tmp_path)
+    _wheel(dist, "stranger", _metadata("stranger"))
+    status, out = _run(dist, root, capsys)
+    assert status == 1
+    assert "belongs to no workspace member" in out
+
+
+@pytest.mark.parametrize("name", [f"pkg_a-{VERSION}-py3-none-any.whl", f"pkg_a-{VERSION}.tar.gz"])
+def test_corrupt_archive_fails_without_a_crash(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str], name: str
+) -> None:
+    root = _repo(tmp_path)
+    dist = _good_dist(tmp_path)
+    (dist / name).write_bytes(b"not an archive")
+    status, out = _run(dist, root, capsys)
+    assert status == 1
+    assert "cannot read the" in out
+
+
+def test_wheel_without_one_metadata_file_fails(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    root = _repo(tmp_path)
+    dist = _good_dist(tmp_path)
+    with zipfile.ZipFile(dist / f"pkg_a-{VERSION}-py3-none-any.whl", "a") as wheel:
+        wheel.writestr("other-1.0.dist-info/METADATA", _metadata("pkg-a"))
+    status, out = _run(dist, root, capsys)
+    assert status == 1
+    assert "expected one .dist-info/METADATA" in out
+
+
+def test_unreadable_inputs_exit_2(tmp_path: Path, capsys: pytest.CaptureFixture[str]) -> None:
+    root = _repo(tmp_path)
+    assert dist_license.main([str(tmp_path / "missing"), "--root", str(root)]) == 2
+    dist = _good_dist(tmp_path)
+    (root / "LICENSE").unlink()
+    assert dist_license.main([str(dist), "--root", str(root)]) == 2
+    (root / "LICENSE").write_bytes(LICENSE_TEXT)
+    (root / "pkg-b" / "pyproject.toml").write_text("[project]\nname = 3\n", encoding="utf-8")
+    assert dist_license.main([str(dist), "--root", str(root)]) == 2
+    (root / "pyproject.toml").write_text("[tool.uv.workspace]\nmembers = []\n", encoding="utf-8")
+    assert dist_license.main([str(dist), "--root", str(root)]) == 2
+    assert "error:" in capsys.readouterr().err
+
+
+def test_this_workspace_declares_a_license_for_every_member() -> None:
+    members = dist_license.workspace_members(ROOT)
+    assert len(members) == 3
+    assert {member.license for member in members} == {EXPRESSION}
+    assert {member.name for member in members} == {
+        "invest_data",
+        "invest_mining",
+        "invest_evaluation",
+    }
