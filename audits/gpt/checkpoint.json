@@ -24,7 +24,7 @@
     "execution": "blocked",
     "lock": "metadata only passed",
     "platforms": "exact Linux CI and historical #66 native preview",
-    "publication": "started checkpoint verified"
+    "publication": "report and commit verified"
   },
   "steps": {
     "preflight": "complete for static scope",
@@ -34,8 +34,8 @@
     "workflows": "none dispatched",
     "benchmarks": "not scheduled",
     "research": "not scheduled",
-    "report": "prepared",
-    "publication": "prepared"
+    "report": "done",
+    "publication": "published_verified"
   },
   "status": "Bounded engineering source and independent review complete. Product-origin and native Windows acceptance partial. Audit incomplete.",
   "last_audited_sha": "0c11f751f01c2b4c08b85d2b1e3a9f356a9a083f",
@@ -764,14 +764,99 @@
   ],
   "publication": {
     "run_id": "GA-2026-12-11-engineering-0300-CET",
-    "status": "prepared"
+    "status": "published_verified",
+    "branch": "gpt/repo-audits",
+    "report_commit": "9afc95641dd8d5d1bfd5cfefbcae7bed25ea887d",
+    "report_url": "https://github.com/sasasqt/invest/blob/9afc95641dd8d5d1bfd5cfefbcae7bed25ea887d/audits/gpt/2026-12-11.md",
+    "evidence_url": "https://github.com/sasasqt/invest/blob/9afc95641dd8d5d1bfd5cfefbcae7bed25ea887d/audits/gpt/2026-12-11-engineering/evidence.json",
+    "parent": "f22ba3932c269f0b252e0ae11b90cef82fc52941",
+    "tree": "c31da8cd2f4ebbfdb9159a1b69144a25249d0007",
+    "verified_utc": "2026-12-11T02:10:17Z",
+    "elapsed_to_report_verification_seconds": 643,
+    "audited_sha": "0c11f751f01c2b4c08b85d2b1e3a9f356a9a083f",
+    "source_final": "0c11f751f01c2b4c08b85d2b1e3a9f356a9a083f",
+    "changed_paths": [
+      "audits/gpt/2026-12-11-engineering/evidence.json",
+      "audits/gpt/2026-12-11-engineering/methods.json",
+      "audits/gpt/2026-12-11-engineering/reading.json",
+      "audits/gpt/2026-12-11.md",
+      "audits/gpt/checkpoint.json",
+      "audits/gpt/coverage-map.json",
+      "audits/gpt/coverage-map.md",
+      "audits/gpt/coverage.csv",
+      "audits/gpt/cross-check.md",
+      "audits/gpt/exploration.json",
+      "audits/gpt/findings.json",
+      "audits/gpt/findings.md",
+      "audits/gpt/state.json",
+      "audits/gpt/validation.csv"
+    ],
+    "verified_blobs": [
+      [
+        "audits/gpt/2026-12-11-engineering/evidence.json",
+        "55fc02c511834cad5986a967c834f4061ef71afd"
+      ],
+      [
+        "audits/gpt/2026-12-11-engineering/methods.json",
+        "a516fb0b7d2b2772e52ffefec74047943838bb06"
+      ],
+      [
+        "audits/gpt/2026-12-11-engineering/reading.json",
+        "dcf0c71a8e998859d2e0ef4f6ec159078347bbcd"
+      ],
+      [
+        "audits/gpt/2026-12-11.md",
+        "4d5dff5367d31e2e995253a5c585da7235365265"
+      ],
+      [
+        "audits/gpt/checkpoint.json",
+        "def3adf9696d648e7a9e140407e2742e51161a25"
+      ],
+      [
+        "audits/gpt/coverage-map.json",
+        "05e2e9af10a4b1d1222fb1a39fa91f1bf81a4d2f"
+      ],
+      [
+        "audits/gpt/coverage-map.md",
+        "838833b06e823623d641d6c08377809c777551d0"
+      ],
+      [
+        "audits/gpt/coverage.csv",
+        "d703302ced013fb623ea2ec8a43aa67f71c1a731"
+      ],
+      [
+        "audits/gpt/cross-check.md",
+        "d322f8d458ff826b0d89e51979933911c60dff91"
+      ],
+      [
+        "audits/gpt/exploration.json",
+        "af597333d903bd4dc7cdce08b8ca59b55abdad9b"
+      ],
+      [
+        "audits/gpt/findings.json",
+        "a8e55f989498cc6132a7d6aceb6eed9a11266e41"
+      ],
+      [
+        "audits/gpt/findings.md",
+        "6fb620da2c64415b07f9893f2c02913d1ec3478c"
+      ],
+      [
+        "audits/gpt/state.json",
+        "def3adf9696d648e7a9e140407e2742e51161a25"
+      ],
+      [
+        "audits/gpt/validation.csv",
+        "c5379ef70d8b6d2bbb46ae651803f3a4ef38cc5a"
+      ]
+    ],
+    "verification": "Single-parent audit commit. Exact leaf delta, local blob IDs, out-of-scope preservation and non-forced expected-head ref update verified."
   },
   "safe_resume": {
-    "scope": "integration",
+    "scope": "engineering",
     "source_sha": "0c11f751f01c2b4c08b85d2b1e3a9f356a9a083f",
-    "report": "https://github.com/sasasqt/invest/blob/63cb9c05470267903661a0b48e86ed59d3c1a61e/audits/gpt/2026-12-10.md",
-    "next": "On a qualified runner, repeat the coherent RECORD case and separately change source metadata between qualification, staging and summary. Require one coherent archive or refusal. Keep static mixed-input and tracked-ledger retry tests separate.",
-    "report_commit": "63cb9c05470267903661a0b48e86ed59d3c1a61e",
+    "report": "https://github.com/sasasqt/invest/blob/9afc95641dd8d5d1bfd5cfefbcae7bed25ea887d/audits/gpt/2026-12-11.md",
+    "next": "On the next engineering visit with a qualified runner, record per-component locked subset, interpreter and positive module origins before tests; verify primary fail-stop and child origin controls. Keep the two native Windows byte assertions separate.",
+    "report_commit": "9afc95641dd8d5d1bfd5cfefbcae7bed25ea887d",
     "current_runner_sha": null,
     "remaining_job_ids": [],
     "data": "synthetic only unless expressly permitted under existing gates"
@@ -804,7 +889,7 @@
       "ADV-2026-11-29-1"
     ]
   },
-  "total_elapsed_seconds_to_publication_verified": 545,
+  "total_elapsed_seconds_to_publication_verified": 643,
   "execution_recovery": {
     "date": "2026-10-31",
     "report": "audits/gpt/2026-10-31-runtime-validation.md",
@@ -2325,7 +2410,7 @@
       "remote_compute_dispatched": 0,
       "peer_sha": "4f1a834c1ad92d9248b6fab13b3f7374189ee520",
       "status": "Bounded engineering source and independent review complete. Product-origin and native Windows acceptance partial. Audit incomplete.",
-      "publication_status": "prepared",
+      "publication_status": "published_verified",
       "report": "2026-12-11.md",
       "evidence": "2026-12-11-engineering/evidence.json",
       "scope_counts": {
@@ -2339,12 +2424,15 @@
       },
       "next": "On the next engineering visit with a qualified runner, record per-component locked subset, interpreter and positive module origins before tests; verify primary fail-stop and child origin controls. Keep the two native Windows byte assertions separate.",
       "model": null,
-      "effort": null
+      "effort": null,
+      "publication_receipt": "2026-12-11-engineering/publication.json",
+      "verified_report_commit": "9afc95641dd8d5d1bfd5cfefbcae7bed25ea887d",
+      "completed_utc": "2026-12-11T02:10:17Z"
     }
   ],
   "latest_current_run_evidence": "2026-12-11-engineering/evidence.json",
   "report_summary_counts": {
-    "verified_new": 1,
+    "verified_new": 0,
     "plausible_new": 0,
     "optional_recommendations_new": 0,
     "helper_count": 1,
@@ -16380,7 +16468,7 @@
     "remote_compute_dispatched": 0,
     "peer_sha": "4f1a834c1ad92d9248b6fab13b3f7374189ee520",
     "status": "Bounded engineering source and independent review complete. Product-origin and native Windows acceptance partial. Audit incomplete.",
-    "publication_status": "prepared",
+    "publication_status": "published_verified",
     "report": "2026-12-11.md",
     "evidence": "2026-12-11-engineering/evidence.json",
     "scope_counts": {
@@ -16394,7 +16482,10 @@
     },
     "next": "On the next engineering visit with a qualified runner, record per-component locked subset, interpreter and positive module origins before tests; verify primary fail-stop and child origin controls. Keep the two native Windows byte assertions separate.",
     "model": null,
-    "effort": null
+    "effort": null,
+    "publication_receipt": "2026-12-11-engineering/publication.json",
+    "verified_report_commit": "9afc95641dd8d5d1bfd5cfefbcae7bed25ea887d",
+    "completed_utc": "2026-12-11T02:10:17Z"
   },
   "publication_history": [
     {
@@ -18114,11 +18205,185 @@
         ]
       ],
       "verification": "Single-parent audit commit. Exact leaf delta, local blob IDs, out-of-scope preservation and non-forced expected-head ref update verified."
+    },
+    {
+      "run_id": "GA-2026-12-11-engineering-0300-CET",
+      "status": "published_verified",
+      "branch": "gpt/repo-audits",
+      "report_commit": "9afc95641dd8d5d1bfd5cfefbcae7bed25ea887d",
+      "report_url": "https://github.com/sasasqt/invest/blob/9afc95641dd8d5d1bfd5cfefbcae7bed25ea887d/audits/gpt/2026-12-11.md",
+      "evidence_url": "https://github.com/sasasqt/invest/blob/9afc95641dd8d5d1bfd5cfefbcae7bed25ea887d/audits/gpt/2026-12-11-engineering/evidence.json",
+      "parent": "f22ba3932c269f0b252e0ae11b90cef82fc52941",
+      "tree": "c31da8cd2f4ebbfdb9159a1b69144a25249d0007",
+      "verified_utc": "2026-12-11T02:10:17Z",
+      "elapsed_to_report_verification_seconds": 643,
+      "audited_sha": "0c11f751f01c2b4c08b85d2b1e3a9f356a9a083f",
+      "source_final": "0c11f751f01c2b4c08b85d2b1e3a9f356a9a083f",
+      "changed_paths": [
+        "audits/gpt/2026-12-11-engineering/evidence.json",
+        "audits/gpt/2026-12-11-engineering/methods.json",
+        "audits/gpt/2026-12-11-engineering/reading.json",
+        "audits/gpt/2026-12-11.md",
+        "audits/gpt/checkpoint.json",
+        "audits/gpt/coverage-map.json",
+        "audits/gpt/coverage-map.md",
+        "audits/gpt/coverage.csv",
+        "audits/gpt/cross-check.md",
+        "audits/gpt/exploration.json",
+        "audits/gpt/findings.json",
+        "audits/gpt/findings.md",
+        "audits/gpt/state.json",
+        "audits/gpt/validation.csv"
+      ],
+      "verified_blobs": [
+        [
+          "audits/gpt/2026-12-11-engineering/evidence.json",
+          "55fc02c511834cad5986a967c834f4061ef71afd"
+        ],
+        [
+          "audits/gpt/2026-12-11-engineering/methods.json",
+          "a516fb0b7d2b2772e52ffefec74047943838bb06"
+        ],
+        [
+          "audits/gpt/2026-12-11-engineering/reading.json",
+          "dcf0c71a8e998859d2e0ef4f6ec159078347bbcd"
+        ],
+        [
+          "audits/gpt/2026-12-11.md",
+          "4d5dff5367d31e2e995253a5c585da7235365265"
+        ],
+        [
+          "audits/gpt/checkpoint.json",
+          "def3adf9696d648e7a9e140407e2742e51161a25"
+        ],
+        [
+          "audits/gpt/coverage-map.json",
+          "05e2e9af10a4b1d1222fb1a39fa91f1bf81a4d2f"
+        ],
+        [
+          "audits/gpt/coverage-map.md",
+          "838833b06e823623d641d6c08377809c777551d0"
+        ],
+        [
+          "audits/gpt/coverage.csv",
+          "d703302ced013fb623ea2ec8a43aa67f71c1a731"
+        ],
+        [
+          "audits/gpt/cross-check.md",
+          "d322f8d458ff826b0d89e51979933911c60dff91"
+        ],
+        [
+          "audits/gpt/exploration.json",
+          "af597333d903bd4dc7cdce08b8ca59b55abdad9b"
+        ],
+        [
+          "audits/gpt/findings.json",
+          "a8e55f989498cc6132a7d6aceb6eed9a11266e41"
+        ],
+        [
+          "audits/gpt/findings.md",
+          "6fb620da2c64415b07f9893f2c02913d1ec3478c"
+        ],
+        [
+          "audits/gpt/state.json",
+          "def3adf9696d648e7a9e140407e2742e51161a25"
+        ],
+        [
+          "audits/gpt/validation.csv",
+          "c5379ef70d8b6d2bbb46ae651803f3a4ef38cc5a"
+        ]
+      ],
+      "verification": "Single-parent audit commit. Exact leaf delta, local blob IDs, out-of-scope preservation and non-forced expected-head ref update verified."
     }
   ],
   "publication_current_run": {
     "run_id": "GA-2026-12-11-engineering-0300-CET",
-    "status": "prepared"
+    "status": "published_verified",
+    "branch": "gpt/repo-audits",
+    "report_commit": "9afc95641dd8d5d1bfd5cfefbcae7bed25ea887d",
+    "report_url": "https://github.com/sasasqt/invest/blob/9afc95641dd8d5d1bfd5cfefbcae7bed25ea887d/audits/gpt/2026-12-11.md",
+    "evidence_url": "https://github.com/sasasqt/invest/blob/9afc95641dd8d5d1bfd5cfefbcae7bed25ea887d/audits/gpt/2026-12-11-engineering/evidence.json",
+    "parent": "f22ba3932c269f0b252e0ae11b90cef82fc52941",
+    "tree": "c31da8cd2f4ebbfdb9159a1b69144a25249d0007",
+    "verified_utc": "2026-12-11T02:10:17Z",
+    "elapsed_to_report_verification_seconds": 643,
+    "audited_sha": "0c11f751f01c2b4c08b85d2b1e3a9f356a9a083f",
+    "source_final": "0c11f751f01c2b4c08b85d2b1e3a9f356a9a083f",
+    "changed_paths": [
+      "audits/gpt/2026-12-11-engineering/evidence.json",
+      "audits/gpt/2026-12-11-engineering/methods.json",
+      "audits/gpt/2026-12-11-engineering/reading.json",
+      "audits/gpt/2026-12-11.md",
+      "audits/gpt/checkpoint.json",
+      "audits/gpt/coverage-map.json",
+      "audits/gpt/coverage-map.md",
+      "audits/gpt/coverage.csv",
+      "audits/gpt/cross-check.md",
+      "audits/gpt/exploration.json",
+      "audits/gpt/findings.json",
+      "audits/gpt/findings.md",
+      "audits/gpt/state.json",
+      "audits/gpt/validation.csv"
+    ],
+    "verified_blobs": [
+      [
+        "audits/gpt/2026-12-11-engineering/evidence.json",
+        "55fc02c511834cad5986a967c834f4061ef71afd"
+      ],
+      [
+        "audits/gpt/2026-12-11-engineering/methods.json",
+        "a516fb0b7d2b2772e52ffefec74047943838bb06"
+      ],
+      [
+        "audits/gpt/2026-12-11-engineering/reading.json",
+        "dcf0c71a8e998859d2e0ef4f6ec159078347bbcd"
+      ],
+      [
+        "audits/gpt/2026-12-11.md",
+        "4d5dff5367d31e2e995253a5c585da7235365265"
+      ],
+      [
+        "audits/gpt/checkpoint.json",
+        "def3adf9696d648e7a9e140407e2742e51161a25"
+      ],
+      [
+        "audits/gpt/coverage-map.json",
+        "05e2e9af10a4b1d1222fb1a39fa91f1bf81a4d2f"
+      ],
+      [
+        "audits/gpt/coverage-map.md",
+        "838833b06e823623d641d6c08377809c777551d0"
+      ],
+      [
+        "audits/gpt/coverage.csv",
+        "d703302ced013fb623ea2ec8a43aa67f71c1a731"
+      ],
+      [
+        "audits/gpt/cross-check.md",
+        "d322f8d458ff826b0d89e51979933911c60dff91"
+      ],
+      [
+        "audits/gpt/exploration.json",
+        "af597333d903bd4dc7cdce08b8ca59b55abdad9b"
+      ],
+      [
+        "audits/gpt/findings.json",
+        "a8e55f989498cc6132a7d6aceb6eed9a11266e41"
+      ],
+      [
+        "audits/gpt/findings.md",
+        "6fb620da2c64415b07f9893f2c02913d1ec3478c"
+      ],
+      [
+        "audits/gpt/state.json",
+        "def3adf9696d648e7a9e140407e2742e51161a25"
+      ],
+      [
+        "audits/gpt/validation.csv",
+        "c5379ef70d8b6d2bbb46ae651803f3a4ef38cc5a"
+      ]
+    ],
+    "verification": "Single-parent audit commit. Exact leaf delta, local blob IDs, out-of-scope preservation and non-forced expected-head ref update verified."
   },
   "remaining_work_current_visit": [
     "On the next engineering visit with a qualified runner, record per-component locked subset, interpreter and positive module origins before tests; verify primary fail-stop and child origin controls. Keep the two native Windows byte assertions separate."
@@ -18160,11 +18425,11 @@
       ]
     }
   ],
-  "completed_utc": "2026-12-10T02:04:12Z",
+  "completed_utc": "2026-12-11T02:10:17Z",
   "current_standard_ci": {
     "run": 48236362040,
     "source_sha": "0c11f751f01c2b4c08b85d2b1e3a9f356a9a083f",
-    "observed_date": "2026-12-10",
+    "observed_date": "2026-12-11",
     "outcome": "Exact-main Linux CI reused; mypy 35 clean files on each interpreter, 1269 passed and 1 skipped per job, 96.89% total with zero coverage floor failures."
   }
 }
