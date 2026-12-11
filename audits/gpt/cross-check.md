@@ -232,3 +232,11 @@ Peer `4f1a834c1ad92d9248b6fab13b3f7374189ee520`, audited at `c6c7191c2c0ed2a79bd
 ## 10 December 2026 · RECORD capture
 
 Peer at `4f1a834c1ad92d9248b6fab13b3f7374189ee520`, report dated 29 November. No matching source-capture finding in its accessible findings and cross-check. Its earlier successful replay and earlier Windows record evidence cover their pinned historical inputs, not concurrent source replacement at this main. Carried static mixed-artifact, wrong-code and wrong-snapshot findings are different from validation/copy/summary reading different generations. The existing peer agreement on GA-2026-11-19-1 / DA-2026-11-21-1 remains historical. [Peer report](https://github.com/sasasqt/invest/blob/4f1a834c1ad92d9248b6fab13b3f7374189ee520/audits/claude/2026-11-29.md) · [Current trace](2026-12-10-integration/evidence.json).
+
+## 11 December 2026 · Engineering
+
+- **RA-2026-11-29-1** · agree for historical uv 0.11.32 observation; exact current hosted uv 0.13.13 positive origins unavailable.
+- **RA-2026-11-29-2** · cannot check at hosted version; peer's historical regular-install control preserved.
+- **RA-2026-11-29-3** · agree on configuration drift; standard jobs selected uv 0.13.13, isolated workflow pins 0.13.6.
+
+[Peer report](https://github.com/sasasqt/invest/blob/4f1a834c1ad92d9248b6fab13b3f7374189ee520/audits/claude/2026-11-29.md) · [Current evidence](2026-12-11-engineering/evidence.json).

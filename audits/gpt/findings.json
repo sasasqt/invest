@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "run_id": "GA-2026-12-10-integration-0300-CET",
+  "run_id": "GA-2026-12-11-engineering-0300-CET",
   "audited_sha": "0c11f751f01c2b4c08b85d2b1e3a9f356a9a083f",
   "findings": [
     {
@@ -980,6 +980,12 @@
           "source_sha": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6",
           "status": "confirmed in pinned static source and order controls",
           "discovery_bucket": "exploitation"
+        },
+        {
+          "date": "2026-12-11",
+          "source_sha": "0c11f751f01c2b4c08b85d2b1e3a9f356a9a083f",
+          "status": "open, unchanged installed-graph gap independently rechecked; no observed drift",
+          "evidence": "2026-12-11-engineering/evidence.json"
         }
       ]
     },
@@ -1788,6 +1794,13 @@
       "audited_sha": "0c11f751f01c2b4c08b85d2b1e3a9f356a9a083f",
       "verified_new": 1,
       "evidence": "2026-12-10-integration/evidence.json"
+    },
+    {
+      "date": "2026-12-11",
+      "run_id": "GA-2026-12-11-engineering-0300-CET",
+      "audited_sha": "0c11f751f01c2b4c08b85d2b1e3a9f356a9a083f",
+      "verified_new": 0,
+      "evidence": "2026-12-11-engineering/evidence.json"
     }
   ],
   "carried_cross_checks": [
@@ -1823,9 +1836,9 @@
     }
   ],
   "current_visit": {
-    "verified_new": 1,
+    "verified_new": 0,
     "plausible_new": 0,
     "optional_recommendations_new": 0
   },
-  "date": "2026-12-10"
+  "date": "2026-12-11"
 }

@@ -141,3 +141,7 @@ No new confirmed defect. RA-2026-11-29-4 remains an optional model-convention cl
 ## 10 December 2026 · Integration
 
 **GA-2026-12-10-1 · Medium · Open.** Independently confirmed at static contract scope, conditional runtime incidence unverified. The RECORD handoff can qualify or summarize a different generation than the bytes it publishes. Independently traced; untouched CLI acceptance pending. [Evidence](2026-12-10-integration/evidence.json).
+
+## 11 December 2026 · Engineering
+
+No new verified defect. GA-2026-12-04-1 remains open after independent recheck. The reviewed launcher chains select the intended Linux interpreters in source; direct positive origin measurements and native Windows byte assertions remain outstanding. [Evidence](2026-12-11-engineering/evidence.json).

@@ -103,3 +103,7 @@ Reviewed 603 newly covered unique lines at current main. 31,637 known unread lin
 ## 10 December 2026 · Integration and source refresh
 
 236 newly credited lines for current blobs; 31,458 known unread lines across 108 paths. Changed-document histories retained separately. [Exact ranges](2026-12-10-integration/reading.json).
+
+## 11 December 2026 · Engineering
+
+440 newly credited lines for current blobs; 31,018 known unread lines across 105 paths. [Exact ranges](2026-12-11-engineering/reading.json).

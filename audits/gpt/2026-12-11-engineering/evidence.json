@@ -1,0 +1,1254 @@
+{
+  "record": {
+    "date": "2026-12-11",
+    "field": "engineering",
+    "run_id": "GA-2026-12-11-engineering-0300-CET",
+    "scheduled_for": "2026-12-11T02:00:00Z",
+    "started_utc": "2026-12-11T01:59:34Z",
+    "prepared_utc": "2026-12-11T02:08:23Z",
+    "source_sha": "0c11f751f01c2b4c08b85d2b1e3a9f356a9a083f",
+    "source_tree": "f894e3da227f44d7f5d9e4f06d2cf2fbeca08ff6",
+    "output_base": "473c64ab3a22d1b66f13eb2f9b2d509b8a8c7a94",
+    "started_checkpoint_commit": "f22ba3932c269f0b252e0ae11b90cef82fc52941",
+    "protocol_commit": "bab6ba12399787496ba1108a9a368e00f8643441",
+    "actual_runner_sha": null,
+    "reviewed_runner_source_sha": "0c11f751f01c2b4c08b85d2b1e3a9f356a9a083f",
+    "helper_count": 1,
+    "verifier_b_count": 0,
+    "pending_jobs": [],
+    "new_product_runs": 0,
+    "remote_compute_dispatched": 0,
+    "peer_sha": "4f1a834c1ad92d9248b6fab13b3f7374189ee520",
+    "status": "Bounded engineering source and independent review complete. Product-origin and native Windows acceptance partial. Audit incomplete.",
+    "publication_status": "prepared",
+    "report": "2026-12-11.md",
+    "evidence": "2026-12-11-engineering/evidence.json",
+    "scope_counts": {
+      "tracked_files": 159,
+      "known_unread_lines": 31018,
+      "paths_with_known_unread_lines": 105,
+      "unknown_or_nonapplicable_line_counts": 5,
+      "added_current_semantic_lines": 440,
+      "helper_scope_lines": 2434,
+      "helper_overlap_lines": 1042
+    },
+    "next": "On the next engineering visit with a qualified runner, record per-component locked subset, interpreter and positive module origins before tests; verify primary fail-stop and child origin controls. Keep the two native Windows byte assertions separate.",
+    "model": null,
+    "effort": null
+  },
+  "validation": [
+    [
+      "metadata-lock",
+      "uv lock --check --offline --no-build --no-python-downloads --no-cache --python <actual-interpreter>",
+      "local metadata only",
+      "passed",
+      "CPython 3.12.16; 35 resolved; no install or build"
+    ],
+    [
+      "syntax",
+      "bash -n scripts/historical_workflow.sh and scripts/synthetic_workflow.sh",
+      "local syntax only",
+      "passed",
+      "no sourcing or execution"
+    ],
+    [
+      "launcher-scan",
+      "python -I static_scan.py twice, cmp",
+      "local stdlib static AST",
+      "passed",
+      "30 pinned component test files and tests/test_pipeline.py; first-party module handoffs traced separately"
+    ],
+    [
+      "mypy",
+      "uv run mypy <three source trees> scripts tests/type_checks",
+      "existing exact-main standard Linux CI, 3.11 and 3.13",
+      "passed reused",
+      "35 clean files per job"
+    ],
+    [
+      "floors",
+      "pytest --cov-branch and scripts/check_coverage_floors.py",
+      "existing exact-main standard Linux CI",
+      "passed reused",
+      "1269 passed, 1 skipped per job; 96.89%, zero floor failures"
+    ],
+    [
+      "encoding",
+      "test_a_bundle_that_is_not_utf8_is_refused_with_a_message, parametrize three flags",
+      "existing exact-main aggregate CI",
+      "passed reused",
+      "no individual case transcript"
+    ],
+    [
+      "windows",
+      "native Git Bash and Python synthetic replay and benchmark refusal",
+      "historical #66 preview ff626ba",
+      "partial reused",
+      "refusal no mutation; successful append and raw captured date bytes pending"
+    ],
+    [
+      "isolated-target",
+      "installed lock and module origin, per environment and representative child",
+      "none qualified",
+      "blocked",
+      "credential and installed-lock evidence missing; no matching job or available dispatch"
+    ]
+  ],
+  "source_final_at_preparation": "0c11f751f01c2b4c08b85d2b1e3a9f356a9a083f",
+  "build_and_runtime_scope": "Standard Linux jobs reused. Isolated runner source only; no qualified execution or new job.",
+  "local_static_scan": {
+    "component_files_parsed": 30,
+    "calls": [
+      {
+        "path": "data-mining-framework/tests/test_ledger.py",
+        "line": 1083,
+        "command": "['chattr', flag, str(path)]"
+      },
+      {
+        "path": "strategy-evaluation/tests/test_stats_and_cli.py",
+        "line": 464,
+        "command": "['git', '-C', str(repo), '-c', 'user.name=t', '-c', 'user.email=t@t', *args]"
+      },
+      {
+        "path": "tests/test_pipeline.py",
+        "line": 18,
+        "command": "[sys.executable, '-m', module, *args]"
+      },
+      {
+        "path": "tests/test_pipeline.py",
+        "line": 145,
+        "command": "['bash', str(ROOT / 'scripts/synthetic_workflow.sh'), str(out)]"
+      },
+      {
+        "path": "tests/test_pipeline.py",
+        "line": 207,
+        "command": "['bash', str(ROOT / 'scripts/historical_workflow.sh'), str(out)]"
+      },
+      {
+        "path": "tests/test_pipeline.py",
+        "line": 335,
+        "command": "['git', '-C', str(repo), '-c', 'user.name=t', '-c', 'user.email=t@t', *args]"
+      },
+      {
+        "path": "tests/test_pipeline.py",
+        "line": 358,
+        "command": "['bash', str(script), str(out)]"
+      },
+      {
+        "path": "tests/test_pipeline.py",
+        "line": 391,
+        "command": "['git', 'config', '--global', 'invest.isolated']"
+      },
+      {
+        "path": "tests/test_pipeline.py",
+        "line": 398,
+        "command": "['git', '--version']"
+      },
+      {
+        "path": "tests/test_pipeline.py",
+        "line": 596,
+        "command": "['bash', str(ROOT / 'scripts/historical_workflow.sh'), str(tmp_path / 'wf')]"
+      },
+      {
+        "path": "tests/test_pipeline.py",
+        "line": 617,
+        "command": "['bash', str(ROOT / 'scripts/historical_workflow.sh'), str(out)]"
+      },
+      {
+        "path": "tests/test_pipeline.py",
+        "line": 639,
+        "command": "['bash', str(ROOT / 'scripts/historical_workflow.sh'), str(out)]"
+      }
+    ],
+    "scope": "Recognized direct subprocess/os call sites including direct import aliases; dynamic dispatch and transitive paths require separate tracing."
+  },
+  "candidates": {
+    "source": "0c11f751f01c2b4c08b85d2b1e3a9f356a9a083f",
+    "candidate_proposals": [
+      {
+        "id": "OPEN-RUNNER-NESTED-INTERPRETER-001-A",
+        "kind": "proposed defect",
+        "decision": "drop as verified defect; preserve runtime evidence gap",
+        "severity": "none established",
+        "evidence": "Workflow venv absolute launcher, pytest sys.executable, six PATH-prepending shell handoffs, runner environment and exact logs; no escaped Python observed.",
+        "counterfactual": "A configured default Linux child resolves an executable or product module outside the intended venv after the parent uses the venv."
+      },
+      {
+        "id": "OPEN-RUNNER-NESTED-INTERPRETER-001-B",
+        "kind": "proposed defect",
+        "decision": "drop within direct component call scope; preserve dynamic/transitive check",
+        "severity": "none established",
+        "evidence": "All 30 component test files parsed at pinned blobs, recognized calls chattr and Git only; explicit tested venv interpreter.",
+        "counterfactual": "Direct or transitive Python/product CLI launch demonstrably falls back to inherited PATH and leaves the component venv."
+      },
+      {
+        "id": "GA-2026-12-04-1",
+        "kind": "carried audit-evidence gap",
+        "decision": "keep existing finding and no new root",
+        "severity": "medium/P2",
+        "evidence": "Both independent lanes have venv-specific parent interpreter but no positive per-venv origin attestation; isolated runner W6 has stronger installed-lock obligation.",
+        "change_condition": "Per-venv required versions/subset and import origins verified before probe/test, with a rejection control."
+      },
+      {
+        "id": "RA-2026-11-29-1",
+        "kind": "peer provenance cross-check",
+        "decision": "agree in demonstrated historical scope; cannot check exact hosted origin",
+        "severity": "low",
+        "evidence": "Peer uv 0.11.32 had editable dependency; source commands and workspace overrides unchanged; current hosted 0.13.13 logs successful builds/tests but no direct_url.json or __file__."
+      },
+      {
+        "id": "REVIEW-40/41",
+        "kind": "carried Windows validation",
+        "decision": "keep open",
+        "severity": "unchanged",
+        "evidence": "Historical native preview rerun supports successful synthetic replay and refusal with no ledger mutation. Neither exact current preview nor target raw byte assertions available."
+      }
+    ]
+  },
+  "independent_results": {
+    "reviewer": "Reviewer 2",
+    "source_sha": "0c11f751f01c2b4c08b85d2b1e3a9f356a9a083f",
+    "source_tree_sha": "f894e3da227f44d7f5d9e4f06d2cf2fbeca08ff6",
+    "initial_audit_output_sha": "473c64ab3a22d1b66f13eb2f9b2d509b8a8c7a94",
+    "blind_initial": "reviewer2/initial.md",
+    "method": "Static source inspection and stdlib AST parsing, with Git-format blob SHA checks against pinned inventory. No repository code, imports, tests or products executed. Prior findings read only after saving the blind initial. Thirty component files and six root tests/type-check files inspected by AST. Those scans cover direct subprocess and Python/path-reflection callsites, not arbitrary behavior of imported packages.",
+    "line_addressed_source_reads": [
+      {
+        "path": ".github/workflows/ci.yml",
+        "ranges": [
+          [
+            1,
+            79
+          ]
+        ],
+        "blob_sha": "a23c929a5e146d1695e26a18076ef8dc4b8a008d"
+      },
+      {
+        "path": ".github/workflows/audit-runtime.yml",
+        "ranges": [
+          [
+            95,
+            162
+          ]
+        ],
+        "blob_sha": "535399e4583266314fcf09a93fca6a61dd341d4d"
+      },
+      {
+        "path": "audits/gpt/runner/Dockerfile",
+        "ranges": [
+          [
+            1,
+            17
+          ]
+        ],
+        "blob_sha": "ae438e2ad8047d0304394c95b4cdab2b6ac442cc"
+      },
+      {
+        "path": "audits/gpt/runner/CONTRACT.md",
+        "ranges": [
+          [
+            145,
+            161
+          ]
+        ],
+        "blob_sha": "cfb25f94de6d731483026570a51ff66a4b6fdecd"
+      },
+      {
+        "path": "audits/gpt/runner/README.md",
+        "ranges": [
+          [
+            75,
+            101
+          ]
+        ],
+        "blob_sha": "c5b197ca2a268f06c24d56ed2429595ba2055e8b"
+      },
+      {
+        "path": "audits/gpt/runner/isolated_runner.py",
+        "ranges": [
+          [
+            278,
+            351
+          ],
+          [
+            782,
+            848
+          ]
+        ],
+        "blob_sha": "13dc1e3177c6c6007bd8b878c51a4518c7ec257f"
+      },
+      {
+        "path": "audits/gpt/runner/runner_workload.py",
+        "ranges": [
+          [
+            17,
+            31
+          ],
+          [
+            254,
+            627
+          ]
+        ],
+        "blob_sha": "8a48e64dacc6645cad5a94e13d33de4c8d01aa26"
+      },
+      {
+        "path": "audits/gpt/runner/verify_installed.py",
+        "ranges": [
+          [
+            1,
+            61
+          ]
+        ],
+        "blob_sha": "5ea79c9991f9722cb9a2bc149efca6fa2a47ab77"
+      },
+      {
+        "path": "audits/gpt/runner/test_guards.py",
+        "ranges": [
+          [
+            3568,
+            3635
+          ],
+          [
+            3720,
+            3849
+          ],
+          [
+            3902,
+            3965
+          ],
+          [
+            4120,
+            4155
+          ],
+          [
+            4170,
+            4265
+          ]
+        ],
+        "blob_sha": "e1e3f3e6f751957a923faa853d5283cceb825e8b"
+      },
+      {
+        "path": "scripts/synthetic_workflow.sh",
+        "ranges": [
+          [
+            1,
+            37
+          ]
+        ],
+        "blob_sha": "09a0e78a5428b9a2791dc220b28958c4a3cd485e"
+      },
+      {
+        "path": "scripts/historical_workflow.sh",
+        "ranges": [
+          [
+            1,
+            233
+          ]
+        ],
+        "blob_sha": "82055dc6afe2646e23089a2bcdc2b633367dc73a"
+      },
+      {
+        "path": "tests/test_pipeline.py",
+        "ranges": [
+          [
+            1,
+            116
+          ],
+          [
+            130,
+            225
+          ],
+          [
+            245,
+            654
+          ]
+        ],
+        "blob_sha": "ac828d2d056c1f2608a7fd93e90bfd09bdc91260"
+      },
+      {
+        "path": "data-mining-framework/tests/conftest.py",
+        "ranges": [
+          [
+            1,
+            33
+          ]
+        ],
+        "blob_sha": "f22892a57326b46fd568301feb5d3adf80ad92c3"
+      },
+      {
+        "path": "data-mining-framework/tests/test_ledger.py",
+        "ranges": [
+          [
+            1073,
+            1115
+          ]
+        ],
+        "blob_sha": "4166d4082632d9e37a147dca6b009e7c52d03a24"
+      },
+      {
+        "path": "strategy-evaluation/tests/conftest.py",
+        "ranges": [
+          [
+            1,
+            19
+          ]
+        ],
+        "blob_sha": "1bf40269e7f48e547dfa03d512ca37999dc6fca3"
+      },
+      {
+        "path": "strategy-evaluation/tests/test_stats_and_cli.py",
+        "ranges": [
+          [
+            445,
+            525
+          ]
+        ],
+        "blob_sha": "cca968d4819dc078f1775a15d4b24360c4710827"
+      },
+      {
+        "path": "pyproject.toml",
+        "ranges": [
+          [
+            1,
+            68
+          ]
+        ],
+        "blob_sha": "99fb7ad4aa0aa7cc65a2fa880832a1c012fc930e"
+      },
+      {
+        "path": "data-mining-framework/pyproject.toml",
+        "ranges": [
+          [
+            1,
+            17
+          ]
+        ],
+        "blob_sha": "c5141b424e6b825ccd7be72e9b337be6750be844"
+      },
+      {
+        "path": "strategy-evaluation/pyproject.toml",
+        "ranges": [
+          [
+            1,
+            17
+          ]
+        ],
+        "blob_sha": "b593c4601b42b7dbc47255e42252e8e35a32742f"
+      },
+      {
+        "path": "data-pipeline/data-preparation/pyproject.toml",
+        "ranges": [
+          [
+            1,
+            13
+          ]
+        ],
+        "blob_sha": "b903570376b0ee54dcf09fa474642a70b4462ac9"
+      },
+      {
+        "path": "CI_CD_GUIDELINES.md",
+        "ranges": [
+          [
+            3,
+            36
+          ]
+        ],
+        "blob_sha": "306a149dff89e4018a6a4e5ac379d8944988fae6"
+      },
+      {
+        "path": "PYTHON_GUIDELINES.md",
+        "ranges": [
+          [
+            65,
+            77
+          ]
+        ],
+        "blob_sha": "133da1e1db1b81cdec3cb57377740d957bc4d7b1"
+      },
+      {
+        "path": "README.md",
+        "ranges": [
+          [
+            41,
+            51
+          ]
+        ],
+        "blob_sha": "c2a64a832ce17a7c6e73eb09270c737c91df321d"
+      }
+    ],
+    "whole_file_ast_scans": [
+      {
+        "path": "data-mining-framework/tests/conftest.py",
+        "ranges": [
+          [
+            1,
+            33
+          ]
+        ],
+        "blob_sha": "f22892a57326b46fd568301feb5d3adf80ad92c3"
+      },
+      {
+        "path": "data-mining-framework/tests/test_cli.py",
+        "ranges": [
+          [
+            1,
+            338
+          ]
+        ],
+        "blob_sha": "7e3e80f125ec4250581fa81e5bd5c77d8279cd2c"
+      },
+      {
+        "path": "data-mining-framework/tests/test_coverage_mining.py",
+        "ranges": [
+          [
+            1,
+            56
+          ]
+        ],
+        "blob_sha": "0e298ddb4f6dc6243309362432fa8ea0340db55d"
+      },
+      {
+        "path": "data-mining-framework/tests/test_diagnostics.py",
+        "ranges": [
+          [
+            1,
+            295
+          ]
+        ],
+        "blob_sha": "7658cb2a65c0065aae98d4131a0a467e27e1f039"
+      },
+      {
+        "path": "data-mining-framework/tests/test_evidence.py",
+        "ranges": [
+          [
+            1,
+            549
+          ]
+        ],
+        "blob_sha": "32849416807e7d9987bbe3c28980e9e8267fad0c"
+      },
+      {
+        "path": "data-mining-framework/tests/test_expressions.py",
+        "ranges": [
+          [
+            1,
+            146
+          ]
+        ],
+        "blob_sha": "bbceb14b08bfda33a3f76e6faed9bae502d581e4"
+      },
+      {
+        "path": "data-mining-framework/tests/test_ledger.py",
+        "ranges": [
+          [
+            1,
+            1179
+          ]
+        ],
+        "blob_sha": "4166d4082632d9e37a147dca6b009e7c52d03a24"
+      },
+      {
+        "path": "data-mining-framework/tests/test_reporting.py",
+        "ranges": [
+          [
+            1,
+            58
+          ]
+        ],
+        "blob_sha": "9b801218cd234efcf1b8003739ae772ca9992487"
+      },
+      {
+        "path": "data-mining-framework/tests/test_scale_check.py",
+        "ranges": [
+          [
+            1,
+            902
+          ]
+        ],
+        "blob_sha": "7402a294974ceb5558703b7c4d39b463add8fe3c"
+      },
+      {
+        "path": "data-mining-framework/tests/test_search_and_inference.py",
+        "ranges": [
+          [
+            1,
+            170
+          ]
+        ],
+        "blob_sha": "de5227893503e6f5af60bcc0eb069773e8dfed3f"
+      },
+      {
+        "path": "data-pipeline/data-preparation/tests/test_bundle.py",
+        "ranges": [
+          [
+            1,
+            861
+          ]
+        ],
+        "blob_sha": "184c4f2ca4c848f0d614da168f77b34125208aa4"
+      },
+      {
+        "path": "data-pipeline/data-preparation/tests/test_cleaning_and_sources.py",
+        "ranges": [
+          [
+            1,
+            694
+          ]
+        ],
+        "blob_sha": "5764643ff2f7d7f1912148c6f41eebc79a77a121"
+      },
+      {
+        "path": "data-pipeline/data-preparation/tests/test_coverage_data_cli.py",
+        "ranges": [
+          [
+            1,
+            31
+          ]
+        ],
+        "blob_sha": "26d773b8eed0b5543856d5b52325d0d734bfb3e8"
+      },
+      {
+        "path": "data-pipeline/data-preparation/tests/test_coverage_schemas.py",
+        "ranges": [
+          [
+            1,
+            145
+          ]
+        ],
+        "blob_sha": "f38e4281f64737d479d257bf0fc0bfc8e714f738"
+      },
+      {
+        "path": "data-pipeline/data-preparation/tests/test_coverage_sources_and_pit.py",
+        "ranges": [
+          [
+            1,
+            51
+          ]
+        ],
+        "blob_sha": "5d3cebc40d2b197d1231dc4891c8d068ce240383"
+      },
+      {
+        "path": "data-pipeline/data-preparation/tests/test_dataset_keys.py",
+        "ranges": [
+          [
+            1,
+            115
+          ]
+        ],
+        "blob_sha": "2e3af1580707392badabe4bf32578dc79ccd7c0e"
+      },
+      {
+        "path": "data-pipeline/data-preparation/tests/test_point_in_time.py",
+        "ranges": [
+          [
+            1,
+            154
+          ]
+        ],
+        "blob_sha": "85418cc40a41523aeccea7bf4ade28e70be8a06e"
+      },
+      {
+        "path": "data-pipeline/data-preparation/tests/test_signal_metadata.py",
+        "ranges": [
+          [
+            1,
+            330
+          ]
+        ],
+        "blob_sha": "821f4e4667e8fc33b4d3c2b3fb1dcdcc7c8e104e"
+      },
+      {
+        "path": "data-pipeline/data-preparation/tests/test_yahoo.py",
+        "ranges": [
+          [
+            1,
+            464
+          ]
+        ],
+        "blob_sha": "e70a13c1fb223ce3a80a52482ffc94f3e5b811a3"
+      },
+      {
+        "path": "data-pipeline/data-preparation/tests/test_yahoo_symbols.py",
+        "ranges": [
+          [
+            1,
+            62
+          ]
+        ],
+        "blob_sha": "4372a9d28cb4796d7783d7eb25ccccfae7d17538"
+      },
+      {
+        "path": "strategy-evaluation/tests/conftest.py",
+        "ranges": [
+          [
+            1,
+            19
+          ]
+        ],
+        "blob_sha": "1bf40269e7f48e547dfa03d512ca37999dc6fca3"
+      },
+      {
+        "path": "strategy-evaluation/tests/test_benchmark_delistings.py",
+        "ranges": [
+          [
+            1,
+            226
+          ]
+        ],
+        "blob_sha": "54b36f56320d59db9a744c41f0766f5ff096ff39"
+      },
+      {
+        "path": "strategy-evaluation/tests/test_config.py",
+        "ranges": [
+          [
+            1,
+            73
+          ]
+        ],
+        "blob_sha": "c414a7390315cec7bc80ee60e5f640f0c1c23cb8"
+      },
+      {
+        "path": "strategy-evaluation/tests/test_coverage_evaluation.py",
+        "ranges": [
+          [
+            1,
+            91
+          ]
+        ],
+        "blob_sha": "332bd6f387f1101540392d757426de0b6d159723"
+      },
+      {
+        "path": "strategy-evaluation/tests/test_engine.py",
+        "ranges": [
+          [
+            1,
+            1292
+          ]
+        ],
+        "blob_sha": "a9411fc5cb2b3c57fb5f918f7f32c8f4cdafe6c0"
+      },
+      {
+        "path": "strategy-evaluation/tests/test_metrics.py",
+        "ranges": [
+          [
+            1,
+            213
+          ]
+        ],
+        "blob_sha": "5fbb53ae18eb86c5b9e1d47a9b2808e0b36e7d1f"
+      },
+      {
+        "path": "strategy-evaluation/tests/test_quantiles.py",
+        "ranges": [
+          [
+            1,
+            439
+          ]
+        ],
+        "blob_sha": "7bef11bf398e844820594b734208b5a2c4dd4b97"
+      },
+      {
+        "path": "strategy-evaluation/tests/test_sparse_signals.py",
+        "ranges": [
+          [
+            1,
+            266
+          ]
+        ],
+        "blob_sha": "5fc109ca6b6c874737aafe2a957fe5a1caf94567"
+      },
+      {
+        "path": "strategy-evaluation/tests/test_stats_and_cli.py",
+        "ranges": [
+          [
+            1,
+            1173
+          ]
+        ],
+        "blob_sha": "cca968d4819dc078f1775a15d4b24360c4710827"
+      },
+      {
+        "path": "strategy-evaluation/tests/test_validation.py",
+        "ranges": [
+          [
+            1,
+            485
+          ]
+        ],
+        "blob_sha": "1fd78c81adf41b20b222fc80eb7e3fbaf7e74820"
+      },
+      {
+        "path": "tests/test_check_coverage_floors.py",
+        "ranges": [
+          [
+            1,
+            411
+          ]
+        ],
+        "blob_sha": "98be61be0e0f9d02df6837acaf3b807443c5c24a"
+      },
+      {
+        "path": "tests/test_markdown_links.py",
+        "ranges": [
+          [
+            1,
+            96
+          ]
+        ],
+        "blob_sha": "ac801770e35bc79a3c90b2bc3f9ee6a45a8ac693"
+      },
+      {
+        "path": "tests/test_pipeline.py",
+        "ranges": [
+          [
+            1,
+            654
+          ]
+        ],
+        "blob_sha": "ac828d2d056c1f2608a7fd93e90bfd09bdc91260"
+      },
+      {
+        "path": "tests/test_quantile_consistency.py",
+        "ranges": [
+          [
+            1,
+            99
+          ]
+        ],
+        "blob_sha": "8295679fbde48c5ac1d4781c9f812273f65b327c"
+      },
+      {
+        "path": "tests/test_save_run.py",
+        "ranges": [
+          [
+            1,
+            276
+          ]
+        ],
+        "blob_sha": "f266a908918ecf4e546185adf269894360f8c092"
+      },
+      {
+        "path": "tests/type_checks/check_closed_sets.py",
+        "ranges": [
+          [
+            1,
+            40
+          ]
+        ],
+        "blob_sha": "76f524bdd62cd4e4533b566502fd51a3134de456"
+      }
+    ],
+    "prior_evidence_read_after_initial": [
+      {
+        "path": "remote/findings.json",
+        "ranges": [
+          [
+            941,
+            968
+          ]
+        ]
+      },
+      {
+        "path": "remote/cross-check.md",
+        "ranges": [
+          [
+            197,
+            204
+          ]
+        ]
+      }
+    ],
+    "dispositions": [
+      {
+        "candidate": "Linux primary/wheel nested product command uses a different interpreter",
+        "disposition": "drop within configured command paths",
+        "expected": "A test launched by its venv Python reuses that executable for module CLI children and prefers its executable folder for product commands invoked through Bash.",
+        "observed": "The wheel job targets a fresh runner-temp venv for install, launches absolute console scripts and invokes its absolute Python for pytest from runner temp. The workspace CI setup uses uv run. The audit shared runtime independently binds the absolute /work/env/bin/python and PATH. The five individual Bash subprocess sites and one shared helper prepend the pytest interpreter directory, while the module helper uses sys.executable directly. Current helper callers do not replace PATH. Both shell scripts preserve PATH. Git and Bash are system tools by design.",
+        "controls": "tests/test_pipeline.py:17–26,135–152,196–214,357–369,431–457,514–546,559–581,587–654; .github/workflows/ci.yml:12–55; runner_workload.py:408–478,549–561; scripts/synthetic_workflow.sh:10–37; scripts/historical_workflow.sh:35–120,175–233. Mocked WorkloadOrderTests records argv, cwd and PATH, including a distinct case for the independent installers (test_guards.py:3614–3627,3737–3797,4128–4149).",
+        "drop_counterfactual": "Evidence would support drift if a product child used a bare Python or console script with an unmodified or subsequently overridden PATH, if venv command entries were absent, or if runtime evidence showed a different executable. Neither source binding failure was found on the configured Linux routes. Missing runtime logs remain an evidence limitation.",
+        "boundaries": "Explicit interpreter selection and import lookup are different. Root pyproject uses importlib mode without pythonpath. Root checkout is re-entered for some children, but inventory has no top-level invest_* package or alternate pytest config and the three package dirs live under component src. The explicit local save_run.py import and checkout shell script are intended. No per-child path or origin was observed."
+      },
+      {
+        "candidate": "Same-class nested launcher drift in independent component tests",
+        "disposition": "drop within enumerated component tests",
+        "expected": "Pip, component pytest and evaluation absence probe use their own lane absolute Python. If tests spawn product Python they must preserve that binding.",
+        "observed": "Regular CI uses /tmp/venv/bin/python and audit uses each /work/independent-*/bin/python. Each starts only its own tests. The full pinned direct-call AST scan across thirty component test files found two subprocess calls: evaluation fixture git and mining Linux chattr. Neither starts a project Python interpreter. No test-side source path injection was found in the direct call/path scan.",
+        "controls": ".github/workflows/ci.yml:57–79; runner_workload.py:479–546; test_guards.py:3904–3965; strategy-evaluation/tests/test_stats_and_cli.py:461–505; data-mining-framework/tests/test_ledger.py:1080–1107. All thirty pinned component test files are listed in whole_file_ast_scans.",
+        "drop_counterfactual": "A test that launched bare product Python/CLI without the lane venv PATH, or an import override that added source before its packages, would reopen this candidate. Bare git/chattr only control fixture state and do not provide such a path."
+      },
+      {
+        "candidate": "Independent audit environment omits installed-graph origin and version verification",
+        "disposition": "retain existing finding GA-2026-12-04-1, no new finding",
+        "expected": "CONTRACT W6 covers the environments used by product commands including independent installs. Each component venv would verify the applicable locked closure and only its expected workspace package origins before running its product command.",
+        "observed": "Build and shared-runtime verification run in their respective interpreters and are fail-stop. Separate Python 3.11 venvs install from workspace wheels and the pre-fetched hash-checked offline wheelhouse, then run component tests with no scoped version or positive-origin proof. Evaluation alone first checks that mining is absent. That probe is recorded if it fails, tests still run, and the final audit exits nonzero. No package drift was demonstrated.",
+        "controls": "CONTRACT.md:153–161; runner_workload.py:367–446,474–546,618–623; Dockerfile:7–17; isolated_runner.py:785–821; verify_installed.py:39–57; test_guards.py:3737–3817,3828–3845,3904–3965. The existing negative control for tested package isolation is find_spec for invest_mining, not a positive lock/origin attestation. Shared primary gate mock tests stop work after verifier failure.",
+        "duplicates_and_siblings": "Same cause, affected lanes and acceptance test as GA-2026-12-04-1 (prior findings.json:942–968). INV-PR36-001 is the older, separate fail-to-stop-after-known-primary-error issue. RA-2026-11-29-1 addresses editable selection in regular CI with older uv, not offline independent audit installations.",
+        "reopening_or_closure_evidence": "A same-interpreter, pre-test artifact from each fresh independent lane proving the exact applicable locked closure and resolved expected workspace package origins, plus a controlled failure that prevents that lane from invoking product tests, would close the existing finding."
+      },
+      {
+        "candidate": "Current standard CI source override repeats peer RA-2026-11-29-1",
+        "disposition": "retain unverified install-mode question for standard independent CI, exclude explicit wheel install from extrapolation",
+        "expected": "An actual current run would identify install mode and origins under the uv version used by that job.",
+        "observed": "Configured standard independent CI passes local project paths, while the wheel lane passes explicit .whl files to a separate fresh environment. Project manifests declare a uv workspace source for invest-data and the workspace job intentionally uses uv workspace commands. Source alone cannot establish what hosted uv currently selects in the independent lane. No standard CI origin or install-mode logging is declared.",
+        "controls": ".github/workflows/ci.yml:17–27,32–55,57–79; root pyproject.toml:11–24; data-mining-framework/pyproject.toml:6–17; strategy-evaluation/pyproject.toml:6–17; remote/cross-check.md:197–204.",
+        "duplicates_and_siblings": "Prior peer RA-2026-11-29-1 is a historical uv 0.11.32 observation. Prior regular jobs used 0.13.9 without install-mode/origin telemetry. The isolated audit image pins 0.13.6 for setup, creates its built wheels separately and does not use hosted uv to install independent runtime wheels."
+      },
+      {
+        "candidate": "Windows product Bash resolves the test venv interpreter and CLI launchers",
+        "disposition": "unverified native product path",
+        "expected": "Installed product tests on native Windows would establish the selected Bash and confirm which Python and CLI launchers it can locate via the venv-first inherited PATH.",
+        "observed": "The direct module path explicitly uses sys.executable. The shell paths build PATH with os.pathsep and prepend the test interpreter parent but use unqualified bash and bare Python/CLI inside shell scripts. Whether Git Bash or WSL recognizes the supplied native venv path is an execution question. The Linux-container path remains Linux on any host. The Windows GitHub job runs only runner host tests.",
+        "controls": "tests/test_pipeline.py:17–26,135–152,196–214,357–369,587–654; scripts/historical_workflow.sh:59–64,75–120,189–206,223–233; PYTHON_GUIDELINES.md:65–76; .github/workflows/ci.yml:12–22,32–39,57–71; .github/workflows/audit-runtime.yml:97–154.",
+        "drop_counterfactual": "Qualified native Windows evidence from the intended shell, with observed executable and package origins in a representative Python/CLI child, would resolve the uncertainty. Windows audit host utilities and historical-script CRLF handling alone do not exercise this route."
+      }
+    ],
+    "unchecked_priorities": [
+      "Actual standard independent CI uv version, install modes and module file origins, plus representative installed-wheel test/CLI child origins.",
+      "Scoped installed version and positive expected package paths per Python 3.11 independent audit venv on a qualified runner, with cited positive and failed gate evidence.",
+      "Native Windows Python/Bash/console launcher selection with the intended Git Bash or WSL environment."
+    ],
+    "closing_question": "Should the scoped record limit its claim to configured Linux interpreter selection plus the shared-runtime probe until the independent and child origins are observed?"
+  },
+  "observations": {
+    "pinned_source": "0c11f751f01c2b4c08b85d2b1e3a9f356a9a083f",
+    "engineering_prior_source": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6",
+    "engineering_delta": [
+      [
+        "GIT_GUIDELINES.md",
+        "modified"
+      ],
+      [
+        "README.md",
+        "modified"
+      ],
+      [
+        "docs/CLAUDE_WORKFLOW.md",
+        "modified"
+      ]
+    ],
+    "standard_ci_run": 48236362040,
+    "standard_ci_jobs": [
+      {
+        "id": 148072341504,
+        "name": "checks (3.11)",
+        "status": "success",
+        "source": "0c11f751f01c2b4c08b85d2b1e3a9f356a9a083f",
+        "started": "2026-12-09T05:29:13Z",
+        "completed": "2026-12-09T05:38:50Z"
+      },
+      {
+        "id": 148072341667,
+        "name": "wheels",
+        "status": "success",
+        "source": "0c11f751f01c2b4c08b85d2b1e3a9f356a9a083f",
+        "started": "2026-12-09T05:29:13Z",
+        "completed": "2026-12-09T05:34:19Z"
+      },
+      {
+        "id": 148072341668,
+        "name": "checks (3.13)",
+        "status": "success",
+        "source": "0c11f751f01c2b4c08b85d2b1e3a9f356a9a083f",
+        "started": "2026-12-09T05:29:13Z",
+        "completed": "2026-12-09T05:40:13Z"
+      },
+      {
+        "id": 148072341670,
+        "name": "independent-install (strategy-evaluation)",
+        "status": "success",
+        "source": "0c11f751f01c2b4c08b85d2b1e3a9f356a9a083f",
+        "started": "2026-12-09T05:29:13Z",
+        "completed": "2026-12-09T05:31:02Z"
+      },
+      {
+        "id": 148072341737,
+        "name": "independent-install (data-mining-framework)",
+        "status": "success",
+        "source": "0c11f751f01c2b4c08b85d2b1e3a9f356a9a083f",
+        "started": "2026-12-09T05:29:13Z",
+        "completed": "2026-12-09T05:30:57Z"
+      },
+      {
+        "id": 148072341854,
+        "name": "independent-install (data-pipeline/data-preparation)",
+        "status": "success",
+        "source": "0c11f751f01c2b4c08b85d2b1e3a9f356a9a083f",
+        "started": "2026-12-09T05:29:13Z",
+        "completed": "2026-12-09T05:29:26Z"
+      }
+    ],
+    "observed_job_logs": [
+      {
+        "id": 148072341504,
+        "link": "https://github.com/sasasqt/invest/actions/runs/48236362040/job/148072341504",
+        "lines": [
+          "Successfully installed uv version 0.13.13",
+          "Using CPython 3.11.18",
+          "Success: no issues found in 35 source files",
+          "1269 passed, 1 skipped in 560.94s (0:09:20)",
+          "coverage floors: 0 failure(s), total 96.89%"
+        ]
+      },
+      {
+        "id": 148072341668,
+        "link": "https://github.com/sasasqt/invest/actions/runs/48236362040/job/148072341668",
+        "lines": [
+          "Successfully installed uv version 0.13.13",
+          "Using CPython 3.13.18",
+          "Success: no issues found in 35 source files",
+          "1269 passed, 1 skipped in 645.04s (0:10:45)",
+          "coverage floors: 0 failure(s), total 96.89%"
+        ]
+      },
+      {
+        "id": 148072341667,
+        "link": "https://github.com/sasasqt/invest/actions/runs/48236362040/job/148072341667",
+        "lines": [
+          "Successfully installed uv version 0.13.13",
+          "Using CPython 3.11.18",
+          "Using Python 3.11.18 environment at: /home/runner/work/_temp/venv",
+          "1161 passed, 1 skipped, 5 warnings in 289.36s (0:04:49)"
+        ]
+      },
+      {
+        "id": 148072341670,
+        "link": "https://github.com/sasasqt/invest/actions/runs/48236362040/job/148072341670",
+        "lines": [
+          "Successfully installed uv version 0.13.13",
+          "Using CPython 3.11.18",
+          "Using Python 3.11.18 environment at: /tmp/venv",
+          "376 passed in 97.03s (0:01:37)"
+        ]
+      },
+      {
+        "id": 148072341737,
+        "link": "https://github.com/sasasqt/invest/actions/runs/48236362040/job/148072341737",
+        "lines": [
+          "Successfully installed uv version 0.13.13",
+          "Using CPython 3.11.18",
+          "Using Python 3.11.18 environment at: /tmp/venv",
+          "374 passed, 1 skipped in 91.69s (0:01:31)"
+        ]
+      },
+      {
+        "id": 148072341854,
+        "link": "https://github.com/sasasqt/invest/actions/runs/48236362040/job/148072341854",
+        "lines": [
+          "Successfully installed uv version 0.13.13",
+          "Using CPython 3.11.18",
+          "Using Python 3.11.18 environment at: /tmp/venv",
+          "396 passed, 3 warnings in 4.39s"
+        ]
+      },
+      {
+        "id": 138748119619,
+        "link": "https://github.com/sasasqt/invest/actions/runs/45479385159/job/138748119619",
+        "lines": [
+          "Successfully installed uv version 0.13.9",
+          "Using CPython 3.11.9 interpreter at: C:\\hostedtoolcache\\windows\\Python\\3.11.9\\x64\\python.exe",
+          "Success: no issues found in 35 source files",
+          "1269 passed, 7 skipped in 278.42s (0:04:38)"
+        ]
+      }
+    ],
+    "isolated_runtime": {
+      "pinned_workflow": "https://github.com/sasasqt/invest/blob/0c11f751f01c2b4c08b85d2b1e3a9f356a9a083f/.github/workflows/audit-runtime.yml",
+      "exact_sha_dispatch_count": 0,
+      "available_dispatch": false,
+      "qualified_runner": null,
+      "blocker": "INV-PR32-001 for historical runner a73149d3cf8df7c133ea436a7787c5d5a2dc88b5 remains queued; no qualifying credential or installed-lock proof for local product execution."
+    },
+    "windows": {
+      "pr": 66,
+      "status": "open",
+      "head": "448fa537cc156ff7dfb71e5b9996b690a06208e1",
+      "exact_preview": "c23740f890c588e5e58f7537093a452e870ab4af",
+      "parents": [
+        "0c11f751f01c2b4c08b85d2b1e3a9f356a9a083f",
+        "448fa537cc156ff7dfb71e5b9996b690a06208e1"
+      ],
+      "exact_preview_checks": 0,
+      "historical_preview": "ff626ba1c1c00c2ab4dbea31287966775dc90d2c",
+      "historical_parents": [
+        "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6",
+        "448fa537cc156ff7dfb71e5b9996b690a06208e1"
+      ],
+      "latest_discussion": "https://github.com/sasasqt/invest/pull/66#issuecomment-7261749977",
+      "merged_workflow_pr40": "2a8fc5f8fb7f1ebed8b33b9da4bed25e434c559e"
+    },
+    "encoding": {
+      "id": "BF-2026-11-14-5",
+      "fixture": "https://github.com/sasasqt/invest/blob/0c11f751f01c2b4c08b85d2b1e3a9f356a9a083f/data-mining-framework/tests/test_scale_check.py#L657-L693",
+      "ancestry": [
+        {
+          "merge_base": "e79f0dcb5b7b9ec7c675e57d806ae4e816521003",
+          "behind": 0,
+          "status": "ahead"
+        },
+        {
+          "merge_base": "613ed5b20c27b4bb8dbbeeec49ef0e88acf4c1c8",
+          "behind": 0,
+          "status": "ahead"
+        }
+      ],
+      "verification": "Three-flag synthetic fixture present; exact-source aggregate CI green, no stand-alone per-case transcript."
+    }
+  },
+  "windows": {
+    "date": "2026-11-25",
+    "owner_field": "engineering",
+    "ids": [
+      "REVIEW-40",
+      "REVIEW-41"
+    ],
+    "status": "Both native Windows product jobs pass the new preview. REVIEW-40 successful append and REVIEW-41 direct capture bytes remain open.",
+    "current_main_status": "Historical preview ff626ba's first parent is prior main c6c7191. No check runs for current preview c23740f.",
+    "pr66_head": "448fa537cc156ff7dfb71e5b9996b690a06208e1",
+    "merge_sha": "ff626ba1c1c00c2ab4dbea31287966775dc90d2c",
+    "main_parent": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6",
+    "run": 45479385159,
+    "job": 138748119619,
+    "result": "New PR66 head integrates c6 main and the Windows command includes tests/type_checks. Git for Windows Bash and native CPython synthetic replay and refusal proved only by current pinned fixture assertions plus aggregate logs. Ledger remains byte-identical after the invalid benchmark. Successful append and direct captured date bytes still unasserted. Linux main and PR36 host tests do not cover these.",
+    "evidence": "2026-11-25-evaluation/ci-observations.json",
+    "limits": "Workflow tests use synthetic snapshot and temporary ledger; refusal asserts bytewise no mutation. Successful append LF/CRLF and direct captured date bytes not asserted. Standard CI is not installed-lock attestation. No new policy decision requested.",
+    "pr66_state_rechecked": "2026-12-11",
+    "latest_review_ref": "https://github.com/sasasqt/invest/pull/66#issuecomment-7261749977",
+    "parents_rechecked_utc": "2026-12-06T02:14:44Z",
+    "job_log_reuse": "New exact PR66 merge jobs compared to the prior source.",
+    "history": [
+      {
+        "date": "2026-11-21",
+        "owner_field": "engineering",
+        "ids": [
+          "REVIEW-40",
+          "REVIEW-41"
+        ],
+        "status": "REVIEW-40 ledger LF/CRLF remains open; REVIEW-41 not reproduced in demonstrated PR66 native Git Bash/Python workflow, direct date bytes/other shells pending",
+        "current_main_status": "main remains eb64; PR66 unmerged, not current-main validation",
+        "pr66_head": "513470e00dc4a58a7bb65aa3e0a1809dff04149e",
+        "merge_sha": "013791c31ff147ad776a303618618091cc0bc822",
+        "main_parent": "eb64ad8f317fdb81d652a0c2ac1bbcbedd4b63f2",
+        "run": 44802209769,
+        "job": 136516962817,
+        "result": "Python3.11.9 Windows product CI1269passed7skipped; logged native Git Bash, strict mypy command; matching merge parents checked. Python3.13 job success observed, detailed log not reread.",
+        "evidence": "2026-11-21-performance/ci-observations.json",
+        "limits": "Workflow tests use synthetic snapshot and temporary ledger; refusal asserts bytewise no mutation. Successful append LF/CRLF and direct captured date bytes not asserted. Standard CI is not installed-lock attestation. No new policy decision requested.",
+        "pr66_state_rechecked": "2026-11-24",
+        "latest_review_ref": "https://github.com/sasasqt/invest/pull/66#issuecomment-7112622696",
+        "parents_rechecked_utc": "2026-11-24T02:08:57Z",
+        "job_log_reuse": "Reused exact PR merge CI. Synthetic replay and invalid benchmark refusal without ledger mutation evidenced. Successful append ledger LF/CRLF bytes and direct captured date bytes unasserted. Neither check closed on main. PR36 host tests are a separate scope."
+      }
+    ],
+    "last_reused_date": "2026-12-08",
+    "latest_evidence": "2026-12-11-engineering/evidence.json"
+  },
+  "encoding": {
+    "date": "2026-11-25",
+    "id": "BF-2026-11-14-5",
+    "source_sha": "0c11f751f01c2b4c08b85d2b1e3a9f356a9a083f",
+    "status": "Same-SHA CI suite passed the synthetic malformed encoding fixture scope with named refusal before ledger/output creation. Cases only aggregate log evidence.",
+    "merge39": "613ed5b20c27b4bb8dbbeeec49ef0e88acf4c1c8",
+    "merge51": "e79f0dcb5b7b9ec7c675e57d806ae4e816521003",
+    "fixture": "https://github.com/sasasqt/invest/blob/0c11f751f01c2b4c08b85d2b1e3a9f356a9a083f/data-mining-framework/tests/test_scale_check.py#L657-L693",
+    "run": 48236362040,
+    "scope": "evaluate --data/--universe/--fundamentals with synthetic malformed UTF8; named refusal and no ledger/out; aggregate logs, no individual case transcript; no local repeats",
+    "last_reused_date": "2026-12-11",
+    "reuse_reason": "Same exact-main aggregate suite; no per-case transcript.",
+    "history": [
+      {
+        "date": "2026-11-19",
+        "id": "BF-2026-11-14-5",
+        "source_sha": "eb64ad8f317fdb81d652a0c2ac1bbcbedd4b63f2",
+        "status": "verified bounded acceptance through existing exact-main normal CI and source assertions",
+        "merge39": "613ed5b20c27b4bb8dbbeeec49ef0e88acf4c1c8",
+        "merge51": "e79f0dcb5b7b9ec7c675e57d806ae4e816521003",
+        "fixture": "https://github.com/sasasqt/invest/blob/eb64ad8f317fdb81d652a0c2ac1bbcbedd4b63f2/data-mining-framework/tests/test_scale_check.py#L657-L693",
+        "run": 44246922942,
+        "scope": "evaluate --data/--universe/--fundamentals with synthetic malformed UTF8; named refusal and no ledger/out; aggregate logs, no individual case transcript; no local repeats",
+        "last_reused_date": "2026-11-24",
+        "reuse_reason": "Reused exact-main aggregate standard CI and reread all three synthetic assertions. A flag-specific non-UTF-8 error precedes out/ledger creation for --data, --universe, and --fundamentals. Individual case logs and independent reruns unavailable."
+      }
+    ],
+    "latest_evidence": "2026-12-11-engineering/evidence.json"
+  },
+  "peer": {
+    "sha": "4f1a834c1ad92d9248b6fab13b3f7374189ee520",
+    "report": "https://github.com/sasasqt/invest/blob/4f1a834c1ad92d9248b6fab13b3f7374189ee520/audits/claude/2026-11-29.md",
+    "verdicts": {
+      "RA-2026-11-29-1": "agree for historical uv 0.11.32 observation; exact current hosted uv 0.13.13 positive origins unavailable",
+      "RA-2026-11-29-2": "cannot check at hosted version; peer's historical regular-install control preserved",
+      "RA-2026-11-29-3": "agree on configuration drift; standard jobs selected uv 0.13.13, isolated workflow pins 0.13.6"
+    }
+  },
+  "data": "No market snapshot read or vendor observation consumed. No recorded results regenerated.",
+  "unresolved": "On the next engineering visit with a qualified runner, record per-component locked subset, interpreter and positive module origins before tests; verify primary fail-stop and child origin controls. Keep the two native Windows byte assertions separate.",
+  "allocation": {
+    "date": "2026-12-11",
+    "run_id": "GA-2026-12-11-engineering-0300-CET",
+    "field": "engineering",
+    "source_sha": "0c11f751f01c2b4c08b85d2b1e3a9f356a9a083f",
+    "planned_percent": {
+      "exploitation": 60,
+      "exploration": 40
+    },
+    "actual_discretionary_unique_lines": {
+      "exploitation": 110,
+      "exploration": 69
+    },
+    "actual_percent": {
+      "exploitation": 61.452513966480446,
+      "exploration": 38.547486033519554
+    },
+    "selection": {
+      "seed": "63761813347235682556928311019970769445520127607381394809118817388928355511570",
+      "eligible": [
+        "data-mining-framework/tests/test_ledger.py:1065-1129",
+        "strategy-evaluation/tests/test_stats_and_cli.py:461-529",
+        "tests/test_markdown_links.py:31-95"
+      ],
+      "draw": "strategy-evaluation/tests/test_stats_and_cli.py:461-529",
+      "lens": "transitive child identity from the installed evaluation CLI across a caller working-directory change",
+      "peer_exact_range_age": "unavailable",
+      "oldest_feasible": "OPEN-RUNNER-NESTED-INTERPRETER-001; older fail-stop negative runtime control remains gated."
+    },
+    "new_verified_distinct_roots": {
+      "exploitation": 0,
+      "exploration": 0
+    },
+    "evidence": "2026-12-11-engineering/reading.json",
+    "evidence_advances": {
+      "independently_traced_launch_boundaries": 4,
+      "qualified_child_origin_runs": 0
+    },
+    "research": "not scheduled",
+    "pooled_eligible_visits": 3,
+    "pooled_dates": [
+      null,
+      "2026-12-04",
+      "2026-12-11"
+    ],
+    "pooled_run_ids": [
+      "d1cb58c9-11f8-8321-a973-b235c75e81ba",
+      "b42607bf-e19c-832a-88be-904470d75618",
+      "GA-2026-12-11-engineering-0300-CET"
+    ],
+    "pooled_lines": {
+      "exploitation": 586,
+      "exploration": 413
+    },
+    "pooled_roots": {
+      "exploitation": 1,
+      "exploration": 0
+    },
+    "pooled_rates_per_1000_lines": {
+      "exploitation": 1.7064846416382253,
+      "exploration": 0.0
+    },
+    "next_percent": {
+      "exploitation": 70,
+      "exploration": 30
+    },
+    "new_cumulative_semantic_lines": 440,
+    "helper_overlap_lines": 1042
+  }
+}
