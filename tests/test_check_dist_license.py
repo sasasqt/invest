@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import contextlib
 import importlib.util
 import io
 import os
@@ -28,6 +29,10 @@ EXPRESSION = "AGPL-3.0-or-later"
 MEMBERS = {"pkg-a": "pkg_a", "pkg-b": "pkg_b"}
 VERSION = "0.1.0"
 Builder = Callable[..., Path]
+
+
+def _no_warning() -> contextlib.AbstractContextManager[None]:
+    return contextlib.nullcontext()
 
 
 def _metadata(project: str, **override: str | None) -> bytes:
@@ -256,7 +261,7 @@ def test_wheel_without_one_metadata_file_fails(
         wheel.writestr("other-1.0.dist-info/METADATA", _metadata("pkg-a"))
     status, out = _run(dist, root, capsys)
     assert status == 1
-    assert f"expected pkg_a-{VERSION}.dist-info/METADATA alone" in out
+    assert f"expected only the pkg_a-{VERSION}.dist-info folder" in out
 
 
 def test_unreadable_inputs_exit_2(tmp_path: Path, capsys: pytest.CaptureFixture[str]) -> None:
@@ -296,7 +301,7 @@ def test_wheel_whose_dist_info_folder_names_another_package_fails(
         wheel.writestr("other-9.dist-info/licenses/LICENSE", LICENSE_TEXT)
     status, out = _run(dist, root, capsys)
     assert status == 1
-    assert f"expected pkg_a-{VERSION}.dist-info" in out
+    assert f"expected only the pkg_a-{VERSION}.dist-info folder" in out
 
 
 @pytest.mark.parametrize("link_type", [tarfile.SYMTYPE, tarfile.LNKTYPE])
@@ -338,3 +343,101 @@ def test_non_ascii_metadata_is_reported_on_a_legacy_code_page(tmp_path: Path) ->
     assert result.returncode == 1, result.stderr
     assert b"Traceback" not in result.stderr
     assert b"Name 'pkg-a" in result.stdout
+
+
+@pytest.mark.parametrize("alias", ["./{prefix}/LICENSE", "{prefix}/./LICENSE", "{prefix}/LICENSE"])
+def test_sdist_with_a_second_license_entry_fails(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str], alias: str
+) -> None:
+    root = _repo(tmp_path)
+    dist = _good_dist(tmp_path)
+    prefix = f"pkg_a-{VERSION}"
+    with tarfile.open(dist / f"{prefix}.tar.gz", "w:gz") as sdist:
+        _add(sdist, f"{prefix}/PKG-INFO", _metadata("pkg-a"))
+        _add(sdist, f"{prefix}/LICENSE", LICENSE_TEXT)
+        _add(sdist, alias.format(prefix=prefix), b"other text\n")
+    status, out = _run(dist, root, capsys)
+    assert status == 1
+    assert f"2 entries for {prefix}/LICENSE" in out
+
+
+def test_sdist_with_a_second_pkg_info_entry_fails(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    root = _repo(tmp_path)
+    dist = _good_dist(tmp_path)
+    prefix = f"pkg_a-{VERSION}"
+    with tarfile.open(dist / f"{prefix}.tar.gz", "w:gz") as sdist:
+        _add(sdist, f"{prefix}/PKG-INFO", _metadata("pkg-a"))
+        _add(sdist, f"./{prefix}/PKG-INFO", _metadata("pkg-a", **{"License-Expression": "MIT"}))
+        _add(sdist, f"{prefix}/LICENSE", LICENSE_TEXT)
+    status, out = _run(dist, root, capsys)
+    assert status == 1
+    assert f"2 entries for {prefix}/PKG-INFO" in out
+
+
+@pytest.mark.parametrize(
+    "alias", ["./{dist_info}/licenses/LICENSE", "{dist_info}/licenses/LICENSE"]
+)
+def test_wheel_with_a_second_license_entry_fails(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str], alias: str
+) -> None:
+    root = _repo(tmp_path)
+    dist = _good_dist(tmp_path)
+    dist_info = f"pkg_a-{VERSION}.dist-info"
+    with (
+        pytest.warns(UserWarning, match="Duplicate name")
+        if alias.startswith("{")
+        else _no_warning(),
+        zipfile.ZipFile(dist / f"pkg_a-{VERSION}-py3-none-any.whl", "a") as wheel,
+    ):
+        wheel.writestr(alias.format(dist_info=dist_info), b"other text\n")
+    status, out = _run(dist, root, capsys)
+    assert status == 1
+    assert f"2 entries for {dist_info}/licenses/LICENSE" in out
+
+
+def test_wheel_with_a_second_dist_info_folder_fails(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    root = _repo(tmp_path)
+    dist = _good_dist(tmp_path)
+    with zipfile.ZipFile(dist / f"pkg_a-{VERSION}-py3-none-any.whl", "a") as wheel:
+        wheel.writestr("other-9.dist-info/RECORD", "")
+    status, out = _run(dist, root, capsys)
+    assert status == 1
+    assert "other-9.dist-info" in out and "expected only" in out
+
+
+@pytest.mark.parametrize("name", ["pkg_a-0.1.0-py3-none.whl", "pkg_a-0.1.0-1-x-py3-none-any.whl"])
+def test_wheel_file_name_with_wrong_parts_fails(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str], name: str
+) -> None:
+    root = _repo(tmp_path)
+    dist = _good_dist(tmp_path)
+    good = dist / f"pkg_a-{VERSION}-py3-none-any.whl"
+    good.rename(dist / name)
+    status, out = _run(dist, root, capsys)
+    assert status == 1
+    assert "not a wheel file name" in out
+
+
+def test_wheel_with_a_build_tag_passes(tmp_path: Path, capsys: pytest.CaptureFixture[str]) -> None:
+    root = _repo(tmp_path)
+    dist = _good_dist(tmp_path)
+    good = dist / f"pkg_a-{VERSION}-py3-none-any.whl"
+    good.rename(dist / f"pkg_a-{VERSION}-1-py3-none-any.whl")
+    status, out = _run(dist, root, capsys)
+    assert status == 0, out
+
+
+def test_wheel_without_metadata_fails(tmp_path: Path, capsys: pytest.CaptureFixture[str]) -> None:
+    root = _repo(tmp_path)
+    dist = _good_dist(tmp_path)
+    path = dist / f"pkg_a-{VERSION}-py3-none-any.whl"
+    path.unlink()
+    with zipfile.ZipFile(path, "w") as wheel:
+        wheel.writestr(f"pkg_a-{VERSION}.dist-info/licenses/LICENSE", LICENSE_TEXT)
+    status, out = _run(dist, root, capsys)
+    assert status == 1
+    assert f"no regular file pkg_a-{VERSION}.dist-info/METADATA" in out

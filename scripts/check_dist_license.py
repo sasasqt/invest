@@ -15,7 +15,9 @@ member's declared ``license``, a ``License-File: LICENSE`` entry, and a ``LICENS
 (``<name>-<version>.dist-info/licenses/LICENSE`` in the wheel, where the ``.dist-info``
 folder must be the one the wheel's file name names and the only one, and
 ``<name>-<version>/LICENSE`` in the source archive, where it must be a regular file,
-not a link) whose bytes equal the root ``LICENSE``. Other files in the folder, such as
+not a link) whose bytes equal the root ``LICENSE``. Each of these entries must appear
+exactly once, counting every spelling an unpacker writes to the same file (``./a``,
+``a/./b``). Other files in the folder, such as
 the ``.gitignore`` that uv writes there, are ignored; a wheel or source archive that
 belongs to no member is reported. The archives are read, never extracted.
 
@@ -27,16 +29,18 @@ from __future__ import annotations
 
 import argparse
 import io
+import posixpath
 import re
 import sys
 import tarfile
 import tomllib
 import zipfile
+from collections.abc import Iterable
 from dataclasses import dataclass
 from email.message import Message
 from email.parser import HeaderParser
 from pathlib import Path
-from typing import Literal
+from typing import Literal, TypeVar
 
 ROOT = Path(__file__).resolve().parents[1]
 LICENSE_FILE = "LICENSE"
@@ -46,6 +50,8 @@ SDIST_SUFFIX = ".tar.gz"
 
 ArchiveKind = Literal["wheel", "sdist"]
 ARCHIVE_KINDS: tuple[ArchiveKind, ...] = ("wheel", "sdist")
+
+Entry = TypeVar("Entry", zipfile.ZipInfo, tarfile.TarInfo)
 
 
 class ConfigError(Exception):
@@ -135,6 +141,34 @@ def check_metadata(label: str, metadata: Message, member: Member) -> list[str]:
     return problems
 
 
+def normalize_entry(name: str) -> str:
+    """Return the path an unpacker writes an archive entry to, relative to its target.
+
+    Unpackers treat ``./a``, ``a/./b``, ``/a`` and, on Windows, ``a\\b`` like ``a``,
+    ``a/b``, ``a`` and ``a/b``, so two entries with the same normalized name end up in
+    the same file, and whichever comes last wins.
+    """
+    path = posixpath.normpath(name.replace("\\", "/").lstrip("/"))
+    return "" if path == "." else path
+
+
+def _index(entries: Iterable[tuple[str, Entry]]) -> dict[str, list[Entry]]:
+    index: dict[str, list[Entry]] = {}
+    for name, entry in entries:
+        index.setdefault(normalize_entry(name), []).append(entry)
+    return index
+
+
+def _sole(index: dict[str, list[Entry]], name: str, label: str) -> Entry | str:
+    """Return the one entry for ``name``, or the problem when there is none or several."""
+    entries = index.get(name, [])
+    if len(entries) > 1:
+        return f"{label}: {len(entries)} entries for {name}, an unpacker keeps only the last"
+    if not entries:
+        return f"{label}: no regular file {name}"
+    return entries[0]
+
+
 def check_wheel(path: Path, member: Member, license_bytes: bytes) -> list[str]:
     """Check a wheel's metadata and its bundled license file."""
     label = path.name
@@ -144,36 +178,33 @@ def check_wheel(path: Path, member: Member, license_bytes: bytes) -> list[str]:
     dist_info = f"{parts[0]}-{parts[1]}.dist-info"
     try:
         with zipfile.ZipFile(path) as wheel:
-            names = set(wheel.namelist())
-            metadata_names = sorted(
-                n for n in names if re.fullmatch(r"[^/]+\.dist-info/METADATA", n)
+            index = _index((info.filename, info) for info in wheel.infolist())
+            folders = sorted(
+                {n.split("/", 1)[0] for n in index if n.split("/", 1)[0].endswith(".dist-info")}
             )
-            if metadata_names != [f"{dist_info}/METADATA"]:
-                return [f"{label}: expected {dist_info}/METADATA alone, found {metadata_names}"]
-            problems = check_metadata(label, _headers(wheel.read(metadata_names[0])), member)
-            license_name = f"{dist_info}/licenses/{LICENSE_FILE}"
-            if license_name not in names:
-                problems.append(f"{label}: no {license_name}")
-            elif wheel.read(license_name) != license_bytes:
-                problems.append(f"{label}: {license_name} differs from the root {LICENSE_FILE}")
+            if folders != [dist_info]:
+                return [f"{label}: expected only the {dist_info} folder, found {folders}"]
+            problems: list[str] = []
+            contents: dict[str, bytes] = {}
+            for name in (f"{dist_info}/METADATA", f"{dist_info}/licenses/{LICENSE_FILE}"):
+                entry = _sole(index, name, label)
+                if isinstance(entry, str):
+                    problems.append(entry)
+                elif entry.is_dir():
+                    problems.append(f"{label}: no regular file {name}")
+                else:
+                    contents[name] = wheel.read(entry)
+            metadata = contents.get(f"{dist_info}/METADATA")
+            if metadata is None:
+                return problems
+            problems[:0] = check_metadata(label, _headers(metadata), member)
+            bundled = contents.get(f"{dist_info}/licenses/{LICENSE_FILE}")
+            if bundled is not None and bundled != license_bytes:
+                where = f"{dist_info}/licenses/{LICENSE_FILE}"
+                problems.append(f"{label}: {where} differs from the root {LICENSE_FILE}")
             return problems
     except (OSError, zipfile.BadZipFile, UnicodeDecodeError) as error:
         return [f"{label}: cannot read the wheel: {error}"]
-
-
-def _regular_file(archive: tarfile.TarFile, name: str) -> bytes | None:
-    """Return the bytes of a regular file entry; None for a missing entry or a link."""
-    try:
-        info = archive.getmember(name)
-    except KeyError:
-        return None
-    if not info.isfile():
-        return None
-    handle = archive.extractfile(info)
-    if handle is None:
-        return None
-    with handle:
-        return handle.read()
 
 
 def check_sdist(path: Path, member: Member, license_bytes: bytes) -> list[str]:
@@ -182,14 +213,26 @@ def check_sdist(path: Path, member: Member, license_bytes: bytes) -> list[str]:
     prefix = path.name[: -len(SDIST_SUFFIX)]
     try:
         with tarfile.open(path, "r:gz") as sdist:
-            pkg_info = _regular_file(sdist, f"{prefix}/PKG-INFO")
+            index = _index((info.name, info) for info in sdist.getmembers())
+            problems: list[str] = []
+            contents: dict[str, bytes] = {}
+            for name in (f"{prefix}/PKG-INFO", f"{prefix}/{LICENSE_FILE}"):
+                entry = _sole(index, name, label)
+                if isinstance(entry, str):
+                    problems.append(entry)
+                    continue
+                handle = sdist.extractfile(entry) if entry.isfile() else None
+                if handle is None:
+                    problems.append(f"{label}: no regular file {name}")
+                    continue
+                with handle:
+                    contents[name] = handle.read()
+            pkg_info = contents.get(f"{prefix}/PKG-INFO")
             if pkg_info is None:
-                return [f"{label}: no regular file {prefix}/PKG-INFO"]
-            problems = check_metadata(label, _headers(pkg_info), member)
-            license_text = _regular_file(sdist, f"{prefix}/{LICENSE_FILE}")
-            if license_text is None:
-                problems.append(f"{label}: no regular file {prefix}/{LICENSE_FILE}")
-            elif license_text != license_bytes:
+                return problems
+            problems[:0] = check_metadata(label, _headers(pkg_info), member)
+            license_text = contents.get(f"{prefix}/{LICENSE_FILE}")
+            if license_text is not None and license_text != license_bytes:
                 problems.append(
                     f"{label}: {prefix}/{LICENSE_FILE} differs from the root {LICENSE_FILE}"
                 )
