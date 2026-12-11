@@ -4,6 +4,7 @@ license entry or license field can go wrong or be shadowed fails."""
 from __future__ import annotations
 
 import contextlib
+import gzip
 import importlib.util
 import io
 import os
@@ -679,7 +680,13 @@ def test_damaged_archives_are_reported_without_a_crash(
     (dist / name).write_bytes(bytes(data))
     status, out = _run(dist, root, capsys)
     assert status == 1
-    assert f"FAIL {name}: cannot read the" in out
+    # Flipped bytes in a wheel's first local header no longer match the central directory.
+    damage = (
+        "does not match the central directory"
+        if (kind, cut) == ("wheel", "flipped")
+        else "cannot read the"
+    )
+    assert f"FAIL {name}: " in out and damage in out
     assert "archive(s) passed" in out
 
 
@@ -840,3 +847,295 @@ def test_metadata_that_is_not_utf8_fails(
     status, out = _run(dist, root, capsys)
     assert status == 1
     assert "is not UTF-8" in out
+
+
+def _tar_member(name: str, data: bytes, kind: bytes = tarfile.REGTYPE) -> bytes:
+    info = tarfile.TarInfo(name)
+    info.size = len(data)
+    info.type = kind
+    info.mode = 0o644
+    return info.tobuf(tarfile.USTAR_FORMAT) + data + b"\0" * (-len(data) % tarfile.BLOCKSIZE)
+
+
+def _with_checksum(header: bytearray) -> bytes:
+    header[148:156] = b" " * 8
+    header[148:156] = b"%06o\0 " % sum(header[: tarfile.BLOCKSIZE])
+    return bytes(header)
+
+
+def _retyped(
+    member: bytes,
+    *,
+    kind: bytes | None = None,
+    magic: bytes | None = None,
+    checksum: bytes | None = None,
+) -> bytes:
+    """A raw tar member with its header's type or magic changed (checksum recomputed),
+    or with the given checksum field in place of the right one."""
+    header = bytearray(member[: tarfile.BLOCKSIZE])
+    if kind is not None:
+        header[156:157] = kind
+    if magic is not None:
+        header[257:265] = magic
+    fixed = _with_checksum(header)
+    if checksum is not None:
+        fixed = fixed[:148] + checksum + fixed[156:]
+    return fixed + member[tarfile.BLOCKSIZE :]
+
+
+def _pax(name: str, records: dict[str, str]) -> bytes:
+    body = b""
+    for key, value in records.items():
+        record = f" {key}={value}\n".encode()
+        size = len(record) + len(str(len(record)))
+        size = len(record) + len(str(size))
+        body += str(size).encode() + record
+    return _tar_member(name, body, tarfile.XHDTYPE)
+
+
+def _raw_sdist(dist: Path, tail: bytes) -> None:
+    """Write pkg_a's source archive as raw tar blocks: the two good members, then tail."""
+    p = f"pkg_a-{VERSION}"
+    good = _tar_member(f"{p}/PKG-INFO", _metadata("pkg-a")) + _tar_member(
+        f"{p}/LICENSE", LICENSE_TEXT
+    )
+    (dist / f"{p}.tar.gz").write_bytes(gzip.compress(good + tail))
+
+
+def _gnu_header_with_prefix(name: str, prefix: str, data: bytes) -> bytes:
+    info = tarfile.TarInfo(name)
+    info.size = len(data)
+    info.mode = 0o644
+    header = bytearray(info.tobuf(tarfile.GNU_FORMAT))
+    header[345 : 345 + len(prefix)] = prefix.encode()
+    return _with_checksum(header) + data + b"\0" * (-len(data) % tarfile.BLOCKSIZE)
+
+
+MIT_TEXT = b"MIT License\n"
+_P = f"pkg_a-{VERSION}"
+
+
+@pytest.mark.parametrize(
+    ("tail", "message"),
+    [
+        # Python's tarfile stops at the first zero block; GNU tar reads on after a lone one.
+        (
+            b"\0" * 512 + _tar_member(f"{_P}/LICENSE", MIT_TEXT) + b"\0" * 1024,
+            "data after the end of the archive",
+        ),
+        # Python stops at a header with a bad checksum; GNU tar skips it and reads on.
+        (
+            _retyped(_tar_member(f"{_P}/junk", b""), checksum=b"0000000\0")
+            + _tar_member(f"{_P}/LICENSE", MIT_TEXT)
+            + b"\0" * 1024,
+            "data after the end of the archive",
+        ),
+        # A GNU long name and a pax path for one member: Python and GNU tar pick different names.
+        (
+            _tar_member(
+                "././@LongLink", f"{_P}/zzz-notice".encode() + b"\0", tarfile.GNUTYPE_LONGNAME
+            )
+            + _pax("PaxHeaders/x", {"path": f"{_P}/LICENSE"})
+            + _tar_member(f"{_P}/other", MIT_TEXT)
+            + b"\0" * 1024,
+            "that unpackers read apart",
+        ),
+        # Only Python reads the name prefix of a GNU-format header (GNU tar keeps times there).
+        (
+            _gnu_header_with_prefix("README", _P, b"text\n") + b"\0" * 1024,
+            "is not a POSIX ustar header",
+        ),
+        # Zero blocks beyond one record: more than Python's tarfile ever writes.
+        (b"\0" * (tarfile.RECORDSIZE + 3 * tarfile.BLOCKSIZE), "data after the end of the archive"),
+        # A contiguous file: a regular-file variant that unpackers need not treat alike.
+        (
+            _tar_member(f"{_P}/data", b"x", tarfile.CONTTYPE) + b"\0" * 1024,
+            "are links or special files",
+        ),
+        # Only POSIX ustar headers are allowed, extension headers included.
+        (
+            _retyped(_pax("PaxHeaders/x", {"mtime": "1"}), magic=b"ustar  \0")
+            + _tar_member(f"{_P}/data", b"x")
+            + b"\0" * 1024,
+            "is not a POSIX ustar header",
+        ),
+        # A pax global header sets the path of every later member.
+        (
+            _retyped(_pax("PaxHeaders/g", {"path": f"{_P}/LICENSE"}), kind=tarfile.XGLTYPE)
+            + _tar_member(f"{_P}/zzz-notice", MIT_TEXT)
+            + b"\0" * 1024,
+            "some unpackers read",
+        ),
+    ],
+    ids=[
+        "lone-zero-block",
+        "bad-checksum",
+        "longname-and-pax-path",
+        "gnu-prefix",
+        "long-zero-tail",
+        "contiguous-file",
+        "pax-header-gnu-magic",
+        "pax-global",
+    ],
+)
+def test_sdist_that_gnu_tar_reads_differently_fails(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str], tail: bytes, message: str
+) -> None:
+    root = _repo(tmp_path)
+    dist = _good_dist(tmp_path)
+    _raw_sdist(dist, tail)
+    status, out = _run(dist, root, capsys)
+    assert status == 1
+    assert f"FAIL pkg_a-{VERSION}.tar.gz: " in out and message in out
+
+
+def _local(
+    name: bytes, data: bytes, extra: bytes = b"", size: int | None = None, flags: int = 0
+) -> bytes:
+    size = len(data) if size is None else size
+    head = struct.pack(
+        "<IHHHHHIIIHH",
+        0x04034B50,
+        20,
+        flags,
+        0,
+        0,
+        0x21,
+        zlib.crc32(data),
+        size,
+        size,
+        len(name),
+        len(extra),
+    )
+    return head + name + extra + data
+
+
+def _central(name: bytes, data: bytes, offset: int) -> bytes:
+    return (
+        struct.pack(
+            "<IHHHHHHIIIHHHHHII",
+            0x02014B50, 20, 20, 0, 0, 0, 0x21, zlib.crc32(data), len(data), len(data),
+            len(name), 0, 0, 0, 0, 0o644 << 16, offset,
+        )
+        + name
+    )  # fmt: skip
+
+
+def _raw_wheel(
+    dist: Path,
+    entries: list[tuple[bytes, bytes | None, bytes]],
+    *,
+    head: bytes = b"",
+    comment: bytes = b"",
+    count: int | None = None,
+) -> None:
+    """Write pkg_a's wheel from raw zip records. Each entry is (local header bytes, the
+    name the central directory lists or None to leave it out, data)."""
+    body = head
+    directory = b""
+    listed = 0
+    for local, name, data in entries:
+        offset = len(body)
+        body += local
+        if name is not None:
+            directory += _central(name, data, offset)
+            listed += 1
+    listed = listed if count is None else count
+    end = struct.pack(
+        "<IHHHHIIH", 0x06054B50, 0, 0, listed, listed, len(directory), len(body), len(comment)
+    )
+    (dist / f"pkg_a-{VERSION}-py3-none-any.whl").write_bytes(body + directory + end + comment)
+
+
+_DIST_INFO = f"pkg_a-{VERSION}.dist-info".encode()
+_METADATA_NAME = _DIST_INFO + b"/METADATA"
+_LICENSE_NAME = _DIST_INFO + b"/licenses/LICENSE"
+
+
+def _unicode_path(name: bytes, shown: bytes) -> bytes:
+    payload = struct.pack("<BL", 1, zlib.crc32(name)) + shown
+    return struct.pack("<HH", 0x7075, len(payload)) + payload
+
+
+@pytest.mark.parametrize(
+    ("case", "message"),
+    [
+        ("unlisted-local-entry", "that only a streaming zip reader reads"),
+        ("local-name-differs", "does not match the central directory"),
+        ("local-size-differs", "does not match the central directory"),
+        ("local-unicode-path", "does not match the central directory"),
+        ("data-descriptor", "does not match the central directory"),
+        ("duplicate-local-copy", "that only a streaming zip reader reads"),
+        ("entry-count-differs", "does not end with one plain end-of-central-directory record"),
+        ("dangling-comment-length", "does not end with one plain end-of-central-directory record"),
+        ("spanned-disk-numbers", "does not end with one plain end-of-central-directory record"),
+        ("archive-comment", "does not end with one plain end-of-central-directory record"),
+        ("prepended-bytes", ""),
+    ],
+)
+def test_wheel_that_a_streaming_zip_reader_reads_differently_fails(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str], case: str, message: str
+) -> None:
+    root = _repo(tmp_path)
+    dist = _good_dist(tmp_path)
+    metadata = _metadata("pkg-a")
+    entries: list[tuple[bytes, bytes | None, bytes]] = [
+        (_local(_METADATA_NAME, metadata), _METADATA_NAME, metadata),
+        (_local(_LICENSE_NAME, LICENSE_TEXT), _LICENSE_NAME, LICENSE_TEXT),
+    ]
+    head = comment = b""
+    count = None
+    if case == "unlisted-local-entry":
+        entries.append((_local(_LICENSE_NAME, MIT_TEXT), None, MIT_TEXT))
+    elif case == "local-name-differs":
+        entries.append((_local(_LICENSE_NAME, MIT_TEXT), b"zzz/NOTICE", MIT_TEXT))
+    elif case == "local-size-differs":
+        entries[1] = (_local(_LICENSE_NAME, LICENSE_TEXT, size=7), _LICENSE_NAME, LICENSE_TEXT)
+    elif case == "local-unicode-path":
+        extra = _unicode_path(b"zzz/NOTICE", _LICENSE_NAME)
+        entries.append((_local(b"zzz/NOTICE", MIT_TEXT, extra), b"zzz/NOTICE", MIT_TEXT))
+    elif case == "data-descriptor":
+        # A streaming reader takes the sizes from a descriptor after the data instead.
+        entries[1] = (_local(_LICENSE_NAME, LICENSE_TEXT, flags=0x08), _LICENSE_NAME, LICENSE_TEXT)
+    elif case == "duplicate-local-copy":
+        # A byte-identical local copy of the license entry that no central entry points to.
+        entries.insert(1, (_local(_LICENSE_NAME, LICENSE_TEXT), None, LICENSE_TEXT))
+    elif case == "entry-count-differs":
+        # A reader that trusts the end record's count lists METADATA only, not the license.
+        count = 1
+    elif case == "archive-comment":
+        comment = b"PK\x05\x06" + b"\0" * 18
+    else:
+        head = b"#!/bin/sh\n"
+    _raw_wheel(dist, entries, head=head, comment=comment, count=count)
+    wheel = dist / f"pkg_a-{VERSION}-py3-none-any.whl"
+    if case == "dangling-comment-length":
+        # Python's zipfile opens an end record that announces a comment the file lacks.
+        wheel.write_bytes(wheel.read_bytes()[:-2] + struct.pack("<H", 5))
+    elif case == "spanned-disk-numbers":
+        # Python's zipfile ignores the disk numbers; a reader of split archives does not.
+        data = wheel.read_bytes()
+        wheel.write_bytes(data[:-18] + struct.pack("<HH", 1, 1) + data[-14:])
+    status, out = _run(dist, root, capsys)
+    assert status == 1
+    assert f"FAIL pkg_a-{VERSION}-py3-none-any.whl: " in out and message in out
+
+
+def test_raw_archive_builders_make_archives_that_pass(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    """The raw tar and zip builders above write archives the check accepts, so each failure
+    above comes from the crafted part alone."""
+    root = _repo(tmp_path)
+    dist = _good_dist(tmp_path)
+    _raw_sdist(dist, b"\0" * 1024)
+    metadata = _metadata("pkg-a")
+    _raw_wheel(
+        dist,
+        [
+            (_local(_METADATA_NAME, metadata), _METADATA_NAME, metadata),
+            (_local(_LICENSE_NAME, LICENSE_TEXT), _LICENSE_NAME, LICENSE_TEXT),
+        ],
+    )
+    status, out = _run(dist, root, capsys)
+    assert status == 0, out

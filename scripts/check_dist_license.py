@@ -27,8 +27,13 @@ folders, no links or special files. A wheel may hold no ``.dist-info`` folder be
 top level (pip installs every top-level ``*.data`` folder, and its ``data`` scheme can
 point into site-packages), and no entry whose name zip readers take differently (a zip
 Unicode Path field, or a name Python's reader changes, such as one cut at a NUL byte).
-With all that, the entry found by its exact name is the one an unpacker or installer
-writes to that file.
+Both kinds of archive must also be laid out exactly as Python's zipfile and tarfile write
+them (hatchling uses both), so that readers which parse them another way see the same
+entries: a wheel holds only its entries, each local header matching the central
+directory, then the central directory and one end record with no comment; a source
+archive holds only POSIX ustar members that follow each other, each with at most one pax
+header, then at most one record of zero blocks. With all that, the entry found by its
+exact name is the one an unpacker or installer writes to that file.
 Other files in the folder, such as the ``.gitignore`` that uv writes there, are
 ignored; a wheel or source archive that belongs to no member is reported. The archives
 are read, never extracted.
@@ -40,6 +45,7 @@ the workspace configuration cannot be read, and 0 otherwise.
 from __future__ import annotations
 
 import argparse
+import gzip
 import io
 import re
 import struct
@@ -71,9 +77,17 @@ READABLE_ERRORS = (
     zipfile.BadZipFile,
     tarfile.TarError,
     UnicodeDecodeError,
+    struct.error,
 )
 LIB_SCHEMES = ("purelib", "platlib")
 UNICODE_PATH_FIELD = 0x7075
+DATA_DESCRIPTOR_FLAG = 0x08
+END_OF_CENTRAL_DIRECTORY = struct.Struct("<4s4H2LH")
+LOCAL_HEADER = struct.Struct("<4s5H3L2H")
+POSIX_MAGIC = b"ustar\x0000"
+# Python's tarfile writes two zero blocks and pads to a full record; allow no more.
+TAR_TAIL_LIMIT = tarfile.RECORDSIZE + 2 * tarfile.BLOCKSIZE
+TAR_ENTRY_TYPES = (tarfile.REGTYPE, tarfile.AREGTYPE, tarfile.DIRTYPE)
 # A character that some file system or unpacker drops, maps or treats specially: anything
 # outside printable ASCII (control, zero-width and other non-ASCII characters), the
 # characters Windows forbids in names (":" also opens an NTFS stream), and "~" followed by a
@@ -270,6 +284,107 @@ def entry_problems(label: str, names: list[str], data_dir: str | None) -> list[s
     ]
 
 
+def zip_layout_problems(label: str, path: Path, infos: list[zipfile.ZipInfo]) -> list[str]:
+    """Report anything a streaming zip reader, which reads the local headers in order and
+    not the central directory, could see differently: bytes before, between or after the
+    entries (such as a local entry the central directory leaves out, or an archive
+    comment that could hide a second end record), a local header whose name, sizes,
+    checksum or method differ from the central directory, a local Unicode Path field, or
+    a data descriptor. The archive must be exactly the entries, the central directory and
+    one end record, as Python's zipfile writes it."""
+    with path.open("rb") as handle:
+        end = handle.seek(0, io.SEEK_END) - END_OF_CENTRAL_DIRECTORY.size
+        handle.seek(max(end, 0))
+        record = END_OF_CENTRAL_DIRECTORY.unpack(handle.read(END_OF_CENTRAL_DIRECTORY.size))
+        signature, disk, start_disk, disk_entries, entries, size, start, comment = record
+        if (
+            signature != b"PK\x05\x06"
+            or comment
+            or (disk, start_disk) != (0, 0)
+            or disk_entries != entries
+            or entries != len(infos)
+            or start + size != end
+        ):
+            return [f"{label}: the zip does not end with one plain end-of-central-directory record"]
+        position = 0
+        for info in sorted(infos, key=lambda info: info.header_offset):
+            if info.header_offset != position:
+                return [f"{label}: bytes at {position} that only a streaming zip reader reads"]
+            handle.seek(position)
+            fields = LOCAL_HEADER.unpack(handle.read(LOCAL_HEADER.size))
+            signature, _, flags, method, _, _, crc, compressed, plain, name_size, extra_size = (
+                fields
+            )
+            name = handle.read(name_size)
+            extra = handle.read(extra_size)
+            if (
+                signature != b"PK\x03\x04"
+                or (flags | info.flag_bits) & DATA_DESCRIPTOR_FLAG
+                or name != info.orig_filename.encode("ascii")
+                or (method, crc, compressed, plain)
+                != (info.compress_type, info.CRC, info.compress_size, info.file_size)
+                or UNICODE_PATH_FIELD in _extra_field_ids(extra)
+            ):
+                return [
+                    f"{label}: the local header of {info.orig_filename!r} does not match"
+                    " the central directory"
+                ]
+            position += LOCAL_HEADER.size + name_size + extra_size + info.compress_size
+        if position != start:
+            return [f"{label}: bytes at {position} that only a streaming zip reader reads"]
+    return []
+
+
+def _tar_block(raw: gzip.GzipFile, offset: int) -> bytes:
+    raw.seek(offset)
+    block = raw.read(tarfile.BLOCKSIZE)
+    if len(block) != tarfile.BLOCKSIZE:
+        raise EOFError(f"no tar header at {offset}")
+    return block
+
+
+def tar_layout_problems(label: str, path: Path, members: list[tarfile.TarInfo]) -> list[str]:
+    """Report anything GNU tar could read differently from Python's tarfile. The archive
+    must be members that follow each other from the start, each a POSIX ustar header
+    with at most one pax header before it, then only zero blocks up to one record:
+    Python stops at a damaged header or a zero block where GNU tar can read on, the two
+    take different names when a GNU long name and a pax path name one member, and only
+    Python reads a name prefix in a GNU-format header."""
+    block = tarfile.BLOCKSIZE
+    with gzip.open(path, "rb") as raw:
+        position = 0
+        for info in members:
+            if info.offset != position:
+                return [
+                    f"{label}: bytes at {position} before {info.name!r} that some unpackers read"
+                ]
+            kinds: list[bytes] = []
+            chain = info.offset
+            while chain < info.offset_data - block:
+                header = _tar_block(raw, chain)
+                size = header[124:136].strip(b"\0 ")
+                if header[257:265] != POSIX_MAGIC or not re.fullmatch(rb"[0-7]{1,11}", size):
+                    return [f"{label}: a header of {info.name!r} is not a POSIX ustar header"]
+                kinds.append(header[156:157])
+                chain += block + -(-int(size, 8) // block) * block
+            if chain != info.offset_data - block or _tar_block(raw, chain)[257:265] != POSIX_MAGIC:
+                return [f"{label}: a header of {info.name!r} is not a POSIX ustar header"]
+            if kinds not in ([], [tarfile.XHDTYPE]):
+                return [
+                    f"{label}: {info.name!r} has extension headers {kinds}"
+                    " that unpackers read apart"
+                ]
+            data_size = info.size if info.isfile() else 0
+            position = info.offset_data + -(-data_size // block) * block
+        raw.seek(position)
+        tail = raw.read(TAR_TAIL_LIMIT + 1)
+        if len(tail) > TAR_TAIL_LIMIT or tail.strip(b"\0"):
+            return [
+                f"{label}: data after the end of the archive at {position} that some unpackers read"
+            ]
+    return []
+
+
 def check_wheel(path: Path, member: Member, license_bytes: bytes) -> list[str]:
     """Check a wheel's metadata and its bundled license file."""
     label = path.name
@@ -301,6 +416,9 @@ def check_wheel(path: Path, member: Member, license_bytes: bytes) -> list[str]:
             ]
             if nested:
                 return [f"{label}: entries {nested[:5]} put a .dist-info folder below the top"]
+            problems = zip_layout_problems(label, path, infos)
+            if problems:
+                return problems
             tops = {_target(name, f"{stem}.data").split("/", 1)[0] for name in names}
             folders = sorted(top for top in tops if top.endswith(".dist-info"))
             if folders != [dist_info]:
@@ -332,9 +450,12 @@ def check_sdist(path: Path, member: Member, license_bytes: bytes) -> list[str]:
             members = sdist.getmembers()
             # A link can make another entry write to the license file (a link to a folder,
             # then a file below it), so only regular files and folders are allowed.
-            special = [info.name for info in members if not (info.isfile() or info.isdir())]
+            special = [info.name for info in members if info.type not in TAR_ENTRY_TYPES]
             if special:
                 return [f"{label}: entries {special[:5]} are links or special files"]
+            problems = tar_layout_problems(label, path, members)
+            if problems:
+                return problems
             problems = entry_problems(label, [info.name for info in members], None)
             if problems:
                 return problems
