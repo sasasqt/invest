@@ -7,10 +7,12 @@ import contextlib
 import importlib.util
 import io
 import os
+import struct
 import subprocess
 import sys
 import tarfile
 import zipfile
+import zlib
 from collections.abc import Callable
 from pathlib import Path
 
@@ -190,8 +192,16 @@ def test_changed_license_text_fails(
     assert "differs from the root LICENSE" in out
 
 
+@pytest.mark.parametrize(
+    ("kind", "message"),
+    [
+        (tarfile.SYMTYPE, "entries ['pkg_a-0.1.0/LICENSE'] are links or special files"),
+        (tarfile.DIRTYPE, "no regular file pkg_a-0.1.0/LICENSE"),
+    ],
+    ids=["symlink", "folder"],
+)
 def test_license_entry_that_is_not_a_regular_file_fails(
-    tmp_path: Path, capsys: pytest.CaptureFixture[str]
+    tmp_path: Path, capsys: pytest.CaptureFixture[str], kind: bytes, message: str
 ) -> None:
     root = _repo(tmp_path)
     dist = _good_dist(tmp_path)
@@ -199,12 +209,12 @@ def test_license_entry_that_is_not_a_regular_file_fails(
     with tarfile.open(path, "w:gz") as sdist:
         _add(sdist, f"pkg_a-{VERSION}/PKG-INFO", _metadata("pkg-a"))
         link = tarfile.TarInfo(f"pkg_a-{VERSION}/LICENSE")
-        link.type = tarfile.SYMTYPE
-        link.linkname = "../../outside"
+        link.type = kind
+        link.linkname = "../../outside" if kind == tarfile.SYMTYPE else ""
         sdist.addfile(link)
     status, out = _run(dist, root, capsys)
     assert status == 1
-    assert f"no regular file pkg_a-{VERSION}/LICENSE" in out
+    assert message in out
 
 
 @pytest.mark.parametrize("suffix", [f"-{VERSION}-py3-none-any.whl", f"-{VERSION}.tar.gz"])
@@ -322,7 +332,7 @@ def test_sdist_license_that_links_to_the_right_text_fails(
         sdist.addfile(link)
     status, out = _run(dist, root, capsys)
     assert status == 1
-    assert f"no regular file {prefix}/LICENSE" in out
+    assert f"entries ['{prefix}/LICENSE'] are links or special files" in out
 
 
 def test_non_ascii_metadata_is_reported_on_a_legacy_code_page(tmp_path: Path) -> None:
@@ -683,3 +693,150 @@ def test_second_sdist_for_a_member_fails(
     status, out = _run(dist, root, capsys)
     assert status == 1
     assert "pkg_a: expected one sdist, found" in out
+
+
+def _link(sdist: tarfile.TarFile, name: str, kind: bytes, target: str = "") -> None:
+    info = tarfile.TarInfo(name)
+    info.type = kind
+    info.linkname = target
+    sdist.addfile(info)
+
+
+@pytest.mark.parametrize("case", ["symlink-folder-alias", "fifo"])
+def test_sdist_links_and_special_entries_fail(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str], case: str
+) -> None:
+    root = _repo(tmp_path)
+    dist = _good_dist(tmp_path)
+    p = f"pkg_a-{VERSION}"
+    with tarfile.open(dist / f"{p}.tar.gz", "w:gz") as sdist:
+        _add(sdist, f"{p}/PKG-INFO", _metadata("pkg-a"))
+        _add(sdist, f"{p}/LICENSE", LICENSE_TEXT)
+        if case == "symlink-folder-alias":
+            # Unpackers follow p/d to p, so p/d/LICENSE overwrites p/LICENSE.
+            _link(sdist, f"{p}/d", tarfile.SYMTYPE, ".")
+            _add(sdist, f"{p}/d/LICENSE", b"MIT License\n")
+        else:
+            _link(sdist, f"{p}/pipe", tarfile.FIFOTYPE)
+    status, out = _run(dist, root, capsys)
+    assert status == 1
+    assert "are links or special files" in out
+
+
+@pytest.mark.parametrize(
+    "entry",
+    [
+        "zzz-1.data/purelib/{dist_info}/licenses/LICENSE",
+        "{stem}.data/data/lib/python3.13/site-packages/{dist_info}/licenses/LICENSE",
+        "{stem}.data/scripts/PKG_A-0.1.0.DIST-INFO/METADATA",
+    ],
+)
+def test_wheel_dist_info_folder_below_the_top_fails(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str], entry: str
+) -> None:
+    root = _repo(tmp_path)
+    dist = _good_dist(tmp_path)
+    stem = f"pkg_a-{VERSION}"
+    dist_info = f"{stem}.dist-info"
+    _wheel_entries(
+        dist,
+        [
+            (f"{dist_info}/METADATA", _metadata("pkg-a")),
+            (f"{dist_info}/licenses/LICENSE", LICENSE_TEXT),
+            (entry.format(stem=stem, dist_info=dist_info), b"MIT License\n"),
+        ],
+    )
+    status, out = _run(dist, root, capsys)
+    assert status == 1
+    assert "put a .dist-info folder below the top" in out
+
+
+@pytest.mark.parametrize("renames_license", [True, False], ids=["hides-license", "becomes-license"])
+def test_wheel_entry_with_a_unicode_path_field_fails(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str], renames_license: bool
+) -> None:
+    """Python 3.12 and later apply a zip Unicode Path field (0x7075), Python 3.11 ignores
+    it, so the two see different entries under the license file's name: either a second
+    license entry that only 3.11 sees, or a license entry that only 3.12 and later see."""
+    root = _repo(tmp_path)
+    dist = _good_dist(tmp_path)
+    dist_info = f"pkg_a-{VERSION}.dist-info"
+    license_name = f"{dist_info}/licenses/LICENSE"
+    path = dist / f"pkg_a-{VERSION}-py3-none-any.whl"
+    path.unlink()
+    with zipfile.ZipFile(path, "w") as wheel:
+        wheel.writestr(f"{dist_info}/METADATA", _metadata("pkg-a"))
+        if renames_license:
+            wheel.writestr(license_name, LICENSE_TEXT)
+            raw, shown, data = license_name, "zzz/NOTICE", b"MIT License\n"
+        else:
+            raw, shown, data = "zzz/NOTICE", license_name, LICENSE_TEXT
+        info = zipfile.ZipInfo(raw)
+        payload = struct.pack("<BL", 1, zlib.crc32(raw.encode())) + shown.encode()
+        info.extra = struct.pack("<HH", 0x7075, len(payload)) + payload
+        with (
+            pytest.warns(UserWarning, match="Duplicate name") if renames_license else _no_warning()
+        ):
+            wheel.writestr(info, data)
+    status, out = _run(dist, root, capsys)
+    assert status == 1
+    assert "carry a zip Unicode Path field" in out
+
+
+def test_wheel_entry_name_that_readers_cut_at_a_nul_fails(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    root = _repo(tmp_path)
+    dist = _good_dist(tmp_path)
+    dist_info = f"pkg_a-{VERSION}.dist-info"
+    path = dist / f"pkg_a-{VERSION}-py3-none-any.whl"
+    _wheel_entries(
+        dist,
+        [
+            (f"{dist_info}/METADATA", _metadata("pkg-a")),
+            (f"{dist_info}/licenses/LICENSE#x", LICENSE_TEXT),
+        ],
+    )
+    # Python's zipfile cuts a name at a NUL byte; other readers keep the whole name.
+    data = path.read_bytes()
+    assert data.count(b"LICENSE#x") == 2
+    path.write_bytes(data.replace(b"LICENSE#x", b"LICENSE\0x"))
+    status, out = _run(dist, root, capsys)
+    assert status == 1
+    assert "are named differently by some readers" in out
+
+
+@pytest.mark.parametrize(
+    "name",
+    ["{p}/LICENSE::$DATA", "{p}/LICENSE:x", "{p}/PKG-I~1", "{p}/LICENSE\u200c", "{p}/LIC\x01"],
+    ids=["ntfs-stream", "colon", "short-name", "zero-width", "control"],
+)
+def test_sdist_entry_names_some_file_systems_alias_fail(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str], name: str
+) -> None:
+    root = _repo(tmp_path)
+    dist = _good_dist(tmp_path)
+    p = f"pkg_a-{VERSION}"
+    _sdist_entries(
+        dist,
+        [
+            (f"{p}/PKG-INFO", _metadata("pkg-a")),
+            (f"{p}/LICENSE", LICENSE_TEXT),
+            (name.format(p=p), b"MIT License\n"),
+        ],
+    )
+    status, out = _run(dist, root, capsys)
+    assert status == 1
+    assert "not plain relative paths" in out
+
+
+@pytest.mark.parametrize("build", [_wheel, _sdist])
+def test_metadata_that_is_not_utf8_fails(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str], build: Builder
+) -> None:
+    root = _repo(tmp_path)
+    dist = _good_dist(tmp_path)
+    build(dist, "pkg_a", _metadata("pkg-a") + "Summary: caf\u00e9\n".encode("latin-1"))
+    status, out = _run(dist, root, capsys)
+    assert status == 1
+    assert "is not UTF-8" in out

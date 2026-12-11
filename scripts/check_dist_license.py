@@ -18,10 +18,17 @@ license statement (no legacy ``License`` field, no ``License ::`` classifier), a
 folder must be the one the wheel's file name names and the only one, and
 ``<name>-<version>/LICENSE`` in the source archive, where it must be a regular file,
 not a link) whose bytes equal the root ``LICENSE``. Every entry name must be a plain
-relative path (no backslash, leading ``/``, empty, ``.`` or ``..`` part), and no two
-entries may write the same file on a common file system (case and trailing dots or
-spaces ignored, a wheel's ``.data/purelib`` and ``.data/platlib`` files mapped to where
-they install), so the entry found by its exact name is the one an unpacker writes.
+relative path in printable ASCII (no leading ``/``, no empty, ``.`` or ``..`` part, no
+backslash, no character Windows forbids in names, no ``~`` before a digit as in 8.3
+short names), and no two entries may write the same file on a common file system (case
+and trailing dots or spaces ignored, a wheel's ``.data/purelib`` and ``.data/platlib``
+files mapped to where they install). A source archive may hold only regular files and
+folders, no links or special files. A wheel may hold no ``.dist-info`` folder below the
+top level (pip installs every top-level ``*.data`` folder, and its ``data`` scheme can
+point into site-packages), and no entry whose name zip readers take differently (a zip
+Unicode Path field, or a name Python's reader changes, such as one cut at a NUL byte).
+With all that, the entry found by its exact name is the one an unpacker or installer
+writes to that file.
 Other files in the folder, such as the ``.gitignore`` that uv writes there, are
 ignored; a wheel or source archive that belongs to no member is reported. The archives
 are read, never extracted.
@@ -35,6 +42,7 @@ from __future__ import annotations
 import argparse
 import io
 import re
+import struct
 import sys
 import tarfile
 import tomllib
@@ -65,6 +73,12 @@ READABLE_ERRORS = (
     UnicodeDecodeError,
 )
 LIB_SCHEMES = ("purelib", "platlib")
+UNICODE_PATH_FIELD = 0x7075
+# A character that some file system or unpacker drops, maps or treats specially: anything
+# outside printable ASCII (control, zero-width and other non-ASCII characters), the
+# characters Windows forbids in names (":" also opens an NTFS stream), and "~" followed by a
+# digit, the pattern of Windows 8.3 short names.
+UNSAFE_NAME = re.compile(r'[^\x20-\x7e]|[\\:*?"<>|]|~[0-9]')
 
 
 class ConfigError(Exception):
@@ -175,11 +189,45 @@ def check_metadata(label: str, metadata: Message, member: Member) -> list[str]:
 
 def plain_entry(name: str) -> bool:
     """Whether an archive entry name is a plain relative path that every unpacker places
-    the same way: ``/``-separated, with no backslash, no leading ``/`` and no empty,
-    ``.`` or ``..`` part (a directory entry may end with one ``/``)."""
+    the same way: ``/``-separated printable ASCII, with no leading ``/``, no empty, ``.``
+    or ``..`` part (a directory entry may end with one ``/``) and no character that
+    ``UNSAFE_NAME`` matches, such as a backslash or a colon."""
     path = name[:-1] if name.endswith("/") else name
     parts = path.split("/")
-    return bool(path) and "\\" not in path and all(part not in ("", ".", "..") for part in parts)
+    return (
+        bool(path)
+        and not UNSAFE_NAME.search(path)
+        and all(part not in ("", ".", "..") for part in parts)
+    )
+
+
+def _extra_field_ids(extra: bytes) -> list[int]:
+    """The header ids of a zip entry's extra fields (each: id, size, then size bytes)."""
+    ids: list[int] = []
+    offset = 0
+    while offset + 4 <= len(extra):
+        field_id, size = struct.unpack_from("<HH", extra, offset)
+        ids.append(field_id)
+        offset += 4 + size
+    return ids
+
+
+def zip_name_problems(label: str, infos: list[zipfile.ZipInfo]) -> list[str]:
+    """Report entries whose name not every zip reader takes the same way: a Unicode Path
+    field (0x7075), which Python 3.12 and later apply and Python 3.11 ignores, and a name
+    that this reader changed (cut at a NUL byte, or a Windows separator replaced)."""
+    unicode_path = [
+        info.orig_filename for info in infos if UNICODE_PATH_FIELD in _extra_field_ids(info.extra)
+    ]
+    if unicode_path:
+        return [
+            f"{label}: entries {unicode_path[:5]} carry a zip Unicode Path field (0x7075),"
+            " which some readers apply and others ignore"
+        ]
+    renamed = [info.orig_filename for info in infos if info.orig_filename != info.filename]
+    if renamed:
+        return [f"{label}: entries {renamed[:5]!r} are named differently by some readers"]
+    return []
 
 
 def _fold(path: str) -> str:
@@ -203,9 +251,9 @@ def _target(name: str, data_dir: str | None) -> str:
 def entry_problems(label: str, names: list[str], data_dir: str | None) -> list[str]:
     """Report entry names that are not plain, and entries that write the same file.
 
-    With every name plain and no two entries landing on the same file (on any common
-    file system, and for a wheel after mapping its lib data schemes), a lookup by exact
-    name finds the only entry an unpacker or installer writes to that file.
+    Together with the link check for source archives and the zip-name and nested
+    ``.dist-info`` checks for wheels, this makes a lookup by exact name find the only
+    entry an unpacker or installer writes to that file.
     """
     odd = [name for name in names if not plain_entry(name)]
     if odd:
@@ -237,9 +285,22 @@ def check_wheel(path: Path, member: Member, license_bytes: bytes) -> list[str]:
         with zipfile.ZipFile(path) as wheel:
             infos = wheel.infolist()
             names = [info.filename for info in infos]
-            problems = entry_problems(label, names, f"{stem}.data")
+            problems = zip_name_problems(label, infos) or entry_problems(
+                label, names, f"{stem}.data"
+            )
             if problems:
                 return problems
+            # pip installs every top-level "*.data" folder, and its "data" scheme can point
+            # into site-packages, so only a top-level .dist-info folder is allowed.
+            nested = [
+                name
+                for name in names
+                if any(
+                    _fold(part).endswith(".dist-info") for part in name.rstrip("/").split("/")[1:]
+                )
+            ]
+            if nested:
+                return [f"{label}: entries {nested[:5]} put a .dist-info folder below the top"]
             tops = {_target(name, f"{stem}.data").split("/", 1)[0] for name in names}
             folders = sorted(top for top in tops if top.endswith(".dist-info"))
             if folders != [dist_info]:
@@ -269,6 +330,11 @@ def check_sdist(path: Path, member: Member, license_bytes: bytes) -> list[str]:
     try:
         with tarfile.open(path, "r:gz") as sdist:
             members = sdist.getmembers()
+            # A link can make another entry write to the license file (a link to a folder,
+            # then a file below it), so only regular files and folders are allowed.
+            special = [info.name for info in members if not (info.isfile() or info.isdir())]
+            if special:
+                return [f"{label}: entries {special[:5]} are links or special files"]
             problems = entry_problems(label, [info.name for info in members], None)
             if problems:
                 return problems
