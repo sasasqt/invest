@@ -12,11 +12,12 @@ named in the root ``pyproject.toml`` it expects exactly one wheel and one source
 in the folder, and checks in each: core metadata version 2.4 or later (the first that
 has ``License-Expression``), the member's ``Name``, ``License-Expression`` equal to the
 member's declared ``license``, a ``License-File: LICENSE`` entry, and a ``LICENSE`` file
-(``<name>-<version>.dist-info/licenses/LICENSE`` in the wheel,
-``<name>-<version>/LICENSE`` in the source archive) whose bytes equal the root
-``LICENSE``. Other files in the folder, such as the ``.gitignore`` that uv writes there,
-are ignored; a wheel or source archive that belongs to no member is reported. The
-archives are read, never extracted.
+(``<name>-<version>.dist-info/licenses/LICENSE`` in the wheel, where the ``.dist-info``
+folder must be the one the wheel's file name names and the only one, and
+``<name>-<version>/LICENSE`` in the source archive, where it must be a regular file,
+not a link) whose bytes equal the root ``LICENSE``. Other files in the folder, such as
+the ``.gitignore`` that uv writes there, are ignored; a wheel or source archive that
+belongs to no member is reported. The archives are read, never extracted.
 
 The exit status is 1 when any check fails, 2 when the folder, the root ``LICENSE`` or
 the workspace configuration cannot be read, and 0 otherwise.
@@ -25,6 +26,7 @@ the workspace configuration cannot be read, and 0 otherwise.
 from __future__ import annotations
 
 import argparse
+import io
 import re
 import sys
 import tarfile
@@ -34,12 +36,16 @@ from dataclasses import dataclass
 from email.message import Message
 from email.parser import HeaderParser
 from pathlib import Path
+from typing import Literal
 
 ROOT = Path(__file__).resolve().parents[1]
 LICENSE_FILE = "LICENSE"
 MIN_METADATA_VERSION = (2, 4)
 WHEEL_SUFFIX = ".whl"
 SDIST_SUFFIX = ".tar.gz"
+
+ArchiveKind = Literal["wheel", "sdist"]
+ARCHIVE_KINDS: tuple[ArchiveKind, ...] = ("wheel", "sdist")
 
 
 class ConfigError(Exception):
@@ -132,15 +138,18 @@ def check_metadata(label: str, metadata: Message, member: Member) -> list[str]:
 def check_wheel(path: Path, member: Member, license_bytes: bytes) -> list[str]:
     """Check a wheel's metadata and its bundled license file."""
     label = path.name
+    parts = path.name[: -len(WHEEL_SUFFIX)].split("-")
+    if len(parts) not in (5, 6):
+        return [f"{label}: not a wheel file name (name-version[-build]-python-abi-platform)"]
+    dist_info = f"{parts[0]}-{parts[1]}.dist-info"
     try:
         with zipfile.ZipFile(path) as wheel:
             names = set(wheel.namelist())
             metadata_names = sorted(
                 n for n in names if re.fullmatch(r"[^/]+\.dist-info/METADATA", n)
             )
-            if len(metadata_names) != 1:
-                return [f"{label}: expected one .dist-info/METADATA, found {metadata_names}"]
-            dist_info = metadata_names[0].rsplit("/", 1)[0]
+            if metadata_names != [f"{dist_info}/METADATA"]:
+                return [f"{label}: expected {dist_info}/METADATA alone, found {metadata_names}"]
             problems = check_metadata(label, _headers(wheel.read(metadata_names[0])), member)
             license_name = f"{dist_info}/licenses/{LICENSE_FILE}"
             if license_name not in names:
@@ -153,10 +162,14 @@ def check_wheel(path: Path, member: Member, license_bytes: bytes) -> list[str]:
 
 
 def _regular_file(archive: tarfile.TarFile, name: str) -> bytes | None:
+    """Return the bytes of a regular file entry; None for a missing entry or a link."""
     try:
-        handle = archive.extractfile(name)
+        info = archive.getmember(name)
     except KeyError:
         return None
+    if not info.isfile():
+        return None
+    handle = archive.extractfile(info)
     if handle is None:
         return None
     with handle:
@@ -195,10 +208,11 @@ def check(dist: Path, root: Path) -> tuple[list[str], list[str]]:
         raise ConfigError(str(error)) from error
     passed: list[str] = []
     problems: list[str] = []
-    found: dict[tuple[str, str], list[Path]] = {
-        (name, kind): [] for name in members for kind in ("wheel", "sdist")
+    found: dict[tuple[str, ArchiveKind], list[Path]] = {
+        (name, kind): [] for name in members for kind in ARCHIVE_KINDS
     }
     for path in files:
+        kind: ArchiveKind
         if path.name.endswith(WHEEL_SUFFIX):
             kind = "wheel"
         elif path.name.endswith(SDIST_SUFFIX):
@@ -228,6 +242,9 @@ def main(argv: list[str] | None = None) -> int:
         "--root", type=Path, default=ROOT, help="repository root (default: this checkout)"
     )
     args = parser.parse_args(argv)
+    if isinstance(sys.stdout, io.TextIOWrapper):
+        # Metadata values may hold characters a legacy code page cannot print.
+        sys.stdout.reconfigure(errors="backslashreplace")
     try:
         passed, problems = check(args.dist, args.root)
     except ConfigError as error:

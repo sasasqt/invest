@@ -4,9 +4,12 @@ from __future__ import annotations
 
 import importlib.util
 import io
+import os
+import subprocess
 import sys
 import tarfile
 import zipfile
+from collections.abc import Callable
 from pathlib import Path
 
 import pytest
@@ -24,6 +27,7 @@ LICENSE_TEXT = b"GNU AFFERO GENERAL PUBLIC LICENSE\nVersion 3\n"
 EXPRESSION = "AGPL-3.0-or-later"
 MEMBERS = {"pkg-a": "pkg_a", "pkg-b": "pkg_b"}
 VERSION = "0.1.0"
+Builder = Callable[..., Path]
 
 
 def _metadata(project: str, **override: str | None) -> bytes:
@@ -130,13 +134,12 @@ def test_good_archives_pass_and_other_files_are_ignored(
 def test_wrong_metadata_fails(
     tmp_path: Path,
     capsys: pytest.CaptureFixture[str],
-    build: object,
+    build: Builder,
     override: dict[str, str | None],
     message: str,
 ) -> None:
     root = _repo(tmp_path)
     dist = _good_dist(tmp_path)
-    assert callable(build)
     build(dist, "pkg_a", _metadata("pkg-a", **override))
     status, out = _run(dist, root, capsys)
     assert status == 1
@@ -159,11 +162,10 @@ def test_duplicate_license_expression_fails(
 
 @pytest.mark.parametrize("build", [_wheel, _sdist])
 def test_missing_license_file_fails(
-    tmp_path: Path, capsys: pytest.CaptureFixture[str], build: object
+    tmp_path: Path, capsys: pytest.CaptureFixture[str], build: Builder
 ) -> None:
     root = _repo(tmp_path)
     dist = _good_dist(tmp_path)
-    assert callable(build)
     build(dist, "pkg_b", _metadata("pkg-b"), license_bytes=None)
     status, out = _run(dist, root, capsys)
     assert status == 1
@@ -172,11 +174,10 @@ def test_missing_license_file_fails(
 
 @pytest.mark.parametrize("build", [_wheel, _sdist])
 def test_changed_license_text_fails(
-    tmp_path: Path, capsys: pytest.CaptureFixture[str], build: object
+    tmp_path: Path, capsys: pytest.CaptureFixture[str], build: Builder
 ) -> None:
     root = _repo(tmp_path)
     dist = _good_dist(tmp_path)
-    assert callable(build)
     build(dist, "pkg_b", _metadata("pkg-b"), license_bytes=LICENSE_TEXT[:-1])
     status, out = _run(dist, root, capsys)
     assert status == 1
@@ -255,7 +256,7 @@ def test_wheel_without_one_metadata_file_fails(
         wheel.writestr("other-1.0.dist-info/METADATA", _metadata("pkg-a"))
     status, out = _run(dist, root, capsys)
     assert status == 1
-    assert "expected one .dist-info/METADATA" in out
+    assert f"expected pkg_a-{VERSION}.dist-info/METADATA alone" in out
 
 
 def test_unreadable_inputs_exit_2(tmp_path: Path, capsys: pytest.CaptureFixture[str]) -> None:
@@ -281,3 +282,59 @@ def test_this_workspace_declares_a_license_for_every_member() -> None:
         "invest_mining",
         "invest_evaluation",
     }
+
+
+def test_wheel_whose_dist_info_folder_names_another_package_fails(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    root = _repo(tmp_path)
+    dist = _good_dist(tmp_path)
+    path = dist / f"pkg_a-{VERSION}-py3-none-any.whl"
+    path.unlink()
+    with zipfile.ZipFile(path, "w") as wheel:
+        wheel.writestr("other-9.dist-info/METADATA", _metadata("pkg-a"))
+        wheel.writestr("other-9.dist-info/licenses/LICENSE", LICENSE_TEXT)
+    status, out = _run(dist, root, capsys)
+    assert status == 1
+    assert f"expected pkg_a-{VERSION}.dist-info" in out
+
+
+@pytest.mark.parametrize("link_type", [tarfile.SYMTYPE, tarfile.LNKTYPE])
+def test_sdist_license_that_links_to_the_right_text_fails(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str], link_type: bytes
+) -> None:
+    root = _repo(tmp_path)
+    dist = _good_dist(tmp_path)
+    prefix = f"pkg_a-{VERSION}"
+    path = dist / f"{prefix}.tar.gz"
+    with tarfile.open(path, "w:gz") as sdist:
+        _add(sdist, f"{prefix}/PKG-INFO", _metadata("pkg-a"))
+        _add(sdist, f"{prefix}/docs/LICENSE", LICENSE_TEXT)
+        link = tarfile.TarInfo(f"{prefix}/LICENSE")
+        link.type = link_type
+        link.linkname = "docs/LICENSE" if link_type == tarfile.SYMTYPE else f"{prefix}/docs/LICENSE"
+        sdist.addfile(link)
+    status, out = _run(dist, root, capsys)
+    assert status == 1
+    assert f"no regular file {prefix}/LICENSE" in out
+
+
+def test_non_ascii_metadata_is_reported_on_a_legacy_code_page(tmp_path: Path) -> None:
+    root = _repo(tmp_path)
+    dist = _good_dist(tmp_path)
+    _wheel(dist, "pkg_a", _metadata("pkg-a", Name="pkg-aα"))
+    result = subprocess.run(
+        [
+            sys.executable,
+            str(ROOT / "scripts/check_dist_license.py"),
+            str(dist),
+            "--root",
+            str(root),
+        ],
+        capture_output=True,
+        env={**os.environ, "PYTHONIOENCODING": "cp1252"},
+        check=False,
+    )
+    assert result.returncode == 1, result.stderr
+    assert b"Traceback" not in result.stderr
+    assert b"Name 'pkg-a" in result.stdout
