@@ -1,4 +1,5 @@
-"""The built-archive license check used by CI fails on every way a license can go missing."""
+"""The built-archive license check used by CI: good archives pass, and each way a tested
+license entry or license field can go wrong or be shadowed fails."""
 
 from __future__ import annotations
 
@@ -132,7 +133,7 @@ def test_good_archives_pass_and_other_files_are_ignored(
         ({"License-File": None}, "no License-File: LICENSE entry"),
         ({"License-File": "COPYING"}, "no License-File: LICENSE entry"),
         ({"Metadata-Version": "2.3"}, "older than 2.4"),
-        ({"Metadata-Version": "2.x"}, "older than 2.4"),
+        ({"Metadata-Version": "2.x"}, "is not a metadata version"),
         ({"Name": "other"}, "Name 'other' is not 'pkg_a'"),
     ],
 )
@@ -345,9 +346,16 @@ def test_non_ascii_metadata_is_reported_on_a_legacy_code_page(tmp_path: Path) ->
     assert b"Name 'pkg-a" in result.stdout
 
 
-@pytest.mark.parametrize("alias", ["./{prefix}/LICENSE", "{prefix}/./LICENSE", "{prefix}/LICENSE"])
+@pytest.mark.parametrize(
+    ("alias", "message"),
+    [
+        ("./{prefix}/LICENSE", "not plain relative paths"),
+        ("{prefix}/./LICENSE", "not plain relative paths"),
+        ("{prefix}/LICENSE", "write the same file on some systems"),
+    ],
+)
 def test_sdist_with_a_second_license_entry_fails(
-    tmp_path: Path, capsys: pytest.CaptureFixture[str], alias: str
+    tmp_path: Path, capsys: pytest.CaptureFixture[str], alias: str, message: str
 ) -> None:
     root = _repo(tmp_path)
     dist = _good_dist(tmp_path)
@@ -358,7 +366,7 @@ def test_sdist_with_a_second_license_entry_fails(
         _add(sdist, alias.format(prefix=prefix), b"other text\n")
     status, out = _run(dist, root, capsys)
     assert status == 1
-    assert f"2 entries for {prefix}/LICENSE" in out
+    assert message in out
 
 
 def test_sdist_with_a_second_pkg_info_entry_fails(
@@ -373,14 +381,18 @@ def test_sdist_with_a_second_pkg_info_entry_fails(
         _add(sdist, f"{prefix}/LICENSE", LICENSE_TEXT)
     status, out = _run(dist, root, capsys)
     assert status == 1
-    assert f"2 entries for {prefix}/PKG-INFO" in out
+    assert f"entries ['./{prefix}/PKG-INFO'] are not plain relative paths" in out
 
 
 @pytest.mark.parametrize(
-    "alias", ["./{dist_info}/licenses/LICENSE", "{dist_info}/licenses/LICENSE"]
+    ("alias", "message"),
+    [
+        ("./{dist_info}/licenses/LICENSE", "not plain relative paths"),
+        ("{dist_info}/licenses/LICENSE", "write the same file on some systems"),
+    ],
 )
 def test_wheel_with_a_second_license_entry_fails(
-    tmp_path: Path, capsys: pytest.CaptureFixture[str], alias: str
+    tmp_path: Path, capsys: pytest.CaptureFixture[str], alias: str, message: str
 ) -> None:
     root = _repo(tmp_path)
     dist = _good_dist(tmp_path)
@@ -394,7 +406,7 @@ def test_wheel_with_a_second_license_entry_fails(
         wheel.writestr(alias.format(dist_info=dist_info), b"other text\n")
     status, out = _run(dist, root, capsys)
     assert status == 1
-    assert f"2 entries for {dist_info}/licenses/LICENSE" in out
+    assert message in out
 
 
 def test_wheel_with_a_second_dist_info_folder_fails(
@@ -441,3 +453,233 @@ def test_wheel_without_metadata_fails(tmp_path: Path, capsys: pytest.CaptureFixt
     status, out = _run(dist, root, capsys)
     assert status == 1
     assert f"no regular file pkg_a-{VERSION}.dist-info/METADATA" in out
+
+
+def test_wheel_with_a_license_folder_in_place_of_the_file_fails(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    root = _repo(tmp_path)
+    dist = _good_dist(tmp_path)
+    dist_info = f"pkg_a-{VERSION}.dist-info"
+    _wheel_entries(
+        dist,
+        [(f"{dist_info}/METADATA", _metadata("pkg-a")), (f"{dist_info}/licenses/LICENSE/", b"")],
+    )
+    status, out = _run(dist, root, capsys)
+    assert status == 1
+    assert f"no regular file {dist_info}/licenses/LICENSE" in out
+
+
+def _sdist_entries(dist: Path, entries: list[tuple[str, bytes]]) -> None:
+    with tarfile.open(dist / f"pkg_a-{VERSION}.tar.gz", "w:gz") as sdist:
+        for name, data in entries:
+            _add(sdist, name, data)
+
+
+def _wheel_entries(dist: Path, entries: list[tuple[str, bytes]]) -> None:
+    path = dist / f"pkg_a-{VERSION}-py3-none-any.whl"
+    path.unlink()
+    with zipfile.ZipFile(path, "w") as wheel:
+        for name, data in entries:
+            wheel.writestr(name, data)
+
+
+@pytest.mark.parametrize(
+    "license_name",
+    ["{p}\\LICENSE", "{p}/x/../LICENSE", "/{p}/LICENSE", "{p}//LICENSE", "./{p}/LICENSE"],
+)
+def test_sdist_entry_names_unpackers_place_elsewhere_fail(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str], license_name: str
+) -> None:
+    root = _repo(tmp_path)
+    dist = _good_dist(tmp_path)
+    prefix = f"pkg_a-{VERSION}"
+    _sdist_entries(
+        dist,
+        [(f"{prefix}/PKG-INFO", _metadata("pkg-a")), (license_name.format(p=prefix), LICENSE_TEXT)],
+    )
+    status, out = _run(dist, root, capsys)
+    assert status == 1
+    assert "not plain relative paths" in out
+
+
+@pytest.mark.parametrize(
+    "license_name",
+    ["{d}\\licenses\\LICENSE", "{d}/licenses/../licenses/LICENSE", "/{d}/licenses/LICENSE"],
+)
+def test_wheel_entry_names_unpackers_place_elsewhere_fail(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str], license_name: str
+) -> None:
+    root = _repo(tmp_path)
+    dist = _good_dist(tmp_path)
+    dist_info = f"pkg_a-{VERSION}.dist-info"
+    _wheel_entries(
+        dist,
+        [
+            (f"{dist_info}/METADATA", _metadata("pkg-a")),
+            (license_name.format(d=dist_info), LICENSE_TEXT),
+        ],
+    )
+    status, out = _run(dist, root, capsys)
+    assert status == 1
+    assert "not plain relative paths" in out
+
+
+@pytest.mark.parametrize(
+    "second",
+    [
+        "{d}/licenses/license",
+        "{d}/licenses/LICENSE.",
+        "{d}/licenses/LICENSE ",
+        "pkg_a-0.1.0.data/purelib/{d}/licenses/LICENSE",
+        "pkg_a-0.1.0.data/platlib/{d}/licenses/LICENSE",
+    ],
+)
+def test_wheel_entries_that_write_the_same_file_fail(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str], second: str
+) -> None:
+    root = _repo(tmp_path)
+    dist = _good_dist(tmp_path)
+    dist_info = f"pkg_a-{VERSION}.dist-info"
+    _wheel_entries(
+        dist,
+        [
+            (f"{dist_info}/METADATA", _metadata("pkg-a")),
+            (f"{dist_info}/licenses/LICENSE", LICENSE_TEXT),
+            (second.format(d=dist_info), b"MIT License\n"),
+        ],
+    )
+    status, out = _run(dist, root, capsys)
+    assert status == 1
+    assert "write the same file on some systems" in out
+
+
+def test_wheel_data_scheme_files_do_not_clash_with_package_files(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    root = _repo(tmp_path)
+    dist = _good_dist(tmp_path)
+    dist_info = f"pkg_a-{VERSION}.dist-info"
+    _wheel_entries(
+        dist,
+        [
+            (f"{dist_info}/METADATA", _metadata("pkg-a")),
+            (f"{dist_info}/licenses/LICENSE", LICENSE_TEXT),
+            ("pkg_a/run.py", b""),
+            (f"pkg_a-{VERSION}.data/scripts/pkg_a/run.py", b""),
+        ],
+    )
+    status, out = _run(dist, root, capsys)
+    assert status == 0, out
+
+
+def test_sdist_entries_that_differ_only_in_case_fail(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    root = _repo(tmp_path)
+    dist = _good_dist(tmp_path)
+    prefix = f"pkg_a-{VERSION}"
+    _sdist_entries(
+        dist,
+        [
+            (f"{prefix}/PKG-INFO", _metadata("pkg-a")),
+            (f"{prefix}/LICENSE", LICENSE_TEXT),
+            (f"PKG_A-{VERSION}/LICENSE", b"MIT License\n"),
+        ],
+    )
+    status, out = _run(dist, root, capsys)
+    assert status == 1
+    assert "write the same file on some systems" in out
+
+
+@pytest.mark.parametrize("build", [_wheel, _sdist])
+@pytest.mark.parametrize(
+    ("extra", "message"),
+    [
+        ("Classifier: License :: OSI Approved :: MIT License", "license classifier"),
+        ("License: MIT", "legacy License field"),
+        ("Name: pkg-a", "expected one Name"),
+        ("Metadata-Version: 2.4", "expected one Metadata-Version"),
+    ],
+)
+def test_second_license_statement_or_repeated_field_fails(
+    tmp_path: Path,
+    capsys: pytest.CaptureFixture[str],
+    build: Builder,
+    extra: str,
+    message: str,
+) -> None:
+    root = _repo(tmp_path)
+    dist = _good_dist(tmp_path)
+    metadata = _metadata("pkg-a").replace(b"License-File", f"{extra}\nLicense-File".encode(), 1)
+    build(dist, "pkg_a", metadata)
+    status, out = _run(dist, root, capsys)
+    assert status == 1
+    assert message in out
+
+
+@pytest.mark.parametrize(
+    "version", ["\u0662.\u0664", "2." + "4" * 5000], ids=["arabic-digits", "5000-digits"]
+)
+def test_odd_metadata_versions_are_reported_without_a_crash(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str], version: str
+) -> None:
+    root = _repo(tmp_path)
+    dist = _good_dist(tmp_path)
+    _wheel(dist, "pkg_a", _metadata("pkg-a", **{"Metadata-Version": version}))
+    status, out = _run(dist, root, capsys)
+    assert status == 1
+    assert "is not a metadata version" in out
+
+
+def test_license_expression_case_follows_spdx(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    root = _repo(tmp_path)
+    for project in MEMBERS:
+        text = (root / project / "pyproject.toml").read_text(encoding="utf-8")
+        (root / project / "pyproject.toml").write_text(
+            text.replace(EXPRESSION, EXPRESSION.lower()), encoding="utf-8"
+        )
+    status, out = _run(_good_dist(tmp_path), root, capsys)
+    assert status == 0, out
+
+
+@pytest.mark.parametrize("cut", ["half", "flipped"])
+@pytest.mark.parametrize("kind", ["wheel", "sdist"])
+def test_damaged_archives_are_reported_without_a_crash(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str], cut: str, kind: str
+) -> None:
+    root = _repo(tmp_path)
+    dist = _good_dist(tmp_path)
+    name = f"pkg_a-{VERSION}-py3-none-any.whl" if kind == "wheel" else f"pkg_a-{VERSION}.tar.gz"
+    if kind == "wheel":
+        path = dist / name
+        path.unlink()
+        with zipfile.ZipFile(path, "w", compression=zipfile.ZIP_DEFLATED) as wheel:
+            wheel.writestr(f"pkg_a-{VERSION}.dist-info/METADATA", _metadata("pkg-a"))
+            wheel.writestr(f"pkg_a-{VERSION}.dist-info/licenses/LICENSE", LICENSE_TEXT * 50)
+    data = bytearray((dist / name).read_bytes())
+    if cut == "half":
+        data = data[: len(data) // 2]
+    else:
+        start = 40 if kind == "wheel" else 20
+        for i in range(start, start + 8):
+            data[i] ^= 0xFF
+    (dist / name).write_bytes(bytes(data))
+    status, out = _run(dist, root, capsys)
+    assert status == 1
+    assert f"FAIL {name}: cannot read the" in out
+    assert "archive(s) passed" in out
+
+
+def test_second_sdist_for_a_member_fails(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    root = _repo(tmp_path)
+    dist = _good_dist(tmp_path)
+    second = dist / "pkg_a-0.2.0.tar.gz"
+    second.write_bytes((dist / f"pkg_a-{VERSION}.tar.gz").read_bytes())
+    status, out = _run(dist, root, capsys)
+    assert status == 1
+    assert "pkg_a: expected one sdist, found" in out

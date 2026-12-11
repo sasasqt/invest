@@ -9,17 +9,22 @@ Hatchling writes the license metadata from ``license`` and ``license-files`` in 
 package's ``pyproject.toml``, but it does not fail when a listed license file is
 missing, so this check reads the built archives themselves. For every workspace member
 named in the root ``pyproject.toml`` it expects exactly one wheel and one source archive
-in the folder, and checks in each: core metadata version 2.4 or later (the first that
-has ``License-Expression``), the member's ``Name``, ``License-Expression`` equal to the
-member's declared ``license``, a ``License-File: LICENSE`` entry, and a ``LICENSE`` file
+in the folder, and checks in each: one core metadata version, 2.4 or later (the first
+that has ``License-Expression``), one ``Name`` naming the member, ``License-Expression``
+equal to the member's declared ``license`` (case ignored, as in SPDX) and no other
+license statement (no legacy ``License`` field, no ``License ::`` classifier), a
+``License-File: LICENSE`` entry, and a ``LICENSE`` file
 (``<name>-<version>.dist-info/licenses/LICENSE`` in the wheel, where the ``.dist-info``
 folder must be the one the wheel's file name names and the only one, and
 ``<name>-<version>/LICENSE`` in the source archive, where it must be a regular file,
-not a link) whose bytes equal the root ``LICENSE``. Each of these entries must appear
-exactly once, counting every spelling an unpacker writes to the same file (``./a``,
-``a/./b``). Other files in the folder, such as
-the ``.gitignore`` that uv writes there, are ignored; a wheel or source archive that
-belongs to no member is reported. The archives are read, never extracted.
+not a link) whose bytes equal the root ``LICENSE``. Every entry name must be a plain
+relative path (no backslash, leading ``/``, empty, ``.`` or ``..`` part), and no two
+entries may write the same file on a common file system (case and trailing dots or
+spaces ignored, a wheel's ``.data/purelib`` and ``.data/platlib`` files mapped to where
+they install), so the entry found by its exact name is the one an unpacker writes.
+Other files in the folder, such as the ``.gitignore`` that uv writes there, are
+ignored; a wheel or source archive that belongs to no member is reported. The archives
+are read, never extracted.
 
 The exit status is 1 when any check fails, 2 when the folder, the root ``LICENSE`` or
 the workspace configuration cannot be read, and 0 otherwise.
@@ -29,18 +34,17 @@ from __future__ import annotations
 
 import argparse
 import io
-import posixpath
 import re
 import sys
 import tarfile
 import tomllib
 import zipfile
-from collections.abc import Iterable
+import zlib
 from dataclasses import dataclass
 from email.message import Message
 from email.parser import HeaderParser
 from pathlib import Path
-from typing import Literal, TypeVar
+from typing import Literal
 
 ROOT = Path(__file__).resolve().parents[1]
 LICENSE_FILE = "LICENSE"
@@ -51,7 +55,16 @@ SDIST_SUFFIX = ".tar.gz"
 ArchiveKind = Literal["wheel", "sdist"]
 ARCHIVE_KINDS: tuple[ArchiveKind, ...] = ("wheel", "sdist")
 
-Entry = TypeVar("Entry", zipfile.ZipInfo, tarfile.TarInfo)
+READABLE_ERRORS = (
+    OSError,
+    EOFError,
+    zlib.error,
+    NotImplementedError,
+    zipfile.BadZipFile,
+    tarfile.TarError,
+    UnicodeDecodeError,
+)
+LIB_SCHEMES = ("purelib", "platlib")
 
 
 class ConfigError(Exception):
@@ -114,59 +127,99 @@ def _headers(data: bytes) -> Message:
 
 
 def _version_tuple(text: str) -> tuple[int, ...] | None:
-    if not re.fullmatch(r"\d+(\.\d+)*", text):
+    if not re.fullmatch(r"[0-9]{1,4}(\.[0-9]{1,4}){0,3}", text):
         return None
     return tuple(int(part) for part in text.split("."))
 
 
+def _values(metadata: Message, field: str) -> list[str]:
+    return [str(value).strip() for value in metadata.get_all(field) or []]
+
+
 def check_metadata(label: str, metadata: Message, member: Member) -> list[str]:
-    """Check one archive's core metadata against the member's declaration."""
+    """Check one archive's core metadata against the member's declaration.
+
+    The expression must be the only license statement: PEP 639 deprecates license
+    classifiers and the ``License`` field once ``License-Expression`` is used.
+    """
     problems: list[str] = []
-    version_text = str(metadata.get("Metadata-Version", "")).strip()
+    for field in ("Metadata-Version", "Name"):
+        if len(_values(metadata, field)) != 1:
+            problems.append(f"{label}: expected one {field}, found {_values(metadata, field)}")
+    version_text = (_values(metadata, "Metadata-Version") or [""])[0]
     version = _version_tuple(version_text)
-    if version is None or version < MIN_METADATA_VERSION:
+    if version is None:
+        problems.append(f"{label}: {version_text[:40]!r} is not a metadata version")
+    elif version < MIN_METADATA_VERSION:
         problems.append(
             f"{label}: Metadata-Version {version_text!r} is older than 2.4,"
             " the first version with License-Expression"
         )
-    name = str(metadata.get("Name", "")).strip()
+    name = (_values(metadata, "Name") or [""])[0]
     if normalize(name) != member.name:
         problems.append(f"{label}: Name {name!r} is not {member.name!r}")
-    expressions = [str(value).strip() for value in metadata.get_all("License-Expression") or []]
-    if expressions != [member.license]:
+    expressions = _values(metadata, "License-Expression")
+    if [e.casefold() for e in expressions] != [member.license.casefold()]:
         problems.append(f"{label}: License-Expression {expressions} is not [{member.license!r}]")
-    files = [str(value).strip() for value in metadata.get_all("License-File") or []]
+    legacy = _values(metadata, "License")
+    if legacy:
+        problems.append(f"{label}: legacy License field {legacy} beside the expression")
+    classifiers = [c for c in _values(metadata, "Classifier") if c.startswith("License ::")]
+    if classifiers:
+        problems.append(f"{label}: license classifier {classifiers} beside the expression")
+    files = _values(metadata, "License-File")
     if LICENSE_FILE not in files:
         problems.append(f"{label}: no License-File: {LICENSE_FILE} entry (found {files})")
     return problems
 
 
-def normalize_entry(name: str) -> str:
-    """Return the path an unpacker writes an archive entry to, relative to its target.
+def plain_entry(name: str) -> bool:
+    """Whether an archive entry name is a plain relative path that every unpacker places
+    the same way: ``/``-separated, with no backslash, no leading ``/`` and no empty,
+    ``.`` or ``..`` part (a directory entry may end with one ``/``)."""
+    path = name[:-1] if name.endswith("/") else name
+    parts = path.split("/")
+    return bool(path) and "\\" not in path and all(part not in ("", ".", "..") for part in parts)
 
-    Unpackers treat ``./a``, ``a/./b``, ``/a`` and, on Windows, ``a\\b`` like ``a``,
-    ``a/b``, ``a`` and ``a/b``, so two entries with the same normalized name end up in
-    the same file, and whichever comes last wins.
+
+def _fold(path: str) -> str:
+    """The key under which case-insensitive file systems (Windows, macOS) store a path;
+    Windows also drops trailing dots and spaces from each part."""
+    return "/".join(part.casefold().rstrip(". ") for part in path.split("/"))
+
+
+def _target(name: str, data_dir: str | None) -> str:
+    """Where an entry ends up: a wheel's ``<data_dir>/purelib/x`` and ``platlib/x``
+    install to ``x``; its other data schemes install elsewhere."""
+    path = name.rstrip("/")
+    if data_dir is not None:
+        head, _, rest = path.partition("/")
+        if head == data_dir:
+            scheme, _, inner = rest.partition("/")
+            return inner if scheme in LIB_SCHEMES else f"<{scheme}>/{inner}"
+    return path
+
+
+def entry_problems(label: str, names: list[str], data_dir: str | None) -> list[str]:
+    """Report entry names that are not plain, and entries that write the same file.
+
+    With every name plain and no two entries landing on the same file (on any common
+    file system, and for a wheel after mapping its lib data schemes), a lookup by exact
+    name finds the only entry an unpacker or installer writes to that file.
     """
-    path = posixpath.normpath(name.replace("\\", "/").lstrip("/"))
-    return "" if path == "." else path
-
-
-def _index(entries: Iterable[tuple[str, Entry]]) -> dict[str, list[Entry]]:
-    index: dict[str, list[Entry]] = {}
-    for name, entry in entries:
-        index.setdefault(normalize_entry(name), []).append(entry)
-    return index
-
-
-def _sole(index: dict[str, list[Entry]], name: str, label: str) -> Entry | str:
-    """Return the one entry for ``name``, or the problem when there is none or several."""
-    entries = index.get(name, [])
-    if len(entries) > 1:
-        return f"{label}: {len(entries)} entries for {name}, an unpacker keeps only the last"
-    if not entries:
-        return f"{label}: no regular file {name}"
-    return entries[0]
+    odd = [name for name in names if not plain_entry(name)]
+    if odd:
+        return [f"{label}: entries {odd[:5]} are not plain relative paths"]
+    groups: dict[str, list[str]] = {}
+    for name in names:
+        target = _target(name, data_dir)
+        if target:
+            groups.setdefault(_fold(target), []).append(name)
+    return [
+        f"{label}: entries {same} write the same file on some systems"
+        for same in groups.values()
+        if len(same) > 1
+    ]
 
 
 def check_wheel(path: Path, member: Member, license_bytes: bytes) -> list[str]:
@@ -175,70 +228,85 @@ def check_wheel(path: Path, member: Member, license_bytes: bytes) -> list[str]:
     parts = path.name[: -len(WHEEL_SUFFIX)].split("-")
     if len(parts) not in (5, 6):
         return [f"{label}: not a wheel file name (name-version[-build]-python-abi-platform)"]
-    dist_info = f"{parts[0]}-{parts[1]}.dist-info"
+    stem = f"{parts[0]}-{parts[1]}"
+    dist_info = f"{stem}.dist-info"
+    metadata_name = f"{dist_info}/METADATA"
+    license_name = f"{dist_info}/licenses/{LICENSE_FILE}"
+    contents: dict[str, bytes] = {}
     try:
         with zipfile.ZipFile(path) as wheel:
-            index = _index((info.filename, info) for info in wheel.infolist())
-            folders = sorted(
-                {n.split("/", 1)[0] for n in index if n.split("/", 1)[0].endswith(".dist-info")}
-            )
+            infos = wheel.infolist()
+            names = [info.filename for info in infos]
+            problems = entry_problems(label, names, f"{stem}.data")
+            if problems:
+                return problems
+            tops = {_target(name, f"{stem}.data").split("/", 1)[0] for name in names}
+            folders = sorted(top for top in tops if top.endswith(".dist-info"))
             if folders != [dist_info]:
                 return [f"{label}: expected only the {dist_info} folder, found {folders}"]
-            problems: list[str] = []
-            contents: dict[str, bytes] = {}
-            for name in (f"{dist_info}/METADATA", f"{dist_info}/licenses/{LICENSE_FILE}"):
-                entry = _sole(index, name, label)
-                if isinstance(entry, str):
-                    problems.append(entry)
-                elif entry.is_dir():
+            # A folder entry ends with "/", so a lookup by exact name never finds one.
+            by_name = {info.filename: info for info in infos}
+            for name in (metadata_name, license_name):
+                info = by_name.get(name)
+                if info is None:
                     problems.append(f"{label}: no regular file {name}")
                 else:
-                    contents[name] = wheel.read(entry)
-            metadata = contents.get(f"{dist_info}/METADATA")
-            if metadata is None:
-                return problems
-            problems[:0] = check_metadata(label, _headers(metadata), member)
-            bundled = contents.get(f"{dist_info}/licenses/{LICENSE_FILE}")
-            if bundled is not None and bundled != license_bytes:
-                where = f"{dist_info}/licenses/{LICENSE_FILE}"
-                problems.append(f"{label}: {where} differs from the root {LICENSE_FILE}")
-            return problems
-    except (OSError, zipfile.BadZipFile, UnicodeDecodeError) as error:
+                    contents[name] = wheel.read(info)
+    except READABLE_ERRORS as error:
         return [f"{label}: cannot read the wheel: {error}"]
+    return problems + _content_problems(
+        label, contents, metadata_name, license_name, member, license_bytes
+    )
 
 
 def check_sdist(path: Path, member: Member, license_bytes: bytes) -> list[str]:
     """Check a source archive's metadata and its license file."""
     label = path.name
     prefix = path.name[: -len(SDIST_SUFFIX)]
+    metadata_name = f"{prefix}/PKG-INFO"
+    license_name = f"{prefix}/{LICENSE_FILE}"
+    contents: dict[str, bytes] = {}
     try:
         with tarfile.open(path, "r:gz") as sdist:
-            index = _index((info.name, info) for info in sdist.getmembers())
-            problems: list[str] = []
-            contents: dict[str, bytes] = {}
-            for name in (f"{prefix}/PKG-INFO", f"{prefix}/{LICENSE_FILE}"):
-                entry = _sole(index, name, label)
-                if isinstance(entry, str):
-                    problems.append(entry)
-                    continue
-                handle = sdist.extractfile(entry) if entry.isfile() else None
+            members = sdist.getmembers()
+            problems = entry_problems(label, [info.name for info in members], None)
+            if problems:
+                return problems
+            by_name = {info.name: info for info in members}
+            for name in (metadata_name, license_name):
+                info = by_name.get(name)
+                handle = sdist.extractfile(info) if info is not None and info.isfile() else None
                 if handle is None:
                     problems.append(f"{label}: no regular file {name}")
                     continue
                 with handle:
                     contents[name] = handle.read()
-            pkg_info = contents.get(f"{prefix}/PKG-INFO")
-            if pkg_info is None:
-                return problems
-            problems[:0] = check_metadata(label, _headers(pkg_info), member)
-            license_text = contents.get(f"{prefix}/{LICENSE_FILE}")
-            if license_text is not None and license_text != license_bytes:
-                problems.append(
-                    f"{label}: {prefix}/{LICENSE_FILE} differs from the root {LICENSE_FILE}"
-                )
-            return problems
-    except (OSError, tarfile.TarError, UnicodeDecodeError) as error:
+    except READABLE_ERRORS as error:
         return [f"{label}: cannot read the source archive: {error}"]
+    return problems + _content_problems(
+        label, contents, metadata_name, license_name, member, license_bytes
+    )
+
+
+def _content_problems(
+    label: str,
+    contents: dict[str, bytes],
+    metadata_name: str,
+    license_name: str,
+    member: Member,
+    license_bytes: bytes,
+) -> list[str]:
+    problems: list[str] = []
+    metadata = contents.get(metadata_name)
+    if metadata is not None:
+        try:
+            problems.extend(check_metadata(label, _headers(metadata), member))
+        except UnicodeDecodeError as error:
+            problems.append(f"{label}: {metadata_name} is not UTF-8: {error}")
+    bundled = contents.get(license_name)
+    if bundled is not None and bundled != license_bytes:
+        problems.append(f"{label}: {license_name} differs from the root {LICENSE_FILE}")
+    return problems
 
 
 def check(dist: Path, root: Path) -> tuple[list[str], list[str]]:
