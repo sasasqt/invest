@@ -227,7 +227,7 @@ sequenceDiagram
 
 ### Review ladder
 
-Before a pull request is marked ready, its author runs the [author steps](../GIT_GUIDELINES.md#before-marking-ready), which are the source of truth. Step 1 is a review ladder of up to 13 full-diff, fix-commit and re-review rounds on Opus and Fable. Rounds 1 to 7 always run (a fix-commits round with nothing to review is skipped, and a skipped round never ends the ladder); from round 7 on, the ladder stops after the first round whose verified findings are all low, and the pull request stays a draft until the remaining author steps (2 to 7, with the end-to-end run on the final code) are done; a defect they find counts as a finding of the last round run:
+Before a pull request is marked ready, its author runs the [author steps](../GIT_GUIDELINES.md#before-marking-ready), which are the source of truth. Step 1 is a review ladder of up to 13 full-diff, fix-commit and re-review rounds on Opus and Fable. Rounds 1 to 7 always run (a fix-commits round with nothing to review is skipped, and a skipped round never ends the ladder); from round 7 on, the ladder stops after the first round whose verified findings are all low, and the pull request stays a draft until the remaining author steps (2 to 8, with the end-to-end run on the final code) are done; a defect they find counts as a finding of the last round run:
 
 | Round | Model | Effort | Scope | Context |
 |---|---|---|---|---|
