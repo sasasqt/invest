@@ -29,10 +29,13 @@ point into site-packages), and no entry whose name zip readers take differently 
 Unicode Path field, or a name Python's reader changes, such as one cut at a NUL byte).
 Both kinds of archive must also be laid out exactly as Python's zipfile and tarfile write
 them (hatchling uses both), so that readers which parse them another way see the same
-entries: a wheel holds only its entries, each local header matching the central
-directory, then the central directory and one end record with no comment; a source
-archive holds only POSIX ustar members that follow each other, each with at most one pax
-header, then at most one record of zero blocks. With all that, the entry found by its
+entries: a wheel holds only its entries, none encrypted, each local header matching the
+central directory and each entry's data holding exactly its listed size and checksum,
+then the central directory and one end record with no comment and no zip64 records; a
+source archive is one gzip member holding only POSIX ustar members that follow each
+other, each with at most one pax header that holds only records Python writes, each
+header giving its size as Python writes it (zero for folders), no file named with a
+trailing ``/``, then at most one record of zero blocks. With all that, the entry found by its
 exact name is the one an unpacker or installer writes to that file.
 Other files in the folder, such as the ``.gitignore`` that uv writes there, are
 ignored; a wheel or source archive that belongs to no member is reported. The archives
@@ -89,6 +92,10 @@ POSIX_MAGIC = b"ustar\x0000"
 # Python's tarfile writes two zero blocks and pads to a full record; allow no more.
 TAR_TAIL_LIMIT = tarfile.RECORDSIZE + 2 * tarfile.BLOCKSIZE
 TAR_ENTRY_TYPES = (tarfile.REGTYPE, tarfile.AREGTYPE, tarfile.DIRTYPE)
+# The pax records Python's tarfile writes (for long names, large numbers, non-ASCII names).
+PAX_KEYS = ("path", "linkpath", "size", "mtime", "uid", "gid", "uname", "gname")
+ZIP64_LOCATOR = b"PK\x06\x07"
+ZIP64_LOCATOR_SIZE = 20
 # A character that some file system or unpacker drops, maps or treats specially: anything
 # outside printable ASCII (control, zero-width and other non-ASCII characters), the
 # characters Windows forbids in names (":" also opens an NTFS stream), and "~" followed by a
@@ -291,16 +298,23 @@ def zip_layout_problems(label: str, path: Path, infos: list[zipfile.ZipInfo]) ->
     entries (such as a local entry the central directory leaves out, or an archive
     comment that could hide a second end record), a local header whose name, sizes,
     checksum or method differ from the central directory, a local Unicode Path field, a
-    data descriptor, or an encrypted entry (which Python's zipfile refuses to read). The
-    archive must be exactly the entries, the central directory and one end record, as
-    Python's zipfile writes it."""
+    data descriptor, an encrypted entry (which Python's zipfile refuses to read), entry
+    data longer than its listed size (Python stops at that size, unzip does not), or a
+    zip64 end record (which Python prefers and other readers skip). The archive must be
+    exactly the entries, the central directory and one end record, as Python's zipfile
+    writes it."""
     with path.open("rb") as handle:
         end = handle.seek(0, io.SEEK_END) - END_OF_CENTRAL_DIRECTORY.size
         handle.seek(max(end, 0))
         record = END_OF_CENTRAL_DIRECTORY.unpack(handle.read(END_OF_CENTRAL_DIRECTORY.size))
         signature, disk, start_disk, disk_entries, entries, size, start, comment = record
+        # Python's zipfile prefers a zip64 end record whenever its locator is there; unzip
+        # and Go's reader use the plain end record while its fields are not full.
+        handle.seek(max(end - ZIP64_LOCATOR_SIZE, 0))
+        locator = handle.read(len(ZIP64_LOCATOR))
         if (
             signature != b"PK\x05\x06"
+            or locator == ZIP64_LOCATOR
             or comment
             or (disk, start_disk) != (0, 0)
             or disk_entries != entries
@@ -334,9 +348,30 @@ def zip_layout_problems(label: str, path: Path, infos: list[zipfile.ZipInfo]) ->
                     " the central directory"
                 ]
             position += LOCAL_HEADER.size + name_size + extra_size + info.compress_size
+            # Python's zipfile stops at file_size bytes; unzip and others write all the data.
+            if not _zip_data_matches(handle.read(info.compress_size), info):
+                return [
+                    f"{label}: the data of {info.orig_filename!r} does not hold exactly"
+                    " its listed size and checksum"
+                ]
         if position != start:
             return [f"{label}: bytes at {position} that only a streaming zip reader reads"]
     return []
+
+
+def _zip_data_matches(data: bytes, info: zipfile.ZipInfo) -> bool:
+    """Whether an entry's stored bytes are exactly one stored or deflated stream of
+    file_size bytes with the listed checksum, as Python's zipfile writes them."""
+    if info.compress_type == zipfile.ZIP_STORED:
+        plain = data
+    elif info.compress_type == zipfile.ZIP_DEFLATED:
+        inflater = zlib.decompressobj(-zlib.MAX_WBITS)
+        plain = inflater.decompress(data, info.file_size + 1)
+        if not inflater.eof or inflater.unconsumed_tail or inflater.unused_data:
+            return False
+    else:
+        return False
+    return len(plain) == info.file_size and zlib.crc32(plain) == info.CRC
 
 
 def _tar_block(raw: gzip.GzipFile, offset: int) -> bytes:
@@ -347,13 +382,45 @@ def _tar_block(raw: gzip.GzipFile, offset: int) -> bytes:
     return block
 
 
+def _single_gzip_member(path: Path) -> bool:
+    """Whether the file is exactly one gzip member, with nothing after it. Python's gzip
+    reads every member of a stream; uv's reader stops after the first."""
+    inflater = zlib.decompressobj(16 + zlib.MAX_WBITS)
+    with path.open("rb") as handle:
+        while not inflater.eof and (chunk := handle.read(1 << 16)):
+            while chunk and not inflater.eof:
+                inflater.decompress(chunk, 1 << 20)
+                chunk = inflater.unconsumed_tail
+        return inflater.eof and not inflater.unused_data and not handle.read(1)
+
+
+def _pax_keys(data: bytes) -> list[str] | None:
+    """The keys of a pax header's records ("<length> <key>=<value>\\n"), or None when the
+    records do not parse."""
+    keys: list[str] = []
+    position = 0
+    while position < len(data):
+        match = re.match(rb"([1-9][0-9]{0,8}) ([^=\n]+)=", data[position:])
+        end = position + int(match.group(1)) if match else 0
+        if match is None or end > len(data) or data[end - 1 : end] != b"\n":
+            return None
+        keys.append(match.group(2).decode("ascii", "replace"))
+        position = end
+    return keys
+
+
 def tar_layout_problems(label: str, path: Path, members: list[tarfile.TarInfo]) -> list[str]:
-    """Report anything GNU tar could read differently from Python's tarfile. The archive
-    must be members that follow each other from the start, each a POSIX ustar header
-    with at most one pax header before it, then only zero blocks up to one record:
-    Python stops at a damaged header or a zero block where GNU tar can read on, the two
-    take different names when a GNU long name and a pax path name one member, and only
-    Python reads a name prefix in a GNU-format header."""
+    """Report anything GNU tar or uv could read differently from Python's tarfile. The
+    archive must be one gzip member holding members that follow each other from the start,
+    each a POSIX ustar header whose size field reads the same in every reader (11 octal
+    digits and a NUL, 0 for a folder), with at most one pax header before it that holds
+    only records Python's tarfile writes, each once; then only zero blocks up to one
+    record. Python stops at a damaged header or a zero block where GNU tar can read on,
+    the two take different names when a GNU long name and a pax path name one member,
+    only Python reads a name prefix in a GNU-format header, readers parse odd size fields
+    differently, and uv skips a folder's size where Python does not."""
+    if not _single_gzip_member(path):
+        return [f"{label}: the gzip stream is not exactly one gzip member"]
     block = tarfile.BLOCKSIZE
     with gzip.open(path, "rb") as raw:
         position = 0
@@ -366,12 +433,22 @@ def tar_layout_problems(label: str, path: Path, members: list[tarfile.TarInfo]) 
             chain = info.offset
             while chain < info.offset_data - block:
                 header = _tar_block(raw, chain)
-                size = header[124:136].strip(b"\0 ")
-                if header[257:265] != POSIX_MAGIC or not re.fullmatch(rb"[0-7]{1,11}", size):
+                size = header[124:136]
+                if header[257:265] != POSIX_MAGIC or not re.fullmatch(rb"[0-7]{11}\0", size):
                     return [f"{label}: a header of {info.name!r} is not a POSIX ustar header"]
                 kinds.append(header[156:157])
-                chain += block + -(-int(size, 8) // block) * block
-            if chain != info.offset_data - block or _tar_block(raw, chain)[257:265] != POSIX_MAGIC:
+                if header[156:157] == tarfile.XHDTYPE:
+                    keys = _pax_keys(raw.read(int(size[:11], 8)))
+                    if keys is None or len(set(keys)) != len(keys) or set(keys) - set(PAX_KEYS):
+                        return [
+                            f"{label}: {info.name!r} has pax records {keys}"
+                            " that Python's tarfile does not write"
+                        ]
+                chain += block + -(-int(size[:11], 8) // block) * block
+            if chain != info.offset_data - block:
+                return [f"{label}: a header of {info.name!r} is not a POSIX ustar header"]
+            own = _tar_block(raw, chain)
+            if own[257:265] != POSIX_MAGIC:
                 return [f"{label}: a header of {info.name!r} is not a POSIX ustar header"]
             if kinds not in ([], [tarfile.XHDTYPE]):
                 return [
@@ -379,6 +456,11 @@ def tar_layout_problems(label: str, path: Path, members: list[tarfile.TarInfo]) 
                     " that unpackers read apart"
                 ]
             data_size = info.size if info.isfile() else 0
+            if own[124:136] != b"%011o\0" % data_size:
+                return [
+                    f"{label}: the header of {info.name!r} does not give its size"
+                    " as Python's tarfile writes it"
+                ]
             position = info.offset_data + -(-data_size // block) * block
         raw.seek(position)
         tail = raw.read(TAR_TAIL_LIMIT + 1)
@@ -457,6 +539,9 @@ def check_sdist(path: Path, member: Member, license_bytes: bytes) -> list[str]:
             special = [info.name for info in members if info.type not in TAR_ENTRY_TYPES]
             if special:
                 return [f"{label}: entries {special[:5]} are links or special files"]
+            slashed = [info.name for info in members if info.isfile() and info.name.endswith("/")]
+            if slashed:
+                return [f"{label}: entries {slashed[:5]} are files whose names end in /"]
             problems = tar_layout_problems(label, path, members)
             if problems:
                 return problems

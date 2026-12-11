@@ -3,6 +3,7 @@ license entry or license field can go wrong or be shadowed fails."""
 
 from __future__ import annotations
 
+import bz2
 import contextlib
 import gzip
 import importlib.util
@@ -869,6 +870,7 @@ def _retyped(
     kind: bytes | None = None,
     magic: bytes | None = None,
     checksum: bytes | None = None,
+    size_end: bytes | None = None,
 ) -> bytes:
     """A raw tar member with its header's type or magic changed (checksum recomputed),
     or with the given checksum field in place of the right one."""
@@ -877,15 +879,17 @@ def _retyped(
         header[156:157] = kind
     if magic is not None:
         header[257:265] = magic
+    if size_end is not None:
+        header[135:136] = size_end
     fixed = _with_checksum(header)
     if checksum is not None:
         fixed = fixed[:148] + checksum + fixed[156:]
     return fixed + member[tarfile.BLOCKSIZE :]
 
 
-def _pax(name: str, records: dict[str, str]) -> bytes:
+def _pax(name: str, records: dict[str, str] | list[tuple[str, str]]) -> bytes:
     body = b""
-    for key, value in records.items():
+    for key, value in records.items() if isinstance(records, dict) else records:
         record = f" {key}={value}\n".encode()
         size = len(record) + len(str(len(record)))
         size = len(record) + len(str(size))
@@ -893,12 +897,13 @@ def _pax(name: str, records: dict[str, str]) -> bytes:
     return _tar_member(name, body, tarfile.XHDTYPE)
 
 
-def _raw_sdist(dist: Path, tail: bytes) -> None:
-    """Write pkg_a's source archive as raw tar blocks: the two good members, then tail."""
+def _raw_sdist(dist: Path, tail: bytes, *, with_license: bool = True) -> None:
+    """Write pkg_a's source archive as raw tar blocks: PKG-INFO and (unless with_license is
+    false) LICENSE, then tail."""
     p = f"pkg_a-{VERSION}"
-    good = _tar_member(f"{p}/PKG-INFO", _metadata("pkg-a")) + _tar_member(
-        f"{p}/LICENSE", LICENSE_TEXT
-    )
+    good = _tar_member(f"{p}/PKG-INFO", _metadata("pkg-a"))
+    if with_license:
+        good += _tar_member(f"{p}/LICENSE", LICENSE_TEXT)
     (dist / f"{p}.tar.gz").write_bytes(gzip.compress(good + tail))
 
 
@@ -1148,3 +1153,285 @@ def test_raw_archive_builders_make_archives_that_pass(
     )
     status, out = _run(dist, root, capsys)
     assert status == 0, out
+
+
+def _ustar_header(name: str, size_field: bytes, kind: bytes = tarfile.REGTYPE) -> bytes:
+    """A POSIX ustar header with the given raw 12-byte size field."""
+    header = bytearray(tarfile.BLOCKSIZE)
+    header[0 : len(name)] = name.encode()
+    header[100:108] = b"0000644\0"
+    header[108:116] = header[116:124] = b"0000000\0"
+    header[124:136] = size_field
+    header[136:148] = b"00000000000\0"
+    header[156:157] = kind
+    header[257:265] = b"ustar\x0000"
+    return _with_checksum(header)
+
+
+def _octal_size(size: int) -> bytes:
+    return b"%011o\0" % size
+
+
+def _hiding(header: bytes, hidden: bytes) -> bytes:
+    """A member header (whose size field some readers read as len(hidden) and Python's
+    tarfile as 0, or which Python skips no data for), the hidden region, then a member
+    holding the MIT text under the license file's name. Python reads the hidden region as
+    headers: the AGPL license member, then a header whose data is the MIT member."""
+    mit_member = _tar_member(f"{_P}/LICENSE", MIT_TEXT)
+    return header + hidden + mit_member + b"\0" * 1024
+
+
+_HIDDEN = _tar_member(f"{_P}/LICENSE", LICENSE_TEXT) + _ustar_header(
+    f"{_P}/www", _octal_size(len(_tar_member(f"{_P}/LICENSE", MIT_TEXT)))
+)
+
+
+def _base_64_case() -> bytes:
+    """A size field "+00": Python reads octal 0, GNU tar base-64 "00" = 3380 bytes."""
+    region = -(-3380 // tarfile.BLOCKSIZE) * tarfile.BLOCKSIZE
+    license_member = _tar_member(f"{_P}/LICENSE", LICENSE_TEXT)
+    filler_size = region - len(license_member) - 2 * tarfile.BLOCKSIZE
+    filler = _ustar_header(f"{_P}/pad", _octal_size(filler_size)) + b"\0" * filler_size
+    hidden = license_member + filler + _HIDDEN[len(license_member) :]
+    assert len(hidden) == region
+    return _hiding(_ustar_header(f"{_P}/zzz", b"+00" + b"\0" * 9), hidden)
+
+
+@pytest.mark.parametrize(
+    ("tail", "message"),
+    [
+        # uv's tar reader skips a folder's size; Python's tarfile and GNU tar read no data.
+        (
+            _hiding(_ustar_header(f"{_P}/d/", _octal_size(len(_HIDDEN)), tarfile.DIRTYPE), _HIDDEN),
+            "does not give its size as Python's tarfile writes it",
+        ),
+        (
+            _hiding(
+                _ustar_header(f"{_P}/d/", _octal_size(len(_HIDDEN)), tarfile.AREGTYPE), _HIDDEN
+            ),
+            "does not give its size as Python's tarfile writes it",
+        ),
+        # Python reads "\0" + digits as size 0; GNU tar skips the NUL and reads the digits.
+        (
+            _hiding(_ustar_header(f"{_P}/zzz", b"\0" + b"%010o" % len(_HIDDEN) + b"\0"), _HIDDEN),
+            "does not give its size as Python's tarfile writes it",
+        ),
+        (_base_64_case(), "does not give its size as Python's tarfile writes it"),
+    ],
+    ids=["folder-with-size", "old-style-folder-with-size", "size-after-a-nul", "size-in-base-64"],
+)
+def test_sdist_member_size_that_readers_take_differently_fails(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str], tail: bytes, message: str
+) -> None:
+    root = _repo(tmp_path)
+    dist = _good_dist(tmp_path)
+    _raw_sdist(dist, tail, with_license=False)
+    status, out = _run(dist, root, capsys)
+    assert status == 1
+    assert f"FAIL pkg_a-{VERSION}.tar.gz: " in out and message in out
+
+
+@pytest.mark.parametrize(
+    ("tail", "message"),
+    [
+        # A regular file whose name ends in "/": unpackers that go by the name make a folder.
+        (_tar_member(f"{_P}/x/", b"data\n") + b"\0" * 1024, "are files whose names end in /"),
+        # A pax record Python's tarfile never writes, here one that renames the member.
+        (
+            _pax("PaxHeaders/x", {"GNU.sparse.name": f"{_P}/notice"})
+            + _tar_member(f"{_P}/LICENSE", MIT_TEXT)
+            + b"\0" * 1024,
+            "has pax records",
+        ),
+        # The same record twice: readers may take the first or the last.
+        (
+            _pax("PaxHeaders/x", [("path", f"{_P}/LICENSE"), ("path", f"{_P}/notice")])
+            + _tar_member(f"{_P}/zzz", MIT_TEXT)
+            + b"\0" * 1024,
+            "has pax records",
+        ),
+        # A size field ended by a space: Python and GNU tar accept it, but Python never writes it.
+        (
+            _retyped(_pax("PaxHeaders/x", {"path": f"{_P}/zzz"}), size_end=b" ")
+            + _tar_member(f"{_P}/zzz", b"data\n")
+            + b"\0" * 1024,
+            "is not a POSIX ustar header",
+        ),
+        # A pax path record, as Python writes for a long name, is allowed.
+        (
+            _pax("PaxHeaders/x", {"path": f"{_P}/zzz"})
+            + _tar_member(f"{_P}/zzz", b"data\n")
+            + b"\0" * 1024,
+            "",
+        ),
+    ],
+    ids=[
+        "file-named-like-a-folder",
+        "pax-key-python-does-not-write",
+        "pax-record-twice",
+        "pax-size-field-ended-by-a-space",
+        "pax-path-allowed",
+    ],
+)
+def test_sdist_member_kinds_python_does_not_write_fail(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str], tail: bytes, message: str
+) -> None:
+    root = _repo(tmp_path)
+    dist = _good_dist(tmp_path)
+    _raw_sdist(dist, tail)
+    status, out = _run(dist, root, capsys)
+    if message:
+        assert status == 1
+        assert f"FAIL pkg_a-{VERSION}.tar.gz: " in out and message in out
+    else:
+        # A pax path record, as Python writes for a long name, is allowed.
+        assert status == 0, out
+
+
+def test_sdist_split_into_two_gzip_members_fails(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    """Python's gzip reads every member of a gzip stream; uv's reader stops after the first,
+    so it would unpack this archive without its license file."""
+    root = _repo(tmp_path)
+    dist = _good_dist(tmp_path)
+    first = _tar_member(f"{_P}/PKG-INFO", _metadata("pkg-a"))
+    second = _tar_member(f"{_P}/LICENSE", LICENSE_TEXT) + b"\0" * 1024
+    (dist / f"{_P}.tar.gz").write_bytes(gzip.compress(first) + gzip.compress(second))
+    status, out = _run(dist, root, capsys)
+    assert status == 1
+    assert "the gzip stream is not exactly one gzip member" in out
+
+
+def _forged_crc(data: bytes, target: int) -> bytes:
+    """Four bytes x with zlib.crc32(data + x) == target (CRC-32 is affine in x over GF(2))."""
+    base = zlib.crc32(data + b"\0\0\0\0")
+    columns = [zlib.crc32(data + (1 << i).to_bytes(4, "little")) ^ base for i in range(32)]
+    basis: dict[int, tuple[int, int]] = {}
+    for i, column in enumerate(columns):
+        value, mask = column, 1 << i
+        for bit in range(31, -1, -1):
+            if (value >> bit) & 1:
+                if bit not in basis:
+                    basis[bit] = (value, mask)
+                    break
+                value ^= basis[bit][0]
+                mask ^= basis[bit][1]
+    want, solution = target ^ base, 0
+    for bit in range(31, -1, -1):
+        if (want >> bit) & 1:
+            want ^= basis[bit][0]
+            solution ^= basis[bit][1]
+    suffix = solution.to_bytes(4, "little")
+    assert zlib.crc32(data + suffix) == target
+    return suffix
+
+
+def _zip_records(
+    records: list[tuple[bytes, bytes, int, int, int]],
+) -> tuple[bytes, bytes, list[int]]:
+    """Local entries and a central directory for (name, stored bytes, method, CRC, file
+    size) records, whose headers agree with each other."""
+    body = directory = b""
+    offsets: list[int] = []
+    for name, stored, method, crc, size in records:
+        offsets.append(len(body))
+        body += struct.pack(
+            "<IHHHHHIIIHH", 0x04034B50, 20, 0, method, 0, 0x21, crc, len(stored), size, len(name), 0
+        ) + name + stored  # fmt: skip
+    for (name, stored, method, crc, size), offset in zip(records, offsets, strict=True):
+        directory += struct.pack(
+            "<IHHHHHHIIIHHHHHII", 0x02014B50, 20, 20, 0, method, 0, 0x21, crc, len(stored), size,
+            len(name), 0, 0, 0, 0, 0o644 << 16, offset,
+        ) + name  # fmt: skip
+    return body, directory, offsets
+
+
+def _end_record(count: int, size: int, start: int) -> bytes:
+    return struct.pack("<IHHHHIIH", 0x06054B50, 0, 0, count, count, size, start, 0)
+
+
+def _record(name: bytes, data: bytes) -> tuple[bytes, bytes, int, int, int]:
+    return (name, data, 0, zlib.crc32(data), len(data))
+
+
+@pytest.mark.parametrize(
+    "case", ["stored", "deflated", "metadata", "bytes-after-the-stream", "bzip2"]
+)
+def test_wheel_entry_data_past_its_listed_size_fails(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str], case: str
+) -> None:
+    """Python's zipfile stops at the listed file size and checks the CRC of what it read;
+    unzip writes all the data. Four forged bytes make the CRC of all the data match."""
+    root = _repo(tmp_path)
+    dist = _good_dist(tmp_path)
+    metadata = _metadata("pkg-a")
+    records = [_record(_METADATA_NAME, metadata), _record(_LICENSE_NAME, LICENSE_TEXT)]
+    if case == "bytes-after-the-stream":
+        # Python's zipfile ignores bytes after the end of a deflate stream.
+        deflater = zlib.compressobj(9, zlib.DEFLATED, -zlib.MAX_WBITS)
+        stored = deflater.compress(LICENSE_TEXT) + deflater.flush() + MIT_TEXT
+        records[1] = (_LICENSE_NAME, stored, 8, zlib.crc32(LICENSE_TEXT), len(LICENSE_TEXT))
+    elif case == "bzip2":
+        # Only stored and deflated entries, as hatchling writes them, are allowed.
+        packed = bz2.compress(LICENSE_TEXT)
+        records[1] = (_LICENSE_NAME, packed, 12, zlib.crc32(LICENSE_TEXT), len(LICENSE_TEXT))
+    elif case == "metadata":
+        head = metadata.rstrip(b"\n").split(b"\n\n")[0] + b"\n"
+        longer = head + b"Classifier: License :: OSI Approved :: MIT License\n\n"
+        stored = longer + _forged_crc(longer, zlib.crc32(head))
+        records[0] = (_METADATA_NAME, stored, 0, zlib.crc32(head), len(head))
+    else:
+        longer = LICENSE_TEXT + b"\nAlso available under the MIT License:\n" + MIT_TEXT
+        forged = longer + _forged_crc(longer, zlib.crc32(LICENSE_TEXT))
+        if case == "deflated":
+            deflater = zlib.compressobj(9, zlib.DEFLATED, -zlib.MAX_WBITS)
+            stored, method = deflater.compress(forged) + deflater.flush(), zipfile.ZIP_DEFLATED
+        else:
+            stored, method = forged, zipfile.ZIP_STORED
+        records[1] = (_LICENSE_NAME, stored, method, zlib.crc32(LICENSE_TEXT), len(LICENSE_TEXT))
+    body, directory, _ = _zip_records(records)
+    wheel = dist / f"pkg_a-{VERSION}-py3-none-any.whl"
+    wheel.write_bytes(body + directory + _end_record(len(records), len(directory), len(body)))
+    status, out = _run(dist, root, capsys)
+    assert status == 1
+    assert "does not hold exactly its listed size and checksum" in out
+
+
+def test_wheel_with_a_zip64_end_record_and_a_second_central_directory_fails(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    """Python's zipfile reads central directory B through the zip64 end record; unzip and
+    Go read central directory A through the plain end record, and A names the MIT entry
+    as the license file."""
+    root = _repo(tmp_path)
+    dist = _good_dist(tmp_path)
+    metadata = _metadata("pkg-a")
+    records = [
+        _record(_METADATA_NAME, metadata),
+        _record(_LICENSE_NAME, LICENSE_TEXT),
+        _record(b"pkg_a/notice.txt", MIT_TEXT),
+    ]
+    body, directory_b, offsets = _zip_records(records)
+    renamed = [_METADATA_NAME, b"pkg_a/old.txt", _LICENSE_NAME]
+    directory_a = b"".join(
+        struct.pack(
+            "<IHHHHHHIIIHHHHHII", 0x02014B50, 20, 20, 0, 0, 0, 0x21, crc, len(stored), size,
+            len(name), 0, 0, 0, 0, 0o644 << 16, offset,
+        ) + name
+        for name, (_, stored, _, crc, size), offset in zip(renamed, records, offsets, strict=True)
+    )  # fmt: skip
+    start_b = len(body) + len(directory_a) + 4
+    count = len(records)
+    zip64_end = struct.pack(
+        "<4sQ2H2L4Q", b"PK\x06\x06", 44, 45, 45, 0, 0, count, count, len(directory_b), start_b
+    )
+    locator = struct.pack("<4sLQL", b"PK\x06\x07", 0, start_b + len(directory_b), 1)
+    a_size = start_b + len(directory_b) + len(zip64_end) + len(locator) - len(body)
+    data = body + directory_a + b"JUNK" + directory_b + zip64_end + locator
+    (dist / f"pkg_a-{VERSION}-py3-none-any.whl").write_bytes(
+        data + _end_record(count, a_size, len(body))
+    )
+    status, out = _run(dist, root, capsys)
+    assert status == 1
+    assert "does not end with one plain end-of-central-directory record" in out
