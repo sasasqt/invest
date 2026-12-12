@@ -2116,3 +2116,169 @@ def test_long_names_and_values_give_a_short_message(
     assert status == 1
     assert expected in out
     assert len(out) < 2000, len(out)
+
+
+@pytest.mark.parametrize(
+    ("offset", "more"),
+    [(28, 1), (30, 4), (32, 4), (32, 22)],
+    ids=[
+        "name-one-byte-longer",
+        "extra-field-into-the-end",
+        "comment-into-the-end",
+        "comment-is-the-end",
+    ],
+)
+def test_wheel_last_central_record_running_past_the_directory_fails(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str], offset: int, more: int
+) -> None:
+    """Python's zipfile reads the central directory from a buffer of its listed size and
+    takes a short last name, extra field or comment silently; Go and unzip read on into
+    the end record, so the license entry becomes ``licenses/LICENSEP`` for them."""
+    root = _repo(tmp_path)
+    dist = _good_dist(tmp_path)
+    wheel = dist / f"pkg_a-{VERSION}-py3-none-any.whl"
+    data = bytearray(wheel.read_bytes())
+    at = data.rindex(b"PK\x01\x02") + offset
+    (length,) = struct.unpack_from("<H", data, at)
+    struct.pack_into("<H", data, at, length + more)
+    wheel.write_bytes(bytes(data))
+    with zipfile.ZipFile(wheel) as archive:
+        assert archive.infolist()[-1].orig_filename.startswith(_LICENSE_NAME.decode())
+    status, out = _run(dist, root, capsys)
+    assert status == 1
+    assert "central directory" in out
+
+
+@pytest.mark.parametrize("name", [f"{_P}/", f"{_P}/src/"], ids=["top-folder", "sub-folder"])
+def test_sdist_folder_with_type_flag_nul_fails(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str], name: str
+) -> None:
+    """Python's tarfile and GNU tar read type flag NUL with a name ending in "/" as a
+    folder; uv reads an empty file, and refuses the archive when it is the top folder."""
+    root = _repo(tmp_path)
+    dist = _good_dist(tmp_path)
+    _raw_sdist(dist, _ustar_header(name, _octal_size(0), b"\0") + b"\0" * 1024)
+    status, out = _run(dist, root, capsys)
+    assert status == 1
+    assert "has a type flag that Python's tarfile does not write" in out
+
+
+@pytest.mark.parametrize(
+    "tail",
+    [
+        _pax("PaxHeaders/x", {"path": f"{_P}/f"}) * 400 + _tar_member(f"{_P}/f", b""),
+        _pax("PaxHeaders/x", {"GNU.sparse.map": "a,b"}) + _tar_member(f"{_P}/f", b"x"),
+        _pax("PaxHeaders/x", {"GNU.sparse.size": "x"}) + _tar_member(f"{_P}/f", b"x"),
+        _pax("PaxHeaders/x", {"size": "9" * 40}) + _tar_member(f"{_P}/f", b"x"),
+        _ustar_header(f"{_P}/big", b"\x80\x01" + b"\0" * 10),
+    ],
+    ids=["400-pax-headers", "sparse-map", "sparse-size", "huge-pax-size", "huge-base-256-size"],
+)
+def test_hostile_sdist_gives_a_fail_line_not_a_traceback(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str], tail: bytes
+) -> None:
+    """Python's tarfile raises RecursionError or ValueError on these; the check must report
+    the archive, not stop with a traceback before printing any line."""
+    root = _repo(tmp_path)
+    dist = _good_dist(tmp_path)
+    _raw_sdist(dist, tail + b"\0" * 1024)
+    status, out = _run(dist, root, capsys)
+    assert status == 1
+    assert f"FAIL pkg_a-{VERSION}.tar.gz: cannot read the source archive" in out
+    assert "ok   pkg_b-0.1.0.tar.gz" in out
+
+
+def _with_field(member: bytes, start: int, field: bytes) -> bytes:
+    """A raw tar member with one header field replaced and the checksum recomputed."""
+    header = bytearray(member[: tarfile.BLOCKSIZE])
+    header[start : start + len(field)] = field
+    return _with_checksum(header) + member[tarfile.BLOCKSIZE :]
+
+
+_LICENSE_MEMBER = _tar_member(f"{_P}/LICENSE", LICENSE_TEXT)
+
+
+@pytest.mark.parametrize(
+    "license_members",
+    [
+        _pax("PaxHeaders/x", {"uid": "abc"}) + _LICENSE_MEMBER,
+        _pax("PaxHeaders/x", {"gid": "-1"}) + _LICENSE_MEMBER,
+        _pax("PaxHeaders/x", {"mtime": "abc"}) + _LICENSE_MEMBER,
+        _pax("PaxHeaders/x", {"uname": "a\0b"}) + _LICENSE_MEMBER,
+        _pax("PaxHeaders/x", {"gname": "a\x01b"}) + _LICENSE_MEMBER,
+        _with_field(_pax("PaxHeaders/x", {"mtime": "1"}), 100, b"+000644\0") + _LICENSE_MEMBER,
+        _with_field(_LICENSE_MEMBER, 100, b"+000644\0"),
+        _with_field(_LICENSE_MEMBER, 108, b"0_0_0_0\0"),
+        _with_field(_LICENSE_MEMBER, 136, b"+0000000000\0"),
+        _with_field(_LICENSE_MEMBER, 329, b"+000000\0"),
+    ],
+    ids=[
+        "pax-uid-letters",
+        "pax-gid-sign",
+        "pax-mtime-letters",
+        "pax-uname-nul",
+        "pax-gname-control-character",
+        "pax-header-mode-sign",
+        "header-mode-sign",
+        "header-uid-underscores",
+        "header-mtime-sign",
+        "header-device-sign",
+    ],
+)
+def test_sdist_number_or_name_field_only_python_reads_fails(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str], license_members: bytes
+) -> None:
+    """Python's tarfile reads these spellings; Go's reader and uv refuse the archive for
+    some of them, and GNU tar reports an error."""
+    root = _repo(tmp_path)
+    dist = _good_dist(tmp_path)
+    _raw_sdist(dist, license_members + b"\0" * 1024, with_license=False)
+    status, out = _run(dist, root, capsys)
+    assert status == 1
+    assert "has pax records" in out or "is not a POSIX ustar header" in out
+
+
+def test_sdist_pax_numbers_and_names_python_writes_pass(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    """Python's tarfile moves a large uid, a fractional mtime and a non-ASCII user name into
+    pax records; those must still pass."""
+    root = _repo(tmp_path)
+    dist = _good_dist(tmp_path)
+    with tarfile.open(dist / f"{_P}.tar.gz", "w:gz") as sdist:
+        _add(sdist, f"{_P}/PKG-INFO", _metadata("pkg-a"))
+        info = tarfile.TarInfo(f"{_P}/LICENSE")
+        info.size = len(LICENSE_TEXT)
+        info.uid = info.gid = 4_294_967_295
+        info.mtime = 1_700_000_000.123456
+        info.uname = info.gname = "bäcker"
+        sdist.addfile(info, io.BytesIO(LICENSE_TEXT))
+    with tarfile.open(dist / f"{_P}.tar.gz") as sdist:
+        assert set(sdist.getmember(f"{_P}/LICENSE").pax_headers) == {
+            "uid",
+            "gid",
+            "mtime",
+            "uname",
+            "gname",
+        }
+    status, out = _run(dist, root, capsys)
+    assert status == 0, out
+
+
+def test_long_extension_header_list_and_slashed_name_give_short_lines(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    root = _repo(tmp_path)
+    dist = _good_dist(tmp_path)
+    chain = _pax("PaxHeaders/x", {"path": f"{_P}/f"}) * 200 + _tar_member(f"{_P}/f", b"")
+    _raw_sdist(dist, chain + b"\0" * 1024)
+    status, out = _run(dist, root, capsys)
+    assert status == 1
+    [line] = [line for line in out.splitlines() if "has extension headers" in line]
+    assert len(line) < 400, len(line)
+    slashed = f"{_P}/{'d' * 120}/{'e' * 90}/"
+    _raw_sdist(dist, _tar_member(slashed, b"x") + b"\0" * 1024)
+    status, out = _run(dist, root, capsys)
+    assert status == 1
+    [line] = [line for line in out.splitlines() if "names end in /" in line]
+    assert len(line) < 250, len(line)

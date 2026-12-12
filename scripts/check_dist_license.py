@@ -13,14 +13,14 @@ in the folder, and checks in each: one core metadata version, 2.4 or later (the 
 that has ``License-Expression``), one ``Name`` naming the member, ``License-Expression``
 equal to the member's declared ``license`` (case ignored, as in SPDX) and no other
 license statement (no legacy ``License`` field, no ``License ::`` classifier), a
-``License-File: LICENSE`` entry, no value of these fields beginning or ending with white
-space (readers keep it), a header block that every reader reads the same way (one line
-per header, no continuation lines, no ``=?`` as RFC 2047 encoded words start, no control
-character but tab), and a ``LICENSE`` file
-(``<name>-<version>.dist-info/licenses/LICENSE`` in the wheel, where the ``.dist-info``
-folder must be the one the wheel's file name names and the only one, and
-``<name>-<version>/LICENSE`` in the source archive, where it must be a regular file, not
-a link) whose bytes equal the root ``LICENSE``. Every entry name must be a plain
+``License-File: LICENSE`` entry, no white space at either end of these values beyond the
+spaces and tabs after the colon, which every reader drops (readers keep the rest), a
+header block that every reader reads the same way (one line per header, no continuation
+lines, no ``=?`` as RFC 2047 encoded words start, no control character but tab), and a
+``LICENSE`` file (``<name>-<version>.dist-info/licenses/LICENSE`` in the wheel, where
+the ``.dist-info`` folder must be the one the wheel's file name names and the only one,
+and ``<name>-<version>/LICENSE`` in the source archive, where it must be a regular file,
+not a link) whose bytes equal the root ``LICENSE``. Every entry name must be a plain
 relative path in printable ASCII (no leading ``/``, no part that is empty or made only
 of dots and spaces, which Windows drops, no backslash, no character Windows forbids in
 names, no ``;``, which unzip takes as the start of a VMS version suffix, no ``~`` before
@@ -37,16 +37,19 @@ archive must also be laid out exactly as Python's zipfile and tarfile write them
 entries: a wheel holds only its entries, none encrypted, each with no extra fields,
 marked as a plain file or folder, with the version (2.0) and disk (0) fields Python
 writes, its local header matching the central directory and its data holding exactly its
-listed size and checksum, then the central directory and one end record with no comment
-and no zip64 records; a source archive is one gzip member holding only POSIX ustar
-members that follow each other, each with at most one pax header that holds only records
-Python writes for files and folders (a path only as the member's name) and only NUL
-bytes after them in its last block, each header giving its size (zero for folders) and
-checksum as Python writes them, no file named with a trailing ``/``, then only zero
-blocks, at most one record and two blocks of them. With all that, the entry found by its
-exact name is the one an unpacker or installer writes to that file. Other files in the
-folder, such as the ``.gitignore`` that uv writes there, are ignored; a wheel or source
-archive that belongs to no member is reported. The archives are read, never extracted.
+listed size and checksum, then the central directory, each record with the entry's name
+and no extra field or comment, and one end record with no comment and no zip64 records;
+a source archive is one gzip member holding only POSIX ustar members that follow each
+other, each a regular file or folder with the type flag Python writes, with at most one
+pax header that holds only records Python writes for files and folders (a path only as
+the member's name, numbers and names spelled as Python writes them) and only NUL bytes
+after them in its last block, each header giving its size (zero for folders), checksum,
+mode, owner, time and device fields as Python writes them, no file named with a trailing
+``/``, then only zero blocks, at most one record and two blocks of them. With all that,
+the entry found by its exact name is the one an unpacker or installer writes to that
+file. Other files in the folder, such as the ``.gitignore`` that uv writes there, are
+ignored; a wheel or source archive that belongs to no member is reported. The archives
+are read, never extracted.
 
 The exit status is 1 when any check fails, 2 when the folder, the root ``LICENSE`` or
 the workspace configuration cannot be read, and 0 otherwise.
@@ -92,6 +95,9 @@ READABLE_ERRORS = (
     tarfile.TarError,
     UnicodeDecodeError,
     struct.error,
+    # Python's tarfile raises these on hostile pax records, sizes and long header chains.
+    ValueError,
+    RecursionError,
 )
 LIB_SCHEMES = ("purelib", "platlib")
 UNICODE_PATH_FIELD = 0x7075
@@ -99,6 +105,7 @@ DATA_DESCRIPTOR_FLAG = 0x08
 ENCRYPTED_FLAGS = 0x41  # traditional (bit 0) and strong (bit 6) encryption
 END_OF_CENTRAL_DIRECTORY = struct.Struct("<4s4H2LH")
 LOCAL_HEADER = struct.Struct("<4s5H3L2H")
+CENTRAL_HEADER = struct.Struct("<4s6H3L5H2L")
 POSIX_MAGIC = b"ustar\x0000"
 # Python's tarfile writes two zero blocks and pads to a full record; allow no more.
 TAR_TAIL_LIMIT = tarfile.RECORDSIZE + 2 * tarfile.BLOCKSIZE
@@ -109,6 +116,16 @@ TAR_ENTRY_TYPES = (tarfile.REGTYPE, tarfile.AREGTYPE, tarfile.DIRTYPE)
 # where Python does not (on a folder, or with a NUL after the digits).
 PAX_KEYS = ("path", "mtime", "uid", "gid", "uname", "gname")
 PAX_RECORD = re.compile(rb"([1-9][0-9]{0,8}) ([^=\n]+)=")
+# The values Python's tarfile writes for them: decimal numbers (a fraction only for mtime)
+# and names without control characters. Go's reader and uv refuse the archive for other
+# spellings (uid=abc, a NUL in uname), and GNU tar reports an error.
+PAX_VALUES = {
+    "uid": re.compile(rb"[0-9]{1,10}"),
+    "gid": re.compile(rb"[0-9]{1,10}"),
+    "mtime": re.compile(rb"[0-9]{1,11}(\.[0-9]{1,9})?"),
+    "uname": re.compile(rb"[^\x00-\x1f\x7f]*"),
+    "gname": re.compile(rb"[^\x00-\x1f\x7f]*"),
+}
 ZIP64_LOCATOR = b"PK\x06\x07"
 ZIP64_LOCATOR_SIZE = 20
 # A character that some file system or unpacker drops, maps or treats specially: anything
@@ -377,20 +394,20 @@ def entry_problems(label: str, names: list[str], data_dir: str | None) -> list[s
 
 
 def zip_layout_problems(label: str, path: Path, infos: list[zipfile.ZipInfo]) -> list[str]:
-    """Report anything a streaming zip reader, which reads the local headers in order and
-    not the central directory, could see differently: bytes before, between or after the
-    entries (such as a local entry the central directory leaves out, or an archive
+    """Report anything a streaming zip reader, which reads the local headers in order
+    and not the central directory, could see differently: bytes before, between or after
+    the entries (such as a local entry the central directory leaves out, or an archive
     comment that could hide a second end record), a local header whose name, sizes,
     checksum or method differ from the central directory, an extra field (such as a
-    Unicode Path field, or a Unix field that makes the entry a link), an entry marked as a
-    link, a volume label or anything but a plain file or folder, a version or disk field
-    Python does not write (unzip skips an entry that needs a later version), a data
-    descriptor, an
-    encrypted entry (which Python's zipfile refuses to read), entry
-    data longer than its listed size (Python stops at that size, unzip does not), or a
-    zip64 end record (which Python prefers and other readers skip). The archive must be
-    exactly the entries, the central directory and one end record, as Python's zipfile
-    writes it."""
+    Unicode Path field, or a Unix field that makes the entry a link), an entry marked as
+    a link, a volume label or anything but a plain file or folder, a version or disk
+    field Python does not write (unzip skips an entry that needs a later version), a
+    data descriptor, an encrypted entry (which Python's zipfile refuses to read), entry
+    data longer than its listed size (Python stops at that size, unzip does not), a
+    central directory record whose name, extra field or comment runs past the directory
+    (Python takes it short, unzip and Go read on), or a zip64 end record (which Python
+    prefers and other readers skip). The archive must be exactly the entries, the
+    central directory and one end record, as Python's zipfile writes it."""
     with path.open("rb") as handle:
         end = handle.seek(0, io.SEEK_END) - END_OF_CENTRAL_DIRECTORY.size
         handle.seek(max(end, 0))
@@ -475,6 +492,23 @@ def zip_layout_problems(label: str, path: Path, infos: list[zipfile.ZipInfo]) ->
                 ]
         if position != start:
             return [f"{label}: bytes at {position} that only a streaming zip reader reads"]
+        # Python's zipfile reads the directory from a buffer of its listed size and takes
+        # a short last name, extra field or comment silently; unzip and Go read on into
+        # the end record and so name the last entry differently.
+        # Every other record must fit, or Python's own walk of the directory fails. Names
+        # are printable ASCII by now, so characters and bytes count alike.
+        handle.seek(start)
+        directory = handle.read(size)
+        at = 0
+        for info in infos:
+            lengths = CENTRAL_HEADER.unpack_from(directory, at)[10:13]
+            if lengths != (len(info.orig_filename), 0, 0):
+                return [
+                    f"{label}: the central directory record of {_cut(info.orig_filename)!r}"
+                    " has a name, extra field or comment length that Python's zipfile"
+                    " does not write"
+                ]
+            at += CENTRAL_HEADER.size + lengths[0]
     return []
 
 
@@ -510,6 +544,18 @@ def _python_checksum(header: bytes) -> bool:
     return header[148:156] == b"%06o\0 " % total
 
 
+def _python_numbers(header: bytes) -> bool:
+    """Whether a tar header's mode, uid, gid, mtime and device fields are written as
+    Python's tarfile writes them: octal digits and a NUL (the device fields may also be
+    all NUL). Python also reads a sign, an underscore or spaces there, where Go's reader
+    refuses the archive and GNU tar reports an error."""
+    return (
+        re.fullmatch(rb"([0-7]{7}\0){3}", header[100:124]) is not None
+        and re.fullmatch(rb"[0-7]{11}\0", header[136:148]) is not None
+        and re.fullmatch(rb"(\0{8}|[0-7]{7}\0){2}", header[329:345]) is not None
+    )
+
+
 def _single_gzip_member(path: Path) -> bool:
     """Whether the file is exactly one gzip member, with nothing after it. Python's gzip
     reads every member of a stream; uv's reader stops after the first."""
@@ -541,18 +587,21 @@ def _pax_records(data: bytes) -> list[tuple[str, bytes]] | None:
 def tar_layout_problems(label: str, path: Path, members: list[tarfile.TarInfo]) -> list[str]:
     """Report anything GNU tar or uv could read differently from Python's tarfile. The
     archive must be one gzip member holding members that follow each other from the
-    start, each a POSIX ustar header whose size and checksum fields read the same in
-    every reader (11 octal digits and a NUL, 0 for a folder; six octal digits, a NUL and
-    a space), with at most one pax header before it that holds only records Python's
-    tarfile writes for files and folders, each once, a path only as the member's name (a
-    folder's may end in "/"), and only NUL bytes after them in the header's last block,
-    where Python reads on; then only zero blocks, at most one record and two blocks of
-    them. Python stops at a damaged header or a zero block where GNU tar can read on,
-    the two take different names when a GNU long name and a pax path name one member,
-    only Python reads a name prefix in a GNU-format header, readers parse odd size and
-    checksum fields differently, GNU tar and uv skip a folder's size (also a pax size)
-    where Python does not, and Python strips the "/" from the end of a pax path that
-    makes GNU tar write a folder."""
+    start, each a POSIX ustar header of a regular file or folder (type flag "0" or "5")
+    whose size, checksum, mode, owner, time and device fields read the same in every
+    reader (11 octal digits and a NUL, 0 for a folder; six octal digits, a NUL and a
+    space; octal digits and a NUL), with at most one pax header before it that holds
+    only records Python's tarfile writes for files and folders, each once, a path only
+    as the member's name (a folder's may end in "/"), numbers in decimal and names
+    without control characters, and only NUL bytes after them in the header's last
+    block, where Python reads on; then only zero blocks, at most one record and two
+    blocks of them. Python stops at a damaged header or a zero block where GNU tar can
+    read on, the two take different names when a GNU long name and a pax path name one
+    member, only Python reads a name prefix in a GNU-format header, readers parse odd
+    size and checksum fields differently (Go and uv also refuse odd number fields and
+    pax values), uv reads type flag NUL with a name ending in "/" as a file, GNU tar and
+    uv skip a folder's size (also a pax size) where Python does not, and Python strips
+    the "/" from the end of a pax path that makes GNU tar write a folder."""
     if not _single_gzip_member(path):
         return [f"{label}: the gzip stream is not exactly one gzip member"]
     block = tarfile.BLOCKSIZE
@@ -574,6 +623,7 @@ def tar_layout_problems(label: str, path: Path, members: list[tarfile.TarInfo]) 
                     header[257:265] != POSIX_MAGIC
                     or not re.fullmatch(rb"[0-7]{11}\0", size)
                     or not _python_checksum(header)
+                    or not _python_numbers(header)
                 ):
                     return [f"{label}: a header of {_cut(info.name)!r} is not a POSIX ustar header"]
                 kinds.append(header[156:157])
@@ -589,6 +639,10 @@ def tar_layout_problems(label: str, path: Path, members: list[tarfile.TarInfo]) 
                         or padded[length:].strip(b"\0")
                         or len(set(keys)) != len(keys)
                         or set(keys) - set(PAX_KEYS)
+                        or any(
+                            key in PAX_VALUES and not PAX_VALUES[key].fullmatch(value)
+                            for key, value in records
+                        )
                     ):
                         return [
                             f"{label}: {_cut(info.name)!r} has pax records {_shown(keys)}"
@@ -599,11 +653,11 @@ def tar_layout_problems(label: str, path: Path, members: list[tarfile.TarInfo]) 
             if chain != info.offset_data - block:
                 return [f"{label}: a header of {_cut(info.name)!r} is not a POSIX ustar header"]
             own = _tar_block(raw, chain)
-            if own[257:265] != POSIX_MAGIC or not _python_checksum(own):
+            if own[257:265] != POSIX_MAGIC or not _python_checksum(own) or not _python_numbers(own):
                 return [f"{label}: a header of {_cut(info.name)!r} is not a POSIX ustar header"]
             if kinds not in ([], [tarfile.XHDTYPE]):
                 return [
-                    f"{label}: {_cut(info.name)!r} has extension headers {kinds}"
+                    f"{label}: {_cut(info.name)!r} has extension headers {kinds[:5]}"
                     " that unpackers read apart"
                 ]
             # Python strips "/" from the end of a pax path, where GNU tar makes a folder.
@@ -618,6 +672,13 @@ def tar_layout_problems(label: str, path: Path, members: list[tarfile.TarInfo]) 
                 return [
                     f"{label}: the header of {_cut(info.name)!r} does not give its size"
                     " as Python's tarfile writes it"
+                ]
+            # Python and GNU tar read type flag NUL with a name ending in "/" as a folder,
+            # uv as a file.
+            if own[156:157] not in (tarfile.REGTYPE, tarfile.DIRTYPE):
+                return [
+                    f"{label}: the header of {_cut(info.name)!r} has a type flag"
+                    " that Python's tarfile does not write"
                 ]
             position = info.offset_data + -(-data_size // block) * block
         raw.seek(position)
@@ -699,7 +760,7 @@ def check_sdist(path: Path, member: Member, license_bytes: bytes) -> list[str]:
                 return [f"{label}: entries {_shown(special)} are links or special files"]
             slashed = [info.name for info in members if info.isfile() and info.name.endswith("/")]
             if slashed:
-                return [f"{label}: entries {slashed[:5]} are files whose names end in /"]
+                return [f"{label}: entries {_shown(slashed)} are files whose names end in /"]
             problems = tar_layout_problems(label, path, members)
             if problems:
                 return problems
