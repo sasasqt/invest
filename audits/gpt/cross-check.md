@@ -240,3 +240,7 @@ Peer at `4f1a834c1ad92d9248b6fab13b3f7374189ee520`, report dated 29 November. No
 - **RA-2026-11-29-3** · agree on configuration drift; standard jobs selected uv 0.13.13, isolated workflow pins 0.13.6.
 
 [Peer report](https://github.com/sasasqt/invest/blob/4f1a834c1ad92d9248b6fab13b3f7374189ee520/audits/claude/2026-11-29.md) · [Current evidence](2026-12-11-engineering/evidence.json).
+
+## 12 December 2026 · Changed evaluation workload and comparator
+
+Peer head `4f1a834c1ad92d9248b6fab13b3f7374189ee520`, report 29 November, source c6c7191. Its measured workflow times remain historical: hardware fingerprints and source semantics differ. RA-2026-11-29-4's cost-estimator sensitivity remains separate from the current order closure. PR #64 (REVIEW-27) is now merged at `0753558f9d44fe24db73518d8e2138267da9ebce`; this advances the source state of the prior review, not a benchmark or full product verification. Peer #29 November results cannot check the new closure scaling. New standard CI is exact-source but instrumented tests are not latency comparisons. [Peer report](https://github.com/sasasqt/invest/blob/4f1a834c1ad92d9248b6fab13b3f7374189ee520/audits/claude/2026-11-29.md) · [Evidence](2026-12-12-performance/evidence.json).

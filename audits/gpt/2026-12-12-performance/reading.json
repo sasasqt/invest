@@ -1,0 +1,825 @@
+{
+  "visit": {
+    "date": "2026-12-12",
+    "run_id": "GA-2026-12-12-performance-0300-CET",
+    "field": "performance",
+    "source_sha": "0753558f9d44fe24db73518d8e2138267da9ebce",
+    "planned_percent": [
+      70,
+      30
+    ],
+    "primary_discretionary_lines": [
+      267,
+      114
+    ],
+    "actual_percent": [
+      70.07874015748031,
+      29.921259842519685
+    ],
+    "mandatory_lines": 765,
+    "common_check_lines": 118,
+    "new_verified_distinct_root_causes": [
+      0,
+      0
+    ],
+    "evidence": "2026-12-12-performance/reading.json",
+    "selection": {
+      "seed": "1fa2d30b1dd63a63093727a8d4f09d784e74fc1e15f91ced26ba47af438f20d8",
+      "eligible": [
+        "strategy-evaluation/src/invest_evaluation/metrics.py:227-309",
+        "strategy-evaluation/tests/test_quantiles.py:1-114",
+        "strategy-evaluation/tests/test_unsold_value_sizing.py:1-122"
+      ],
+      "draw": "strategy-evaluation/tests/test_quantiles.py:1-114",
+      "index": 1,
+      "method": "SHA-256 Berlin date mod sorted eligible list",
+      "lens": "Portfolio-width and tie-driven workload shape in neglected quantile test ranges",
+      "peer_exact_range_age": "unavailable",
+      "oldest_feasible": "Revalidate changed benchmark producer payloads for the expected artifact gate. Runtime-dependent controls still blocked."
+    },
+    "evidence_advances": {
+      "independent_analytical_scaling": 1,
+      "changed_producer_scope_trace": 1,
+      "qualified_benchmark": 0
+    },
+    "helper_lines_excluded_from_allocation": true,
+    "research": "not scheduled",
+    "pooled_denominators": [
+      1731,
+      526
+    ],
+    "pooled_roots": [
+      2,
+      0
+    ],
+    "pooled_rates_per_1000_lines": [
+      1.1554015020219526,
+      0.0
+    ],
+    "comparable_visits": 4,
+    "next_planned_percent": [
+      70,
+      30
+    ],
+    "new_cumulative_semantic_lines": 1584,
+    "helper_overlap_lines": 782
+  },
+  "primary": [
+    {
+      "path": "strategy-evaluation/src/invest_evaluation/engine.py",
+      "bucket": "exploitation",
+      "ranges": [
+        [
+          193,
+          243
+        ],
+        [
+          431,
+          575
+        ]
+      ],
+      "count": 196,
+      "source_sha": "0753558f9d44fe24db73518d8e2138267da9ebce",
+      "blob": "c59fbbc3d8a7fafbf75ad503d90d1209a01d904f"
+    },
+    {
+      "path": "strategy-evaluation/tests/test_unsold_value_sizing.py",
+      "bucket": "exploitation",
+      "ranges": [
+        [
+          367,
+          437
+        ]
+      ],
+      "count": 71,
+      "source_sha": "0753558f9d44fe24db73518d8e2138267da9ebce",
+      "blob": "0fadb757242b2cb85b62b77e7022488c9b4ae3bf"
+    },
+    {
+      "path": "strategy-evaluation/tests/test_quantiles.py",
+      "bucket": "exploration",
+      "ranges": [
+        [
+          1,
+          114
+        ]
+      ],
+      "count": 114,
+      "source_sha": "0753558f9d44fe24db73518d8e2138267da9ebce",
+      "blob": "7bef11bf398e844820594b734208b5a2c4dd4b97"
+    },
+    {
+      "path": "strategy-evaluation/tests/test_quantiles.py",
+      "bucket": "mandatory",
+      "ranges": [
+        [
+          115,
+          119
+        ]
+      ],
+      "count": 5,
+      "source_sha": "0753558f9d44fe24db73518d8e2138267da9ebce",
+      "blob": "7bef11bf398e844820594b734208b5a2c4dd4b97"
+    },
+    {
+      "path": "strategy-evaluation/src/invest_evaluation/engine.py",
+      "bucket": "mandatory",
+      "ranges": [
+        [
+          246,
+          270
+        ],
+        [
+          754,
+          759
+        ]
+      ],
+      "count": 31,
+      "source_sha": "0753558f9d44fe24db73518d8e2138267da9ebce",
+      "blob": "c59fbbc3d8a7fafbf75ad503d90d1209a01d904f"
+    },
+    {
+      "path": "strategy-evaluation/src/invest_evaluation/quantiles.py",
+      "bucket": "mandatory",
+      "ranges": [
+        [
+          71,
+          96
+        ],
+        [
+          116,
+          127
+        ],
+        [
+          133,
+          145
+        ],
+        [
+          187,
+          243
+        ],
+        [
+          256,
+          326
+        ]
+      ],
+      "count": 179,
+      "source_sha": "0753558f9d44fe24db73518d8e2138267da9ebce",
+      "blob": "ae9c8f21c27525b99f41e8f48b558d1d439a3324"
+    },
+    {
+      "path": "strategy-evaluation/src/invest_evaluation/robustness.py",
+      "bucket": "mandatory",
+      "ranges": [
+        [
+          13,
+          79
+        ]
+      ],
+      "count": 67,
+      "source_sha": "0753558f9d44fe24db73518d8e2138267da9ebce",
+      "blob": "459f64e681e6c2bbcf24f0ee1c2386646a928f70"
+    },
+    {
+      "path": "strategy-evaluation/src/invest_evaluation/cli.py",
+      "bucket": "mandatory",
+      "ranges": [
+        [
+          245,
+          300
+        ]
+      ],
+      "count": 56,
+      "source_sha": "0753558f9d44fe24db73518d8e2138267da9ebce",
+      "blob": "fb368d273d0bca62f52ff0ae6bc433764aa40f61"
+    },
+    {
+      "path": "strategy-evaluation/src/invest_evaluation/metrics.py",
+      "bucket": "mandatory",
+      "ranges": [
+        [
+          220,
+          309
+        ],
+        [
+          501,
+          535
+        ]
+      ],
+      "count": 125,
+      "source_sha": "0753558f9d44fe24db73518d8e2138267da9ebce",
+      "blob": "1a4c9f95649110218b7c7ebda17f4b38b19f10f2"
+    },
+    {
+      "path": "strategy-evaluation/src/invest_evaluation/reporting.py",
+      "bucket": "mandatory",
+      "ranges": [
+        [
+          22,
+          62
+        ]
+      ],
+      "count": 41,
+      "source_sha": "0753558f9d44fe24db73518d8e2138267da9ebce",
+      "blob": "0810f8e8c86dbd645e695b0b9c81f34037138d03"
+    },
+    {
+      "path": "data-mining-framework/src/invest_mining/search.py",
+      "bucket": "mandatory",
+      "ranges": [
+        [
+          46,
+          51
+        ],
+        [
+          274,
+          302
+        ]
+      ],
+      "count": 35,
+      "source_sha": "0753558f9d44fe24db73518d8e2138267da9ebce",
+      "blob": "8b4a64bffdd25f7464297d691ece9da9cdf7efa3"
+    },
+    {
+      "path": "audits/gpt/runner/runner_workload.py",
+      "bucket": "mandatory",
+      "ranges": [
+        [
+          20,
+          21
+        ],
+        [
+          66,
+          143
+        ],
+        [
+          547,
+          623
+        ]
+      ],
+      "count": 157,
+      "source_sha": "0753558f9d44fe24db73518d8e2138267da9ebce",
+      "blob": "8a48e64dacc6645cad5a94e13d33de4c8d01aa26"
+    },
+    {
+      "path": "scripts/synthetic_workflow.sh",
+      "bucket": "mandatory",
+      "ranges": [
+        [
+          1,
+          37
+        ]
+      ],
+      "count": 37,
+      "source_sha": "0753558f9d44fe24db73518d8e2138267da9ebce",
+      "blob": "e921bcaf6e59150cf739a68f82e42d7179f98d9c"
+    },
+    {
+      "path": "strategy-evaluation/src/invest_evaluation/config.py",
+      "bucket": "mandatory",
+      "ranges": [
+        [
+          97,
+          108
+        ]
+      ],
+      "count": 12,
+      "source_sha": "0753558f9d44fe24db73518d8e2138267da9ebce",
+      "blob": "ffb1fae1e3ee27d75c8fde51a869584762cc1f75"
+    },
+    {
+      "path": "strategy-evaluation/examples/quantile_long_short.json",
+      "bucket": "mandatory",
+      "ranges": [
+        [
+          1,
+          15
+        ]
+      ],
+      "count": 15,
+      "source_sha": "0753558f9d44fe24db73518d8e2138267da9ebce",
+      "blob": "cbe0d7b22eb6c25198d74d83297924582a1c0a82"
+    },
+    {
+      "path": "README.md",
+      "bucket": "mandatory",
+      "ranges": [
+        [
+          183,
+          183
+        ]
+      ],
+      "count": 1,
+      "source_sha": "0753558f9d44fe24db73518d8e2138267da9ebce",
+      "blob": "078c72191228e54ae0b7d0df7465afefafe083fe"
+    },
+    {
+      "path": "TODO.md",
+      "bucket": "mandatory",
+      "ranges": [
+        [
+          58,
+          58
+        ],
+        [
+          65,
+          65
+        ],
+        [
+          80,
+          80
+        ],
+        [
+          87,
+          87
+        ]
+      ],
+      "count": 4,
+      "source_sha": "0753558f9d44fe24db73518d8e2138267da9ebce",
+      "blob": "4ef54722b58ae6dae1f1cbd60191f2e0ce0fdccf"
+    },
+    {
+      "path": ".github/workflows/ci.yml",
+      "bucket": "common",
+      "ranges": [
+        [
+          1,
+          30
+        ]
+      ],
+      "count": 30,
+      "source_sha": "0753558f9d44fe24db73518d8e2138267da9ebce",
+      "blob": "a23c929a5e146d1695e26a18076ef8dc4b8a008d"
+    },
+    {
+      "path": "pyproject.toml",
+      "bucket": "common",
+      "ranges": [
+        [
+          39,
+          50
+        ],
+        [
+          69,
+          107
+        ]
+      ],
+      "count": 51,
+      "source_sha": "0753558f9d44fe24db73518d8e2138267da9ebce",
+      "blob": "2aaac46bd0a135ce2da7cfef3cf1f9a9ebb2957e"
+    },
+    {
+      "path": "data-mining-framework/tests/test_scale_check.py",
+      "bucket": "common",
+      "ranges": [
+        [
+          657,
+          693
+        ]
+      ],
+      "count": 37,
+      "source_sha": "0753558f9d44fe24db73518d8e2138267da9ebce",
+      "blob": "7402a294974ceb5558703b7c4d39b463add8fe3c"
+    }
+  ],
+  "verifier": [
+    {
+      "path": ".github/workflows/audit-runtime.yml",
+      "ranges": [
+        [
+          3,
+          15
+        ],
+        [
+          21,
+          50
+        ]
+      ],
+      "blob": "535399e4583266314fcf09a93fca6a61dd341d4d",
+      "source_sha": "0753558f9d44fe24db73518d8e2138267da9ebce"
+    },
+    {
+      "path": "README.md",
+      "ranges": [
+        [
+          152,
+          156
+        ],
+        [
+          164,
+          165
+        ]
+      ],
+      "blob": "078c72191228e54ae0b7d0df7465afefafe083fe",
+      "source_sha": "0753558f9d44fe24db73518d8e2138267da9ebce"
+    },
+    {
+      "path": "TODO.md",
+      "ranges": [
+        [
+          58,
+          58
+        ],
+        [
+          87,
+          87
+        ]
+      ],
+      "blob": "4ef54722b58ae6dae1f1cbd60191f2e0ce0fdccf",
+      "source_sha": "0753558f9d44fe24db73518d8e2138267da9ebce"
+    },
+    {
+      "path": "audits/gpt/runner/CONTRACT.md",
+      "ranges": [
+        [
+          139,
+          152
+        ]
+      ],
+      "blob": "cfb25f94de6d731483026570a51ff66a4b6fdecd",
+      "source_sha": "0753558f9d44fe24db73518d8e2138267da9ebce"
+    },
+    {
+      "path": "audits/gpt/runner/README.md",
+      "ranges": [
+        [
+          63,
+          81
+        ],
+        [
+          97,
+          100
+        ]
+      ],
+      "blob": "c5b197ca2a268f06c24d56ed2429595ba2055e8b",
+      "source_sha": "0753558f9d44fe24db73518d8e2138267da9ebce"
+    },
+    {
+      "path": "audits/gpt/runner/runner_workload.py",
+      "ranges": [
+        [
+          20,
+          21
+        ],
+        [
+          33,
+          63
+        ],
+        [
+          66,
+          143
+        ],
+        [
+          547,
+          619
+        ]
+      ],
+      "blob": "8a48e64dacc6645cad5a94e13d33de4c8d01aa26",
+      "source_sha": "0753558f9d44fe24db73518d8e2138267da9ebce"
+    },
+    {
+      "path": "data-mining-framework/src/invest_mining/cli.py",
+      "ranges": [
+        [
+          408,
+          417
+        ],
+        [
+          459,
+          480
+        ]
+      ],
+      "blob": "618af52e4d9c6e926ccc0cbbae2037a3bcb724be",
+      "source_sha": "0753558f9d44fe24db73518d8e2138267da9ebce"
+    },
+    {
+      "path": "data-mining-framework/src/invest_mining/search.py",
+      "ranges": [
+        [
+          46,
+          51
+        ],
+        [
+          274,
+          302
+        ]
+      ],
+      "blob": "8b4a64bffdd25f7464297d691ece9da9cdf7efa3",
+      "source_sha": "0753558f9d44fe24db73518d8e2138267da9ebce"
+    },
+    {
+      "path": "data-mining-framework/tests/test_search_and_inference.py",
+      "ranges": [
+        [
+          174,
+          197
+        ]
+      ],
+      "blob": "afa18a56c12d3b3282a4f09020df0a2b5c096aaf",
+      "source_sha": "0753558f9d44fe24db73518d8e2138267da9ebce"
+    },
+    {
+      "path": "scripts/synthetic_workflow.sh",
+      "ranges": [
+        [
+          14,
+          37
+        ]
+      ],
+      "blob": "e921bcaf6e59150cf739a68f82e42d7179f98d9c",
+      "source_sha": "0753558f9d44fe24db73518d8e2138267da9ebce"
+    },
+    {
+      "path": "strategy-evaluation/METRICS.md",
+      "ranges": [
+        [
+          79,
+          79
+        ]
+      ],
+      "blob": "cc02db4c28cdc974fc7e95f7947fddc7a119aeac",
+      "source_sha": "0753558f9d44fe24db73518d8e2138267da9ebce"
+    },
+    {
+      "path": "strategy-evaluation/examples/quantile_long_short.json",
+      "ranges": [
+        [
+          2,
+          9
+        ]
+      ],
+      "blob": "cbe0d7b22eb6c25198d74d83297924582a1c0a82",
+      "source_sha": "0753558f9d44fe24db73518d8e2138267da9ebce"
+    },
+    {
+      "path": "strategy-evaluation/src/invest_evaluation/cli.py",
+      "ranges": [
+        [
+          156,
+          198
+        ],
+        [
+          255,
+          278
+        ],
+        [
+          323,
+          340
+        ]
+      ],
+      "blob": "fb368d273d0bca62f52ff0ae6bc433764aa40f61",
+      "source_sha": "0753558f9d44fe24db73518d8e2138267da9ebce"
+    },
+    {
+      "path": "strategy-evaluation/src/invest_evaluation/config.py",
+      "ranges": [
+        [
+          69,
+          90
+        ],
+        [
+          93,
+          122
+        ],
+        [
+          177,
+          187
+        ]
+      ],
+      "blob": "ffb1fae1e3ee27d75c8fde51a869584762cc1f75",
+      "source_sha": "0753558f9d44fe24db73518d8e2138267da9ebce"
+    },
+    {
+      "path": "strategy-evaluation/src/invest_evaluation/engine.py",
+      "ranges": [
+        [
+          193,
+          243
+        ],
+        [
+          333,
+          351
+        ],
+        [
+          437,
+          616
+        ],
+        [
+          668,
+          728
+        ],
+        [
+          754,
+          759
+        ]
+      ],
+      "blob": "c59fbbc3d8a7fafbf75ad503d90d1209a01d904f",
+      "source_sha": "0753558f9d44fe24db73518d8e2138267da9ebce"
+    },
+    {
+      "path": "strategy-evaluation/src/invest_evaluation/metrics.py",
+      "ranges": [
+        [
+          143,
+          155
+        ],
+        [
+          223,
+          223
+        ],
+        [
+          227,
+          258
+        ],
+        [
+          267,
+          296
+        ],
+        [
+          522,
+          531
+        ]
+      ],
+      "blob": "1a4c9f95649110218b7c7ebda17f4b38b19f10f2",
+      "source_sha": "0753558f9d44fe24db73518d8e2138267da9ebce"
+    },
+    {
+      "path": "strategy-evaluation/src/invest_evaluation/quantiles.py",
+      "ranges": [
+        [
+          71,
+          73
+        ],
+        [
+          116,
+          127
+        ],
+        [
+          194,
+          242
+        ],
+        [
+          256,
+          294
+        ]
+      ],
+      "blob": "ae9c8f21c27525b99f41e8f48b558d1d439a3324",
+      "source_sha": "0753558f9d44fe24db73518d8e2138267da9ebce"
+    },
+    {
+      "path": "strategy-evaluation/src/invest_evaluation/reporting.py",
+      "ranges": [
+        [
+          43,
+          61
+        ]
+      ],
+      "blob": "0810f8e8c86dbd645e695b0b9c81f34037138d03",
+      "source_sha": "0753558f9d44fe24db73518d8e2138267da9ebce"
+    },
+    {
+      "path": "strategy-evaluation/src/invest_evaluation/robustness.py",
+      "ranges": [
+        [
+          17,
+          78
+        ]
+      ],
+      "blob": "459f64e681e6c2bbcf24f0ee1c2386646a928f70",
+      "source_sha": "0753558f9d44fe24db73518d8e2138267da9ebce"
+    },
+    {
+      "path": "strategy-evaluation/src/invest_evaluation/strategies.py",
+      "ranges": [
+        [
+          45,
+          82
+        ],
+        [
+          171,
+          216
+        ]
+      ],
+      "blob": "d5bb30c3d156248aadf5c8055cfce743b899fdc0",
+      "source_sha": "0753558f9d44fe24db73518d8e2138267da9ebce"
+    },
+    {
+      "path": "strategy-evaluation/tests/test_engine.py",
+      "ranges": [
+        [
+          1222,
+          1256
+        ]
+      ],
+      "blob": "287cb6c68ae37402420bf875d47c86d79fd7b282",
+      "source_sha": "0753558f9d44fe24db73518d8e2138267da9ebce"
+    },
+    {
+      "path": "strategy-evaluation/tests/test_metrics.py",
+      "ranges": [
+        [
+          168,
+          274
+        ]
+      ],
+      "blob": "323520c819f36d7497e2514d6dead63d8e076934",
+      "source_sha": "0753558f9d44fe24db73518d8e2138267da9ebce"
+    },
+    {
+      "path": "strategy-evaluation/tests/test_quantiles.py",
+      "ranges": [
+        [
+          169,
+          175
+        ],
+        [
+          178,
+          194
+        ],
+        [
+          207,
+          239
+        ]
+      ],
+      "blob": "7bef11bf398e844820594b734208b5a2c4dd4b97",
+      "source_sha": "0753558f9d44fe24db73518d8e2138267da9ebce"
+    },
+    {
+      "path": "strategy-evaluation/tests/test_unsold_value_sizing.py",
+      "ranges": [
+        [
+          25,
+          110
+        ],
+        [
+          129,
+          458
+        ]
+      ],
+      "blob": "0fadb757242b2cb85b62b77e7022488c9b4ae3bf",
+      "source_sha": "0753558f9d44fe24db73518d8e2138267da9ebce"
+    }
+  ],
+  "coverage_counts": {
+    "tracked_files": 168,
+    "known_unread_lines": 36840,
+    "paths_with_known_unread_lines": 123,
+    "unknown_or_nonapplicable_line_counts": 5,
+    "added_current_semantic_lines": 1584,
+    "helper_scope_lines": 1831,
+    "helper_overlap_lines": 782,
+    "changed_existing_paths": 37,
+    "new_paths": 9
+  },
+  "changed_paths": [
+    "PYTHON_GUIDELINES.md",
+    "README.md",
+    "TODO.md",
+    "data-mining-framework/README.md",
+    "data-mining-framework/pyproject.toml",
+    "data-mining-framework/src/invest_mining/search.py",
+    "data-mining-framework/tests/test_search_and_inference.py",
+    "data-pipeline/data-preparation/README.md",
+    "data-pipeline/data-preparation/pyproject.toml",
+    "data-pipeline/data-preparation/src/invest_data/cli.py",
+    "data-pipeline/data-preparation/src/invest_data/schemas.py",
+    "data-pipeline/data-preparation/src/invest_data/sources.py",
+    "docs/CLAUDE_WORKFLOW.md",
+    "docs/REPORTING.md",
+    "docs/audits/README.md",
+    "docs/audits/bug-fix-decisions.md",
+    "docs/audits/bug-fix.md",
+    "docs/audits/claude/README.md",
+    "docs/audits/claude/coverage.md",
+    "docs/audits/claude/findings.md",
+    "docs/audits/claude/gpt.md",
+    "docs/audits/claude/recommendations.md",
+    "docs/audits/docs-audit.md",
+    "docs/audits/ideas.md",
+    "docs/audits/open-bugs.md",
+    "pyproject.toml",
+    "scripts/synthetic_workflow.sh",
+    "strategy-evaluation/METRICS.md",
+    "strategy-evaluation/README.md",
+    "strategy-evaluation/pyproject.toml",
+    "strategy-evaluation/src/invest_evaluation/config.py",
+    "strategy-evaluation/src/invest_evaluation/engine.py",
+    "strategy-evaluation/src/invest_evaluation/metrics.py",
+    "strategy-evaluation/src/invest_evaluation/validation.py",
+    "strategy-evaluation/tests/test_engine.py",
+    "strategy-evaluation/tests/test_metrics.py",
+    "tests/type_checks/check_closed_sets.py"
+  ],
+  "added_paths": [
+    "LICENSE",
+    "data-mining-framework/LICENSE",
+    "data-pipeline/data-preparation/LICENSE",
+    "docs/audits/claude/handoffs.md",
+    "strategy-evaluation/LICENSE",
+    "strategy-evaluation/tests/test_coverage_reporting.py",
+    "strategy-evaluation/tests/test_unsold_value_sizing.py",
+    "tests/test_license_files.py",
+    "tests/type_checks/check_schema_sets.py"
+  ],
+  "note": "Only semantic line ranges credited. File inventory and synthetic oracle computations excluded from reading yield."
+}

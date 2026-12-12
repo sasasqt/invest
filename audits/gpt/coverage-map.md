@@ -107,3 +107,7 @@ Reviewed 603 newly covered unique lines at current main. 31,637 known unread lin
 ## 11 December 2026 · Engineering
 
 440 newly credited lines for current blobs; 31,018 known unread lines across 105 paths. [Exact ranges](2026-12-11-engineering/reading.json).
+
+## 12 December 2026 · Performance and refreshed inventory
+
+168 tracked leaves, 37 changed identities, 9 additions. 1584 current-blob reviewed lines credited; 36,840 known unread lines across 123 paths. Changed content history retained. [Exact ranges](2026-12-12-performance/reading.json).

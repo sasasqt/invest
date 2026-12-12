@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "run_id": "GA-2026-12-11-engineering-0300-CET",
-  "audited_sha": "0c11f751f01c2b4c08b85d2b1e3a9f356a9a083f",
+  "run_id": "GA-2026-12-12-performance-0300-CET",
+  "audited_sha": "0753558f9d44fe24db73518d8e2138267da9ebce",
   "findings": [
     {
       "id": "GA-2026-10-31-1",
@@ -1564,6 +1564,16 @@
       "disposition": "drop defect; keep peer optional clarification",
       "reason": "Declared estimator accepts present data. Independent controls separate nonlinear cost directions, while documentation does not require traded-only estimators.",
       "evidence": "2026-12-09-evaluation/reviewer2.md"
+    },
+    {
+      "date": "2026-12-12",
+      "id": "OPEN-PERF-NET-SIZING-SCALE-001-TERMINATION",
+      "kind": "defect hypothesis",
+      "source_sha": "0753558f9d44fe24db73518d8e2138267da9ebce",
+      "disposition": "drop infinite loop under bounded finite active index set",
+      "reason": "Every non-exiting iteration unions at least one new finite index.",
+      "counterfactual": "Observed a continuation without adding a new index would reopen.",
+      "evidence": "2026-12-12-performance/evidence.json"
     }
   ],
   "run_history": [
@@ -1801,6 +1811,14 @@
       "audited_sha": "0c11f751f01c2b4c08b85d2b1e3a9f356a9a083f",
       "verified_new": 0,
       "evidence": "2026-12-11-engineering/evidence.json"
+    },
+    {
+      "date": "2026-12-12",
+      "run_id": "GA-2026-12-12-performance-0300-CET",
+      "audited_sha": "0753558f9d44fe24db73518d8e2138267da9ebce",
+      "verified_new": 0,
+      "material_performance_leads": 2,
+      "evidence": "2026-12-12-performance/evidence.json"
     }
   ],
   "carried_cross_checks": [
@@ -1838,7 +1856,22 @@
   "current_visit": {
     "verified_new": 0,
     "plausible_new": 0,
-    "optional_recommendations_new": 0
+    "optional_recommendations_new": 0,
+    "material_performance_leads": 2
   },
-  "date": "2026-12-11"
+  "date": "2026-12-12",
+  "performance_leads": [
+    {
+      "id": "OPEN-PERF-NET-SIZING-SCALE-001",
+      "source_sha": "0753558f9d44fe24db73518d8e2138267da9ebce",
+      "status": "independently corroborated source/model scope; runtime performance unmeasured",
+      "evidence": "2026-12-12-performance/evidence.json"
+    },
+    {
+      "id": "OPEN-PERF-DISCARDED-TAIL-SORT-001",
+      "source_sha": "0753558f9d44fe24db73518d8e2138267da9ebce",
+      "status": "independently corroborated source/model scope; runtime performance unmeasured",
+      "evidence": "2026-12-12-performance/evidence.json"
+    }
+  ]
 }

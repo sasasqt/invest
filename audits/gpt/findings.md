@@ -145,3 +145,7 @@ No new confirmed defect. RA-2026-11-29-4 remains an optional model-convention cl
 ## 11 December 2026 · Engineering
 
 No new verified defect. GA-2026-12-04-1 remains open after independent recheck. The reviewed launcher chains select the intended Linux interpreters in source; direct positive origin measurements and native Windows byte assertions remain outstanding. [Evidence](2026-12-11-engineering/evidence.json).
+
+## 12 December 2026 · Performance
+
+No new verified defect and no measured slowdown. **OPEN-PERF-NET-SIZING-SCALE-001** (P3) tracks the REVIEW-27 loop's independently corroborated repeated full scans and analytical quadratic upper bound. **OPEN-PERF-DISCARDED-TAIL-SORT-001** (P3) tracks the discarded gross-return tail computation. Both are performance leads, with runtime impact unmeasured. Existing comparator findings retain their original IDs and qualified acceptance prerequisites. [Evidence](2026-12-12-performance/evidence.json).
