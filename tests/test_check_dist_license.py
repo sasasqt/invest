@@ -2040,16 +2040,17 @@ def test_long_names_and_values_give_a_short_message(
     root = _repo(tmp_path)
     dist = _good_dist(tmp_path)
     long = "x" * 30_000
+    part = "x" * 200
     wanted = [(_METADATA_NAME.decode(), _metadata("pkg-a")), (_LICENSE_NAME.decode(), LICENSE_TEXT)]
     if case == "pax-key":
         tail = _pax("PaxHeaders/x", {long: "1"}) + _tar_member(f"{_P}/zzz", b"data\n")
         _raw_sdist(dist, tail + b"\0" * 1024)
         expected = "has pax records"
     elif case == "file-where-a-folder-is-needed":
-        _wheel_entries(dist, [(f"pkg_a/{long}", b""), (f"pkg_a/{long}/y", b""), *wanted])
+        _wheel_entries(dist, [(f"pkg_a/{part}", b""), (f"pkg_a/{part}/y", b""), *wanted])
         expected = "stand where other entries need a folder"
     elif case == "same-file":
-        _wheel_entries(dist, [(f"pkg_a/{long}", b""), (f"pkg_a/{long.upper()}", b""), *wanted])
+        _wheel_entries(dist, [(f"pkg_a/{part}", b""), (f"pkg_a/{part.upper()}", b""), *wanted])
         expected = "write the same file"
     elif case == "license-file-value":
         _wheel(dist, "pkg_a", _metadata("pkg-a", **{"License-File": long}))
@@ -2058,7 +2059,7 @@ def test_long_names_and_values_give_a_short_message(
         _wheel_entries(dist, [(f"pkg_a/{long}\\y", b""), *wanted])
         expected = "are not plain relative paths"
     elif case == "dist-info-below-the-top":
-        _wheel_entries(dist, [(f"pkg_a/{long}.dist-info/METADATA", b""), *wanted])
+        _wheel_entries(dist, [(f"pkg_a/{part}.dist-info/METADATA", b""), *wanted])
         expected = "put a .dist-info folder below the top"
     elif case == "sdist-link":
         with tarfile.open(dist / f"{_P}.tar.gz", "w:gz") as sdist:
@@ -2084,7 +2085,7 @@ def test_long_names_and_values_give_a_short_message(
         value = f"License :: {long}" if field == "Classifier" else long
         _wheel(dist, "pkg_a", _metadata("pkg-a", **{field: value}))
     elif case == "second-dist-info-folder":
-        _wheel_entries(dist, [(f"{long}.dist-info/METADATA", b""), *wanted])
+        _wheel_entries(dist, [(f"{part}.dist-info/METADATA", b""), *wanted])
         expected = "folder, found"
     elif case == "unicode-path-field":
         entry = zipfile.ZipInfo(f"pkg_a/{long}")
@@ -2103,7 +2104,7 @@ def test_long_names_and_values_give_a_short_message(
         path.write_bytes(path.read_bytes().replace(f"{long}@".encode(), f"{long}\0".encode()))
         expected = "are named differently by some readers"
     else:
-        entry = zipfile.ZipInfo(f"pkg_a/{long}")
+        entry = zipfile.ZipInfo(f"pkg_a/{part}")
         entry.extra = b"\xfe\xca\x00\x00"
         path = dist / f"pkg_a-{VERSION}-py3-none-any.whl"
         path.unlink()
@@ -2394,3 +2395,266 @@ def test_sdist_entries_outside_its_folder_fail(
     status, out = _run(dist, root, capsys)
     assert status == 1
     assert f"are outside the {_P} folder" in out
+
+
+def _nested_zip(entries: list[tuple[str, bytes]]) -> bytes:
+    buffer = io.BytesIO()
+    with zipfile.ZipFile(buffer, "w") as inner:
+        for name, data in entries:
+            inner.writestr(name, data)
+    return buffer.getvalue()
+
+
+_EGG = "pkg_a-0.2.0-py3.11.egg"
+_BUNDLE = _nested_zip([("other_thing-0.2.0.dist-info/METADATA", _OTHER_MIT_METADATA)])
+
+
+@pytest.mark.parametrize(
+    "entries",
+    [
+        [(f"{_EGG}/EGG-INFO/PKG-INFO", _OTHER_MIT_METADATA)],
+        [(_EGG, _nested_zip([("EGG-INFO/PKG-INFO", _OTHER_MIT_METADATA)]))],
+        [("pkg_a-0.2.0.EGG/EGG-INFO/PKG-INFO", _OTHER_MIT_METADATA)],
+        [(f"{_P}.data/purelib/{_EGG}/EGG-INFO/PKG-INFO", _OTHER_MIT_METADATA)],
+        [("pkg_a/bundle.zip", _BUNDLE), ("other-thing.egg-link", b"pkg_a/bundle.zip\n")],
+        [("pkg_a/bundle.zip", _BUNDLE), ("zz.pth", b"./pkg_a/bundle.zip\n")],
+    ],
+    ids=[
+        "egg-folder",
+        "egg-zip-file",
+        "upper-case-egg-folder",
+        "egg-folder-in-purelib",
+        "egg-link-to-a-zip",
+        "pth-file-to-a-zip",
+    ],
+)
+def test_wheel_egg_or_link_to_another_distribution_fails(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str], entries: list[tuple[str, bytes]]
+) -> None:
+    """pip 24 lists an .egg folder or zip file in site-packages by its EGG-INFO/PKG-INFO, and
+    follows an .egg-link file; site follows a .pth file, and importlib.metadata then reads
+    the folder or zip file it names, here one shipped in the wheel with an MIT license."""
+    root = _repo(tmp_path)
+    dist = _good_dist(tmp_path)
+    with zipfile.ZipFile(dist / f"{_P}-py3-none-any.whl", "a") as wheel:
+        for name, data in entries:
+            wheel.writestr(name, data)
+    status, out = _run(dist, root, capsys)
+    assert status == 1
+    [line] = [line for line in out.splitlines() if line.startswith(f"FAIL {_P}-py3")]
+    assert "take as, or follow to, another distribution" in line, line
+
+
+def test_wheel_names_that_only_look_like_eggs_or_path_files_pass(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    root = _repo(tmp_path)
+    dist = _good_dist(tmp_path)
+    with zipfile.ZipFile(dist / f"{_P}-py3-none-any.whl", "a") as wheel:
+        for name in (
+            "pkg_a/egg.py",
+            "pkg_a/x.egg.txt",
+            "pkg_a/pth/notes.txt",
+            "pkg_a/egg-link/x.py",
+        ):
+            wheel.writestr(name, b"")
+    status, out = _run(dist, root, capsys)
+    assert status == 0, out
+
+
+def _star_prefix_license() -> bytes:
+    """A member that Go's reader takes as star format (a 131-byte name prefix and "tar\\0"
+    at the end of the header), so it names it <top>/XXX.../../LICENSE and writes the MIT
+    text over the license; Python, GNU tar and uv name it <top>/XXX.../..0/LICENSE."""
+    prefix = f"{_P}/" + "X" * (131 - len(_P) - 4) + "/..0"
+    assert len(prefix) == 132 and prefix[:131].endswith("/..")
+    header = bytearray(_tar_member("LICENSE", MIT_TEXT)[: tarfile.BLOCKSIZE])
+    header[345 : 345 + len(prefix)] = prefix.encode()
+    header[508:512] = b"tar\0"
+    return _with_checksum(header) + MIT_TEXT + b"\0" * (-len(MIT_TEXT) % tarfile.BLOCKSIZE)
+
+
+_LONG_PAX_NAME = f"{_P}/" + "n" * 150
+
+
+@pytest.mark.parametrize(
+    "license_members",
+    [
+        _LICENSE_MEMBER + _star_prefix_license(),
+        _with_field(_LICENSE_MEMBER, 476, b"zzzzzzzzzzz\0" + b"\0" * 20 + b"tar\0"),
+        _with_field(_LICENSE_MEMBER, 476, b"0zzzzzzzzzz 0zzzzzzzzzz "),
+        _LICENSE_MEMBER
+        + _with_field(_pax("PaxHeaders/x", {"mtime": "1"}), 508, b"tar\0")
+        + _tar_member(f"{_P}/f", b"x"),
+        _with_field(_LICENSE_MEMBER, 0, f"{_P}/LICENSE\0junk".encode()),
+        _with_field(_LICENSE_MEMBER, 157, b"x"),
+        _with_field(_LICENSE_MEMBER, 265, b"root\0junk"),
+        _with_field(_LICENSE_MEMBER, 297, b"root\0junk"),
+    ],
+    ids=[
+        "star-prefix-names-the-mit-text-license-in-go",
+        "star-trailer-on-the-license",
+        "star-times-for-gnu-tar",
+        "star-trailer-on-a-pax-header",
+        "bytes-after-the-name",
+        "link-name-on-a-file",
+        "bytes-after-the-user-name",
+        "bytes-after-the-group-name",
+    ],
+)
+def test_sdist_header_text_or_unused_bytes_python_ignores_fail(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str], license_members: bytes
+) -> None:
+    """Python's tarfile ignores what follows a NUL in a text field and the last 12 bytes of
+    a header; Go's reader takes "tar\\0" there as the star format (another name prefix, or
+    an error for other bytes), and GNU tar takes digits as star time stamps."""
+    root = _repo(tmp_path)
+    dist = _good_dist(tmp_path)
+    _raw_sdist(dist, license_members + b"\0" * 1024, with_license=False)
+    status, out = _run(dist, root, capsys)
+    assert status == 1
+    assert "is not a POSIX ustar header" in out
+
+
+def _sdist_with(dist: Path, extra: list[tarfile.TarInfo], *, first: bool = False) -> None:
+    """pkg_a's source archive as Python's tarfile writes it (pax format), with the extra
+    members (data "x" * size) before or after PKG-INFO, pyproject.toml and LICENSE."""
+    base = []
+    for name, data in (
+        (f"{_P}/PKG-INFO", _metadata("pkg-a")),
+        (f"{_P}/pyproject.toml", b"[project]\n"),
+        (f"{_P}/LICENSE", LICENSE_TEXT),
+    ):
+        info = tarfile.TarInfo(name)
+        info.size = len(data)
+        base.append((info, data))
+    more = [(info, b"x" * info.size) for info in extra]
+    with tarfile.open(dist / f"{_P}.tar.gz", "w:gz", format=tarfile.PAX_FORMAT) as sdist:
+        for info, data in (more + base) if first else (base + more):
+            sdist.addfile(info, io.BytesIO(data))
+
+
+def _member(name: str, *, uname: str = "", gname: str = "") -> tarfile.TarInfo:
+    info = tarfile.TarInfo(name)
+    info.size = 2
+    info.uname, info.gname = uname, gname
+    return info
+
+
+@pytest.mark.parametrize(
+    "extra",
+    [
+        _member(f"{_P}/zz", uname="u" * (1100 * 1024)),
+        _member(f"{_P}/zz", uname="u" * 256),
+        _member(f"{_P}/zz", gname="g" * 256),
+    ],
+    ids=["user-name-over-1-MiB", "user-name-of-256-bytes", "group-name-of-256-bytes"],
+)
+def test_sdist_pax_user_or_group_name_too_long_fails(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str], extra: tarfile.TarInfo
+) -> None:
+    """Go's reader refuses a pax header over 1 MiB ("header field too long") and writes no
+    LICENSE; the check allows names of at most 255 bytes, which no real build exceeds."""
+    root = _repo(tmp_path)
+    dist = _good_dist(tmp_path)
+    _sdist_with(dist, [extra], first=True)
+    status, out = _run(dist, root, capsys)
+    assert status == 1
+    assert "has pax records" in out
+
+
+def test_sdist_pax_long_name_and_255_byte_names_pass(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    root = _repo(tmp_path)
+    dist = _good_dist(tmp_path)
+    _sdist_with(
+        dist,
+        [_member(_LONG_PAX_NAME), _member(f"{_P}/" + "p" * 255, uname="u" * 255, gname="g" * 255)],
+    )
+    status, out = _run(dist, root, capsys)
+    assert status == 0, out
+
+
+@pytest.mark.parametrize(
+    "name",
+    [f"{_P}/" + "a" * 256, f"{_P}/" + "/".join(["d" * 200] * 25) + "/f", f"{_P}/" + "e" * 300],
+    ids=["256-character-part", "path-over-4096", "300-character-part"],
+)
+def test_sdist_entry_name_no_file_system_takes_fails(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str], name: str
+) -> None:
+    """No common file system takes a name part over 255 bytes; Python's tarfile and pip stop
+    there ("File name too long") before they write the license."""
+    root = _repo(tmp_path)
+    dist = _good_dist(tmp_path)
+    _sdist_with(dist, [_member(name)], first=True)
+    status, out = _run(dist, root, capsys)
+    assert status == 1
+    assert "are not plain relative paths" in out
+
+
+@pytest.mark.parametrize(
+    "name",
+    ["pkg_a/" + "a" * 300 + ".py", "pkg_a/" + "/".join(["d" * 200] * 3) + "/f.py"],
+    ids=["300-character-part", "613-character-path"],
+)
+def test_wheel_entry_name_no_file_system_takes_fails(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str], name: str
+) -> None:
+    """Python's zipfile, pip and uv stop at such an entry before they write the license; the
+    check allows paths of at most 512 characters, which no real build comes near."""
+    root = _repo(tmp_path)
+    dist = _good_dist(tmp_path)
+    _wheel_entries(
+        dist,
+        [
+            (name, b""),
+            (_METADATA_NAME.decode(), _metadata("pkg-a")),
+            (_LICENSE_NAME.decode(), LICENSE_TEXT),
+        ],
+    )
+    status, out = _run(dist, root, capsys)
+    assert status == 1
+    assert "are not plain relative paths" in out
+
+
+def test_wheel_names_of_255_character_parts_and_412_characters_pass(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    root = _repo(tmp_path)
+    dist = _good_dist(tmp_path)
+    with zipfile.ZipFile(dist / f"{_P}-py3-none-any.whl", "a") as wheel:
+        wheel.writestr("pkg_a/" + "a" * 255, b"")
+        wheel.writestr("pkg_a/" + "/".join(["d" * 200] * 2) + "/f.py", b"")
+    status, out = _run(dist, root, capsys)
+    assert status == 0, out
+
+
+@pytest.mark.parametrize(
+    ("local", "central"),
+    [(0x20, 0x20), (0x800, 0), (0, 0x800), (0x8000, 0x8000)],
+    ids=[
+        "compressed-patched-data-bit-5",
+        "utf8-bit-in-the-local-header-only",
+        "utf8-bit-in-the-central-directory-only",
+        "reserved-bit-15",
+    ],
+)
+def test_wheel_flag_bits_python_does_not_write_fail(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str], local: int, central: int
+) -> None:
+    """Python's zipfile, pip and uv refuse an entry marked as compressed patched data, and
+    unzip warns when the local and central flags differ; Python writes no flag bits for an
+    entry with an ASCII name."""
+    root = _repo(tmp_path)
+    dist = _good_dist(tmp_path)
+    path = dist / f"{_P}-py3-none-any.whl"
+    data = bytearray(path.read_bytes())
+    start = struct.unpack_from("<L", data, len(data) - 22 + 16)[0]
+    for position, bits in ((6, local), (start + 8, central)):
+        struct.pack_into("<H", data, position, struct.unpack_from("<H", data, position)[0] | bits)
+    path.write_bytes(bytes(data))
+    status, out = _run(dist, root, capsys)
+    assert status == 1
+    assert "has flag bits that Python's zipfile does not write" in out

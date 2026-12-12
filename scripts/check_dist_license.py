@@ -21,38 +21,44 @@ lines, no ``=?`` as RFC 2047 encoded words start, no control character but tab),
 the ``.dist-info`` folder must be the one the wheel's file name names and the only one,
 case and trailing dots or spaces ignored, and ``<name>-<version>/LICENSE`` in the source
 archive, where it must be a regular file, not a link) whose bytes equal the root
-``LICENSE``. Every entry name must be a plain relative path in printable ASCII (no
-leading ``/``, no part that is empty or made only of dots and spaces, which Windows
-drops, no backslash, no character Windows forbids in names, no ``;``, which unzip takes
-as the start of a VMS version suffix, no ``~`` before a digit as in 8.3 short names), no
-file may stand where another entry needs a folder, and no two entries may write the same
-file on a common file system (case and trailing dots or spaces ignored, a wheel's
-``.data/purelib`` and ``.data/platlib`` files mapped to where they install). A source
-archive may hold only regular files and folders, no links or special files, and every
-entry must lie below its ``<name>-<version>/`` folder (pip and uv build from the
-archive's root otherwise). A wheel may hold no ``.dist-info`` folder below the top level
-(pip installs every top-level ``*.data`` folder, and its ``data`` scheme can point into
-site-packages), no ``.egg-info`` folder or file at any level (importlib.metadata and pip
-take either kind, in any letter case, as an installed distribution), and no entry whose
+``LICENSE``. Every entry name must be a plain relative path in printable ASCII, at most
+512 characters long with no part over 255 (no common file system takes a longer part),
+with no leading ``/``, no part that is empty or made only of dots and spaces, which
+Windows drops, no backslash, no character Windows forbids in names, no ``;``, which
+unzip takes as the start of a VMS version suffix, no ``~`` before a digit as in 8.3
+short names; no file may stand where another entry needs a folder, and no two entries
+may write the same file on a common file system (case and trailing dots or spaces
+ignored, a wheel's ``.data/purelib`` and ``.data/platlib`` files mapped to where they
+install). A source archive may hold only regular files and folders, no links or special
+files, and every entry must lie below its ``<name>-<version>/`` folder (pip and uv build
+from the archive's root otherwise). A wheel may hold no ``.dist-info`` folder below the
+top level (pip installs every top-level ``*.data`` folder, and its ``data`` scheme can
+point into site-packages), no ``.egg-info`` or ``.egg`` folder or file and no
+``.egg-link`` or ``.pth`` file at any level (importlib.metadata and pip take a
+``.dist-info``, ``.egg-info`` or ``.egg`` entry, in any letter case, as an installed
+distribution, and follow an ``.egg-link`` or ``.pth`` file to one), and no entry whose
 name zip readers take differently (a zip Unicode Path field, or a name Python's reader
 changes, such as one cut at a NUL byte). Both kinds of archive must also be laid out
 exactly as Python's zipfile and tarfile write them (hatchling uses both), so that
 readers which parse them another way see the same entries: a wheel holds only its
-entries, none encrypted, each with no extra fields, marked as a plain file or folder,
-with the version (2.0) and disk (0) fields Python writes, its local header matching the
-central directory and its data holding exactly its listed size and checksum, then the
-central directory, each record with the entry's name and no extra field or comment, and
-one end record with no comment and no zip64 records; a source archive is one gzip member
-holding only POSIX ustar members that follow each other, each a regular file or folder
-with the type flag Python writes, with at most one pax header that holds only records
-Python writes for files and folders (a path only as the member's name, numbers and names
-spelled as Python writes them) and only NUL bytes after them in its last block, each
-header giving its size (zero for folders), checksum, mode, owner, time and device fields
-as Python writes them, no file named with a trailing ``/``, then only zero blocks, at
-most one record and two blocks of them. With all that, the entry found by its exact name
-is the one an unpacker or installer writes to that file. Other files in the folder, such
-as the ``.gitignore`` that uv writes there, are ignored; a wheel or source archive that
-belongs to no member is reported. The archives are read, never extracted.
+entries, none encrypted, each with no extra fields and no flag bits, marked as a plain
+file or folder, with the version (2.0) and disk (0) fields Python writes, its local
+header matching the central directory and its data holding exactly its listed size and
+checksum, then the central directory, each record with the entry's name and no extra
+field or comment, and one end record with no comment and no zip64 records; a source
+archive is one gzip member holding only POSIX ustar members that follow each other, each
+a regular file or folder with the type flag Python writes, with at most one pax header
+that holds only records Python writes for files and folders (a path only as the member's
+name, numbers and names spelled as Python writes them, user and group names of at most
+255 bytes) and only NUL bytes after them in its last block, each header giving its size
+(zero for folders), checksum, mode, owner, time and device fields as Python writes them,
+its name, user name, group name and name prefix with nothing after the first NUL byte,
+no link name, and only NUL bytes in its last 12 bytes, no file named with a trailing
+``/``, then only zero blocks, at most one record and two blocks of them. With all that,
+the entry found by its exact name is the one an unpacker or installer writes to that
+file. Other files in the folder, such as the ``.gitignore`` that uv writes there, are
+ignored; a wheel or source archive that belongs to no member is reported. The archives
+are read, never extracted.
 
 The exit status is 1 when any check fails, 2 when the folder, the root ``LICENSE`` or
 the workspace configuration cannot be read, and 0 otherwise.
@@ -106,10 +112,20 @@ READABLE_ERRORS = (
 )
 LIB_SCHEMES = ("purelib", "platlib")
 # importlib.metadata, and with it pip, takes every folder or file in site-packages whose
-# name ends in one of these, in any letter case, as an installed distribution; uv lists
-# .egg-info ones too. pip and uv install such an entry of a wheel like any other file.
+# name ends in .dist-info or .egg-info, in any letter case, as an installed distribution;
+# uv lists .egg-info ones too. pip and uv install such an entry of a wheel like any other
+# file.
 DIST_INFO_SUFFIX = ".dist-info"
-EGG_INFO_SUFFIX = ".egg-info"
+# pip up to 24.x (through pkg_resources) also lists every "*.egg" folder or zip file in
+# site-packages by the EGG-INFO/PKG-INFO inside it, and importlib.metadata reads one that
+# is on sys.path; an .egg-link file (pip) or a .pth file (site, then importlib.metadata)
+# makes them read another folder or zip file, also one shipped in the wheel.
+OTHER_DIST_SUFFIXES = (".egg-info", ".egg", ".egg-link", ".pth")
+# No file system in common use takes a longer name part (NAME_MAX), and macOS takes no
+# longer path than 1024 bytes, the unpack folder included; pip, uv and Python's own
+# unpacking stop at such an entry. Real names are far shorter.
+MAX_PART = 255
+MAX_NAME = 512
 UNICODE_PATH_FIELD = 0x7075
 DATA_DESCRIPTOR_FLAG = 0x08
 ENCRYPTED_FLAGS = 0x41  # traditional (bit 0) and strong (bit 6) encryption
@@ -133,8 +149,8 @@ PAX_VALUES = {
     "uid": re.compile(rb"[0-9]{1,10}"),
     "gid": re.compile(rb"[0-9]{1,10}"),
     "mtime": re.compile(rb"[0-9]{1,11}(\.[0-9]{1,9})?"),
-    "uname": re.compile(rb"[^\x00-\x1f\x7f]*"),
-    "gname": re.compile(rb"[^\x00-\x1f\x7f]*"),
+    "uname": re.compile(rb"[^\x00-\x1f\x7f]{0,255}"),
+    "gname": re.compile(rb"[^\x00-\x1f\x7f]{0,255}"),
 }
 ZIP64_LOCATOR = b"PK\x06\x07"
 ZIP64_LOCATOR_SIZE = 20
@@ -302,13 +318,16 @@ def check_metadata(label: str, metadata: Message, member: Member) -> list[str]:
 
 def plain_entry(name: str) -> bool:
     """Whether an archive entry name is a plain relative path that every unpacker places
-    the same way: ``/``-separated printable ASCII, with no leading ``/``, no part that is
-    empty or made only of dots and spaces (a directory entry may end with one ``/``) and
-    no character that ``UNSAFE_NAME`` matches, such as a backslash or a colon."""
+    the same way: ``/``-separated printable ASCII, with no leading ``/``, no part that
+    is empty or made only of dots and spaces (a directory entry may end with one ``/``),
+    no part over 255 characters and no path over 512, and no character that
+    ``UNSAFE_NAME`` matches, such as a backslash or a colon."""
     path = name[:-1] if name.endswith("/") else name
     parts = path.split("/")
     return (
         bool(path)
+        and len(path) <= MAX_NAME
+        and all(len(part) <= MAX_PART for part in parts)
         and not UNSAFE_NAME.search(path)
         # Windows drops trailing dots and spaces, so a part made only of them vanishes.
         and all(part.rstrip(". ") for part in parts)
@@ -471,6 +490,14 @@ def zip_layout_problems(label: str, path: Path, infos: list[zipfile.ZipInfo]) ->
                     f"{label}: the local header of {_cut(info.orig_filename)!r} does not match"
                     " the central directory"
                 ]
+            # Python's zipfile writes no flag bits for an entry with an ASCII name, and
+            # refuses to read one marked as compressed patched data (bit 5), as pip and
+            # uv do; unzip warns when the local and central flags differ.
+            if flags or info.flag_bits:
+                return [
+                    f"{label}: entry {_cut(info.orig_filename)!r} has flag bits that"
+                    " Python's zipfile does not write"
+                ]
             # unzip makes a link from a Unix link mode, also from one in an extra field,
             # and skips an entry marked as an MS-DOS volume label; Python's zipfile writes
             # no extra fields, and no file type or a regular file (a folder for a folder).
@@ -566,6 +593,23 @@ def _python_numbers(header: bytes) -> bool:
     )
 
 
+def _python_text(header: bytes) -> bool:
+    """Whether a tar header's text fields and unused bytes are written as Python's tarfile
+    writes them: name, user name, group name and name prefix as text padded with NUL bytes
+    (nothing after the first NUL), no link name, and NUL bytes in the last 12 bytes. Python
+    ignores what follows a NUL, where Go's reader takes "tar\\0" at the end as the star
+    format and GNU tar digits at the end of the prefix area as star time stamps, and both
+    then refuse or report other bytes there."""
+    return (
+        all(
+            b"\0" not in field.rstrip(b"\0")
+            for field in (header[0:100], header[265:297], header[297:329], header[345:500])
+        )
+        and not header[157:257].strip(b"\0")
+        and not header[500:512].strip(b"\0")
+    )
+
+
 def _single_gzip_member(path: Path) -> bool:
     """Whether the file is exactly one gzip member, with nothing after it. Python's gzip
     reads every member of a stream; uv's reader stops after the first."""
@@ -600,18 +644,20 @@ def tar_layout_problems(label: str, path: Path, members: list[tarfile.TarInfo]) 
     start, each a POSIX ustar header of a regular file or folder (type flag "0" or "5")
     whose size, checksum, mode, owner, time and device fields read the same in every
     reader (11 octal digits and a NUL, 0 for a folder; six octal digits, a NUL and a
-    space; octal digits and a NUL), with at most one pax header before it that holds
-    only records Python's tarfile writes for files and folders, each once, a path only
-    as the member's name (a folder's may end in "/"), numbers in decimal and names
-    without control characters, and only NUL bytes after them in the header's last
-    block, where Python reads on; then only zero blocks, at most one record and two
-    blocks of them. Python stops at a damaged header or a zero block where GNU tar can
-    read on, the two take different names when a GNU long name and a pax path name one
-    member, only Python reads a name prefix in a GNU-format header, readers parse odd
-    size and checksum fields differently (Go and uv also refuse odd number fields and
-    pax values), uv reads type flag NUL with a name ending in "/" as a file, GNU tar and
-    uv skip a folder's size (also a pax size) where Python does not, and Python strips
-    the "/" from the end of a pax path that makes GNU tar write a folder."""
+    space; octal digits and a NUL), whose text fields hold nothing after the first NUL
+    byte and no link name, and whose last 12 bytes are NUL, with at most one pax header
+    before it that holds only records Python's tarfile writes for files and folders,
+    each once, a path only as the member's name (a folder's may end in "/"), numbers in
+    decimal and names of at most 255 bytes without control characters, and only NUL
+    bytes after them in the header's last block, where Python reads on; then only zero
+    blocks, at most one record and two blocks of them. Python stops at a damaged header
+    or a zero block where GNU tar can read on, the two take different names when a GNU
+    long name and a pax path name one member, only Python reads a name prefix in a
+    GNU-format header, readers parse odd size and checksum fields differently (Go and uv
+    also refuse odd number fields and pax values), uv reads type flag NUL with a name
+    ending in "/" as a file, GNU tar and uv skip a folder's size (also a pax size) where
+    Python does not, and Python strips the "/" from the end of a pax path that makes GNU
+    tar write a folder."""
     if not _single_gzip_member(path):
         return [f"{label}: the gzip stream is not exactly one gzip member"]
     block = tarfile.BLOCKSIZE
@@ -634,6 +680,7 @@ def tar_layout_problems(label: str, path: Path, members: list[tarfile.TarInfo]) 
                     or not re.fullmatch(rb"[0-7]{11}\0", size)
                     or not _python_checksum(header)
                     or not _python_numbers(header)
+                    or not _python_text(header)
                 ):
                     return [f"{label}: a header of {_cut(info.name)!r} is not a POSIX ustar header"]
                 kinds.append(header[156:157])
@@ -663,7 +710,12 @@ def tar_layout_problems(label: str, path: Path, members: list[tarfile.TarInfo]) 
             if chain != info.offset_data - block:
                 return [f"{label}: a header of {_cut(info.name)!r} is not a POSIX ustar header"]
             own = _tar_block(raw, chain)
-            if own[257:265] != POSIX_MAGIC or not _python_checksum(own) or not _python_numbers(own):
+            if (
+                own[257:265] != POSIX_MAGIC
+                or not _python_checksum(own)
+                or not _python_numbers(own)
+                or not _python_text(own)
+            ):
                 return [f"{label}: a header of {_cut(info.name)!r} is not a POSIX ustar header"]
             if kinds not in ([], [tarfile.XHDTYPE]):
                 return [
@@ -736,13 +788,15 @@ def check_wheel(path: Path, member: Member, license_bytes: bytes) -> list[str]:
                 name
                 for name in names
                 if any(
-                    _fold(part).endswith(EGG_INFO_SUFFIX) for part in name.rstrip("/").split("/")
+                    _fold(part).endswith(OTHER_DIST_SUFFIXES)
+                    for part in name.rstrip("/").split("/")
                 )
             ]
             if eggs:
                 return [
                     f"{label}: entries {_shown(eggs)} are or sit in an .egg-info folder or file,"
-                    " which readers of installed metadata take as another distribution"
+                    " an .egg folder or file, or are .egg-link or .pth files, which readers of"
+                    " installed metadata take as, or follow to, another distribution"
                 ]
             problems = zip_layout_problems(label, path, infos)
             if problems:
