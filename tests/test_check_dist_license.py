@@ -1671,3 +1671,63 @@ def test_metadata_header_block_that_readers_split_differently_fails(
     status, out = _run(dist, root, capsys)
     assert status == 1
     assert "has header lines that not every reader takes the same way" in out
+
+
+@pytest.mark.parametrize("build", [_wheel, _sdist])
+@pytest.mark.parametrize(
+    "line",
+    [
+        b"Classifier: License\n :: OSI Approved :: MIT License\n",
+        b"Classifier: License\n\t:: OSI Approved :: MIT License\n",
+        b"Classifier: =?utf-8?q?License_=3A=3A_OSI_Approved_=3A=3A_MIT_License?=\n",
+        b"Classifier: =?us-ascii?q?License?= :: OSI Approved :: MIT License\n",
+    ],
+    ids=["folded", "folded-with-a-tab", "encoded-word", "encoded-word-in-text"],
+)
+def test_metadata_value_that_uv_unfolds_or_decodes_fails(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str], build: Builder, line: bytes
+) -> None:
+    """Python's email parser keeps a folded value and an RFC 2047 encoded word as written;
+    uv's metadata reader joins the lines and decodes the word, so it reads an MIT license
+    classifier that the check would not see."""
+    root = _repo(tmp_path)
+    dist = _good_dist(tmp_path)
+    metadata = _metadata("pkg-a").replace(
+        b"License-File: LICENSE\n", b"License-File: LICENSE\n" + line, 1
+    )
+    build(dist, "pkg_a", metadata)
+    status, out = _run(dist, root, capsys)
+    assert status == 1
+    assert "has header lines that not every reader takes the same way" in out
+
+
+def _pax_hiding(path: str) -> bytes:
+    """A pax header whose size covers one mtime record, with a path record after it in the
+    padding of its last block: Python's tarfile parses records up to a NUL in the whole
+    block, GNU tar and uv only the size the header gives."""
+    member = _pax("PaxHeaders/x", {"mtime": "1"})
+    header, data = member[: tarfile.BLOCKSIZE], member[tarfile.BLOCKSIZE :]
+    listed = data.rstrip(b"\0")
+    hidden = _pax("PaxHeaders/y", {"path": path})[tarfile.BLOCKSIZE :].rstrip(b"\0")
+    body = listed + hidden
+    return header + body + b"\0" * (-len(body) % tarfile.BLOCKSIZE)
+
+
+@pytest.mark.parametrize("swap", [False, True], ids=["renames-license", "swaps-license"])
+def test_sdist_pax_record_in_the_padding_fails(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str], swap: bool
+) -> None:
+    """Python reads the hidden path records, so it names the AGPL member LICENSE (and the
+    MIT member yyy); GNU tar and uv unpack no LICENSE, or the MIT text as LICENSE."""
+    root = _repo(tmp_path)
+    dist = _good_dist(tmp_path)
+    tail = _pax_hiding(f"{_P}/LICENSE") + _tar_member(f"{_P}/zzz", LICENSE_TEXT)
+    if swap:
+        tail += _pax_hiding(f"{_P}/yyy") + _tar_member(f"{_P}/LICENSE", MIT_TEXT)
+    _raw_sdist(dist, tail + b"\0" * 1024, with_license=False)
+    with tarfile.open(dist / f"{_P}.tar.gz") as sdist:
+        python_reads = {info.name: info.size for info in sdist.getmembers()}
+    assert python_reads[f"{_P}/LICENSE"] == len(LICENSE_TEXT)
+    status, out = _run(dist, root, capsys)
+    assert status == 1
+    assert "has pax records" in out

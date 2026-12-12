@@ -13,10 +13,11 @@ in the folder, and checks in each: one core metadata version, 2.4 or later (the 
 that has ``License-Expression``), one ``Name`` naming the member, ``License-Expression``
 equal to the member's declared ``license`` (case ignored, as in SPDX) and no other
 license statement (no legacy ``License`` field, no ``License ::`` classifier), a
-``License-File: LICENSE`` entry, a header block that every reader splits the same way
-(only header and continuation lines, no control character but tab), and a ``LICENSE``
-file (``<name>-<version>.dist-info/licenses/LICENSE`` in the wheel, where the
-``.dist-info`` folder must be the one the wheel's file name names and the only one, and
+``License-File: LICENSE`` entry, a header block that every reader reads the same way
+(one line per header, no continuation lines, no ``=?`` as RFC 2047 encoded words start,
+no control character but tab), and a ``LICENSE`` file
+(``<name>-<version>.dist-info/licenses/LICENSE`` in the wheel, where the ``.dist-info``
+folder must be the one the wheel's file name names and the only one, and
 ``<name>-<version>/LICENSE`` in the source archive, where it must be a regular file, not
 a link) whose bytes equal the root ``LICENSE``. Every entry name must be a plain
 relative path in printable ASCII (no leading ``/``, no empty, ``.`` or ``..`` part, no
@@ -37,12 +38,13 @@ its data holding exactly its listed size and checksum, then the central director
 one end record with no comment and no zip64 records; a source archive is one gzip member
 holding only POSIX ustar members that follow each other, each with at most one pax
 header that holds only records Python writes for files and folders (a path only as the
-member's name), each header giving its size as Python writes it (zero for folders), no
-file named with a trailing ``/``, then only zero blocks, at most one record and two
-blocks of them. With all that, the entry found by its exact name is the one an unpacker
-or installer writes to that file. Other files in the folder, such as the ``.gitignore``
-that uv writes there, are ignored; a wheel or source archive that belongs to no member
-is reported. The archives are read, never extracted.
+member's name) and only NUL bytes after them in its last block, each header giving its
+size as Python writes it (zero for folders), no file named with a trailing ``/``, then
+only zero blocks, at most one record and two blocks of them. With all that, the entry
+found by its exact name is the one an unpacker or installer writes to that file. Other
+files in the folder, such as the ``.gitignore`` that uv writes there, are ignored; a
+wheel or source archive that belongs to no member is reported. The archives are read,
+never extracted.
 
 The exit status is 1 when any check fails, 2 when the folder, the root ``LICENSE`` or
 the workspace configuration cannot be read, and 0 otherwise.
@@ -110,8 +112,9 @@ ZIP64_LOCATOR_SIZE = 20
 # the pattern of Windows 8.3 short names.
 UNSAFE_NAME = re.compile(r'[^\x20-\x7e]|[\\:;*?"<>|]|~[0-9]')
 # A metadata header line as every reader takes it: a field name of printable ASCII other
-# than ":", then ":"; or a continuation line.
-HEADER_LINE = re.compile(r"[!-9;-~]+:|[ \t]")
+# than ":", then ":". No continuation lines: uv's reader joins a folded value with a space
+# where Python's parser keeps the line break.
+HEADER_LINE = re.compile(r"[!-9;-~]+:")
 # The MS-DOS folder attribute, which Python's zipfile sets on folder entries.
 MSDOS_FOLDER = 0x10
 
@@ -176,17 +179,17 @@ def _headers(data: bytes) -> Message:
 
 
 def header_block_problem(data: bytes) -> bool:
-    """Whether some reader could split the metadata's header block differently from
+    """Whether some reader could read the metadata's header block differently from
     Python's email parser, which also ends a line at a bare CR and ends the block at the
-    first line that is no header, where uv reads on. The block up to the first empty line
-    must hold no control character other than tab, and every line must be a header or
-    continue the one before."""
+    first line that is no header, where uv reads on, and which keeps folded values and RFC
+    2047 encoded words as written, where uv joins and decodes them. The block up to the
+    first empty line must hold no control character other than tab and no "=?" (the start
+    of an encoded word), and every line must be a header of its own."""
     head = data.decode("utf-8").split("\n\n", 1)[0].removesuffix("\n")
-    lines = head.split("\n")
     return (
         re.search(r"[\x00-\x08\x0b-\x1f\x7f]", head) is not None
-        or lines[0].startswith((" ", "\t"))
-        or any(HEADER_LINE.match(line) is None for line in lines)
+        or "=?" in head
+        or any(HEADER_LINE.match(line) is None for line in head.split("\n"))
     )
 
 
@@ -459,8 +462,9 @@ def tar_layout_problems(label: str, path: Path, members: list[tarfile.TarInfo]) 
     archive must be one gzip member holding members that follow each other from the start,
     each a POSIX ustar header whose size field reads the same in every reader (11 octal
     digits and a NUL, 0 for a folder), with at most one pax header before it that holds
-    only records Python's tarfile writes for files and folders, each once, and a path only
-    as the member's name (with a "/" at the end for a folder); then only zero blocks, at
+    only records Python's tarfile writes for files and folders, each once, a path only as
+    the member's name (a folder's may end in "/"), and only NUL bytes after them in the
+    header's last block, where Python reads on; then only zero blocks, at
     most one record and two blocks of them. Python stops at a damaged header or a zero
     block where GNU tar can read on, the two take different names when a GNU long name and
     a pax path name one member, only Python reads a name prefix in a GNU-format header,
@@ -487,9 +491,18 @@ def tar_layout_problems(label: str, path: Path, members: list[tarfile.TarInfo]) 
                     return [f"{label}: a header of {info.name!r} is not a POSIX ustar header"]
                 kinds.append(header[156:157])
                 if header[156:157] == tarfile.XHDTYPE:
-                    records = _pax_records(raw.read(int(size[:11], 8)))
+                    # Python's tarfile parses records up to a NUL in the whole last block;
+                    # GNU tar and uv read only the size the header gives.
+                    length = int(size[:11], 8)
+                    padded = raw.read(-(-length // block) * block)
+                    records = _pax_records(padded[:length])
                     keys = [key for key, _ in records or []]
-                    if records is None or len(set(keys)) != len(keys) or set(keys) - set(PAX_KEYS):
+                    if (
+                        records is None
+                        or padded[length:].strip(b"\0")
+                        or len(set(keys)) != len(keys)
+                        or set(keys) - set(PAX_KEYS)
+                    ):
                         return [
                             f"{label}: {info.name!r} has pax records {keys}"
                             " that Python's tarfile does not write"
