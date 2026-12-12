@@ -9,6 +9,7 @@ import gzip
 import importlib.util
 import io
 import os
+import stat
 import struct
 import subprocess
 import sys
@@ -1068,7 +1069,7 @@ def _unicode_path(name: bytes, shown: bytes) -> bytes:
         ("unlisted-local-entry", "that only a streaming zip reader reads"),
         ("local-name-differs", "does not match the central directory"),
         ("local-size-differs", "does not match the central directory"),
-        ("local-unicode-path", "does not match the central directory"),
+        ("local-unicode-path", "is not marked as a plain file or folder"),
         ("data-descriptor", "does not match the central directory"),
         ("duplicate-local-copy", "that only a streaming zip reader reads"),
         ("entry-count-differs", "does not end with one plain end-of-central-directory record"),
@@ -1257,12 +1258,19 @@ def test_sdist_member_size_that_readers_take_differently_fails(
             + b"\0" * 1024,
             "is not a POSIX ustar header",
         ),
-        # A pax path record, as Python writes for a long name, is allowed.
+        # Python writes a link target only for links, which are refused.
         (
-            _pax("PaxHeaders/x", {"path": f"{_P}/zzz"})
+            _pax("PaxHeaders/x", {"linkpath": f"{_P}/zzz"})
+            + _tar_member(f"{_P}/yyy", b"data\n")
+            + b"\0" * 1024,
+            "has pax records",
+        ),
+        # Python reads a record length with a leading zero; Python never writes one.
+        (
+            _tar_member("PaxHeaders/x", b"012 mtime=1\n", tarfile.XHDTYPE)
             + _tar_member(f"{_P}/zzz", b"data\n")
             + b"\0" * 1024,
-            "",
+            "has pax records",
         ),
     ],
     ids=[
@@ -1270,7 +1278,8 @@ def test_sdist_member_size_that_readers_take_differently_fails(
         "pax-key-python-does-not-write",
         "pax-record-twice",
         "pax-size-field-ended-by-a-space",
-        "pax-path-allowed",
+        "pax-link-target-on-a-file",
+        "pax-length-with-a-leading-zero",
     ],
 )
 def test_sdist_member_kinds_python_does_not_write_fail(
@@ -1280,12 +1289,37 @@ def test_sdist_member_kinds_python_does_not_write_fail(
     dist = _good_dist(tmp_path)
     _raw_sdist(dist, tail)
     status, out = _run(dist, root, capsys)
-    if message:
-        assert status == 1
-        assert f"FAIL pkg_a-{VERSION}.tar.gz: " in out and message in out
+    assert status == 1
+    assert f"FAIL pkg_a-{VERSION}.tar.gz: " in out and message in out
+
+
+@pytest.mark.parametrize("build", ["raw", "tarfile"])
+def test_sdist_pax_paths_as_python_writes_them_pass(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str], build: str
+) -> None:
+    """Python's tarfile writes a pax path record for a long name, ending in "/" for a
+    folder; such archives pass."""
+    root = _repo(tmp_path)
+    dist = _good_dist(tmp_path)
+    if build == "raw":
+        _raw_sdist(
+            dist,
+            _pax("PaxHeaders/x", {"path": f"{_P}/zzz"})
+            + _tar_member(f"{_P}/zzz", b"data\n")
+            + b"\0" * 1024,
+        )
     else:
-        # A pax path record, as Python writes for a long name, is allowed.
-        assert status == 0, out
+        folder = tarfile.TarInfo(f"{_P}/" + "d" * 110)
+        folder.type = tarfile.DIRTYPE
+        with tarfile.open(dist / f"{_P}.tar.gz", "w:gz", format=tarfile.PAX_FORMAT) as sdist:
+            _add(sdist, f"{_P}/PKG-INFO", _metadata("pkg-a"))
+            sdist.addfile(folder)
+            _add(sdist, f"{folder.name}/{'f' * 110}.txt", b"data\n")
+            _add(sdist, f"{_P}/LICENSE", LICENSE_TEXT)
+        with tarfile.open(dist / f"{_P}.tar.gz") as sdist:
+            assert all(info.pax_headers.get("path") for info in sdist.getmembers()[1:3])
+    status, out = _run(dist, root, capsys)
+    assert status == 0, out
 
 
 def test_sdist_split_into_two_gzip_members_fails(
@@ -1435,3 +1469,205 @@ def test_wheel_with_a_zip64_end_record_and_a_second_central_directory_fails(
     status, out = _run(dist, root, capsys)
     assert status == 1
     assert "does not end with one plain end-of-central-directory record" in out
+
+
+_LICENSE_MEMBER = _tar_member(f"{_P}/LICENSE", LICENSE_TEXT)
+
+
+@pytest.mark.parametrize(
+    ("tail", "message"),
+    [
+        # Python strips "/" from the end of a pax path and reads a file named LICENSE;
+        # GNU tar makes an empty folder of that name instead.
+        (
+            _pax("PaxHeaders/x", {"path": f"{_P}/LICENSE/"}) + _LICENSE_MEMBER + b"\0" * 1024,
+            "the pax path of",
+        ),
+        (
+            _pax("PaxHeaders/x", {"path": f"{_P}/LICENSE/"})
+            + _tar_member(f"{_P}/zzz", LICENSE_TEXT)
+            + b"\0" * 1024,
+            "the pax path of",
+        ),
+        # Python skips no data for a folder; GNU tar and uv skip a pax size's bytes, here
+        # the license member.
+        (
+            _pax("PaxHeaders/x", {"size": str(len(_LICENSE_MEMBER))})
+            + _ustar_header(f"{_P}/d/", _octal_size(0), tarfile.DIRTYPE)
+            + _LICENSE_MEMBER
+            + b"\0" * 1024,
+            "has pax records",
+        ),
+        # Python reads "<n>\0" as no number (size 0); GNU tar reads the digits before the NUL.
+        (
+            _pax("PaxHeaders/x", {"size": f"{len(_LICENSE_MEMBER)}\0"})
+            + _ustar_header(f"{_P}/aaa", _octal_size(0))
+            + _LICENSE_MEMBER
+            + b"\0" * 1024,
+            "has pax records",
+        ),
+    ],
+    ids=[
+        "pax-path-ending-in-a-slash",
+        "pax-path-ending-in-a-slash-renames",
+        "pax-size-on-a-folder",
+        "pax-size-with-a-nul",
+    ],
+)
+def test_sdist_pax_record_values_that_readers_take_differently_fail(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str], tail: bytes, message: str
+) -> None:
+    root = _repo(tmp_path)
+    dist = _good_dist(tmp_path)
+    _raw_sdist(dist, tail, with_license=False)
+    status, out = _run(dist, root, capsys)
+    assert status == 1
+    assert f"FAIL pkg_a-{VERSION}.tar.gz: " in out and message in out
+
+
+_MIT_METADATA = _metadata("pkg-a").replace(
+    b"License-File: LICENSE\n\n",
+    b"License-File: LICENSE\nLicense: MIT\nClassifier: License :: OSI Approved :: MIT License\n\n",
+    1,
+)
+
+
+@pytest.mark.parametrize(
+    ("name", "data"),
+    [
+        (_LICENSE_NAME.decode() + ";1", MIT_TEXT),
+        (_LICENSE_NAME.decode() + ";", MIT_TEXT),
+        (_METADATA_NAME.decode() + ";1", _MIT_METADATA),
+    ],
+    ids=["license-version-1", "license-empty-version", "metadata-version-1"],
+)
+def test_wheel_entry_name_with_a_version_suffix_fails(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str], name: str, data: bytes
+) -> None:
+    """Info-ZIP unzip drops a VMS version suffix (";" and any digits after it) from entry
+    names, so this entry overwrites the file named before the ";"."""
+    root = _repo(tmp_path)
+    dist = _good_dist(tmp_path)
+    _wheel_entries(
+        dist,
+        [
+            (_METADATA_NAME.decode(), _metadata("pkg-a")),
+            (_LICENSE_NAME.decode(), LICENSE_TEXT),
+            (name, data),
+        ],
+    )
+    status, out = _run(dist, root, capsys)
+    assert status == 1
+    assert "not plain relative paths" in out
+
+
+def _unix_extra_field(mode: int) -> bytes:
+    """An Info-ZIP Unix extra field (0x756e) that gives the entry this file mode."""
+    body = struct.pack("<HIHH", mode, 0, 0, 0)
+    payload = struct.pack("<L", zlib.crc32(body)) + body
+    return struct.pack("<HH", 0x756E, len(payload)) + payload
+
+
+@pytest.mark.parametrize(
+    "case",
+    [
+        "link-mode",
+        "link-mode-in-an-extra-field",
+        "volume-label",
+        "folder-mode",
+        "folder-attribute",
+        "timestamp",
+        "extra-field-in-the-central-directory-only",
+    ],
+)
+def test_wheel_license_entry_not_marked_as_a_plain_file_fails(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str], case: str
+) -> None:
+    """unzip makes a link from a Unix link mode, also from one in an extra field, and skips
+    an entry marked as an MS-DOS volume label, so it writes no license text. Only the
+    attributes Python's zipfile writes, and no extra fields, are allowed."""
+    root = _repo(tmp_path)
+    dist = _good_dist(tmp_path)
+    info = zipfile.ZipInfo(_LICENSE_NAME.decode())
+    info.external_attr = (stat.S_IFREG | 0o644) << 16
+    if case == "link-mode":
+        info.external_attr = (stat.S_IFLNK | 0o777) << 16
+    elif case == "link-mode-in-an-extra-field":
+        info.external_attr = 0
+        info.extra = _unix_extra_field(stat.S_IFLNK | 0o777)
+    elif case == "volume-label":
+        info.create_system = 0
+        info.external_attr = 0x08
+    elif case == "folder-mode":
+        info.external_attr = ((stat.S_IFDIR | 0o755) << 16) | 0x10
+    elif case == "folder-attribute":
+        info.create_system = 0
+        info.external_attr = 0x10
+    elif case == "timestamp":
+        info.extra = struct.pack("<HHBL", 0x5455, 5, 1, 0)
+    wheel = dist / f"pkg_a-{VERSION}-py3-none-any.whl"
+    wheel.unlink()
+    with zipfile.ZipFile(wheel, "w") as archive:
+        archive.writestr(_METADATA_NAME.decode(), _metadata("pkg-a"))
+        archive.writestr(info, LICENSE_TEXT)
+    if case == "extra-field-in-the-central-directory-only":
+        # The local headers stay as Python wrote them; only the central entry of the
+        # license file gains a Unix extra field that makes it a link.
+        extra = _unix_extra_field(stat.S_IFLNK | 0o777)
+        data = wheel.read_bytes()
+        at = data.rindex(b"PK\x01\x02")
+        name_size = struct.unpack_from("<H", data, at + 28)[0]
+        entry = bytearray(data[at : at + 46 + name_size])
+        struct.pack_into("<H", entry, 30, len(extra))
+        end = bytearray(data[-22:])
+        struct.pack_into("<I", end, 12, struct.unpack_from("<I", end, 12)[0] + len(extra))
+        wheel.write_bytes(data[:at] + bytes(entry) + extra + data[at + len(entry) : -22] + end)
+        with zipfile.ZipFile(wheel) as archive:
+            assert archive.getinfo(_LICENSE_NAME.decode()).extra == extra
+    status, out = _run(dist, root, capsys)
+    assert status == 1
+    assert "is not marked as a plain file or folder" in out
+
+
+def test_wheel_entry_attributes_python_writes_pass(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    """Folder entries and the file modes Python's zipfile writes (as hatchling uses it)
+    pass."""
+    root = _repo(tmp_path)
+    dist = _good_dist(tmp_path)
+    wheel = dist / f"pkg_a-{VERSION}-py3-none-any.whl"
+    wheel.unlink()
+    info = zipfile.ZipInfo(_LICENSE_NAME.decode())
+    info.external_attr = (stat.S_IFREG | 0o644) << 16
+    with zipfile.ZipFile(wheel, "w") as archive:
+        archive.writestr("pkg_a/", b"")
+        archive.writestr(_METADATA_NAME.decode(), _metadata("pkg-a"))
+        archive.writestr(info, LICENSE_TEXT)
+    with zipfile.ZipFile(wheel) as archive:
+        assert archive.getinfo("pkg_a/").external_attr & 0x10
+    status, out = _run(dist, root, capsys)
+    assert status == 0, out
+
+
+@pytest.mark.parametrize("build", [_wheel, _sdist])
+@pytest.mark.parametrize(
+    "lines",
+    [b"Summary: x\r\r\n", b"this line is no header\n", b"\n"],
+    ids=["bare-cr", "line-that-is-no-header", "continued-first-line"],
+)
+def test_metadata_header_block_that_readers_split_differently_fails(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str], build: Builder, lines: bytes
+) -> None:
+    """Python's email parser also ends a line at a bare CR and ends the header block at
+    the first line that is no header; uv reads on and takes the license lines after it."""
+    root = _repo(tmp_path)
+    dist = _good_dist(tmp_path)
+    head, body = _MIT_METADATA.split(b"License: MIT\n", 1)
+    metadata = head + lines + b"License: MIT\n" + body
+    if lines == b"\n":
+        metadata = b" continued\n" + _metadata("pkg-a")
+    build(dist, "pkg_a", metadata)
+    status, out = _run(dist, root, capsys)
+    assert status == 1
+    assert "has header lines that not every reader takes the same way" in out
