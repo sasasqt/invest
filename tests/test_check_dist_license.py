@@ -1904,3 +1904,215 @@ def test_wheel_entry_version_and_disk_fields_python_does_not_write_fail(
     status, out = _run(dist, root, capsys)
     assert status == 1
     assert "version and disk fields" in out
+
+
+@pytest.mark.parametrize(
+    ("kind", "name"),
+    [
+        ("wheel", f"{_DIST_INFO.decode()}/licenses/.../LICENSE"),
+        ("wheel", f"{_DIST_INFO.decode()}/licenses/ /LICENSE"),
+        ("wheel", f"{_DIST_INFO.decode()}/licenses/. ./LICENSE"),
+        ("sdist", f"{_P}/.../LICENSE"),
+    ],
+    ids=["wheel-dots-part", "wheel-space-part", "wheel-dots-and-spaces-part", "sdist-dots-part"],
+)
+def test_entry_with_a_part_of_only_dots_or_spaces_fails(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str], kind: str, name: str
+) -> None:
+    """Windows drops trailing dots and spaces from each part of a path, so such a part
+    vanishes: Python's zipfile on Windows writes ``licenses/.../LICENSE`` (here the MIT
+    text) over ``licenses/LICENSE``."""
+    root = _repo(tmp_path)
+    dist = _good_dist(tmp_path)
+    if kind == "wheel":
+        _wheel_entries(
+            dist,
+            [
+                ("pkg_a/__init__.py", b""),
+                (_METADATA_NAME.decode(), _metadata("pkg-a")),
+                (_LICENSE_NAME.decode(), LICENSE_TEXT),
+                (name, MIT_TEXT),
+            ],
+        )
+    else:
+        entries = [(f"{_P}/PKG-INFO", _metadata("pkg-a")), (f"{_P}/LICENSE", LICENSE_TEXT)]
+        _sdist_entries(dist, [*entries, (name, MIT_TEXT)])
+    status, out = _run(dist, root, capsys)
+    assert status == 1
+    assert "are not plain relative paths" in out
+
+
+def test_parts_that_only_start_with_dots_pass(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    root = _repo(tmp_path)
+    dist = _good_dist(tmp_path)
+    _wheel_entries(
+        dist,
+        [
+            ("pkg_a/__init__.py", b""),
+            ("pkg_a/.x", b""),
+            ("pkg_a/..data/a.b", b""),
+            (_METADATA_NAME.decode(), _metadata("pkg-a")),
+            (_LICENSE_NAME.decode(), LICENSE_TEXT),
+        ],
+    )
+    status, out = _run(dist, root, capsys)
+    assert status == 0, out
+
+
+@pytest.mark.parametrize("build", [_wheel, _sdist])
+@pytest.mark.parametrize(
+    ("field", "value"),
+    [
+        ("License-File", "LICENSE "),
+        ("License-File", "LICENSE\t"),
+        ("License-File", "LICENSE\xa0"),
+        ("License-File", "LICENSE\x85"),
+        ("License-File", "LICENSE "),
+        ("License-Expression", f"{EXPRESSION}\xa0"),
+        ("Name", "pkg-a\xa0"),
+        ("Metadata-Version", "2.4 "),
+    ],
+    ids=[
+        "license-file-space",
+        "license-file-tab",
+        "license-file-no-break-space",
+        "license-file-next-line",
+        "license-file-line-separator",
+        "expression-no-break-space",
+        "name-no-break-space",
+        "metadata-version-space",
+    ],
+)
+def test_metadata_value_with_white_space_at_an_end_fails(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str], build: Builder, field: str, value: str
+) -> None:
+    """Python's email parser drops only the spaces and tabs after the colon; pip, uv,
+    packaging and importlib.metadata keep the rest, so an installed wheel names
+    ``licenses/LICENSE `` (or with a no-break space), a file it does not hold."""
+    root = _repo(tmp_path)
+    dist = _good_dist(tmp_path)
+    build(dist, "pkg_a", _metadata("pkg-a", **{field: value}))
+    status, out = _run(dist, root, capsys)
+    assert status == 1
+    assert "begin or end with white space" in out
+
+
+@pytest.mark.parametrize("build", [_wheel, _sdist])
+def test_license_classifier_after_a_no_break_space_fails(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str], build: Builder
+) -> None:
+    root = _repo(tmp_path)
+    dist = _good_dist(tmp_path)
+    classifier = "\xa0License :: OSI Approved :: MIT License"
+    build(dist, "pkg_a", _metadata("pkg-a", Classifier=classifier))
+    status, out = _run(dist, root, capsys)
+    assert status == 1
+    assert "begin or end with white space" in out
+
+
+@pytest.mark.parametrize(
+    "case",
+    [
+        "pax-key",
+        "file-where-a-folder-is-needed",
+        "same-file",
+        "license-file-value",
+        "not-a-plain-path",
+        "dist-info-below-the-top",
+        "sdist-link",
+        "tar-member-name",
+        "zip-entry-name",
+        "expression-value",
+        "classifier-value",
+        "name-value",
+        "legacy-license-value",
+        "second-dist-info-folder",
+        "unicode-path-field",
+        "nul-in-zip-name",
+        "two-name-values",
+    ],
+)
+def test_long_names_and_values_give_a_short_message(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str], case: str
+) -> None:
+    root = _repo(tmp_path)
+    dist = _good_dist(tmp_path)
+    long = "x" * 30_000
+    wanted = [(_METADATA_NAME.decode(), _metadata("pkg-a")), (_LICENSE_NAME.decode(), LICENSE_TEXT)]
+    if case == "pax-key":
+        tail = _pax("PaxHeaders/x", {long: "1"}) + _tar_member(f"{_P}/zzz", b"data\n")
+        _raw_sdist(dist, tail + b"\0" * 1024)
+        expected = "has pax records"
+    elif case == "file-where-a-folder-is-needed":
+        _wheel_entries(dist, [(f"pkg_a/{long}", b""), (f"pkg_a/{long}/y", b""), *wanted])
+        expected = "stand where other entries need a folder"
+    elif case == "same-file":
+        _wheel_entries(dist, [(f"pkg_a/{long}", b""), (f"pkg_a/{long.upper()}", b""), *wanted])
+        expected = "write the same file"
+    elif case == "license-file-value":
+        _wheel(dist, "pkg_a", _metadata("pkg-a", **{"License-File": long}))
+        expected = "no License-File: LICENSE entry"
+    elif case == "not-a-plain-path":
+        _wheel_entries(dist, [(f"pkg_a/{long}\\y", b""), *wanted])
+        expected = "are not plain relative paths"
+    elif case == "dist-info-below-the-top":
+        _wheel_entries(dist, [(f"pkg_a/{long}.dist-info/METADATA", b""), *wanted])
+        expected = "put a .dist-info folder below the top"
+    elif case == "sdist-link":
+        with tarfile.open(dist / f"{_P}.tar.gz", "w:gz") as sdist:
+            _add(sdist, f"{_P}/PKG-INFO", _metadata("pkg-a"))
+            _add(sdist, f"{_P}/LICENSE", LICENSE_TEXT)
+            _link(sdist, f"{_P}/{long}", tarfile.SYMTYPE, "LICENSE")
+        expected = "are links or special files"
+    elif case == "tar-member-name":
+        member = tarfile.TarInfo(f"{_P}/{long}")
+        member.pax_headers = {"comment": "x"}
+        with tarfile.open(dist / f"{_P}.tar.gz", "w:gz") as sdist:
+            _add(sdist, f"{_P}/PKG-INFO", _metadata("pkg-a"))
+            _add(sdist, f"{_P}/LICENSE", LICENSE_TEXT)
+            sdist.addfile(member, io.BytesIO(b""))
+        expected = "has pax records"
+    elif case in ("expression-value", "classifier-value", "name-value", "legacy-license-value"):
+        field, expected = {
+            "expression-value": ("License-Expression", "is not ['AGPL-3.0-or-later']"),
+            "classifier-value": ("Classifier", "license classifier"),
+            "name-value": ("Name", "is not 'pkg_a'"),
+            "legacy-license-value": ("License", "legacy License field"),
+        }[case]
+        value = f"License :: {long}" if field == "Classifier" else long
+        _wheel(dist, "pkg_a", _metadata("pkg-a", **{field: value}))
+    elif case == "second-dist-info-folder":
+        _wheel_entries(dist, [(f"{long}.dist-info/METADATA", b""), *wanted])
+        expected = "folder, found"
+    elif case == "unicode-path-field":
+        entry = zipfile.ZipInfo(f"pkg_a/{long}")
+        entry.extra = _unicode_path(entry.filename.encode(), b"pkg_a/x")
+        _wheel_entries(dist, wanted)
+        with zipfile.ZipFile(dist / f"pkg_a-{VERSION}-py3-none-any.whl", "a") as wheel:
+            wheel.writestr(entry, b"")
+        expected = "carry a zip Unicode Path field"
+    elif case == "two-name-values":
+        twice = f"Name: {long}\nName: {long}\n".encode()
+        _wheel(dist, "pkg_a", _metadata("pkg-a").replace(b"Name: pkg-a\n", twice))
+        expected = "expected one Name"
+    elif case == "nul-in-zip-name":
+        _wheel_entries(dist, [(f"pkg_a/{long}@", b""), *wanted])
+        path = dist / f"pkg_a-{VERSION}-py3-none-any.whl"
+        path.write_bytes(path.read_bytes().replace(f"{long}@".encode(), f"{long}\0".encode()))
+        expected = "are named differently by some readers"
+    else:
+        entry = zipfile.ZipInfo(f"pkg_a/{long}")
+        entry.extra = b"\xfe\xca\x00\x00"
+        path = dist / f"pkg_a-{VERSION}-py3-none-any.whl"
+        path.unlink()
+        with zipfile.ZipFile(path, "w") as wheel:
+            wheel.writestr(entry, b"")
+            for name, data in wanted:
+                wheel.writestr(name, data)
+        expected = "has extra fields"
+    status, out = _run(dist, root, capsys)
+    assert status == 1
+    assert expected in out
+    assert len(out) < 2000, len(out)

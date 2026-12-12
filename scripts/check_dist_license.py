@@ -13,39 +13,40 @@ in the folder, and checks in each: one core metadata version, 2.4 or later (the 
 that has ``License-Expression``), one ``Name`` naming the member, ``License-Expression``
 equal to the member's declared ``license`` (case ignored, as in SPDX) and no other
 license statement (no legacy ``License`` field, no ``License ::`` classifier), a
-``License-File: LICENSE`` entry, a header block that every reader reads the same way
-(one line per header, no continuation lines, no ``=?`` as RFC 2047 encoded words start,
-no control character but tab), and a ``LICENSE`` file
+``License-File: LICENSE`` entry, no value of these fields beginning or ending with white
+space (readers keep it), a header block that every reader reads the same way (one line
+per header, no continuation lines, no ``=?`` as RFC 2047 encoded words start, no control
+character but tab), and a ``LICENSE`` file
 (``<name>-<version>.dist-info/licenses/LICENSE`` in the wheel, where the ``.dist-info``
 folder must be the one the wheel's file name names and the only one, and
 ``<name>-<version>/LICENSE`` in the source archive, where it must be a regular file, not
 a link) whose bytes equal the root ``LICENSE``. Every entry name must be a plain
-relative path in printable ASCII (no leading ``/``, no empty, ``.`` or ``..`` part, no
-backslash, no character Windows forbids in names, no ``;``, which unzip takes as the
-start of a VMS version suffix, no ``~`` before a digit as in 8.3 short names), no file
-may stand where another entry needs a folder, and no two entries may write the same file
-on a common file system (case and trailing dots or spaces ignored, a wheel's
-``.data/purelib`` and ``.data/platlib`` files mapped to where they install). A source
-archive may hold only regular files and folders, no links or special files. A wheel may
-hold no ``.dist-info`` folder below the top level (pip installs every top-level
-``*.data`` folder, and its ``data`` scheme can point into site-packages), and no entry
-whose name zip readers take differently (a zip Unicode Path field, or a name Python's
-reader changes, such as one cut at a NUL byte). Both kinds of archive must also be laid
-out exactly as Python's zipfile and tarfile write them (hatchling uses both), so that
-readers which parse them another way see the same entries: a wheel holds only its
-entries, none encrypted, each with no extra fields, marked as a plain file or folder,
-with the version (2.0) and disk (0) fields Python writes, its local header matching the
-central directory and its data holding exactly its listed size and checksum, then the
-central directory and one end record with no comment and no zip64 records; a source
-archive is one gzip member holding only POSIX ustar members that follow each other, each
-with at most one pax header that holds only records Python writes for files and folders
-(a path only as the member's name) and only NUL bytes after them in its last block, each
-header giving its size (zero for folders) and checksum as Python writes them, no file
-named with a trailing ``/``, then only zero blocks, at most one record and two blocks of
-them. With all that, the entry found by its exact name is the one an unpacker or
-installer writes to that file. Other files in the folder, such as the ``.gitignore``
-that uv writes there, are ignored; a wheel or source archive that belongs to no member
-is reported. The archives are read, never extracted.
+relative path in printable ASCII (no leading ``/``, no part that is empty or made only
+of dots and spaces, which Windows drops, no backslash, no character Windows forbids in
+names, no ``;``, which unzip takes as the start of a VMS version suffix, no ``~`` before
+a digit as in 8.3 short names), no file may stand where another entry needs a folder,
+and no two entries may write the same file on a common file system (case and trailing
+dots or spaces ignored, a wheel's ``.data/purelib`` and ``.data/platlib`` files mapped
+to where they install). A source archive may hold only regular files and folders, no
+links or special files. A wheel may hold no ``.dist-info`` folder below the top level
+(pip installs every top-level ``*.data`` folder, and its ``data`` scheme can point into
+site-packages), and no entry whose name zip readers take differently (a zip Unicode Path
+field, or a name Python's reader changes, such as one cut at a NUL byte). Both kinds of
+archive must also be laid out exactly as Python's zipfile and tarfile write them
+(hatchling uses both), so that readers which parse them another way see the same
+entries: a wheel holds only its entries, none encrypted, each with no extra fields,
+marked as a plain file or folder, with the version (2.0) and disk (0) fields Python
+writes, its local header matching the central directory and its data holding exactly its
+listed size and checksum, then the central directory and one end record with no comment
+and no zip64 records; a source archive is one gzip member holding only POSIX ustar
+members that follow each other, each with at most one pax header that holds only records
+Python writes for files and folders (a path only as the member's name) and only NUL
+bytes after them in its last block, each header giving its size (zero for folders) and
+checksum as Python writes them, no file named with a trailing ``/``, then only zero
+blocks, at most one record and two blocks of them. With all that, the entry found by its
+exact name is the one an unpacker or installer writes to that file. Other files in the
+folder, such as the ``.gitignore`` that uv writes there, are ignored; a wheel or source
+archive that belongs to no member is reported. The archives are read, never extracted.
 
 The exit status is 1 when any check fails, 2 when the folder, the root ``LICENSE`` or
 the workspace configuration cannot be read, and 0 otherwise.
@@ -74,6 +75,8 @@ from typing import Literal
 ROOT = Path(__file__).resolve().parents[1]
 LICENSE_FILE = "LICENSE"
 MIN_METADATA_VERSION = (2, 4)
+# The metadata fields the check reads (any legacy License field is refused outright).
+READ_FIELDS = ("Metadata-Version", "Name", "License-Expression", "Classifier", "License-File")
 WHEEL_SUFFIX = ".whl"
 SDIST_SUFFIX = ".tar.gz"
 
@@ -206,6 +209,16 @@ def _values(metadata: Message, field: str) -> list[str]:
     return [str(value).strip() for value in metadata.get_all(field) or []]
 
 
+def _cut(text: str) -> str:
+    """A name or value as a FAIL line shows it: at most 80 characters."""
+    return text if len(text) <= 80 else text[:77] + "..."
+
+
+def _shown(texts: list[str]) -> list[str]:
+    """At most five names or values for a FAIL line, each cut to 80 characters."""
+    return [_cut(text) for text in texts[:5]]
+
+
 def check_metadata(label: str, metadata: Message, member: Member) -> list[str]:
     """Check one archive's core metadata against the member's declaration.
 
@@ -213,9 +226,24 @@ def check_metadata(label: str, metadata: Message, member: Member) -> list[str]:
     classifiers and the ``License`` field once ``License-Expression`` is used.
     """
     problems: list[str] = []
+    # Python's email parser drops only the spaces and tabs after the colon; pip, uv,
+    # packaging and importlib.metadata keep the rest, so "LICENSE " names another file.
+    padded = [
+        f"{field}: {value}"
+        for field in READ_FIELDS
+        for value in map(str, metadata.get_all(field) or [])
+        if value != value.strip()
+    ]
+    if padded:
+        problems.append(
+            f"{label}: values {_shown(padded)} begin or end with white space,"
+            " which readers keep or drop differently"
+        )
     for field in ("Metadata-Version", "Name"):
         if len(_values(metadata, field)) != 1:
-            problems.append(f"{label}: expected one {field}, found {_values(metadata, field)}")
+            problems.append(
+                f"{label}: expected one {field}, found {_shown(_values(metadata, field))}"
+            )
     version_text = (_values(metadata, "Metadata-Version") or [""])[0]
     version = _version_tuple(version_text)
     if version is None:
@@ -227,33 +255,36 @@ def check_metadata(label: str, metadata: Message, member: Member) -> list[str]:
         )
     name = (_values(metadata, "Name") or [""])[0]
     if normalize(name) != member.name:
-        problems.append(f"{label}: Name {name!r} is not {member.name!r}")
+        problems.append(f"{label}: Name {_cut(name)!r} is not {member.name!r}")
     expressions = _values(metadata, "License-Expression")
     if [e.casefold() for e in expressions] != [member.license.casefold()]:
-        problems.append(f"{label}: License-Expression {expressions} is not [{member.license!r}]")
+        problems.append(
+            f"{label}: License-Expression {_shown(expressions)} is not [{member.license!r}]"
+        )
     legacy = _values(metadata, "License")
     if legacy:
-        problems.append(f"{label}: legacy License field {legacy} beside the expression")
+        problems.append(f"{label}: legacy License field {_shown(legacy)} beside the expression")
     classifiers = [c for c in _values(metadata, "Classifier") if c.startswith("License ::")]
     if classifiers:
-        problems.append(f"{label}: license classifier {classifiers} beside the expression")
+        problems.append(f"{label}: license classifier {_shown(classifiers)} beside the expression")
     files = _values(metadata, "License-File")
     if LICENSE_FILE not in files:
-        problems.append(f"{label}: no License-File: {LICENSE_FILE} entry (found {files})")
+        problems.append(f"{label}: no License-File: {LICENSE_FILE} entry (found {_shown(files)})")
     return problems
 
 
 def plain_entry(name: str) -> bool:
     """Whether an archive entry name is a plain relative path that every unpacker places
-    the same way: ``/``-separated printable ASCII, with no leading ``/``, no empty, ``.``
-    or ``..`` part (a directory entry may end with one ``/``) and no character that
-    ``UNSAFE_NAME`` matches, such as a backslash or a colon."""
+    the same way: ``/``-separated printable ASCII, with no leading ``/``, no part that is
+    empty or made only of dots and spaces (a directory entry may end with one ``/``) and
+    no character that ``UNSAFE_NAME`` matches, such as a backslash or a colon."""
     path = name[:-1] if name.endswith("/") else name
     parts = path.split("/")
     return (
         bool(path)
         and not UNSAFE_NAME.search(path)
-        and all(part not in ("", ".", "..") for part in parts)
+        # Windows drops trailing dots and spaces, so a part made only of them vanishes.
+        and all(part.rstrip(". ") for part in parts)
     )
 
 
@@ -277,12 +308,12 @@ def zip_name_problems(label: str, infos: list[zipfile.ZipInfo]) -> list[str]:
     ]
     if unicode_path:
         return [
-            f"{label}: entries {unicode_path[:5]} carry a zip Unicode Path field (0x7075),"
+            f"{label}: entries {_shown(unicode_path)} carry a zip Unicode Path field (0x7075),"
             " which some readers apply and others ignore"
         ]
     renamed = [info.orig_filename for info in infos if info.orig_filename != info.filename]
     if renamed:
-        return [f"{label}: entries {renamed[:5]!r} are named differently by some readers"]
+        return [f"{label}: entries {_shown(renamed)!r} are named differently by some readers"]
     return []
 
 
@@ -314,7 +345,7 @@ def entry_problems(label: str, names: list[str], data_dir: str | None) -> list[s
     """
     odd = [name for name in names if not plain_entry(name)]
     if odd:
-        return [f"{label}: entries {odd[:5]} are not plain relative paths"]
+        return [f"{label}: entries {_shown(odd)} are not plain relative paths"]
     # unzip and GNU tar cannot make a folder where a file of that name stands, so they
     # leave out the entries below it; pip and uv refuse the archive. Folder entries end
     # in "/".
@@ -332,14 +363,14 @@ def entry_problems(label: str, names: list[str], data_dir: str | None) -> list[s
         )
     ]
     if blocking:
-        return [f"{label}: files {blocking[:5]} stand where other entries need a folder"]
+        return [f"{label}: files {_shown(blocking)} stand where other entries need a folder"]
     groups: dict[str, list[str]] = {}
     for name in names:
         target = _target(name, data_dir)
         if target:
             groups.setdefault(_fold(target), []).append(name)
     return [
-        f"{label}: entries {same} write the same file on some systems"
+        f"{label}: entries {_shown(same)} write the same file on some systems"
         for same in groups.values()
         if len(same) > 1
     ]
@@ -401,7 +432,7 @@ def zip_layout_problems(label: str, path: Path, infos: list[zipfile.ZipInfo]) ->
             name = handle.read(name_size)
             extra = handle.read(extra_size)
             if (flags | info.flag_bits) & ENCRYPTED_FLAGS:
-                return [f"{label}: entry {info.orig_filename!r} is encrypted"]
+                return [f"{label}: entry {_cut(info.orig_filename)!r} is encrypted"]
             if (
                 signature != b"PK\x03\x04"
                 or (flags | info.flag_bits) & DATA_DESCRIPTOR_FLAG
@@ -410,7 +441,7 @@ def zip_layout_problems(label: str, path: Path, infos: list[zipfile.ZipInfo]) ->
                 != (info.compress_type, info.CRC, info.compress_size, info.file_size)
             ):
                 return [
-                    f"{label}: the local header of {info.orig_filename!r} does not match"
+                    f"{label}: the local header of {_cut(info.orig_filename)!r} does not match"
                     " the central directory"
                 ]
             # unzip makes a link from a Unix link mode, also from one in an extra field,
@@ -425,21 +456,21 @@ def zip_layout_problems(label: str, path: Path, infos: list[zipfile.ZipInfo]) ->
                 or info.external_attr & 0xFFFF & ~(MSDOS_FOLDER if folder else 0)
             ):
                 return [
-                    f"{label}: entry {info.orig_filename!r} has extra fields or is not"
+                    f"{label}: entry {_cut(info.orig_filename)!r} has extra fields or is not"
                     " marked as a plain file or folder"
                 ]
             # unzip skips an entry that needs a later version than it handles (exit 81);
             # Python's zipfile writes version 2.0 and disk 0.
             if (version, info.extract_version, info.reserved, info.volume) != (20, 20, 0, 0):
                 return [
-                    f"{label}: entry {info.orig_filename!r} has version and disk fields"
+                    f"{label}: entry {_cut(info.orig_filename)!r} has version and disk fields"
                     " that Python's zipfile does not write"
                 ]
             position += LOCAL_HEADER.size + name_size + extra_size + info.compress_size
             # Python's zipfile stops at file_size bytes; unzip and others write all the data.
             if not _zip_data_matches(handle.read(info.compress_size), info):
                 return [
-                    f"{label}: the data of {info.orig_filename!r} does not hold exactly"
+                    f"{label}: the data of {_cut(info.orig_filename)!r} does not hold exactly"
                     " its listed size and checksum"
                 ]
         if position != start:
@@ -530,7 +561,8 @@ def tar_layout_problems(label: str, path: Path, members: list[tarfile.TarInfo]) 
         for info in members:
             if info.offset != position:
                 return [
-                    f"{label}: bytes at {position} before {info.name!r} that some unpackers read"
+                    f"{label}: bytes at {position} before {_cut(info.name)!r}"
+                    " that some unpackers read"
                 ]
             kinds: list[bytes] = []
             paths: list[bytes] = []
@@ -543,7 +575,7 @@ def tar_layout_problems(label: str, path: Path, members: list[tarfile.TarInfo]) 
                     or not re.fullmatch(rb"[0-7]{11}\0", size)
                     or not _python_checksum(header)
                 ):
-                    return [f"{label}: a header of {info.name!r} is not a POSIX ustar header"]
+                    return [f"{label}: a header of {_cut(info.name)!r} is not a POSIX ustar header"]
                 kinds.append(header[156:157])
                 if header[156:157] == tarfile.XHDTYPE:
                     # Python's tarfile parses records up to a NUL in the whole last block;
@@ -559,32 +591,32 @@ def tar_layout_problems(label: str, path: Path, members: list[tarfile.TarInfo]) 
                         or set(keys) - set(PAX_KEYS)
                     ):
                         return [
-                            f"{label}: {info.name!r} has pax records {keys[:5]}"
+                            f"{label}: {_cut(info.name)!r} has pax records {_shown(keys)}"
                             " that Python's tarfile does not write"
                         ]
                     paths += [value for key, value in records if key == "path"]
                 chain += block + -(-int(size[:11], 8) // block) * block
             if chain != info.offset_data - block:
-                return [f"{label}: a header of {info.name!r} is not a POSIX ustar header"]
+                return [f"{label}: a header of {_cut(info.name)!r} is not a POSIX ustar header"]
             own = _tar_block(raw, chain)
             if own[257:265] != POSIX_MAGIC or not _python_checksum(own):
-                return [f"{label}: a header of {info.name!r} is not a POSIX ustar header"]
+                return [f"{label}: a header of {_cut(info.name)!r} is not a POSIX ustar header"]
             if kinds not in ([], [tarfile.XHDTYPE]):
                 return [
-                    f"{label}: {info.name!r} has extension headers {kinds}"
+                    f"{label}: {_cut(info.name)!r} has extension headers {kinds}"
                     " that unpackers read apart"
                 ]
             # Python strips "/" from the end of a pax path, where GNU tar makes a folder.
             name = info.name.encode("utf-8", "surrogateescape")
             if any(path not in (name, name + b"/" * info.isdir()) for path in paths):
                 return [
-                    f"{label}: the pax path of {info.name!r} is not its name"
+                    f"{label}: the pax path of {_cut(info.name)!r} is not its name"
                     " as Python's tarfile writes it"
                 ]
             data_size = info.size if info.isfile() else 0
             if own[124:136] != b"%011o\0" % data_size:
                 return [
-                    f"{label}: the header of {info.name!r} does not give its size"
+                    f"{label}: the header of {_cut(info.name)!r} does not give its size"
                     " as Python's tarfile writes it"
                 ]
             position = info.offset_data + -(-data_size // block) * block
@@ -627,14 +659,14 @@ def check_wheel(path: Path, member: Member, license_bytes: bytes) -> list[str]:
                 )
             ]
             if nested:
-                return [f"{label}: entries {nested[:5]} put a .dist-info folder below the top"]
+                return [f"{label}: entries {_shown(nested)} put a .dist-info folder below the top"]
             problems = zip_layout_problems(label, path, infos)
             if problems:
                 return problems
             tops = {_target(name, f"{stem}.data").split("/", 1)[0] for name in names}
             folders = sorted(top for top in tops if top.endswith(".dist-info"))
             if folders != [dist_info]:
-                return [f"{label}: expected only the {dist_info} folder, found {folders}"]
+                return [f"{label}: expected only the {dist_info} folder, found {_shown(folders)}"]
             # A folder entry ends with "/", so a lookup by exact name never finds one.
             by_name = {info.filename: info for info in infos}
             for name in (metadata_name, license_name):
@@ -664,7 +696,7 @@ def check_sdist(path: Path, member: Member, license_bytes: bytes) -> list[str]:
             # then a file below it), so only regular files and folders are allowed.
             special = [info.name for info in members if info.type not in TAR_ENTRY_TYPES]
             if special:
-                return [f"{label}: entries {special[:5]} are links or special files"]
+                return [f"{label}: entries {_shown(special)} are links or special files"]
             slashed = [info.name for info in members if info.isfile() and info.name.endswith("/")]
             if slashed:
                 return [f"{label}: entries {slashed[:5]} are files whose names end in /"]
