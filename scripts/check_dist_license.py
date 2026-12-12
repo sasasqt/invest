@@ -19,37 +19,40 @@ header block that every reader reads the same way (one line per header, no conti
 lines, no ``=?`` as RFC 2047 encoded words start, no control character but tab), and a
 ``LICENSE`` file (``<name>-<version>.dist-info/licenses/LICENSE`` in the wheel, where
 the ``.dist-info`` folder must be the one the wheel's file name names and the only one,
-and ``<name>-<version>/LICENSE`` in the source archive, where it must be a regular file,
-not a link) whose bytes equal the root ``LICENSE``. Every entry name must be a plain
-relative path in printable ASCII (no leading ``/``, no part that is empty or made only
-of dots and spaces, which Windows drops, no backslash, no character Windows forbids in
-names, no ``;``, which unzip takes as the start of a VMS version suffix, no ``~`` before
-a digit as in 8.3 short names), no file may stand where another entry needs a folder,
-and no two entries may write the same file on a common file system (case and trailing
-dots or spaces ignored, a wheel's ``.data/purelib`` and ``.data/platlib`` files mapped
-to where they install). A source archive may hold only regular files and folders, no
-links or special files. A wheel may hold no ``.dist-info`` folder below the top level
+case and trailing dots or spaces ignored, and ``<name>-<version>/LICENSE`` in the source
+archive, where it must be a regular file, not a link) whose bytes equal the root
+``LICENSE``. Every entry name must be a plain relative path in printable ASCII (no
+leading ``/``, no part that is empty or made only of dots and spaces, which Windows
+drops, no backslash, no character Windows forbids in names, no ``;``, which unzip takes
+as the start of a VMS version suffix, no ``~`` before a digit as in 8.3 short names), no
+file may stand where another entry needs a folder, and no two entries may write the same
+file on a common file system (case and trailing dots or spaces ignored, a wheel's
+``.data/purelib`` and ``.data/platlib`` files mapped to where they install). A source
+archive may hold only regular files and folders, no links or special files, and every
+entry must lie below its ``<name>-<version>/`` folder (pip and uv build from the
+archive's root otherwise). A wheel may hold no ``.dist-info`` folder below the top level
 (pip installs every top-level ``*.data`` folder, and its ``data`` scheme can point into
-site-packages), and no entry whose name zip readers take differently (a zip Unicode Path
-field, or a name Python's reader changes, such as one cut at a NUL byte). Both kinds of
-archive must also be laid out exactly as Python's zipfile and tarfile write them
-(hatchling uses both), so that readers which parse them another way see the same
-entries: a wheel holds only its entries, none encrypted, each with no extra fields,
-marked as a plain file or folder, with the version (2.0) and disk (0) fields Python
-writes, its local header matching the central directory and its data holding exactly its
-listed size and checksum, then the central directory, each record with the entry's name
-and no extra field or comment, and one end record with no comment and no zip64 records;
-a source archive is one gzip member holding only POSIX ustar members that follow each
-other, each a regular file or folder with the type flag Python writes, with at most one
-pax header that holds only records Python writes for files and folders (a path only as
-the member's name, numbers and names spelled as Python writes them) and only NUL bytes
-after them in its last block, each header giving its size (zero for folders), checksum,
-mode, owner, time and device fields as Python writes them, no file named with a trailing
-``/``, then only zero blocks, at most one record and two blocks of them. With all that,
-the entry found by its exact name is the one an unpacker or installer writes to that
-file. Other files in the folder, such as the ``.gitignore`` that uv writes there, are
-ignored; a wheel or source archive that belongs to no member is reported. The archives
-are read, never extracted.
+site-packages), no ``.egg-info`` folder or file at any level (importlib.metadata and pip
+take either kind, in any letter case, as an installed distribution), and no entry whose
+name zip readers take differently (a zip Unicode Path field, or a name Python's reader
+changes, such as one cut at a NUL byte). Both kinds of archive must also be laid out
+exactly as Python's zipfile and tarfile write them (hatchling uses both), so that
+readers which parse them another way see the same entries: a wheel holds only its
+entries, none encrypted, each with no extra fields, marked as a plain file or folder,
+with the version (2.0) and disk (0) fields Python writes, its local header matching the
+central directory and its data holding exactly its listed size and checksum, then the
+central directory, each record with the entry's name and no extra field or comment, and
+one end record with no comment and no zip64 records; a source archive is one gzip member
+holding only POSIX ustar members that follow each other, each a regular file or folder
+with the type flag Python writes, with at most one pax header that holds only records
+Python writes for files and folders (a path only as the member's name, numbers and names
+spelled as Python writes them) and only NUL bytes after them in its last block, each
+header giving its size (zero for folders), checksum, mode, owner, time and device fields
+as Python writes them, no file named with a trailing ``/``, then only zero blocks, at
+most one record and two blocks of them. With all that, the entry found by its exact name
+is the one an unpacker or installer writes to that file. Other files in the folder, such
+as the ``.gitignore`` that uv writes there, are ignored; a wheel or source archive that
+belongs to no member is reported. The archives are read, never extracted.
 
 The exit status is 1 when any check fails, 2 when the folder, the root ``LICENSE`` or
 the workspace configuration cannot be read, and 0 otherwise.
@@ -95,11 +98,18 @@ READABLE_ERRORS = (
     tarfile.TarError,
     UnicodeDecodeError,
     struct.error,
-    # Python's tarfile raises these on hostile pax records, sizes and long header chains.
+    # Python's tarfile raises these on hostile pax records, sizes and long header chains
+    # (OverflowError on Python 3.11 for an extension header with a huge base-256 size).
     ValueError,
     RecursionError,
+    OverflowError,
 )
 LIB_SCHEMES = ("purelib", "platlib")
+# importlib.metadata, and with it pip, takes every folder or file in site-packages whose
+# name ends in one of these, in any letter case, as an installed distribution; uv lists
+# .egg-info ones too. pip and uv install such an entry of a wheel like any other file.
+DIST_INFO_SUFFIX = ".dist-info"
+EGG_INFO_SUFFIX = ".egg-info"
 UNICODE_PATH_FIELD = 0x7075
 DATA_DESCRIPTOR_FLAG = 0x08
 ENCRYPTED_FLAGS = 0x41  # traditional (bit 0) and strong (bit 6) encryption
@@ -716,16 +726,30 @@ def check_wheel(path: Path, member: Member, license_bytes: bytes) -> list[str]:
                 name
                 for name in names
                 if any(
-                    _fold(part).endswith(".dist-info") for part in name.rstrip("/").split("/")[1:]
+                    _fold(part).endswith(DIST_INFO_SUFFIX)
+                    for part in name.rstrip("/").split("/")[1:]
                 )
             ]
             if nested:
                 return [f"{label}: entries {_shown(nested)} put a .dist-info folder below the top"]
+            eggs = [
+                name
+                for name in names
+                if any(
+                    _fold(part).endswith(EGG_INFO_SUFFIX) for part in name.rstrip("/").split("/")
+                )
+            ]
+            if eggs:
+                return [
+                    f"{label}: entries {_shown(eggs)} are or sit in an .egg-info folder or file,"
+                    " which readers of installed metadata take as another distribution"
+                ]
             problems = zip_layout_problems(label, path, infos)
             if problems:
                 return problems
             tops = {_target(name, f"{stem}.data").split("/", 1)[0] for name in names}
-            folders = sorted(top for top in tops if top.endswith(".dist-info"))
+            # Case and trailing dots or spaces are ignored, as by those readers and Windows.
+            folders = sorted(top for top in tops if _fold(top).endswith(DIST_INFO_SUFFIX))
             if folders != [dist_info]:
                 return [f"{label}: expected only the {dist_info} folder, found {_shown(folders)}"]
             # A folder entry ends with "/", so a lookup by exact name never finds one.
@@ -769,6 +793,12 @@ def check_sdist(path: Path, member: Member, license_bytes: bytes) -> list[str]:
             problems = entry_problems(label, names, None)
             if problems:
                 return problems
+            # pip keeps the archive's root as the build root when the entries do not share
+            # one top folder, and builds from a pyproject.toml there; uv does the same or
+            # refuses the archive.
+            outside = [name for name in names if not name.startswith(f"{prefix}/")]
+            if outside:
+                return [f"{label}: entries {_shown(outside)} are outside the {prefix} folder"]
             by_name = {info.name: info for info in members}
             for name in (metadata_name, license_name):
                 info = by_name.get(name)

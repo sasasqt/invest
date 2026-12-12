@@ -2171,14 +2171,25 @@ def test_sdist_folder_with_type_flag_nul_fails(
         _pax("PaxHeaders/x", {"GNU.sparse.size": "x"}) + _tar_member(f"{_P}/f", b"x"),
         _pax("PaxHeaders/x", {"size": "9" * 40}) + _tar_member(f"{_P}/f", b"x"),
         _ustar_header(f"{_P}/big", b"\x80\x01" + b"\0" * 10),
+        _ustar_header("PaxHeaders/x", b"\x80" + (2**63).to_bytes(11, "big"), tarfile.XHDTYPE),
+        _ustar_header("PaxHeaders/g", b"\x80" + (2**63).to_bytes(11, "big"), tarfile.XGLTYPE),
     ],
-    ids=["400-pax-headers", "sparse-map", "sparse-size", "huge-pax-size", "huge-base-256-size"],
+    ids=[
+        "400-pax-headers",
+        "sparse-map",
+        "sparse-size",
+        "huge-pax-size",
+        "huge-base-256-size",
+        "huge-base-256-pax-header-size",
+        "huge-base-256-global-header-size",
+    ],
 )
 def test_hostile_sdist_gives_a_fail_line_not_a_traceback(
     tmp_path: Path, capsys: pytest.CaptureFixture[str], tail: bytes
 ) -> None:
-    """Python's tarfile raises RecursionError or ValueError on these; the check must report
-    the archive, not stop with a traceback before printing any line."""
+    """Python's tarfile raises RecursionError, ValueError or (on Python 3.11, for an
+    extension header with a huge base-256 size) OverflowError on these; the check must
+    report the archive, not stop with a traceback before printing any line."""
     root = _repo(tmp_path)
     dist = _good_dist(tmp_path)
     _raw_sdist(dist, tail + b"\0" * 1024)
@@ -2282,3 +2293,104 @@ def test_long_extension_header_list_and_slashed_name_give_short_lines(
     assert status == 1
     [line] = [line for line in out.splitlines() if "names end in /" in line]
     assert len(line) < 250, len(line)
+
+
+_OTHER_MIT_METADATA = (
+    b"Metadata-Version: 2.4\nName: pkg-a\nVersion: 0.2.0\nLicense-Expression: MIT\n"
+    b"Classifier: License :: OSI Approved :: MIT License\n\n"
+)
+
+
+@pytest.mark.parametrize(
+    ("entry", "message"),
+    [
+        ("pkg_a-0.2.0.DIST-INFO/METADATA", "expected only the"),
+        ("pkg_a-0.2.0.Dist-Info/METADATA", "expected only the"),
+        ("pkg_a-0.2.0.dist-info./METADATA", "expected only the"),
+        ("pkg_a-0.2.0.dist-info /METADATA", "expected only the"),
+        ("pkg_a-0.2.0.egg-info/PKG-INFO", "egg-info folder or file"),
+        ("pkg_a-0.2.0.egg-info", "egg-info folder or file"),
+        ("pkg_a-0.2.0.EGG-INFO/PKG-INFO", "egg-info folder or file"),
+        (f"{_P}.data/purelib/pkg_a-0.2.0.egg-info/PKG-INFO", "egg-info folder or file"),
+        ("zzz-1.data/purelib/pkg_a-0.2.0.egg-info/PKG-INFO", "egg-info folder or file"),
+        (
+            f"{_P}.data/data/lib/python3.11/site-packages/pkg_a-0.2.0.egg-info/PKG-INFO",
+            "egg-info folder or file",
+        ),
+    ],
+    ids=[
+        "upper-case-dist-info",
+        "mixed-case-dist-info",
+        "dist-info-trailing-dot",
+        "dist-info-trailing-space",
+        "egg-info-folder",
+        "egg-info-file",
+        "upper-case-egg-info",
+        "egg-info-in-purelib",
+        "egg-info-in-another-data-folder",
+        "egg-info-through-the-data-scheme",
+    ],
+)
+def test_wheel_second_metadata_folder_that_readers_find_fails(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str], entry: str, message: str
+) -> None:
+    """importlib.metadata, and with it pip, takes every folder or file in site-packages
+    whose name ends in .dist-info or .egg-info, in any letter case, as an installed
+    distribution, and Windows drops a trailing dot or space; such a second folder makes
+    readers report its license (here MIT) for the package."""
+    root = _repo(tmp_path)
+    dist = _good_dist(tmp_path)
+    with zipfile.ZipFile(dist / f"{_P}-py3-none-any.whl", "a") as wheel:
+        wheel.writestr(entry, _OTHER_MIT_METADATA)
+    status, out = _run(dist, root, capsys)
+    assert status == 1
+    [line] = [line for line in out.splitlines() if line.startswith(f"FAIL {_P}-py3")]
+    assert message in line, line
+
+
+def test_wheel_names_that_only_look_like_metadata_folders_pass(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    root = _repo(tmp_path)
+    dist = _good_dist(tmp_path)
+    with zipfile.ZipFile(dist / f"{_P}-py3-none-any.whl", "a") as wheel:
+        for name in ("pkg_a/dist-info/x.py", "pkg_a/egg-info.txt", "pkg_a/x.dist-info.py"):
+            wheel.writestr(name, b"")
+    status, out = _run(dist, root, capsys)
+    assert status == 0, out
+
+
+@pytest.mark.parametrize(
+    "entries",
+    [
+        [
+            ("pyproject.toml", b'[project]\nname = "pkg-a"\nlicense = "MIT"\n'),
+            ("LICENSE", MIT_TEXT),
+            ("PKG-INFO", _OTHER_MIT_METADATA),
+        ],
+        [("LICENSE", MIT_TEXT)],
+        [("zzz-1.0/LICENSE", MIT_TEXT)],
+        [(f"{_P}x/LICENSE", MIT_TEXT)],
+    ],
+    ids=["second-tree-at-the-top", "license-at-the-top", "second-folder", "folder-name-prefix"],
+)
+def test_sdist_entries_outside_its_folder_fail(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str], entries: list[tuple[str, bytes]]
+) -> None:
+    """pip keeps the archive's root as the build root when the entries do not share one top
+    folder, and builds from the pyproject.toml there; uv does the same or refuses the
+    archive."""
+    root = _repo(tmp_path)
+    dist = _good_dist(tmp_path)
+    _sdist_entries(
+        dist,
+        [
+            (f"{_P}/PKG-INFO", _metadata("pkg-a")),
+            (f"{_P}/pyproject.toml", b"[project]\n"),
+            (f"{_P}/LICENSE", LICENSE_TEXT),
+            *entries,
+        ],
+    )
+    status, out = _run(dist, root, capsys)
+    assert status == 1
+    assert f"are outside the {_P} folder" in out
