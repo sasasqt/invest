@@ -14,6 +14,7 @@ import struct
 import subprocess
 import sys
 import tarfile
+import time
 import zipfile
 import zlib
 from collections.abc import Callable
@@ -1731,3 +1732,175 @@ def test_sdist_pax_record_in_the_padding_fails(
     status, out = _run(dist, root, capsys)
     assert status == 1
     assert "has pax records" in out
+
+
+def _checksum_spelled(member: bytes, form: str) -> bytes:
+    """A raw tar member whose header checksum is right but written in a form Python's
+    tarfile reads and GNU tar does not: with a sign, with an underscore, or base-256."""
+    header = bytearray(member[: tarfile.BLOCKSIZE])
+    total = 256 + sum(header[:148]) + sum(header[156:])
+    if form == "sign":
+        header[148:156] = b"+%06o\0" % total
+    elif form == "underscore":
+        digits = b"%07o" % total
+        header[148:156] = digits[:3] + b"_" + digits[3:]
+    else:
+        header[148:156] = b"\x80" + total.to_bytes(7, "big")
+    return bytes(header) + member[tarfile.BLOCKSIZE :]
+
+
+@pytest.mark.parametrize("form", ["sign", "underscore", "base-256"])
+@pytest.mark.parametrize("where", ["own-header", "pax-header"])
+def test_sdist_header_checksum_only_python_reads_fails(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str], form: str, where: str
+) -> None:
+    """GNU tar skips a header whose checksum it cannot read and reads on in the data after
+    it, where an MIT member hides; Python's tarfile reads the checksum and the data as
+    the data of zzz (or applies the pax header that renames the MIT member)."""
+    root = _repo(tmp_path)
+    dist = _good_dist(tmp_path)
+    mit_member = _tar_member(f"{_P}/LICENSE", MIT_TEXT)
+    if where == "own-header":
+        tail = _checksum_spelled(_tar_member(f"{_P}/zzz", mit_member), form)
+    else:
+        pax = _checksum_spelled(_pax("PaxHeaders/x", {"path": f"{_P}/zzz"}), form)
+        tail = pax + mit_member
+    _raw_sdist(dist, tail + b"\0" * 1024)
+    with tarfile.open(dist / f"{_P}.tar.gz") as sdist:
+        python_reads = {info.name: info.size for info in sdist.getmembers()}
+    assert python_reads[f"{_P}/LICENSE"] == len(LICENSE_TEXT)
+    status, out = _run(dist, root, capsys)
+    assert status == 1
+    assert "is not a POSIX ustar header" in out
+
+
+def test_pax_records_are_parsed_in_linear_time() -> None:
+    """Parsing must not copy the rest of the pax data once per record: 640,000 records
+    (3.2 MB, about 84 KB as a .tar.gz) once took over a minute."""
+    data = b"5 x=\n" * 640_000
+    start = time.perf_counter()
+    records = dist_license._pax_records(data)
+    elapsed = time.perf_counter() - start
+    assert records is not None and len(records) == 640_000
+    assert elapsed < 15, f"{elapsed:.1f} s"
+
+
+def test_sdist_with_many_pax_records_gives_a_short_message(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    root = _repo(tmp_path)
+    dist = _good_dist(tmp_path)
+    many = _tar_member("PaxHeaders/x", b"5 x=\n" * 40_000, tarfile.XHDTYPE)
+    _raw_sdist(dist, many + _tar_member(f"{_P}/zzz", b"data\n") + b"\0" * 1024)
+    status, out = _run(dist, root, capsys)
+    assert status == 1
+    assert "has pax records" in out and len(out) < 2000
+
+
+@pytest.mark.parametrize(
+    ("kind", "blocking"),
+    [
+        ("wheel", f"{_DIST_INFO.decode()}/licenses"),
+        ("wheel", f"{_DIST_INFO.decode()}/Licenses."),
+        ("sdist", _P),
+        ("sdist", f"{_P}/LICENSE/x"),
+        ("wheel", f"pkg_a-{VERSION}.data/purelib/pkg_a"),
+    ],
+    ids=[
+        "wheel-licenses-file",
+        "wheel-licenses-file-other-case",
+        "sdist-prefix-file",
+        "sdist-below-the-license",
+        "wheel-data-file-onto-a-package-folder",
+    ],
+)
+def test_file_where_another_entry_needs_a_folder_fails(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str], kind: str, blocking: str
+) -> None:
+    """unzip and GNU tar cannot make a folder where a file of that name already stands, so
+    they leave out the entries below it (here the license file); pip and uv refuse the
+    wheel."""
+    root = _repo(tmp_path)
+    dist = _good_dist(tmp_path)
+    if kind == "wheel":
+        _wheel_entries(
+            dist,
+            [
+                (blocking, b"x\n"),
+                ("pkg_a/__init__.py", b""),
+                (_METADATA_NAME.decode(), _metadata("pkg-a")),
+                (_LICENSE_NAME.decode(), LICENSE_TEXT),
+            ],
+        )
+    else:
+        entries = [(f"{_P}/PKG-INFO", _metadata("pkg-a")), (f"{_P}/LICENSE", LICENSE_TEXT)]
+        _sdist_entries(dist, [(blocking, b"x\n"), *entries])
+    status, out = _run(dist, root, capsys)
+    assert status == 1
+    assert "stand where other entries need a folder" in out
+
+
+def test_folder_entries_with_files_below_them_pass(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    root = _repo(tmp_path)
+    dist = _good_dist(tmp_path)
+    _wheel_entries(
+        dist,
+        [
+            ("pkg_a/", b""),
+            ("pkg_a/__init__.py", b""),
+            (_METADATA_NAME.decode(), _metadata("pkg-a")),
+            (_LICENSE_NAME.decode(), LICENSE_TEXT),
+        ],
+    )
+    folder = tarfile.TarInfo(f"{_P}/src")
+    folder.type = tarfile.DIRTYPE
+    with tarfile.open(dist / f"{_P}.tar.gz", "w:gz") as sdist:
+        sdist.addfile(folder)
+        _add(sdist, f"{_P}/src/x.py", b"")
+        _add(sdist, f"{_P}/PKG-INFO", _metadata("pkg-a"))
+        _add(sdist, f"{_P}/LICENSE", LICENSE_TEXT)
+    status, out = _run(dist, root, capsys)
+    assert status == 0, out
+
+
+@pytest.mark.parametrize(
+    "field",
+    ["version-needed-4.7", "version-needed-host-byte", "disk-start", "local-version-needed-4.7"],
+)
+def test_wheel_entry_version_and_disk_fields_python_does_not_write_fail(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str], field: str
+) -> None:
+    """unzip skips an entry that needs a later version than it handles (exit 81) while
+    Python's zipfile and installers read it; Python writes version 2.0 and disk 0."""
+    root = _repo(tmp_path)
+    dist = _good_dist(tmp_path)
+    info = zipfile.ZipInfo(_LICENSE_NAME.decode())
+    info.external_attr = (stat.S_IFREG | 0o644) << 16
+    if field == "version-needed-4.7":
+        info.extract_version = 47
+    elif field == "version-needed-host-byte":
+        info.reserved = 2
+    wheel = dist / f"pkg_a-{VERSION}-py3-none-any.whl"
+    wheel.unlink()
+    with zipfile.ZipFile(wheel, "w") as archive:
+        archive.writestr(_METADATA_NAME.decode(), _metadata("pkg-a"))
+        archive.writestr(info, LICENSE_TEXT)
+    if field == "disk-start":
+        # Python's zipfile always writes disk 0; set the license entry's to 1.
+        data = bytearray(wheel.read_bytes())
+        struct.pack_into("<H", data, data.rindex(b"PK\x01\x02") + 34, 1)
+        wheel.write_bytes(bytes(data))
+        with zipfile.ZipFile(wheel) as archive:
+            assert archive.getinfo(_LICENSE_NAME.decode()).volume == 1
+    elif field == "local-version-needed-4.7":
+        # Only the local header, which streaming readers go by, asks for version 4.7.
+        data = bytearray(wheel.read_bytes())
+        with zipfile.ZipFile(wheel) as archive:
+            offset = archive.getinfo(_LICENSE_NAME.decode()).header_offset
+        struct.pack_into("<H", data, offset + 4, 47)
+        wheel.write_bytes(bytes(data))
+    status, out = _run(dist, root, capsys)
+    assert status == 1
+    assert "version and disk fields" in out
