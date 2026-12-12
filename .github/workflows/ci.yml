@@ -38,6 +38,8 @@ jobs:
         with:
           python-version: "3.11"
       - run: uv build --all-packages --out-dir "$RUNNER_TEMP/dist"
+      - name: Check the license in the built wheels and source archives
+        run: uv run --no-project python scripts/check_dist_license.py "$RUNNER_TEMP/dist"
       - name: Install the built wheels into a clean venv
         run: |
           uv venv "$RUNNER_TEMP/venv"
