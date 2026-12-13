@@ -244,3 +244,7 @@ Peer at `4f1a834c1ad92d9248b6fab13b3f7374189ee520`, report dated 29 November. No
 ## 12 December 2026 · Changed evaluation workload and comparator
 
 Peer head `4f1a834c1ad92d9248b6fab13b3f7374189ee520`, report 29 November, source c6c7191. Its measured workflow times remain historical: hardware fingerprints and source semantics differ. RA-2026-11-29-4's cost-estimator sensitivity remains separate from the current order closure. PR #64 (REVIEW-27) is now merged at `0753558f9d44fe24db73518d8e2138267da9ebce`; this advances the source state of the prior review, not a benchmark or full product verification. Peer #29 November results cannot check the new closure scaling. New standard CI is exact-source but instrumented tests are not latency comparisons. [Peer report](https://github.com/sasasqt/invest/blob/4f1a834c1ad92d9248b6fab13b3f7374189ee520/audits/claude/2026-11-29.md) · [Evidence](2026-12-12-performance/evidence.json).
+
+## 13 December 2026 · Research deduplication
+
+Peer head remains 4f1a834c1ad92d9248b6fab13b3f7374189ee520, last report 29 November (14 days old). Pinned peer findings and recommendations searched for covariance constrained allocation and fee-bearing oracle overlap; RA-2026-11-15-1/2 fill-day volume and RA-2026-11-29-4 ADV/impact class remain separate; no matching new counterpart found in inspected material. No fresh peer finding adjudication or exact peer range claim; historical verdicts preserved. Current main 0753558f9d44fe24db73518d8e2138267da9ebce. [Independent record](2026-12-13-research/reviewer2.md).

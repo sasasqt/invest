@@ -35,3 +35,10 @@ New topic inspected: cost/capacity and contradictory anomaly replication. No ver
 
 - GA-2026-11-15-1: qualify warmed rejected/clipped mechanics. Then verify matched date/inputs and identical-policy null before a dependent joint interval. Preserve exposure guards and source-gradient caveat. [Scouting](scouting-2026-12-06.md)
 - Retain the independent Decimal oracle, explicit-off/absent/failed exits, monthly overlay and carry. Their existing execution and data prerequisites still apply, with no attempt counted today.
+
+## 13 December 2026
+
+1. **GA-2026-10-31-3** — oldest carried feasible work advanced by extending the oracle. Qualified exact-source runtime remains prerequisite. Run six existing cases plus seventh asymmetric cap+commission and complete-liquidation contrast twice; compare fills, cash, cost, equity, gross at pre-cost denominator and post-cost report separately. Keep old clipping case as an event control.
+2. **GA-2026-11-15-1** — retain warm rejected/clipped replay and matched-session dependent inference (12/06). Do not pool with the new allocation hypothesis. **GA-2026-10-31-4**, **GA-2026-11-22-1**, **GA-2026-11-29-1** remain blocked by exact scheduling or data provenance/transport and execution, not failed experiments.
+3. **GA-2026-12-13-1** — new synthetic feasibility queue: verify eligible-name covariance and constrained solve vs 1/N, filter and infeasible cases, next-open fills/costs, actual cap breach. Before any historical trial, identify allowed already-inspected pre-cutoff histories, precise calendar/config/inputs, calibrated inference and fixed exposure comparators. No real data access.
+4. Topic draw: robust portfolio constraints. Implementation shortfall, cohort/lineage search and serial drawdown inference remain eligible. P22 neural optimization remains screened/deferred. [Scouting](scouting-2026-12-13.md).

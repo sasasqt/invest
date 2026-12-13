@@ -1,0 +1,117 @@
+{
+  "run_id": "GA-2026-12-13-research-Berlin",
+  "date": "2026-12-13",
+  "date_basis": "local Berlin start date fallback; automation scheduler date/run ID unavailable",
+  "scope": "research-only field",
+  "source_sha": "0753558f9d44fe24db73518d8e2138267da9ebce",
+  "source_tree": "d42e1342697a580000930af5f2bf8c8899304348",
+  "output_base": "3725929231062d69f30ed8902897844fee0e4e21",
+  "started_checkpoint_commit": "14b31295f822074f1d903ae4a8146a5755719d2c",
+  "protocol_commit": "bab6ba12399787496ba1108a9a368e00f8643441",
+  "actual_runner_sha": null,
+  "reviewed_runner_source_scope": "same-source prior static workflow review reused; no runtime",
+  "model": null,
+  "effort": null,
+  "usage": null,
+  "budgets_minutes": {
+    "total": 120,
+    "common": 20,
+    "field": 70,
+    "review_report": 30,
+    "research_plan": [
+      42,
+      28
+    ]
+  },
+  "times": {
+    "first_observed_utc": "2026-12-13T02:06:08Z",
+    "started_checkpoint_utc": "2026-12-13T02:07:02.809791+00:00",
+    "prepared_utc": "2026-12-13T02:19:59+00:00",
+    "exclusive_research_minutes": null,
+    "review_stage_envelope": "02:10–02:17 UTC approx; no exclusive agent compute counters",
+    "remote_compute": 0
+  },
+  "reconciliation": {
+    "prior_final": "3725929231062d69f30ed8902897844fee0e4e21",
+    "prior_report_commit": "483673f0bb0613a7b148482946ebd5775dc3b656",
+    "all_six_prior_dates_this_week": "present in remote audit tree",
+    "pending_jobs": [],
+    "pending_second_review": [],
+    "state_checkpoint_identity": "59bc5f5b6d4ea49bd89eeff556d53911d50f697b; cached bytes hash matched exact remote entries",
+    "historical_missing_dates": "retained without new inference"
+  },
+  "source_inventory": {
+    "tracked_files": 168,
+    "known_unread_lines": 36425,
+    "paths_with_known_unread_lines": 122,
+    "unknown_or_nonapplicable_line_counts": 5,
+    "added_current_semantic_lines": 415,
+    "helper_scope_lines": 953,
+    "helper_overlap_lines": 579,
+    "changed_existing_paths": 0,
+    "new_paths": 0
+  },
+  "standard_ci": {
+    "run": 48856461233,
+    "sha": "0753558f9d44fe24db73518d8e2138267da9ebce",
+    "job_ids": [
+      150235430472,
+      150235430960,
+      150235430808,
+      150235431002,
+      150235431034,
+      150235431206
+    ],
+    "observed": "Dec 12 logs; all six metadata reconfirmed Dec 13",
+    "mypy": "36 clean source/script/type-fixture files in each Linux 3.11.18 and 3.13.18 checks",
+    "tests": "1316 pass 1 skip both; wheels 1197 pass 1 skip; independent 396/375/411 pass, mining 1 skip",
+    "coverage": "97.06% combined lines/branches; 96% total floor; per-file zero fails; default 90%; exact checker and pyproject source read, no standalone rerun",
+    "workflow": ".github/workflows/ci.yml",
+    "evidence": "https://github.com/sasasqt/invest/actions/runs/48856461233"
+  },
+  "isolated_runtime": {
+    "status": "blocked; no matching result found from source-filtered actions runs and event workflow_dispatch listing, returned zero dispatch runs; no callable authorized dispatch route",
+    "workflow": "https://github.com/sasasqt/invest/blob/0753558f9d44fe24db73518d8e2138267da9ebce/.github/workflows/audit-runtime.yml",
+    "known_runner_blocker": "INV-PR32-001 old a73149d3cf8df7c133ea436a7787c5d5a2dc88b5 stays prohibited; current installed origins and credential boundary absent",
+    "new_product_runs": 0,
+    "remote_dispatches": 0
+  },
+  "encoding": "Same-SHA CI suite passed the synthetic malformed encoding fixture scope with named refusal before ledger/output creation. Cases only aggregate log evidence.",
+  "windows": {
+    "pr66_head": "448fa537cc156ff7dfb71e5b9996b690a06208e1",
+    "status": "dirty, no current merge preview; historical native job 138748119619",
+    "missing": "successful append LF/CRLF and direct captured date byte controls",
+    "owner": "engineering"
+  },
+  "peer": {
+    "sha": "4f1a834c1ad92d9248b6fab13b3f7374189ee520",
+    "date": "2026-11-29",
+    "exact_coverage": "unavailable",
+    "status": "same branch; dedup only"
+  },
+  "new_checks": {
+    "command": "python arithmetic.py twice; cmp output; standalone standard-library Fraction and fixed exact synthetic state only",
+    "outcome": "identical raw output; no product runtime/market data",
+    "paths": [
+      "arithmetic.py",
+      "arithmetic.json",
+      "specification.json",
+      "refinement.json",
+      "verification.json",
+      "reviewer2-initial.md",
+      "reviewer2.md",
+      "reviewer2-ranges.json"
+    ],
+    "reviewer_count": 1,
+    "verifier_b": 0,
+    "research_advances": 2,
+    "new_verified_defects": 0,
+    "new_research_candidate": "GA-2026-12-13-1",
+    "new_main_recommendations": 0,
+    "product_trials": 0,
+    "historical_trials": 0
+  },
+  "read_range_evidence": "reading.json",
+  "weekly": "../weekly-2026-W50.md",
+  "publication_status": "prepared, not yet final publication"
+}

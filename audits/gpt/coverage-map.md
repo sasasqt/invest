@@ -111,3 +111,7 @@ Reviewed 603 newly covered unique lines at current main. 31,637 known unread lin
 ## 12 December 2026 · Performance and refreshed inventory
 
 168 tracked leaves, 37 changed identities, 9 additions. 1584 current-blob reviewed lines credited; 36,840 known unread lines across 123 paths. Changed content history retained. [Exact ranges](2026-12-12-performance/reading.json).
+
+## 13 December 2026 · Research feasibility
+
+Same 168 tracked leaves and identities; 415 new current-blob semantic lines, 36,425 known unread lines across 122 paths; five unknown/nonapplicable line counts. Research-only reading is not a code-review yield denominator. [Exact ranges](2026-12-13-research/reading.json).

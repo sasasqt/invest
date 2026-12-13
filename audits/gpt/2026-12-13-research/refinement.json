@@ -1,0 +1,25 @@
+{
+  "date": "2026-12-13",
+  "status": "pre-execution addition, no data/tuning",
+  "candidate": "GA-2026-12-13-1",
+  "realized_cap_control": {
+    "pre_open_equity": 1000,
+    "old_dollar_values": [
+      750,
+      250
+    ],
+    "targets": [
+      0.5,
+      0.5
+    ],
+    "A_order": "not executable at next open; no bar; last mark 750",
+    "expected": "A remains 750, B remains 250 after sizing on 500, gross 1000, realized A concentration .75 despite target cap .5",
+    "negative_control": "A fully executable, zero fees; both 500",
+    "scope": "static monetary invariant, not measured product behavior; adjusted denominator before fees"
+  },
+  "historic_design_guard": "The provisional cap max(.05,1/N) binds all names to equal weights if N <=20. Do not hide this degeneracy: initial feasible historical eligibility gate N>=40, fixed 5% cap, no tuning from outcomes. Below this, report insufficiency rather than claim optimizer superiority. Same eligible names, availability and paired comparison arms. Future acceptance proposal: variance ratio capped vs equal <=.95 and calibrated two-sided 95% paired interval upper endpoint <1, explicit risk/exposure net costs and matched calendar; thresholds design choices only. Exact historical inputs, draw plan, cost config and approval remain unresolved. No history accessed.",
+  "independent_reconciliation": {
+    "fee_case": "Jan4 and Jan5 only decisions; all four fills, A Jan8 only clipped; no rejects; net-size warning one; cumulative commission 1.20; turnover Jan5 1000/1001 and Jan8 .2; Jan8 not a decision because fill out of window. Same-capital no-cost variant is not holding-identical (cash initially 1; B buy 101).",
+    "risk_method": "N>=40 from actual eligible intersection with synchronized complete 60-session history. Explicit below-minimum policy, same calendar across arms; scored empty target requests liquidation, absent score waits. Predeclare next-open actual outcomes, do not silently drop or patch missing sessions. Need solver, zero trace, exact data and trial budget before experiment."
+  }
+}
