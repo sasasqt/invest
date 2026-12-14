@@ -1,0 +1,10 @@
+SQLite 3.55.0
+(1, 1.25, 1, '0.10', 'integer', 'real', 'integer', 'text')
+(b'1', b'1.25', 'true', '0.10', 'blob', 'blob', 'text', 'text')
+(None, None, None, None, 'null', 'null', 'null', 'null')
+(1, None, 1, 'NaN', 'integer', 'null', 'integer', 'text')
+(2, inf, 0, 'Infinity', 'integer', 'real', 'integer', 'text')
+shared parser then canonicalization: [1, 1.25, 'true', '0.10'] abceed9eb8375b8724b2a105d449490711976c2f5c70a1108ded41aa9f9e85df
+shared parser then canonicalization: [1, 1.25, 'true', '0.10'] abceed9eb8375b8724b2a105d449490711976c2f5c70a1108ded41aa9f9e85df
+prefix 21 sessions, full 22 sessions, query session 20: False True
+same frozen full membership queried at session 20: True True

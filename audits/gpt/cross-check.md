@@ -248,3 +248,12 @@ Peer head `4f1a834c1ad92d9248b6fab13b3f7374189ee520`, report 29 November, source
 ## 13 December 2026 · Research deduplication
 
 Peer head remains 4f1a834c1ad92d9248b6fab13b3f7374189ee520, last report 29 November (14 days old). Pinned peer findings and recommendations searched for covariance constrained allocation and fee-bearing oracle overlap; RA-2026-11-15-1/2 fill-day volume and RA-2026-11-29-4 ADV/impact class remain separate; no matching new counterpart found in inspected material. No fresh peer finding adjudication or exact peer range claim; historical verdicts preserved. Current main 0753558f9d44fe24db73518d8e2138267da9ebce. [Independent record](2026-12-13-research/reviewer2.md).
+
+## 14 December 2026 · Data boundary
+
+Peer head [4f1a834c](https://github.com/sasasqt/invest/tree/4f1a834c1ad92d9248b6fab13b3f7374189ee520/audits/claude) last report Nov 29 (15 days old; stale for current evidence). Own and peer scoped findings/recommendations, main bug-fix/decision ledger and related PRs searched. No matching GA-2026-12-14-1 direct counterpart in inspected material. GA-2026-12-07-1 retained. Earlier peer verdicts retained, no new claim of peer scope.
+
+| Claude ID | Verdict | Reason | Evidence | Date | Main SHA |
+| --- | --- | --- | --- | --- | --- |
+| RA-2026-11-08-1 | agree, historical scoped | #66 still open/dirty; historical native product replay/refusal does not establish current Windows byte acceptance | [job](https://github.com/sasasqt/invest/actions/runs/45479385159/job/138748119619) | 2026-12-14 | 0753558f9d44fe24db73518d8e2138267da9ebce |
+| RA-2026-11-08-2 | cannot check | Truncated-response runtime remains unqualified; earlier evidence and source ownership retained, outside bounded typed-ingress question | [2026-12-14-data/verification.json](2026-12-14-data/verification.json) | 2026-12-14 | 0753558f9d44fe24db73518d8e2138267da9ebce |

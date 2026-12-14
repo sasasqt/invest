@@ -115,3 +115,41 @@ Reviewed 603 newly covered unique lines at current main. 31,637 known unread lin
 ## 13 December 2026 · Research feasibility
 
 Same 168 tracked leaves and identities; 415 new current-blob semantic lines, 36,425 known unread lines across 122 paths; five unknown/nonapplicable line counts. Research-only reading is not a code-review yield denominator. [Exact ranges](2026-12-13-research/reading.json).
+
+## 14 December 2026 · Data integrity
+
+168 unchanged tracked leaves; 1716 additional current-blob semantic lines, 34,709 known unread lines across 116 paths; five unknown/nonapplicable. [Exact ranges](2026-12-14-data/reading.json).
+
+Current inventory status: blocked: 21, checked_automatically: 2, inventoried: 55, partially_reviewed: 46, reviewed: 44. 82 file records have last semantic review date within rolling 28 days; this is not full-file coverage. 73 known-line files with no current semantic ranges (includes non-code assets). Peer exact-range union unknown.
+
+| Category | Files | Known lines | Known unread |
+| --- | ---: | ---: | ---: |
+| binary_saved_asset | 5 | 0 | 0 |
+| configuration | 7 | 295 | 102 |
+| configuration/documentation | 5 | 581 | 274 |
+| documentation | 39 | 6214 | 5621 |
+| first_party_source | 31 | 9736 | 2799 |
+| lockfile | 1 | 1517 | 1517 |
+| research_ledger_metadata | 1 | 2 | 0 |
+| saved_result | 17 | 6948 | 6924 |
+| script_or_input | 3 | 496 | 0 |
+| shell_script | 2 | 270 | 0 |
+| source | 12 | 10457 | 8662 |
+| source/configuration/documentation | 5 | 470 | 342 |
+| test | 11 | 2356 | 1767 |
+| tests | 29 | 10991 | 6701 |
+
+Ten least semantically covered current source/test files (known lines only, fraction then remaining size):
+
+- `audits/gpt/runner/test_output_collection.py` — 0/2024 lines
+- `audits/gpt/runner/test_host_safety.py` — 0/1096 lines
+- `audits/gpt/runner/output_collection.py` — 0/740 lines
+- `data-mining-framework/tests/test_evidence.py` — 0/549 lines
+- `data-pipeline/data-preparation/tests/test_yahoo.py` — 0/464 lines
+- `data-pipeline/data-preparation/src/invest_data/yahoo.py` — 0/441 lines
+- `data-mining-framework/tests/test_cli.py` — 0/338 lines
+- `audits/gpt/runner/test_execution_logs.py` — 0/291 lines
+- `strategy-evaluation/src/invest_evaluation/validation.py` — 0/249 lines
+- `audits/gpt/runner/collection_checks.py` — 0/182 lines
+
+Available per-file standard CI coverage is linked in the structured map with its original revision; reuse exact-source job log evidence separately from semantic ranges. Next data slice: qualified acceptance or oldest feasible remaining typed/source boundary.

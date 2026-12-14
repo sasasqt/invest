@@ -1,0 +1,117 @@
+{
+  "source_sha": "0753558f9d44fe24db73518d8e2138267da9ebce",
+  "source_inventory": "168 tracked leaves; exact main unchanged from Dec 13",
+  "sqlite_cases": {
+    "table": "CREATE TABLE obs (id TEXT, i INTEGER, x REAL)",
+    "valid": [
+      1,
+      2.5
+    ],
+    "invalid_blob_hex": [
+      "31",
+      "322e35"
+    ],
+    "negative_blob_hex": [
+      "ff",
+      "ff"
+    ],
+    "text_affinity_control": [
+      "1",
+      "2.5"
+    ],
+    "expected": "Canonical physical SQLite numeric classes for numeric columns; binary BLOB invalid even if ASCII parses. Native numeric control and convertible text stored with numeric affinity remain valid; invalid bytes should not parse. Logical hash deliberately not a storage class hash."
+  },
+  "signals": {
+    "dates": [
+      "2024-01-02",
+      "2024-01-03",
+      "2024-01-04",
+      "2024-01-05",
+      "2024-01-08",
+      "2024-01-09"
+    ],
+    "all_prices": 10,
+    "volume": 100000,
+    "initial_capital": 1000,
+    "adv_window": 1,
+    "vol_window": 2,
+    "min_names": 2,
+    "long_fraction": 0.5,
+    "short_fraction": 0,
+    "gross_leverage": 1,
+    "delay": 0,
+    "rebalance_every": 1,
+    "all_costs": 0,
+    "start": "2024-01-04",
+    "score_Jan4": {
+      "A": 2,
+      "B": 1
+    },
+    "score_Jan5": {
+      "finite": {
+        "A": 1,
+        "B": 2
+      },
+      "all_null": {
+        "A": null,
+        "B": null
+      },
+      "absent": {},
+      "partial_null": {
+        "A": null,
+        "B": 2
+      }
+    },
+    "score_Jan8": {
+      "A": 1,
+      "B": 2
+    },
+    "expected_Jan8_holdings": {
+      "finite": [
+        0,
+        100
+      ],
+      "all_null": [
+        100,
+        0
+      ],
+      "absent": [
+        100,
+        0
+      ],
+      "partial_null": [
+        0,
+        0
+      ]
+    },
+    "typed_expected": "Refuse actual null score rows on typed ingress before backtest; absent rows remain valid and cause wait. For generic read with nullable column logically valid, required typed consumer enforces its stronger contract. All cases synthetic, no real market observations.",
+    "min_adv_dollar": 0,
+    "min_price": 0,
+    "max_participation": 1,
+    "quantiles": {
+      "n_buckets": 2,
+      "min_names_per_bucket": 1
+    },
+    "instruments": [
+      "A",
+      "B"
+    ],
+    "membership": "both always",
+    "date_scope": "all synthetic",
+    "decision_scope": "Jan4 and Jan5 fill Jan5 and Jan8; Jan8 finite both for subsequent Jan9 fill, no out-of-window fills"
+  },
+  "selection": {
+    "seed": "490ac63d84eae16b467da3029172cc89f834c46a2c7b387f8f6889d7f1705c26",
+    "eligible": [
+      "data-pipeline/data-preparation/tests/test_coverage_data_cli.py",
+      "data-pipeline/data-preparation/tests/test_coverage_schemas.py",
+      "data-pipeline/data-preparation/tests/test_coverage_sources_and_pit.py"
+    ],
+    "index": 2,
+    "draw": "data-pipeline/data-preparation/tests/test_coverage_sources_and_pit.py",
+    "lens": "Raw storage class and eligibility versus declared logical identity; prefix/fixture scope distinction",
+    "peer_exact_range_age": "unavailable"
+  },
+  "budget": "20/70/30 minutes within 120; no repository runtime/remote job. Standalone stdlib sqlite3 and arithmetic, repeated twice. Do not patch product. Exact file and current source links in report.",
+  "post_independent_refinement": "Explicit eligibility and unrestricted participation controls specified before any product trial; no change to arithmetic or verdict."
+}

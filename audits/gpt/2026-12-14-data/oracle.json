@@ -1,0 +1,163 @@
+{
+  "signal_arithmetic": {
+    "absent": {
+      "cash": 0,
+      "equity": 1000,
+      "expected_typed_ingress": "valid",
+      "finite_count": 0,
+      "if_invalid_ingress_admitted": "wait",
+      "jan8_fills": {},
+      "jan8_holdings": {
+        "A": 100,
+        "B": 0
+      },
+      "next_due_close": "2024-01-08"
+    },
+    "all_null": {
+      "cash": 0,
+      "equity": 1000,
+      "expected_typed_ingress": "refuse null row",
+      "finite_count": 0,
+      "if_invalid_ingress_admitted": "wait",
+      "jan8_fills": {},
+      "jan8_holdings": {
+        "A": 100,
+        "B": 0
+      },
+      "next_due_close": "2024-01-08"
+    },
+    "finite": {
+      "cash": 0,
+      "equity": 1000,
+      "expected_typed_ingress": "valid",
+      "finite_count": 2,
+      "if_invalid_ingress_admitted": "choose best",
+      "jan8_fills": {
+        "A": -100,
+        "B": 100
+      },
+      "jan8_holdings": {
+        "A": 0,
+        "B": 100
+      },
+      "next_due_close": "2024-01-08"
+    },
+    "partial_null": {
+      "cash": 1000,
+      "equity": 1000,
+      "expected_typed_ingress": "refuse null row",
+      "finite_count": 1,
+      "if_invalid_ingress_admitted": "zero target",
+      "jan8_fills": {
+        "A": -100
+      },
+      "jan8_holdings": {
+        "A": 0,
+        "B": 0
+      },
+      "next_due_close": "2024-01-08"
+    }
+  },
+  "sqlite": {
+    "blob": {
+      "classes": [
+        "blob",
+        "blob"
+      ],
+      "expected_representation_ok": false,
+      "logical_hash": "df804248ff0c469145ce895245b86d87eb17d5015667583de55520d0c67d2e8b",
+      "primitive_parse": "accepted as finite logical values",
+      "types": [
+        "bytes",
+        "bytes"
+      ],
+      "values": [
+        1,
+        2.5
+      ]
+    },
+    "fractional_integer": {
+      "classes": [
+        "real",
+        "real"
+      ],
+      "expected_representation_ok": false,
+      "primitive_parse": "refused",
+      "reason": "REAL not allowed for int64",
+      "types": [
+        "float",
+        "float"
+      ]
+    },
+    "invalid": {
+      "classes": [
+        "blob",
+        "blob"
+      ],
+      "expected_representation_ok": false,
+      "primitive_parse": "refused",
+      "reason": "invalid literal for int() with base 10: b'\\xff'",
+      "types": [
+        "bytes",
+        "bytes"
+      ]
+    },
+    "native": {
+      "classes": [
+        "integer",
+        "real"
+      ],
+      "expected_representation_ok": true,
+      "logical_hash": "df804248ff0c469145ce895245b86d87eb17d5015667583de55520d0c67d2e8b",
+      "primitive_parse": "accepted as finite logical values",
+      "types": [
+        "int",
+        "float"
+      ],
+      "values": [
+        1,
+        2.5
+      ]
+    },
+    "nonfinite_blob": {
+      "classes": [
+        "blob",
+        "blob"
+      ],
+      "expected_representation_ok": false,
+      "primitive_parse": "refused",
+      "reason": "nonfinite",
+      "types": [
+        "bytes",
+        "bytes"
+      ]
+    },
+    "numeric_text": {
+      "classes": [
+        "integer",
+        "real"
+      ],
+      "expected_representation_ok": true,
+      "logical_hash": "df804248ff0c469145ce895245b86d87eb17d5015667583de55520d0c67d2e8b",
+      "primitive_parse": "accepted as finite logical values",
+      "types": [
+        "int",
+        "float"
+      ],
+      "values": [
+        1,
+        2.5
+      ]
+    }
+  },
+  "sqlite_version": "3.55.0",
+  "synthetic_regeneration_counterexample": {
+    "extended_has_membership_on_index2": true,
+    "extended_last_index": 3,
+    "fixed_interval_prefix_member_on_index2": true,
+    "listing_index": 0,
+    "seasoning": 2,
+    "short_has_membership_on_index2": false,
+    "short_last_index": 2
+  }
+}

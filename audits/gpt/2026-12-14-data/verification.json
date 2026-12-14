@@ -1,0 +1,425 @@
+{
+  "date": "2026-12-14",
+  "source_sha": "0753558f9d44fe24db73518d8e2138267da9ebce",
+  "helper_count": 1,
+  "verifier_b_count": 0,
+  "review_status": "fresh blind Reviewer 2 independently derived source and SQL controls; all four initial dispositions reconciled, no unresolved substantive disagreement",
+  "new_verified_roots": {
+    "exploitation": 1,
+    "exploration": 0
+  },
+  "plausible_new": 0,
+  "advance": "Confirmed numeric SQLite storage-class contract gap with independent primitive controls; broadened existing GA-2026-12-07-1 to typed signal ingress and actual eligibility/wait/zero-target paths. Preserved metadata and synthetic prefix distinctions.",
+  "records": [
+    {
+      "id": "GA-2026-12-14-1",
+      "kind": "generic SQLite storage representation",
+      "origin": "OPEN-DATA-SQLITE-LOGICAL-NUMERIC-001",
+      "fingerprint": "contract:bundle:sqlite-numeric-blob-converted-before-logical-validation",
+      "reviewer1": "keep new Low/P2 static contract mismatch; same canonical numeric control, runtime unavailable",
+      "reviewer2_initial": "keep, initially Medium due to invalid financial values admitted; independent SQL with BLOB int/float and TEXT boolean canonicalized identically",
+      "reviewer2_final": "agree Low/P2 on scope and consequence: numeric value equals valid canonical counterpart; no product outcome corruption or normal-writer BLOB. Same-parser boolean TEXT as sibling representation/compatibility check, not separate root. Both positions retained; no unresolved disagreement after consequence calibration.",
+      "source": "DATA_CONTRACT.md:36,65–72,77; bundle.py:64–72,388–429,503–534,668–692,775–802,864–882,932–954",
+      "expected": "native SQLite logical storage classes; invalid numeric BLOB refused at adapter before conversion, SQL NULL distinct; valid CSV numeric text and native Parquet preserved",
+      "actual": "stdlib sqlite3 3.55.0: numeric affinity preserves b'1'/b'2.5' as BLOB; int/float yield 1/2.5; both numeric-only model rows same canonical schema+row hash. Repeated byte-identically. Independent test used b'1'/b'1.25' and text true vs INTEGER; same canonical hash. Pinned code trace shows no class gate before shared parser. No project output observed.",
+      "controls": "native INTEGER/REAL, numeric text converted by SQLite affinity to native numeric, invalid/nonfinite BLOB and fractional REAL int rejected in primitive. SQLite NULL and NaN-to-NULL insertion fact distinct; no claim that reader can reconstruct original NaN.",
+      "impact": "Malformed external bundles can be admitted as financial observations, even with a correct row hash. No alteration relative to valid logical numeric control or material prevalence established. Low severity, high confidence in static mismatch; P2 boundary acceptance.",
+      "siblings": "Parquet Arrow type guard; CSV explicitly textual; SQLite boolean text parsing and decimal coercion compatibility; canonical writer emits native types; typed score/value and mining/eval consumers. Other physical classes and all-format product acceptance not run.",
+      "duplicate": "Existing unnumbered open-place lead first locally independently corroborated; no matching GA/RA/BH/BF root in inspected own/peer/main bug-fix ledgers; REVIEW-16 nearby but broader earlier precision/date/key class.",
+      "final": "confirmed static contract mismatch with actual standard-library primitive control, not a product runtime reproduction. Verify exact untouched product reader twice and expected legitimate storage controls to confirm actual runtime; explicit documented compatible BLOB policy would change contract verdict.",
+      "next": "acceptance.json SQLite case; no new product code"
+    },
+    {
+      "id": "GA-2026-12-07-1",
+      "kind": "existing typed non-null payload schema mismatch",
+      "alias": "OPEN-DATA-NULL-SIGNAL-SCORE-001",
+      "reviewer1": "keep existing ID, extend current signal sibling",
+      "reviewer2_initial": "confirmed independently same kind reader schema comparison and NaN mapping; Medium",
+      "reviewer2_final": "same shared root as existing confirmed December 7 fundamentals finding, not new GA number; explicit eligibility and caps agreed",
+      "source": "schemas.py:77–94,132–147,425–451,454–492,541–579; bundle.py:432–448,513–534,790–802; pit.py:41–72; inference.py:16–34; eval cli and engine.py:273–319,676–728; strategies.py:62–82,196–216; quantiles.py:256–303",
+      "expected": "Actual canonical non-null score/value payload enforced at typed ingress; genuinely missing signal row stays valid sparse input",
+      "actual": "source permits broader nullable schema with actual NULL on non-key payload, hash can validly cover it. Synthetic decision arithmetic twice: valid Jan5 B-high switches to B100; absent holds A100; both actual nulls if admitted wait as absent; partial null leaves one finite / min_names2 -> zero target, sells A. All prices and fees synthetic flat zero-cost. Reviewer independently derived same scheduling and eligibility, no observed portfolio result. PIT source latest null value displaces known previous revision; earlier oracle retained.",
+      "controls": "canonical valid rows; legitimate omitted row/date; actual null with correct key, metadata, hash; all-null versus partially-null; open-ended universe end and optional as-traded close; real all-finite broader declaration treated as compatibility policy not automatic defect",
+      "impact": "Malformed inputs can alter eligible cross-section, target decisions, membership reports or remove financial feature without typed error. Medium/P2, high static confidence, actual magnitude and runtime pending.",
+      "duplicate": "Preserve GA-2026-12-07-1 source history and fingerprint; K14 canonical key fixed but score/value outside key; no matching peer finding. Direct engine sparse behavior intentional, not scheduler bug.",
+      "final": "confirmed existing current-source static root and new consumer scope; no new distinct finding. Whole-product and hashful/hashless all-format CLI acceptance pending.",
+      "next": "acceptance.json typed payload cases; qualified actual product acceptance before scoring, ledger or output"
+    },
+    {
+      "id": "DROP-2026-12-14-A",
+      "kind": "generic semantic metadata hash hypothesis",
+      "reviewer1": "drop new generic content-hash defect; retain older lead",
+      "reviewer2": "agree schema+canonical rows expressly hashed; typed semantic fields independently validated or known REVIEW-59 omissions; REVIEW-58 and REVIEW-45/GA-2026-11-10-1 separate evidence/read binding failures",
+      "source": "DATA_CONTRACT.md:42–47; bundle.py:503–510; schemas.py:236–300; mining cli.py:85–93,408–417,536–549,657–687; eval cli.py:287–296,348–356",
+      "counterfactual": "A distinct consumer treats row hash as proof of changed admissible operational metadata where that change alters outcome and no independent binding; evidence not found today beyond known issues.",
+      "final": "drop as new generic defect; bounded oldest feasible recheck advanced, retain historical lead if changed contract or consumer; known findings remain open"
+    },
+    {
+      "id": "DROP-2026-12-14-B",
+      "kind": "synthetic regeneration prefix hypothesis",
+      "reviewer1": "drop actual research leak inference; preserve precise methodological limitation",
+      "reviewer2": "agree no-RNG cutoff example and selected test lacks random-removal span; frozen interval comparisons prefix-stable, independently regenerated simulation is different scope",
+      "source": "sources.py:190–221; cli.py:235–262; pit.py:12–38; test_coverage_sources_and_pit.py:22–51",
+      "actual": "seasoning boundary when prefix ends exactly on first eligible date is omitted; extended scenario includes date. Independent 21 vs 22 session test on reasoning, main shorter 3 vs 4. No assertion of seed-specific RNG branch or real market effect.",
+      "counterfactual": "Verified caller re-generates shorter/longer membership and labels them identical causal test, or generator explicitly guarantees prefix consistency; then construct exact repeated product control and re-assess.",
+      "final": "dropped as current production/data leak defect; retain frozen-fixture prerequisite and narrow future test coverage queue"
+    }
+  ],
+  "queue_status": {
+    "OPEN-DATA-METADATA-IDENTITY-001": "bounded trace rechecked, no distinct false-equivalence beyond known REVIEW-58/59/45; drop generic claim for current evidence",
+    "OPEN-FUNDAMENTALS-CROSS-FORMAT-CONTROLS-001": "current static key and actual-null warning retained; exact all-format runtime blocked",
+    "OPEN-DATA-REVIEW59-ACCEPTANCE-001": "known current typed metadata mismatch unchanged; #61 docs-only review update; actual controls blocked",
+    "OPEN-DATA-NULL-FUNDAMENTALS-001": "same root revalidated on current changed schema blob; null payload acceptance pending actual execution",
+    "OPEN-DATA-NULL-SIGNAL-SCORE-001": "current-source independently corroborated sibling of GA-2026-12-07-1; synthetic decision model only, actual CLI runtime pending",
+    "OPEN-DATA-SQLITE-LOGICAL-NUMERIC-001": "first independently confirmed static contract mismatch GA-2026-12-14-1; product acceptance pending"
+  },
+  "new_open_places": [
+    {
+      "id": "OPEN-DATA-SYNTHETIC-PREFIX-001",
+      "field": "data",
+      "priority": "P3",
+      "source_sha": "0753558f9d44fe24db73518d8e2138267da9ebce",
+      "source_fingerprint": "method:synthetic-universe:frozen-interval-vs-regeneration",
+      "path": "data-pipeline/data-preparation/src/invest_data/sources.py:190–221; tests/test_coverage_sources_and_pit.py:22–33",
+      "status": "methodological caution, no production defect asserted",
+      "originating_item": "DROP-2026-12-14-B",
+      "first_queued_utc": "2026-12-14T02:12:21Z",
+      "last_queued_utc": "2026-12-14T02:12:21Z",
+      "next_check": "When qualified, test first eligible cutoff and random-removal path separately from fixed published interval prefix invariance; only reopen product leak claim with explicit same-scenario contract or caller misuse.",
+      "deferral_reason": "outside current storage/typed acceptance; actual runtime unqualified",
+      "evidence": "2026-12-14-data/verification.json"
+    }
+  ],
+  "closure": "Fresh Reviewer 2 checked actual bundle parser, typed readers and engine masks; missing: qualified product execution, data cleaning/Yahoo parser sibling outside scope, frozen/regen distinction in actual causal harness. Explicit comparison notes and max3 unchecked locations in reviewer2.md.",
+  "review_timing": "Helper spawned about 02:05:45 UTC; independent initial notes received by 02:10; reconciled by 02:12; enclosing elapsed ~6–7 min, exclusive helper usage metadata unavailable.",
+  "reviewer_ranges": [
+    {
+      "path": "docs/DATA_CONTRACT.md",
+      "blob_sha": "09b2545f2c3a67c48853005acb86bde393923cf6",
+      "ranges": [
+        [
+          1,
+          85
+        ]
+      ]
+    },
+    {
+      "path": "data-pipeline/data-preparation/src/invest_data/bundle.py",
+      "blob_sha": "d8e9ef90f7ab5440c8a8fc8900469e1005b2b994",
+      "ranges": [
+        [
+          50,
+          459
+        ],
+        [
+          495,
+          631
+        ],
+        [
+          645,
+          699
+        ],
+        [
+          710,
+          954
+        ]
+      ]
+    },
+    {
+      "path": "data-pipeline/data-preparation/src/invest_data/schemas.py",
+      "blob_sha": "a453aadb8b738400967944a9d8021a53d5fd61c8",
+      "ranges": [
+        [
+          1,
+          579
+        ]
+      ]
+    },
+    {
+      "path": "data-pipeline/data-preparation/src/invest_data/sources.py",
+      "blob_sha": "26cef63e249110d6f2ac5652f8ba7959e52b05ad",
+      "ranges": [
+        [
+          1,
+          247
+        ]
+      ]
+    },
+    {
+      "path": "data-pipeline/data-preparation/src/invest_data/pit.py",
+      "blob_sha": "420c54dc3d9da263b282352c9d4842f6be32e5f8",
+      "ranges": [
+        [
+          1,
+          72
+        ]
+      ]
+    },
+    {
+      "path": "data-pipeline/data-preparation/src/invest_data/cli.py",
+      "blob_sha": "f06c4d5848dac8d9a97d95a8dd6a4e8a8dc3cee9",
+      "ranges": [
+        [
+          235,
+          262
+        ]
+      ]
+    },
+    {
+      "path": "data-pipeline/data-preparation/tests/test_bundle.py",
+      "blob_sha": "184c4f2ca4c848f0d614da168f77b34125208aa4",
+      "ranges": [
+        [
+          1,
+          92
+        ],
+        [
+          198,
+          226
+        ],
+        [
+          511,
+          563
+        ],
+        [
+          662,
+          678
+        ],
+        [
+          715,
+          734
+        ]
+      ]
+    },
+    {
+      "path": "data-pipeline/data-preparation/tests/test_coverage_schemas.py",
+      "blob_sha": "f38e4281f64737d479d257bf0fc0bfc8e714f738",
+      "ranges": [
+        [
+          35,
+          145
+        ]
+      ]
+    },
+    {
+      "path": "data-pipeline/data-preparation/tests/test_dataset_keys.py",
+      "blob_sha": "2e3af1580707392badabe4bf32578dc79ccd7c0e",
+      "ranges": [
+        [
+          1,
+          115
+        ]
+      ]
+    },
+    {
+      "path": "data-pipeline/data-preparation/tests/test_signal_metadata.py",
+      "blob_sha": "821f4e4667e8fc33b4d3c2b3fb1dcdcc7c8e104e",
+      "ranges": [
+        [
+          1,
+          330
+        ]
+      ]
+    },
+    {
+      "path": "data-pipeline/data-preparation/tests/test_coverage_sources_and_pit.py",
+      "blob_sha": "5d3cebc40d2b197d1231dc4891c8d068ce240383",
+      "ranges": [
+        [
+          1,
+          51
+        ]
+      ]
+    },
+    {
+      "path": "data-pipeline/data-preparation/README.md",
+      "blob_sha": "e31b3d93c4eab0e4b9af6903fe3513e736aeb8e1",
+      "ranges": [
+        [
+          3,
+          3
+        ]
+      ]
+    },
+    {
+      "path": "data-mining-framework/src/invest_mining/inference.py",
+      "blob_sha": "1d3e4137678fba58d31b79566d5cffd338f40a44",
+      "ranges": [
+        [
+          1,
+          77
+        ]
+      ]
+    },
+    {
+      "path": "data-mining-framework/src/invest_mining/cli.py",
+      "blob_sha": "618af52e4d9c6e926ccc0cbbae2037a3bcb724be",
+      "ranges": [
+        [
+          71,
+          94
+        ],
+        [
+          269,
+          298
+        ],
+        [
+          383,
+          430
+        ],
+        [
+          509,
+          555
+        ],
+        [
+          647,
+          691
+        ],
+        [
+          820,
+          888
+        ]
+      ]
+    },
+    {
+      "path": "strategy-evaluation/src/invest_evaluation/engine.py",
+      "blob_sha": "c59fbbc3d8a7fafbf75ad503d90d1209a01d904f",
+      "ranges": [
+        [
+          1,
+          137
+        ],
+        [
+          246,
+          378
+        ],
+        [
+          420,
+          465
+        ],
+        [
+          675,
+          758
+        ]
+      ]
+    },
+    {
+      "path": "strategy-evaluation/src/invest_evaluation/strategies.py",
+      "blob_sha": "d5bb30c3d156248aadf5c8055cfce743b899fdc0",
+      "ranges": [
+        [
+          1,
+          216
+        ]
+      ]
+    },
+    {
+      "path": "strategy-evaluation/src/invest_evaluation/quantiles.py",
+      "blob_sha": "ae9c8f21c27525b99f41e8f48b558d1d439a3324",
+      "ranges": [
+        [
+          42,
+          303
+        ]
+      ]
+    },
+    {
+      "path": "strategy-evaluation/src/invest_evaluation/cli.py",
+      "blob_sha": "fb368d273d0bca62f52ff0ae6bc433764aa40f61",
+      "ranges": [
+        [
+          64,
+          159
+        ],
+        [
+          196,
+          305
+        ],
+        [
+          323,
+          379
+        ]
+      ]
+    },
+    {
+      "path": "strategy-evaluation/README.md",
+      "blob_sha": "2366bb89604674bcb4137f7fbc4f0a4b7bccde16",
+      "ranges": [
+        [
+          20,
+          20
+        ],
+        [
+          32,
+          32
+        ],
+        [
+          59,
+          59
+        ],
+        [
+          67,
+          67
+        ]
+      ]
+    },
+    {
+      "path": "README.md",
+      "blob_sha": "078c72191228e54ae0b7d0df7465afefafe083fe",
+      "ranges": [
+        [
+          150,
+          150
+        ],
+        [
+          156,
+          156
+        ],
+        [
+          164,
+          164
+        ],
+        [
+          167,
+          167
+        ],
+        [
+          172,
+          172
+        ],
+        [
+          183,
+          183
+        ]
+      ]
+    },
+    {
+      "path": "TODO.md",
+      "blob_sha": "4ef54722b58ae6dae1f1cbd60191f2e0ce0fdccf",
+      "ranges": [
+        [
+          18,
+          21
+        ],
+        [
+          47,
+          47
+        ],
+        [
+          76,
+          76
+        ]
+      ]
+    },
+    {
+      "path": "docs/audits/bug-fix-decisions.md",
+      "blob_sha": "8168e81342f2b17d31510773adef4bf2a942be9b",
+      "ranges": [
+        [
+          116,
+          116
+        ]
+      ]
+    }
+  ]
+}

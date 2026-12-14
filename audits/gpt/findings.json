@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "run_id": "GA-2026-12-12-performance-0300-CET",
+  "run_id": "GA-2026-12-14-data-0300-CET",
   "audited_sha": "0753558f9d44fe24db73518d8e2138267da9ebce",
   "findings": [
     {
@@ -1108,7 +1108,7 @@
       "title": "Reject null-valued fundamental revisions at typed ingress",
       "severity": "medium",
       "priority": "P2",
-      "status": "new/open",
+      "status": "known/open; current source sibling scope extended",
       "first_seen": "2026-12-07",
       "source_sha": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6",
       "discovery_bucket": "exploitation",
@@ -1139,7 +1139,23 @@
           "date": "2026-12-07",
           "source_sha": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6",
           "status": "independently corroborated static trace"
+        },
+        {
+          "date": "2026-12-14",
+          "source_sha": "0753558f9d44fe24db73518d8e2138267da9ebce",
+          "status": "current fundamentals root rechecked; typed signal sibling independently corroborated; actual consumer behavior modeled only",
+          "evidence": "2026-12-14-data/verification.json",
+          "acceptance": "2026-12-14-data/acceptance.json",
+          "locations": [
+            "https://github.com/sasasqt/invest/blob/0753558f9d44fe24db73518d8e2138267da9ebce/data-pipeline/data-preparation/src/invest_data/schemas.py#L454-L492",
+            "https://github.com/sasasqt/invest/blob/0753558f9d44fe24db73518d8e2138267da9ebce/strategy-evaluation/src/invest_evaluation/engine.py#L676-L728"
+          ]
         }
+      ],
+      "latest_checked_sha": "0753558f9d44fe24db73518d8e2138267da9ebce",
+      "latest_checked_date": "2026-12-14",
+      "aliases": [
+        "OPEN-DATA-NULL-SIGNAL-SCORE-001"
       ]
     },
     {
@@ -1235,6 +1251,48 @@
         {
           "date": "2026-12-10",
           "status": "Independently confirmed at static contract scope, conditional runtime incidence unverified"
+        }
+      ]
+    },
+    {
+      "id": "GA-2026-12-14-1",
+      "fingerprint": "contract:bundle:sqlite-numeric-blob-converted-before-logical-validation",
+      "kind": "generic bundle storage contract mismatch",
+      "title": "Reject numeric SQLite BLOBs before logical coercion",
+      "severity": "low",
+      "priority": "P2",
+      "status": "new/open",
+      "first_seen": "2026-12-14",
+      "source_sha": "0753558f9d44fe24db73518d8e2138267da9ebce",
+      "discovery_bucket": "exploitation",
+      "confidence": "high for independently corroborated static source and actual stdlib SQLite primitive; no actual project execution or changed financial result measured",
+      "evidence_label": "confirmed_static_contract_mismatch; isolated product acceptance pending",
+      "expected": "SQLite INTEGER/REAL numeric values, not BLOB payloads. Logical hash is schema and rows, not physical storage authentication.",
+      "observed": "Numeric-looking BLOB survives SQLite declared affinity and reaches int/float shared parsing; source validation/hashing then sees finite logical number. Primitive model converts invalid binary representation to same canonical values/hash as native numeric counterpart. Independent sibling TEXT true accepted by shared boolean parser; clarify compatibility separately.",
+      "impact": "Externally prepared malformed numeric storage can be accepted instead of refusing a typed financial observation. No demonstrated deviation from a valid numeric counterpart or normal writer fault; low severity.",
+      "conditions": [
+        "externally created SQLite bundle with correct columns/keys",
+        "SQLite BLOB containing parseable finite ASCII numerals",
+        "hash absent or correct logical canonical values"
+      ],
+      "locations": [
+        "https://github.com/sasasqt/invest/blob/0753558f9d44fe24db73518d8e2138267da9ebce/docs/DATA_CONTRACT.md#L65-L72",
+        "https://github.com/sasasqt/invest/blob/0753558f9d44fe24db73518d8e2138267da9ebce/data-pipeline/data-preparation/src/invest_data/bundle.py#L388-L429",
+        "https://github.com/sasasqt/invest/blob/0753558f9d44fe24db73518d8e2138267da9ebce/data-pipeline/data-preparation/src/invest_data/bundle.py#L775-L802",
+        "https://github.com/sasasqt/invest/blob/0753558f9d44fe24db73518d8e2138267da9ebce/data-pipeline/data-preparation/src/invest_data/bundle.py#L864-L882"
+      ],
+      "correction": "Validate actual SQLite storage value classes before shared parser; reject numeric BLOBs with column-specific message. Preserve valid SQL NULL, native numeric and legitimate affinity-converted values; decide/document any legacy numeric/boolean TEXT acceptance. Keep textual CSV and native Parquet valid.",
+      "acceptance": "2026-12-14-data/acceptance.json",
+      "evidence": "2026-12-14-data/verification.json",
+      "effort_estimate": "S–M for adapter-specific gate and independent malformed/valid tests",
+      "owner": "data; mining/evaluation consumers for refusal acceptance",
+      "origin": "OPEN-DATA-SQLITE-LOGICAL-NUMERIC-001, 7 Dec queued lead",
+      "history": [
+        {
+          "date": "2026-12-14",
+          "source_sha": "0753558f9d44fe24db73518d8e2138267da9ebce",
+          "status": "independently confirmed static mismatch and stdlib primitives; product acceptance pending",
+          "evidence": "2026-12-14-data/verification.json"
         }
       ]
     }
@@ -1574,6 +1632,26 @@
       "reason": "Every non-exiting iteration unions at least one new finite index.",
       "counterfactual": "Observed a continuation without adding a new index would reopen.",
       "evidence": "2026-12-12-performance/evidence.json"
+    },
+    {
+      "date": "2026-12-14",
+      "id": "DROP-2026-12-14-A",
+      "kind": "generic semantic metadata hash hypothesis",
+      "source_sha": "0753558f9d44fe24db73518d8e2138267da9ebce",
+      "disposition": "drop as new generic defect; bounded oldest feasible recheck advanced, retain historical lead if changed contract or consumer; known findings remain open",
+      "reason": "drop new generic content-hash defect; retain older lead / agree schema+canonical rows expressly hashed; typed semantic fields independently validated or known REVIEW-59 omissions; REVIEW-58 and REVIEW-45/GA-2026-11-10-1 separate evidence/read binding failures",
+      "counterfactual": "A distinct consumer treats row hash as proof of changed admissible operational metadata where that change alters outcome and no independent binding; evidence not found today beyond known issues.",
+      "evidence": "2026-12-14-data/verification.json"
+    },
+    {
+      "date": "2026-12-14",
+      "id": "DROP-2026-12-14-B",
+      "kind": "synthetic regeneration prefix hypothesis",
+      "source_sha": "0753558f9d44fe24db73518d8e2138267da9ebce",
+      "disposition": "dropped as current production/data leak defect; retain frozen-fixture prerequisite and narrow future test coverage queue",
+      "reason": "drop actual research leak inference; preserve precise methodological limitation / agree no-RNG cutoff example and selected test lacks random-removal span; frozen interval comparisons prefix-stable, independently regenerated simulation is different scope",
+      "counterfactual": "Verified caller re-generates shorter/longer membership and labels them identical causal test, or generator explicitly guarantees prefix consistency; then construct exact repeated product control and re-assess.",
+      "evidence": "2026-12-14-data/verification.json"
     }
   ],
   "run_history": [
@@ -1819,6 +1897,18 @@
       "verified_new": 0,
       "material_performance_leads": 2,
       "evidence": "2026-12-12-performance/evidence.json"
+    },
+    {
+      "date": "2026-12-14",
+      "run_id": "GA-2026-12-14-data-0300-CET",
+      "audited_sha": "0753558f9d44fe24db73518d8e2138267da9ebce",
+      "verified_new": 1,
+      "existing_extended": [
+        "GA-2026-12-07-1"
+      ],
+      "new_plausible": 0,
+      "drops": 2,
+      "evidence": "2026-12-14-data/verification.json"
     }
   ],
   "carried_cross_checks": [

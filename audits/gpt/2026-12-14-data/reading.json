@@ -1,0 +1,874 @@
+{
+  "visit": {
+    "date": "2026-12-14",
+    "run_id": "GA-2026-12-14-data-0300-CET",
+    "field": "data",
+    "source_sha": "0753558f9d44fe24db73518d8e2138267da9ebce",
+    "planned_percent": {
+      "exploitation": 40,
+      "exploration": 60
+    },
+    "actual_discretionary_unique_lines": {
+      "exploitation": 230,
+      "exploration": 375,
+      "mandatory": 1299,
+      "common": 170
+    },
+    "actual_percent": {
+      "exploitation": 38.01652892561984,
+      "exploration": 61.98347107438016
+    },
+    "new_verified_distinct_roots": {
+      "exploitation": 1,
+      "exploration": 0
+    },
+    "evidence": "2026-12-14-data/reading.json",
+    "selection": {
+      "seed": "490ac63d84eae16b467da3029172cc89f834c46a2c7b387f8f6889d7f1705c26",
+      "eligible": [
+        "data-pipeline/data-preparation/tests/test_coverage_data_cli.py",
+        "data-pipeline/data-preparation/tests/test_coverage_schemas.py",
+        "data-pipeline/data-preparation/tests/test_coverage_sources_and_pit.py"
+      ],
+      "index": 2,
+      "draw": "data-pipeline/data-preparation/tests/test_coverage_sources_and_pit.py",
+      "lens": "Raw storage class and eligibility versus declared logical identity; prefix/fixture scope distinction",
+      "peer_exact_range_age": "unavailable"
+    },
+    "new_cumulative_semantic_lines": 1716,
+    "helper_overlap_lines": 1711,
+    "research": "not scheduled",
+    "pooled_eligible_visits": 4,
+    "pooled_dates": [
+      "2026-11-23",
+      "2026-11-30",
+      "2026-12-07",
+      "2026-12-14"
+    ],
+    "pooled_lines": {
+      "exploitation": 721,
+      "exploration": 1468
+    },
+    "pooled_roots": {
+      "exploitation": 2,
+      "exploration": 0
+    },
+    "pooled_rates_per_1000_lines": {
+      "exploitation": 2.7739251040221915,
+      "exploration": 0.0
+    },
+    "next_percent": {
+      "exploitation": 50,
+      "exploration": 50
+    }
+  },
+  "primary": [
+    {
+      "path": "data-pipeline/data-preparation/src/invest_data/bundle.py",
+      "bucket": "exploitation",
+      "ranges": [
+        [
+          388,
+          429
+        ],
+        [
+          503,
+          534
+        ],
+        [
+          775,
+          802
+        ],
+        [
+          864,
+          882
+        ]
+      ],
+      "count": 121,
+      "source_sha": "0753558f9d44fe24db73518d8e2138267da9ebce",
+      "blob": "d8e9ef90f7ab5440c8a8fc8900469e1005b2b994"
+    },
+    {
+      "path": "data-pipeline/data-preparation/src/invest_data/schemas.py",
+      "bucket": "exploitation",
+      "ranges": [
+        [
+          77,
+          98
+        ],
+        [
+          132,
+          147
+        ],
+        [
+          454,
+          492
+        ],
+        [
+          548,
+          579
+        ]
+      ],
+      "count": 109,
+      "source_sha": "0753558f9d44fe24db73518d8e2138267da9ebce",
+      "blob": "a453aadb8b738400967944a9d8021a53d5fd61c8"
+    },
+    {
+      "path": "data-pipeline/data-preparation/src/invest_data/sources.py",
+      "bucket": "exploration",
+      "ranges": [
+        [
+          134,
+          221
+        ]
+      ],
+      "count": 88,
+      "source_sha": "0753558f9d44fe24db73518d8e2138267da9ebce",
+      "blob": "26cef63e249110d6f2ac5652f8ba7959e52b05ad"
+    },
+    {
+      "path": "data-pipeline/data-preparation/tests/test_coverage_sources_and_pit.py",
+      "bucket": "exploration",
+      "ranges": [
+        [
+          1,
+          51
+        ]
+      ],
+      "count": 51,
+      "source_sha": "0753558f9d44fe24db73518d8e2138267da9ebce",
+      "blob": "5d3cebc40d2b197d1231dc4891c8d068ce240383"
+    },
+    {
+      "path": "data-pipeline/data-preparation/tests/test_coverage_schemas.py",
+      "bucket": "exploration",
+      "ranges": [
+        [
+          36,
+          145
+        ]
+      ],
+      "count": 110,
+      "source_sha": "0753558f9d44fe24db73518d8e2138267da9ebce",
+      "blob": "f38e4281f64737d479d257bf0fc0bfc8e714f738"
+    },
+    {
+      "path": "data-pipeline/data-preparation/tests/test_bundle.py",
+      "bucket": "exploration",
+      "ranges": [
+        [
+          510,
+          571
+        ],
+        [
+          604,
+          619
+        ],
+        [
+          662,
+          678
+        ]
+      ],
+      "count": 95,
+      "source_sha": "0753558f9d44fe24db73518d8e2138267da9ebce",
+      "blob": "184c4f2ca4c848f0d614da168f77b34125208aa4"
+    },
+    {
+      "path": "data-pipeline/data-preparation/tests/test_coverage_data_cli.py",
+      "bucket": "exploration",
+      "ranges": [
+        [
+          1,
+          31
+        ]
+      ],
+      "count": 31,
+      "source_sha": "0753558f9d44fe24db73518d8e2138267da9ebce",
+      "blob": "26d773b8eed0b5543856d5b52325d0d734bfb3e8"
+    },
+    {
+      "path": "data-pipeline/data-preparation/src/invest_data/bundle.py",
+      "bucket": "mandatory",
+      "ranges": [
+        [
+          64,
+          95
+        ],
+        [
+          287,
+          352
+        ],
+        [
+          432,
+          449
+        ],
+        [
+          585,
+          610
+        ],
+        [
+          645,
+          692
+        ],
+        [
+          844,
+          861
+        ],
+        [
+          932,
+          954
+        ]
+      ],
+      "count": 231,
+      "source_sha": "0753558f9d44fe24db73518d8e2138267da9ebce",
+      "blob": "d8e9ef90f7ab5440c8a8fc8900469e1005b2b994"
+    },
+    {
+      "path": "data-pipeline/data-preparation/src/invest_data/schemas.py",
+      "bucket": "mandatory",
+      "ranges": [
+        [
+          204,
+          270
+        ],
+        [
+          272,
+          300
+        ],
+        [
+          425,
+          451
+        ],
+        [
+          495,
+          545
+        ]
+      ],
+      "count": 174,
+      "source_sha": "0753558f9d44fe24db73518d8e2138267da9ebce",
+      "blob": "a453aadb8b738400967944a9d8021a53d5fd61c8"
+    },
+    {
+      "path": "data-pipeline/data-preparation/src/invest_data/pit.py",
+      "bucket": "mandatory",
+      "ranges": [
+        [
+          12,
+          72
+        ]
+      ],
+      "count": 61,
+      "source_sha": "0753558f9d44fe24db73518d8e2138267da9ebce",
+      "blob": "420c54dc3d9da263b282352c9d4842f6be32e5f8"
+    },
+    {
+      "path": "data-pipeline/data-preparation/src/invest_data/cli.py",
+      "bucket": "mandatory",
+      "ranges": [
+        [
+          125,
+          166
+        ],
+        [
+          173,
+          200
+        ],
+        [
+          232,
+          292
+        ]
+      ],
+      "count": 131,
+      "source_sha": "0753558f9d44fe24db73518d8e2138267da9ebce",
+      "blob": "f06c4d5848dac8d9a97d95a8dd6a4e8a8dc3cee9"
+    },
+    {
+      "path": "data-pipeline/data-preparation/tests/test_dataset_keys.py",
+      "bucket": "mandatory",
+      "ranges": [
+        [
+          78,
+          115
+        ]
+      ],
+      "count": 38,
+      "source_sha": "0753558f9d44fe24db73518d8e2138267da9ebce",
+      "blob": "2e3af1580707392badabe4bf32578dc79ccd7c0e"
+    },
+    {
+      "path": "data-mining-framework/src/invest_mining/cli.py",
+      "bucket": "mandatory",
+      "ranges": [
+        [
+          71,
+          93
+        ],
+        [
+          408,
+          417
+        ],
+        [
+          536,
+          549
+        ],
+        [
+          657,
+          687
+        ],
+        [
+          844,
+          885
+        ]
+      ],
+      "count": 120,
+      "source_sha": "0753558f9d44fe24db73518d8e2138267da9ebce",
+      "blob": "618af52e4d9c6e926ccc0cbbae2037a3bcb724be"
+    },
+    {
+      "path": "data-mining-framework/src/invest_mining/inference.py",
+      "bucket": "mandatory",
+      "ranges": [
+        [
+          16,
+          77
+        ]
+      ],
+      "count": 62,
+      "source_sha": "0753558f9d44fe24db73518d8e2138267da9ebce",
+      "blob": "1d3e4137678fba58d31b79566d5cffd338f40a44"
+    },
+    {
+      "path": "data-mining-framework/src/invest_mining/expressions.py",
+      "bucket": "mandatory",
+      "ranges": [
+        [
+          707,
+          739
+        ]
+      ],
+      "count": 33,
+      "source_sha": "0753558f9d44fe24db73518d8e2138267da9ebce",
+      "blob": "cc5ea3457592cd5052aa2fb7ab203e3495d9333c"
+    },
+    {
+      "path": "strategy-evaluation/src/invest_evaluation/cli.py",
+      "bucket": "mandatory",
+      "ranges": [
+        [
+          113,
+          118
+        ],
+        [
+          195,
+          224
+        ],
+        [
+          229,
+          239
+        ],
+        [
+          254,
+          305
+        ],
+        [
+          332,
+          362
+        ]
+      ],
+      "count": 130,
+      "source_sha": "0753558f9d44fe24db73518d8e2138267da9ebce",
+      "blob": "fb368d273d0bca62f52ff0ae6bc433764aa40f61"
+    },
+    {
+      "path": "strategy-evaluation/src/invest_evaluation/engine.py",
+      "bucket": "mandatory",
+      "ranges": [
+        [
+          256,
+          319
+        ],
+        [
+          676,
+          743
+        ]
+      ],
+      "count": 132,
+      "source_sha": "0753558f9d44fe24db73518d8e2138267da9ebce",
+      "blob": "c59fbbc3d8a7fafbf75ad503d90d1209a01d904f"
+    },
+    {
+      "path": "strategy-evaluation/src/invest_evaluation/strategies.py",
+      "bucket": "mandatory",
+      "ranges": [
+        [
+          45,
+          82
+        ],
+        [
+          196,
+          216
+        ]
+      ],
+      "count": 59,
+      "source_sha": "0753558f9d44fe24db73518d8e2138267da9ebce",
+      "blob": "d5bb30c3d156248aadf5c8055cfce743b899fdc0"
+    },
+    {
+      "path": "strategy-evaluation/src/invest_evaluation/quantiles.py",
+      "bucket": "mandatory",
+      "ranges": [
+        [
+          133,
+          145
+        ],
+        [
+          190,
+          222
+        ],
+        [
+          256,
+          303
+        ]
+      ],
+      "count": 94,
+      "source_sha": "0753558f9d44fe24db73518d8e2138267da9ebce",
+      "blob": "ae9c8f21c27525b99f41e8f48b558d1d439a3324"
+    },
+    {
+      "path": "docs/DATA_CONTRACT.md",
+      "bucket": "mandatory",
+      "ranges": [
+        [
+          36,
+          47
+        ],
+        [
+          63,
+          81
+        ],
+        [
+          83,
+          85
+        ]
+      ],
+      "count": 34,
+      "source_sha": "0753558f9d44fe24db73518d8e2138267da9ebce",
+      "blob": "09b2545f2c3a67c48853005acb86bde393923cf6"
+    },
+    {
+      "path": ".github/workflows/ci.yml",
+      "bucket": "common",
+      "ranges": [
+        [
+          18,
+          30
+        ]
+      ],
+      "count": 13,
+      "source_sha": "0753558f9d44fe24db73518d8e2138267da9ebce",
+      "blob": "a23c929a5e146d1695e26a18076ef8dc4b8a008d"
+    },
+    {
+      "path": "pyproject.toml",
+      "bucket": "common",
+      "ranges": [
+        [
+          39,
+          57
+        ],
+        [
+          69,
+          107
+        ]
+      ],
+      "count": 58,
+      "source_sha": "0753558f9d44fe24db73518d8e2138267da9ebce",
+      "blob": "2aaac46bd0a135ce2da7cfef3cf1f9a9ebb2957e"
+    },
+    {
+      "path": "scripts/check_coverage_floors.py",
+      "bucket": "common",
+      "ranges": [
+        [
+          1,
+          20
+        ],
+        [
+          111,
+          142
+        ]
+      ],
+      "count": 52,
+      "source_sha": "0753558f9d44fe24db73518d8e2138267da9ebce",
+      "blob": "b469ae3184219c852847ac87fe470a8a02900376"
+    },
+    {
+      "path": "data-mining-framework/tests/test_scale_check.py",
+      "bucket": "common",
+      "ranges": [
+        [
+          657,
+          693
+        ]
+      ],
+      "count": 37,
+      "source_sha": "0753558f9d44fe24db73518d8e2138267da9ebce",
+      "blob": "7402a294974ceb5558703b7c4d39b463add8fe3c"
+    },
+    {
+      "path": "CI_CD_GUIDELINES.md",
+      "bucket": "common",
+      "ranges": [
+        [
+          9,
+          18
+        ]
+      ],
+      "count": 10,
+      "source_sha": "0753558f9d44fe24db73518d8e2138267da9ebce",
+      "blob": "306a149dff89e4018a6a4e5ac379d8944988fae6"
+    }
+  ],
+  "helper": [
+    {
+      "path": "docs/DATA_CONTRACT.md",
+      "ranges": [
+        [
+          1,
+          85
+        ]
+      ],
+      "blob": "09b2545f2c3a67c48853005acb86bde393923cf6"
+    },
+    {
+      "path": "data-pipeline/data-preparation/src/invest_data/bundle.py",
+      "ranges": [
+        [
+          50,
+          459
+        ],
+        [
+          495,
+          631
+        ],
+        [
+          645,
+          699
+        ],
+        [
+          710,
+          954
+        ]
+      ],
+      "blob": "d8e9ef90f7ab5440c8a8fc8900469e1005b2b994"
+    },
+    {
+      "path": "data-pipeline/data-preparation/src/invest_data/schemas.py",
+      "ranges": [
+        [
+          1,
+          579
+        ]
+      ],
+      "blob": "a453aadb8b738400967944a9d8021a53d5fd61c8"
+    },
+    {
+      "path": "data-pipeline/data-preparation/src/invest_data/sources.py",
+      "ranges": [
+        [
+          1,
+          247
+        ]
+      ],
+      "blob": "26cef63e249110d6f2ac5652f8ba7959e52b05ad"
+    },
+    {
+      "path": "data-pipeline/data-preparation/src/invest_data/pit.py",
+      "ranges": [
+        [
+          1,
+          72
+        ]
+      ],
+      "blob": "420c54dc3d9da263b282352c9d4842f6be32e5f8"
+    },
+    {
+      "path": "data-pipeline/data-preparation/src/invest_data/cli.py",
+      "ranges": [
+        [
+          235,
+          262
+        ]
+      ],
+      "blob": "f06c4d5848dac8d9a97d95a8dd6a4e8a8dc3cee9"
+    },
+    {
+      "path": "data-pipeline/data-preparation/tests/test_bundle.py",
+      "ranges": [
+        [
+          1,
+          92
+        ],
+        [
+          198,
+          226
+        ],
+        [
+          511,
+          563
+        ],
+        [
+          662,
+          678
+        ],
+        [
+          715,
+          734
+        ]
+      ],
+      "blob": "184c4f2ca4c848f0d614da168f77b34125208aa4"
+    },
+    {
+      "path": "data-pipeline/data-preparation/tests/test_coverage_schemas.py",
+      "ranges": [
+        [
+          35,
+          145
+        ]
+      ],
+      "blob": "f38e4281f64737d479d257bf0fc0bfc8e714f738"
+    },
+    {
+      "path": "data-pipeline/data-preparation/tests/test_dataset_keys.py",
+      "ranges": [
+        [
+          1,
+          115
+        ]
+      ],
+      "blob": "2e3af1580707392badabe4bf32578dc79ccd7c0e"
+    },
+    {
+      "path": "data-pipeline/data-preparation/tests/test_signal_metadata.py",
+      "ranges": [
+        [
+          1,
+          330
+        ]
+      ],
+      "blob": "821f4e4667e8fc33b4d3c2b3fb1dcdcc7c8e104e"
+    },
+    {
+      "path": "data-pipeline/data-preparation/tests/test_coverage_sources_and_pit.py",
+      "ranges": [
+        [
+          1,
+          51
+        ]
+      ],
+      "blob": "5d3cebc40d2b197d1231dc4891c8d068ce240383"
+    },
+    {
+      "path": "data-pipeline/data-preparation/README.md",
+      "ranges": [
+        [
+          3,
+          3
+        ]
+      ],
+      "blob": "e31b3d93c4eab0e4b9af6903fe3513e736aeb8e1"
+    },
+    {
+      "path": "data-mining-framework/src/invest_mining/inference.py",
+      "ranges": [
+        [
+          1,
+          77
+        ]
+      ],
+      "blob": "1d3e4137678fba58d31b79566d5cffd338f40a44"
+    },
+    {
+      "path": "data-mining-framework/src/invest_mining/cli.py",
+      "ranges": [
+        [
+          71,
+          94
+        ],
+        [
+          269,
+          298
+        ],
+        [
+          383,
+          430
+        ],
+        [
+          509,
+          555
+        ],
+        [
+          647,
+          691
+        ],
+        [
+          820,
+          888
+        ]
+      ],
+      "blob": "618af52e4d9c6e926ccc0cbbae2037a3bcb724be"
+    },
+    {
+      "path": "strategy-evaluation/src/invest_evaluation/engine.py",
+      "ranges": [
+        [
+          1,
+          137
+        ],
+        [
+          246,
+          378
+        ],
+        [
+          420,
+          465
+        ],
+        [
+          675,
+          758
+        ]
+      ],
+      "blob": "c59fbbc3d8a7fafbf75ad503d90d1209a01d904f"
+    },
+    {
+      "path": "strategy-evaluation/src/invest_evaluation/strategies.py",
+      "ranges": [
+        [
+          1,
+          216
+        ]
+      ],
+      "blob": "d5bb30c3d156248aadf5c8055cfce743b899fdc0"
+    },
+    {
+      "path": "strategy-evaluation/src/invest_evaluation/quantiles.py",
+      "ranges": [
+        [
+          42,
+          303
+        ]
+      ],
+      "blob": "ae9c8f21c27525b99f41e8f48b558d1d439a3324"
+    },
+    {
+      "path": "strategy-evaluation/src/invest_evaluation/cli.py",
+      "ranges": [
+        [
+          64,
+          159
+        ],
+        [
+          196,
+          305
+        ],
+        [
+          323,
+          379
+        ]
+      ],
+      "blob": "fb368d273d0bca62f52ff0ae6bc433764aa40f61"
+    },
+    {
+      "path": "strategy-evaluation/README.md",
+      "ranges": [
+        [
+          20,
+          20
+        ],
+        [
+          32,
+          32
+        ],
+        [
+          59,
+          59
+        ],
+        [
+          67,
+          67
+        ]
+      ],
+      "blob": "2366bb89604674bcb4137f7fbc4f0a4b7bccde16"
+    },
+    {
+      "path": "README.md",
+      "ranges": [
+        [
+          150,
+          150
+        ],
+        [
+          156,
+          156
+        ],
+        [
+          164,
+          164
+        ],
+        [
+          167,
+          167
+        ],
+        [
+          172,
+          172
+        ],
+        [
+          183,
+          183
+        ]
+      ],
+      "blob": "078c72191228e54ae0b7d0df7465afefafe083fe"
+    },
+    {
+      "path": "TODO.md",
+      "ranges": [
+        [
+          18,
+          21
+        ],
+        [
+          47,
+          47
+        ],
+        [
+          76,
+          76
+        ]
+      ],
+      "blob": "4ef54722b58ae6dae1f1cbd60191f2e0ce0fdccf"
+    },
+    {
+      "path": "docs/audits/bug-fix-decisions.md",
+      "ranges": [
+        [
+          116,
+          116
+        ]
+      ],
+      "blob": "8168e81342f2b17d31510773adef4bf2a942be9b"
+    }
+  ],
+  "coverage_counts": {
+    "tracked_files": 168,
+    "known_unread_lines": 34709,
+    "paths_with_known_unread_lines": 116,
+    "unknown_or_nonapplicable_line_counts": 5,
+    "added_current_semantic_lines": 1716,
+    "helper_scope_lines": 4175,
+    "helper_overlap_lines": 1711,
+    "changed_existing_paths": 0,
+    "new_paths": 0
+  },
+  "notes": "Only exact semantic ranges credited; helper duplicate ranges excluded from primary allocation; no fresh research or benchmark."
+}
