@@ -136,7 +136,7 @@ This is the actionable backlog for the [roadmap](ROADMAP.md). Unchecked items ar
 For every implementation change:
 
 1. Update affected task states in the same commit and link the relevant implementation/check evidence when marking an item complete. Split partially completed tasks instead of checking them prematurely.
-2. Update the root README when project status, next milestone, layout, supported capabilities, or setup commands change, and keep the **Code and history** line of each section the change touches current. Update affected component READMEs with exact commands and limitations, and every other doc that names what the change touched ([author step 8](GIT_GUIDELINES.md#before-marking-ready)).
+2. Update the root README when project status, next milestone, layout, supported capabilities, or setup commands change, and keep the **Code and history** line of each section the change touches current. Update affected component READMEs with exact commands and limitations, and fix every passage in other docs that the change made wrong ([author step 8](GIT_GUIDELINES.md#before-marking-ready)).
 3. Update the roadmap if milestone scope, ordering, or acceptance gates change. Keep one authoritative location for each detailed specification.
 4. Run the applicable code checks and documentation link/whitespace checks. Record blocked tasks with their dependency and reason; never treat a skipped check as passing.
 
