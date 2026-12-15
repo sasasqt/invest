@@ -2773,9 +2773,10 @@ def _broken_workflow(workflow: str, change: WheelsChange) -> str:
 def test_wheels_doc_check_sees_only_live_steps_of_the_wheels_job(
     change: WheelsChange, expected: str
 ) -> None:
-    """The doc check reads the `wheels` job's own live steps, so a commented-out, moved,
-    skippable or ignorable license step, or a build without every wheel and source archive,
-    makes it fail (PR #82 rounds 1 and 2)."""
+    """The doc check reads the `wheels` job's own live steps, so a license step that is
+    commented out, moved to another job, or carries a step-level `if:` or
+    `continue-on-error:`, or a build without every wheel and source archive, makes it fail
+    (PR #82 rounds 1, 2 and 4)."""
     workflow, guidelines = _ci_text()
     broken = _broken_workflow(workflow, change)
     assert broken != workflow
@@ -2836,6 +2837,7 @@ def test_other_wheels_job_summaries_name_the_source_archives() -> None:
     (sentence,) = [line for line in readme if line.startswith("CI additionally builds")]
     assert "source archives" in sentence
     assert "scripts/check_dist_license.py" in sentence
+    assert "component and end-to-end tests against the installed wheels" in sentence
     workflow = (ROOT / ".github/workflows/ci.yml").read_text(encoding="utf-8").splitlines()
     comment = workflow[workflow.index("  wheels:") + 1]
     assert comment.lstrip().startswith("#")
