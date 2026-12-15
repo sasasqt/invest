@@ -2660,18 +2660,27 @@ def test_wheel_flag_bits_python_does_not_write_fail(
     assert "has flag bits that Python's zipfile does not write" in out
 
 
-def test_ci_guidelines_wheels_row_names_the_license_check() -> None:
-    """The jobs table in CI_CD_GUIDELINES.md says what the `wheels` job runs: the source
-    archives and the license check as well as the wheel install and tests (INV-PR81-DOC-01)."""
-    workflow = (ROOT / ".github/workflows/ci.yml").read_text(encoding="utf-8")
-    assert "scripts/check_dist_license.py" in workflow
-    rows = [
-        line
-        for line in (ROOT / "CI_CD_GUIDELINES.md").read_text(encoding="utf-8").splitlines()
-        if line.startswith("| `wheels` |")
-    ]
-    assert len(rows) == 1
-    row = rows[0]
+def _wheels_doc_problems(workflow: str, guidelines: str) -> list[str]:
+    """What is wrong with the `wheels` row of the CI_CD_GUIDELINES.md jobs table, measured
+    against the `wheels` job of ci.yml; an empty list when the row matches."""
+    problems = []
+    lines = workflow.splitlines()
+    if lines.count("  wheels:") != 1:
+        return ["expected one wheels job in ci.yml"]
+    job = []
+    for line in lines[lines.index("  wheels:") + 1 :]:
+        if line.startswith("  ") and line[2:3].isalnum():
+            break  # the next job
+        if not line.lstrip().startswith("#"):
+            job.append(line)
+    if not any("scripts/check_dist_license.py" in line for line in job):
+        problems.append("the wheels job does not run scripts/check_dist_license.py")
+    builds = [line for line in job if "uv build" in line]
+    if not builds or any("--wheel" in line or "--sdist" in line for line in builds):
+        problems.append(f"the wheels job builds {builds}, not every wheel and source archive")
+    rows = [line for line in guidelines.splitlines() if line.startswith("| `wheels` |")]
+    if len(rows) != 1:
+        return [*problems, f"expected one wheels row, found {len(rows)}"]
     for words in (
         "source archive",
         "scripts/check_dist_license.py",
@@ -2679,4 +2688,47 @@ def test_ci_guidelines_wheels_row_names_the_license_check() -> None:
         "--help",
         "end-to-end test",
     ):
-        assert words in row, words
+        if words not in rows[0]:
+            problems.append(f"the wheels row does not name {words!r}")
+    return problems
+
+
+def _ci_text() -> tuple[str, str]:
+    return (
+        (ROOT / ".github/workflows/ci.yml").read_text(encoding="utf-8"),
+        (ROOT / "CI_CD_GUIDELINES.md").read_text(encoding="utf-8"),
+    )
+
+
+def test_ci_guidelines_wheels_row_names_the_license_check() -> None:
+    """The jobs table in CI_CD_GUIDELINES.md says what the `wheels` job runs: the source
+    archives and the license check as well as the wheel install and tests (INV-PR81-DOC-01)."""
+    assert _wheels_doc_problems(*_ci_text()) == []
+
+
+_LICENSE_STEP = "run: uv run --no-project python scripts/check_dist_license.py"
+
+
+@pytest.mark.parametrize(
+    ("change", "expected"),
+    [
+        ("comment out the license step", "does not run scripts/check_dist_license.py"),
+        ("move the license step to another job", "does not run scripts/check_dist_license.py"),
+        ("build wheels only", "builds"),
+    ],
+)
+def test_wheels_doc_check_sees_only_live_steps_of_the_wheels_job(
+    change: str, expected: str
+) -> None:
+    """The doc check reads the `wheels` job's own live steps, so a commented-out or moved
+    license step, or a build without source archives, makes it fail (PR #82 round 1)."""
+    workflow, guidelines = _ci_text()
+    assert workflow.count(_LICENSE_STEP) == 1
+    if change == "comment out the license step":
+        workflow = workflow.replace(_LICENSE_STEP, "# " + _LICENSE_STEP)
+    elif change == "move the license step to another job":
+        workflow = workflow.replace(_LICENSE_STEP, "run: true") + f"      - {_LICENSE_STEP}\n"
+    else:
+        assert workflow.count("uv build --all-packages") == 1
+        workflow = workflow.replace("uv build --all-packages", "uv build --all-packages --wheel")
+    assert any(expected in problem for problem in _wheels_doc_problems(workflow, guidelines))
