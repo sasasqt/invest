@@ -210,7 +210,7 @@ Tail identifiers preserve the full float value, so close fractions retain separa
 
 Update this README with changes to project status, supported capabilities, layout, prerequisites, and actual installation/execution/check commands. Keep detailed task progress in [TODO.md](TODO.md) and milestone acceptance in [ROADMAP.md](ROADMAP.md); update affected component READMEs in the same change, and [docs/CLAUDE_WORKFLOW.md](docs/CLAUDE_WORKFLOW.md) when the review ladder or the merge rules change, or when a routine change (made in the project library) makes it wrong. Mark work complete only with implementation and validation evidence. Before a pull request is ready, search the docs for everything it touched and fix each passage it made wrong ([author step 8](GIT_GUIDELINES.md#before-marking-ready)); the **Code and history** line at the end of each section is what makes a section findable. See the [maintenance checklist](TODO.md#updating-the-backlog-and-readme).
 
-**Code and history:** the link check [`scripts/check_markdown_links.py`](scripts/check_markdown_links.py), tested in [`tests/test_markdown_links.py`](tests/test_markdown_links.py); every doc was made reachable from this README in [#43](https://github.com/sasasqt/invest/pull/43).
+**Code and history:** the link check [`scripts/check_markdown_links.py`](scripts/check_markdown_links.py), tested in [`tests/test_markdown_links.py`](tests/test_markdown_links.py); every doc was made reachable from this README in [#43](https://github.com/sasasqt/invest/pull/43), and author step 8 and the Code and history lines came from [#67](https://github.com/sasasqt/invest/pull/67).
 
 ## Isolated audit runner
 
