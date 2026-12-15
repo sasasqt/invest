@@ -126,7 +126,7 @@ uv run python scripts/check_coverage_floors.py coverage.json
 uv run python scripts/check_markdown_links.py
 ```
 
-CI additionally builds the three wheels and runs the tests against the installed packages; see the [CI/CD guidelines](CI_CD_GUIDELINES.md).
+CI additionally builds the three wheels and source archives, checks the license in each (`scripts/check_dist_license.py`), and runs the tests against the installed wheels; see the [CI/CD guidelines](CI_CD_GUIDELINES.md).
 
 The offline Markdown check validates relative links and heading anchors, including literal underscores and duplicate-heading collisions, while ignoring links inside inline and fenced code examples.
 

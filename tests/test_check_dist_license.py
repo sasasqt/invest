@@ -19,6 +19,7 @@ import zipfile
 import zlib
 from collections.abc import Callable
 from pathlib import Path
+from typing import Literal, assert_never, cast
 
 import pytest
 
@@ -2661,8 +2662,11 @@ def test_wheel_flag_bits_python_does_not_write_fail(
 
 
 def _wheels_doc_problems(workflow: str, guidelines: str) -> list[str]:
-    """What is wrong with the `wheels` row of the CI_CD_GUIDELINES.md jobs table, measured
-    against the `wheels` job of ci.yml; an empty list when the row matches."""
+    """Problems with the `wheels` row of the CI_CD_GUIDELINES.md jobs table and the one
+    step of the `wheels` job in ci.yml that the row adds: the job must build every wheel and
+    source archive (`uv build --all-packages`) and run scripts/check_dist_license.py in a step
+    without `if:` or `continue-on-error:`, and the row must name that and the other steps it
+    lists. Only those words are looked for; an empty list means none is missing."""
     problems = []
     lines = workflow.splitlines()
     if lines.count("  wheels:") != 1:
@@ -2677,8 +2681,8 @@ def _wheels_doc_problems(workflow: str, guidelines: str) -> list[str]:
     if not found:
         problems.append("the wheels job does not run scripts/check_dist_license.py")
     else:
-        # The license step runs from its "- " line to the next step's; neither key may
-        # turn it off or let CI pass when it fails.
+        # The license step runs from its "- " line to the next step's; it may not carry
+        # either step key that skips it or lets the job pass when it fails.
         start = max(i for i in range(found[0] + 1) if job[i].lstrip().startswith("- "))
         end = next(
             (i for i in range(found[0] + 1, len(job)) if job[i].lstrip().startswith("- ")),
@@ -2700,8 +2704,10 @@ def _wheels_doc_problems(workflow: str, guidelines: str) -> list[str]:
     for words in (
         "source archive",
         "scripts/check_dist_license.py",
+        "installs the wheels",
         "clean venv",
         "--help",
+        "component tests",
         "end-to-end test",
     ):
         if words not in rows[0]:
@@ -2717,12 +2723,40 @@ def _ci_text() -> tuple[str, str]:
 
 
 def test_ci_guidelines_wheels_row_names_the_license_check() -> None:
-    """The jobs table in CI_CD_GUIDELINES.md says what the `wheels` job runs: the source
-    archives and the license check as well as the wheel install and tests (INV-PR81-DOC-01)."""
+    """The `wheels` row of the CI_CD_GUIDELINES.md jobs table names the source archives and
+    the license check as well as the wheel install and tests (INV-PR81-DOC-01)."""
     assert _wheels_doc_problems(*_ci_text()) == []
 
 
 _LICENSE_STEP = "run: uv run --no-project python scripts/check_dist_license.py"
+WheelsChange = Literal[
+    "comment out the license step",
+    "move the license step to another job",
+    "build wheels only",
+    "build one package",
+    "skip the license step",
+    "let the license step fail",
+]
+
+
+def _broken_workflow(workflow: str, change: WheelsChange) -> str:
+    """ci.yml with one change that the doc check must catch."""
+    assert workflow.count(_LICENSE_STEP) == 1
+    assert workflow.count("uv build --all-packages") == 1
+    if change == "comment out the license step":
+        return workflow.replace(_LICENSE_STEP, "# " + _LICENSE_STEP)
+    if change == "move the license step to another job":
+        return workflow.replace(_LICENSE_STEP, "run: true") + f"      - {_LICENSE_STEP}\n"
+    if change == "build wheels only":
+        return workflow.replace("uv build --all-packages", "uv build --all-packages --wheel")
+    if change == "build one package":
+        return workflow.replace("uv build --all-packages", "uv build --package invest-data")
+    if change == "skip the license step" or change == "let the license step fail":
+        key = "if: false" if change == "skip the license step" else "continue-on-error: true"
+        return workflow.replace(
+            f"        {_LICENSE_STEP}", f"        {key}\n        {_LICENSE_STEP}"
+        )
+    assert_never(change)
 
 
 @pytest.mark.parametrize(
@@ -2737,24 +2771,73 @@ _LICENSE_STEP = "run: uv run --no-project python scripts/check_dist_license.py"
     ],
 )
 def test_wheels_doc_check_sees_only_live_steps_of_the_wheels_job(
-    change: str, expected: str
+    change: WheelsChange, expected: str
 ) -> None:
-    """The doc check reads the `wheels` job's own live steps, so a commented-out or moved
-    license step, or a build without source archives, makes it fail (PR #82 round 1)."""
+    """The doc check reads the `wheels` job's own live steps, so a commented-out, moved,
+    skippable or ignorable license step, or a build without every wheel and source archive,
+    makes it fail (PR #82 rounds 1 and 2)."""
     workflow, guidelines = _ci_text()
-    assert workflow.count(_LICENSE_STEP) == 1
-    if change == "comment out the license step":
-        workflow = workflow.replace(_LICENSE_STEP, "# " + _LICENSE_STEP)
-    elif change == "move the license step to another job":
-        workflow = workflow.replace(_LICENSE_STEP, "run: true") + f"      - {_LICENSE_STEP}\n"
-    elif change == "build wheels only":
-        assert workflow.count("uv build --all-packages") == 1
-        workflow = workflow.replace("uv build --all-packages", "uv build --all-packages --wheel")
-    elif change == "build one package":
-        workflow = workflow.replace("uv build --all-packages", "uv build --package invest-data")
+    broken = _broken_workflow(workflow, change)
+    assert broken != workflow
+    assert any(expected in problem for problem in _wheels_doc_problems(broken, guidelines))
+
+
+def test_broken_workflow_refuses_an_unknown_change() -> None:
+    """A change name without its own branch fails instead of running another change
+    (PR #82 round 3). The cast passes a value outside WheelsChange on purpose."""
+    with pytest.raises(AssertionError):
+        _broken_workflow(_ci_text()[0], cast(WheelsChange, "no such change"))
+
+
+_OLD_WHEELS_ROW = (
+    "| `wheels` | Builds all three wheels, installs them into a clean venv, runs each CLI's"
+    " `--help`, then runs the component tests and the end-to-end test against the installed"
+    " wheels |"
+)
+
+
+StaleRow = Literal[
+    "the row before PR #82",
+    "drop the component tests",
+    "drop the wheel install",
+]
+
+
+@pytest.mark.parametrize(
+    ("stale", "expected"),
+    [
+        ("the row before PR #82", "source archive"),
+        ("drop the component tests", "component tests"),
+        ("drop the wheel install", "installs the wheels"),
+    ],
+)
+def test_wheels_doc_check_catches_a_stale_row(stale: StaleRow, expected: str) -> None:
+    """The row half of the doc check fails on the row #82 replaced and on a row that leaves
+    out a step the job runs (PR #82 round 3)."""
+    workflow, guidelines = _ci_text()
+    (row,) = [line for line in guidelines.splitlines() if line.startswith("| `wheels` |")]
+    if stale == "the row before PR #82":
+        new_row = _OLD_WHEELS_ROW
+    elif stale == "drop the component tests":
+        new_row = row.replace("the component tests and ", "")
+    elif stale == "drop the wheel install":
+        new_row = row.replace("installs the wheels into", "uses")
     else:
-        key = "if: false" if change == "skip the license step" else "continue-on-error: true"
-        workflow = workflow.replace(
-            f"        {_LICENSE_STEP}", f"        {key}\n        {_LICENSE_STEP}"
-        )
-    assert any(expected in problem for problem in _wheels_doc_problems(workflow, guidelines))
+        assert_never(stale)
+    assert new_row != row
+    problems = _wheels_doc_problems(workflow, guidelines.replace(row, new_row))
+    assert any(expected in problem for problem in problems)
+
+
+def test_other_wheels_job_summaries_name_the_source_archives() -> None:
+    """README's CI sentence and the `wheels` job's own comment also name the source archives
+    and the license check (PR #82 round 3)."""
+    readme = (ROOT / "README.md").read_text(encoding="utf-8").splitlines()
+    (sentence,) = [line for line in readme if line.startswith("CI additionally builds")]
+    assert "source archives" in sentence
+    assert "scripts/check_dist_license.py" in sentence
+    workflow = (ROOT / ".github/workflows/ci.yml").read_text(encoding="utf-8").splitlines()
+    comment = workflow[workflow.index("  wheels:") + 1]
+    assert comment.lstrip().startswith("#")
+    assert "source archives" in comment
+    assert "license" in comment
