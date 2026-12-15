@@ -130,7 +130,7 @@ uv run python scripts/check_coverage_floors.py coverage.json
 uv run python scripts/check_markdown_links.py
 ```
 
-CI also builds all three wheels (`uv build --all-packages`), installs them in a clean environment, smoke-tests the CLIs, and runs the component and end-to-end tests against the installed packages. A zero-test run does not demonstrate readiness.
+CI also builds all three wheels (`uv build --all-packages`), checks that every wheel and source archive carries the license text and metadata (`scripts/check_dist_license.py`), installs the wheels in a clean environment, smoke-tests the CLIs, and runs the component and end-to-end tests against the installed packages. A zero-test run does not demonstrate readiness.
 
 ## Continuous integration and change review
 

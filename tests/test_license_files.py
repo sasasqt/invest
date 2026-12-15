@@ -2,8 +2,9 @@
 
 PEP 639 forbids ``license-files`` outside a package folder, so each workspace member
 keeps a copy of the root ``LICENSE`` for its wheel and source archive (README, License).
-Hatchling does not fail when a listed license file is missing, so these tests are the
-only guard against a missing or drifting copy.
+Hatchling does not fail when a listed license file is missing, so these tests guard the
+source tree against a missing or drifting copy, and ``scripts/check_dist_license.py``
+checks the built wheels and source archives in CI's ``wheels`` job.
 """
 
 import hashlib
