@@ -6,13 +6,13 @@ The routines follow their own instruction files, which live in the **project lib
 
 ## Who does what
 
-- **The user** decides what gets built and fixed, answers the questions the routines raise, set up the two ChatGPT routines, and decides every merge.
+- **The user** decides what gets built and fixed, answers the questions the routines raise, set up the two ChatGPT routines, and decides every merge, except the one gated merge per run that the daily bug fix may make during its trial ([merge gate](#merge-gate)).
 - **Claude** works in project threads on the user's requests (for example the staged bug-fix pull requests) and runs the five scheduled routines below.
 - **GPT** (ChatGPT / OpenAI) runs two scheduled tasks: a repository audit on its own branch every day at 03:00 Berlin, and, every day at 21:00 Berlin, a review of each eligible current revision of an open pull request, drafts included, kept in one maintained comment per pull request ([GPT / OpenAI routines](GPT_OPENAI_ROUTINES.md)).
 
 ## The big picture
 
-Four routines only report; one of them, the repo audit, commits its reports to its own branch `claude/repo-audits`. The bug fix is the only routine that changes code: it opens pull requests from its own branches and pushes small, in-scope fixes to other open pull requests, and it never merges. Nothing merges into `main` without the user's word.
+Four routines only report; one of them, the repo audit, commits its reports to its own branch `claude/repo-audits`. The bug fix is the only routine that changes code: it opens pull requests from its own branches and pushes small, in-scope fixes to other open pull requests, and during its merge trial it may merge one of its own pull requests per run through the [merge gate](#merge-gate). Apart from that trial, nothing merges into `main` without the user's word.
 
 ```mermaid
 flowchart TD
@@ -29,6 +29,7 @@ flowchart TD
   LI -->|"adopted ideas, copied to docs/audits/"| F
   F --> PR["Fix, docs and mirrors<br/>pull requests"]
   PR --> U{"User reviews;<br/>merges with the user's word"}
+  PR -.->|"gated merge, trial:<br/>at most one per run"| M
   U --> M[("main")]
 ```
 
@@ -39,7 +40,7 @@ The repo audit and the GPT audit also cross-check each other, and the idea scout
 | Routine | Starts (Europe/Berlin) | Writes to the repository | Main outputs | Runs on, normally |
 |---|---|---|---|---|
 | [Bug hunt](#bug-hunt-weekdays) | Monday to Friday, 01:55 | nothing (report only) | `review/bug-hunt/`: nightly report, saved reproductions, the ledger `findings.md`, the generated `open-bugs.md`, `state.json` | Fable 5.1, xhigh |
-| [Bug fix](#bug-fix-daily) | every day, 04:00 | pull requests from its own branches `claude/project-thread-7rf56w-<topic>` (fixes, docs, mirrors, one coverage and one typing pull request), plus small fixes pushed to other open pull requests; never merges | pull requests; `review/bug-fix/`: report, `decisions.md`, `state.json` | Opus 5.5, xhigh writes; review rounds on the ladder's models (Opus 5.5, Fable 5.1), one fresh helper each |
+| [Bug fix](#bug-fix-daily) | every day, 04:00 | pull requests from its own branches `claude/project-thread-7rf56w-<topic>` (fixes, docs, mirrors, one coverage and one typing pull request), plus small fixes pushed to other open pull requests; during its trial, merges at most one of its own pull requests per run through the [merge gate](#merge-gate) | pull requests; `review/bug-fix/`: report, `decisions.md`, `state.json` | Opus 5.5, xhigh writes; review rounds on the ladder's models (Opus 5.5, Fable 5.1), one fresh helper each |
 | [Idea scout](#idea-scout-saturdays) | Saturday, 02:30 | nothing (report only) | `ideas/new-ideas.md` (every scouted idea, never deleted); `ideas/scout/`: weekly report, research tests | Fable 5.1, high |
 | [Docs audit](#docs-audit-saturdays) | Saturday, 05:00 | nothing (report only) | `review/docs-audit/`: weekly report, the ledger `findings.md`, `state.json` | Fable 5.1, high |
 | [Repo audit](#whole-repo-audit-sundays-and-the-gpt-audit) | Sunday, 00:37 | only the folder `audits/claude/` on its branch `claude/repo-audits` | that folder; defect rows in the hunt ledger | Fable 5.1, xhigh |
@@ -62,6 +63,7 @@ sequenceDiagram
   H->>L: add or refresh rows, regenerate open-bugs.md
   H->>U: post (one line on a quiet night) and one phone push
   F->>L: check that the hunt's state.json shows today's run
+  F->>GH: trial only: merge at most one PR the last report announced, if every gate passes
   F->>GH: maintain open pull requests first, the mirrors PR included
   F->>GH: at most one new fix PR and one docs-only PR
   F->>GH: if no mirrors PR is open, the docs-only PR carries the mirrors
@@ -105,10 +107,11 @@ A GPT objection to a hunt row (a "disagree" in GPT's `cross-check.md`, or a drop
 
 ## Bug fix (daily)
 
-Turns open ledger rows into pull requests: one coherent group per pull request, every fix proven by a check that fails before it and passes after it, reviewed with the [review ladder](#review-ladder) (docs-only pull requests with a lighter review), and left for the user to merge. It reads the open rows of the hunt ledger (`BH-`, `BF-`, the repo audit's `RA-` defect rows and older prefixes) and the open or plausible rows of the docs-audit ledger whose Area is `repo`.
+Turns open ledger rows into pull requests: one coherent group per pull request, every fix proven by a check that fails before it and passes after it, reviewed with the [review ladder](#review-ladder) (docs-only pull requests with a lighter review), and left for the user to merge, except the one pull request per run that the gated merge below may merge during its trial. It reads the open rows of the hunt ledger (`BH-`, `BF-`, the repo audit's `RA-` defect rows and older prefixes) and the open or plausible rows of the docs-audit ledger whose Area is `repo`.
 
 ```mermaid
 flowchart TD
+  S0["Trial only: merge at most one PR the last report announced,<br/>if every merge gate passes"] --> S1
   S1["Maintain its own open PRs: CI, conflicts with main,<br/>review comments, unfinished ladders, the mirrors PR"] --> S1b["One-spot fixes on other open PRs,<br/>shared with the thread that opened them"]
   S1b --> CAP{"Five or more of its own PRs open,<br/>not counting the coverage PR,<br/>the typing PR, held drafts<br/>and new unfinished drafts?"}
   CAP -- yes --> C1["Coverage work: tests only,<br/>in the one coverage PR"]
@@ -127,7 +130,7 @@ flowchart TD
   S8b --> S9
 ```
 
-- **Never merges.** It never merges, pushes to `main`, approves, enables auto-merge, or closes or reopens a pull request, and never force-pushes; it brings `main` into a branch with a merge commit.
+- **Merges only through the gate.** During the trial (up to `trial_ends` in [`.github/auto-merge.json`](../.github/auto-merge.json)), a scheduled run may squash-merge at most one of its own pull requests, before it pushes anything, and only one that the previous run's report announced at least `veto_hours` earlier with the same head and `main`. Its merge tool, `merge_gates.py` in the project library, merges nothing unless the pull request is ready and of a kind that `kinds` lists, every required check is green on that exact head, the head contains `main`, two clean ChatGPT rounds from separate nightly passes are bound to that head and `main`, no review finding is open, every ledger row it names is rated low or medium, no question to the user names it, every design choice it makes is recorded as decided, reviewer 2 has no disagreement that was not adopted, it was never a held draft, it touches no guideline, rule, CI, dependency or merge-config file, and the user's ruleset on `main` is in place. After a merge it waits for `main`'s CI; a red result, or a result it cannot read, pauses merging until the user lifts the pause in the routine's thread. Otherwise it never merges, pushes to `main`, approves, enables auto-merge, or closes or reopens a pull request, and never force-pushes; it brings `main` into a branch with a merge commit.
 - **Limits.** At most one new fix pull request and one new docs-only pull request per run, and none while five or more of its own pull requests are open. Three kinds never count toward the five: the one **coverage** pull request, which only adds tests and gets the run's work once the five are reached; the one **typing** pull request, to which every run adds missing types to code on `main` without changing behavior; and **held drafts**, fixes that wait on the user's decision or whose checks still fail, opened as drafts with the question in the description and marked ready only after the user answers in the routine's thread (one whose checks still fail is marked ready once a later run fixes them). A new **unfinished draft**, whose review ladder or cut-off run carries over to a later night, does not count either, but while it is open the routine opens no other pull request of its kind. The coverage and typing pull requests stop growing at about 400 changed lines until the user merges them. It installs nothing and makes no structural change beyond the fix: those go under "Decisions needed" in its report.
 - **Overlap filter.** A group is blocked when any line its bugs cite or its fix would change is in the same file as, and within 10 lines of, a line an open pull request changes, or when an open pull request claims one of its bugs. `README.md`, `ROADMAP.md` and `TODO.md` are exempt, except for a docs finding's own lines, and the typing pull request blocks no bug group.
 - **Related and unrelated bugs.** A bug the fix or its tests need counts as related and is fixed in the same pull request, in its own commit with its own failing check. Unrelated bugs found while fixing get a `BF-<date>-<n>` row in the hunt ledger, a `REVIEW-xx` item in `TODO.md` and a "Found, not fixed" line in the pull request ([author steps](../GIT_GUIDELINES.md#before-marking-ready), step 6); an unrelated high-severity bug makes the pull request a held draft that asks the user.
@@ -194,11 +197,13 @@ flowchart LR
   FR["Bug-fix reports, decisions"] --> MP
   PR --> U{"User merges"}
   MP --> U
+  PR -.->|"gated merge, trial"| MAIN
+  MP -.->|"gated merge, trial"| MAIN
   U --> MAIN[("main")]
 ```
 
 - **Mirrors are generated copies.** The bug fix regenerates every file under `docs/audits/` from its source at each run; each file names its source at the top and says not to edit it by hand. Closing or renumbering an item there changes nothing: change the source instead. [The mirrors index](audits/README.md) lists each copy and its source.
-- **Only a merge updates them.** The copies on `main` change only when a mirrors pull request merges with the user's word, so they can lag their sources; the line at the top of each copy says when its source last changed (the repo audit's copies name their run instead).
+- **Only a merge updates them.** The copies on `main` change only when a mirrors pull request merges, with the user's word or through the bug fix's [merge gate](#merge-gate) during its trial, so they can lag their sources; the line at the top of each copy says when its source last changed (the repo audit's copies name their run instead).
 - **Audit candidate lines.** The same pull request adds the repo audit's paste-ready lines: TODO candidates as new `REVIEW-xx` items, ROADMAP candidates under "Proposed by audits (undecided)" at the end of `ROADMAP.md`. The user promotes or deletes them.
 - **New medium and high hunt findings** get a `REVIEW-xx` item in `TODO.md` in the next bug-fix pull request, or in the next pull request of any kind when none is planned ([author steps](../GIT_GUIDELINES.md#before-marking-ready), step 7).
 
@@ -222,7 +227,11 @@ sequenceDiagram
     A->>PR: fix on the same branch, answer each finding in a comment
     GPT->>PR: review the new head
   end
-  U->>PR: merge (usually squash) or name it for a thread to merge
+  alt Bug fix's own PR during its trial, every merge gate passed
+    A->>PR: squash merge, at most one per run
+  else Every other PR
+    U->>PR: merge (usually squash) or name it for a thread to merge
+  end
 ```
 
 ### Review ladder
@@ -273,18 +282,18 @@ Every day at 21:00 Berlin a ChatGPT task reviews each eligible current revision 
 
 ### Merge gate
 
-- **Nothing merges into `main` without the user's word.** The user merges, or a Claude thread merges the pull requests the user names in words (as #26 to #31 on 2026-11-02); the scheduled bug fix never merges.
+- **Nothing merges into `main` without the user's word, except the bug fix's gated merge.** The user merges, or a Claude thread merges the pull requests the user names in words (as #26 to #31 on 2026-11-02). The one exception is the daily bug fix's merge trial, which the user chose on 2026-12-15: a scheduled run may merge one of its own pull requests when every merge gate passes ([bug fix](#bug-fix-daily)). Its settings are in [`.github/auto-merge.json`](../.github/auto-merge.json), which only the user changes, and the trial ends on that file's `trial_ends` date. A pull request that names a high-severity row, has an open question or an undecided design choice, or changes a rule, the CI or that file always waits for the user.
 - **Staged fix pull requests** from a thread stop after each pull request until the user says to go on.
-- **Generated content** (the mirrors and the audit candidate lines) reaches `main` only through the user's merge of the mirrors pull request.
+- **Generated content** (the mirrors and the audit candidate lines) reaches `main` only through the merge of the mirrors pull request, by the user or through the gated merge; a mirrors pull request that also adds candidate lines to `TODO.md` or `ROADMAP.md` always waits for the user.
 - [Git guidelines](../GIT_GUIDELINES.md#pull-requests-and-checks) suggest squash merging as the default for focused branches.
 
 ## Sources
 
-Checked on 2026-11-11 and updated on 2026-11-13 and 2026-11-20. Library paths are in the project library.
+Checked on 2026-11-11 and updated on 2026-11-13, 2026-11-20 and 2026-12-15 (the bug fix's gated merge). Library paths are in the project library.
 
 - Review ladder, author steps and merge strategy: [`GIT_GUIDELINES.md`](../GIT_GUIDELINES.md); checkpoint reviews: [`RAPID_DEVELOPMENT.md` §11](../RAPID_DEVELOPMENT.md#11-step-back-between-milestones).
 - Bug hunt: `.notes/invest-bug-hunt/SKILL.md` (v4.14) and the routine prompt `.notes/invest-daily-bug-hunt_prompt_v8.txt`.
-- Bug fix: `.notes/invest-bug-fix/SKILL.md` (v15.1) and `.notes/invest-daily-bug-fix_prompt_v13.txt`.
+- Bug fix: `.notes/invest-bug-fix/SKILL.md` (v17, with its merge tool in `.notes/invest-bug-fix/merge_gates/`) and the newest `.notes/invest-daily-bug-fix_prompt_v<N>.txt`.
 - Idea scout: `.notes/invest-idea-scout/SKILL.md` and `.notes/invest-weekly-idea-scout_prompt_v6.txt`.
 - Docs audit: `.notes/invest-docs-audit/SKILL.md` (v3.2) and `.notes/invest-weekly-docs-audit_prompt_v2.txt`.
 - Repo audit: `routines/invest-weekly-repo-audit/INSTRUCTIONS.md` (v4, 2026-11-12) and its scheduled task (Sundays 00:37 Berlin, read live on 2026-11-11).
