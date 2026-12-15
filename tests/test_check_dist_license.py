@@ -2658,3 +2658,25 @@ def test_wheel_flag_bits_python_does_not_write_fail(
     status, out = _run(dist, root, capsys)
     assert status == 1
     assert "has flag bits that Python's zipfile does not write" in out
+
+
+def test_ci_guidelines_wheels_row_names_the_license_check() -> None:
+    """The jobs table in CI_CD_GUIDELINES.md says what the `wheels` job runs: the source
+    archives and the license check as well as the wheel install and tests (INV-PR81-DOC-01)."""
+    workflow = (ROOT / ".github/workflows/ci.yml").read_text(encoding="utf-8")
+    assert "scripts/check_dist_license.py" in workflow
+    rows = [
+        line
+        for line in (ROOT / "CI_CD_GUIDELINES.md").read_text(encoding="utf-8").splitlines()
+        if line.startswith("| `wheels` |")
+    ]
+    assert len(rows) == 1
+    row = rows[0]
+    for words in (
+        "source archive",
+        "scripts/check_dist_license.py",
+        "clean venv",
+        "--help",
+        "end-to-end test",
+    ):
+        assert words in row, words
