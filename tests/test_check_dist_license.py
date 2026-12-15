@@ -2673,10 +2673,26 @@ def _wheels_doc_problems(workflow: str, guidelines: str) -> list[str]:
             break  # the next job
         if not line.lstrip().startswith("#"):
             job.append(line)
-    if not any("scripts/check_dist_license.py" in line for line in job):
+    found = [i for i, line in enumerate(job) if "scripts/check_dist_license.py" in line]
+    if not found:
         problems.append("the wheels job does not run scripts/check_dist_license.py")
+    else:
+        # The license step runs from its "- " line to the next step's; neither key may
+        # turn it off or let CI pass when it fails.
+        start = max(i for i in range(found[0] + 1) if job[i].lstrip().startswith("- "))
+        end = next(
+            (i for i in range(found[0] + 1, len(job)) if job[i].lstrip().startswith("- ")),
+            len(job),
+        )
+        step = [line.lstrip().removeprefix("- ") for line in job[start:end]]
+        if any(line.startswith(("if:", "continue-on-error:")) for line in step):
+            problems.append("the wheels job can skip or ignore the license check")
     builds = [line for line in job if "uv build" in line]
-    if not builds or any("--wheel" in line or "--sdist" in line for line in builds):
+    if (
+        not builds
+        or any("--all-packages" not in line for line in builds)
+        or any("--wheel" in line or "--sdist" in line for line in builds)
+    ):
         problems.append(f"the wheels job builds {builds}, not every wheel and source archive")
     rows = [line for line in guidelines.splitlines() if line.startswith("| `wheels` |")]
     if len(rows) != 1:
@@ -2715,6 +2731,9 @@ _LICENSE_STEP = "run: uv run --no-project python scripts/check_dist_license.py"
         ("comment out the license step", "does not run scripts/check_dist_license.py"),
         ("move the license step to another job", "does not run scripts/check_dist_license.py"),
         ("build wheels only", "builds"),
+        ("build one package", "builds"),
+        ("skip the license step", "can skip or ignore"),
+        ("let the license step fail", "can skip or ignore"),
     ],
 )
 def test_wheels_doc_check_sees_only_live_steps_of_the_wheels_job(
@@ -2728,7 +2747,14 @@ def test_wheels_doc_check_sees_only_live_steps_of_the_wheels_job(
         workflow = workflow.replace(_LICENSE_STEP, "# " + _LICENSE_STEP)
     elif change == "move the license step to another job":
         workflow = workflow.replace(_LICENSE_STEP, "run: true") + f"      - {_LICENSE_STEP}\n"
-    else:
+    elif change == "build wheels only":
         assert workflow.count("uv build --all-packages") == 1
         workflow = workflow.replace("uv build --all-packages", "uv build --all-packages --wheel")
+    elif change == "build one package":
+        workflow = workflow.replace("uv build --all-packages", "uv build --package invest-data")
+    else:
+        key = "if: false" if change == "skip the license step" else "continue-on-error: true"
+        workflow = workflow.replace(
+            f"        {_LICENSE_STEP}", f"        {key}\n        {_LICENSE_STEP}"
+        )
     assert any(expected in problem for problem in _wheels_doc_problems(workflow, guidelines))
