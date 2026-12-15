@@ -257,3 +257,14 @@ Peer head [4f1a834c](https://github.com/sasasqt/invest/tree/4f1a834c1ad92d9248b6
 | --- | --- | --- | --- | --- | --- |
 | RA-2026-11-08-1 | agree, historical scoped | #66 still open/dirty; historical native product replay/refusal does not establish current Windows byte acceptance | [job](https://github.com/sasasqt/invest/actions/runs/45479385159/job/138748119619) | 2026-12-14 | 0753558f9d44fe24db73518d8e2138267da9ebce |
 | RA-2026-11-08-2 | cannot check | Truncated-response runtime remains unqualified; earlier evidence and source ownership retained, outside bounded typed-ingress question | [2026-12-14-data/verification.json](2026-12-14-data/verification.json) | 2026-12-14 | 0753558f9d44fe24db73518d8e2138267da9ebce |
+
+## 15 December 2026 · Mining
+
+Peer head [4f1a834c](https://github.com/sasasqt/invest/tree/4f1a834c1ad92d9248b6fab13b3f7374189ee520/audits/claude) last report 2026-11-29 (16 days old; stale for current execution); own source checks only.
+
+| Claude ID | Verdict | Reason | Check path | Date | Main SHA |
+|---|---|---|---|---|---|
+| RA-2026-11-01-2 | agree static | Current unary mask at expressions.py 766–772, #73 head 4af78e1 still open dirty; historical peer two-repeat runtime attributed only | 2026-12-15-mining/verification.json | 2026-12-15 | 0753558f9d44fe24db73518d8e2138267da9ebce |
+| GA-2026-11-10-1 counterpart | agree static | Peer Nov22 mining trace matches current CLI, Nov29 row links evaluator sibling not direct proof; independent producer alias model; export guard distinct | 2026-12-15-mining/verification.json | 2026-12-15 | 0753558f9d44fe24db73518d8e2138267da9ebce |
+| GA-2026-11-24-1 / BH-2026-11-25-2 | agree bounded; cannot check calibration | Peer Nov29 historical 400-rep reported size; compression still source-level, no new run | 2026-12-15-mining/verification.json | 2026-12-15 | 0753558f9d44fe24db73518d8e2138267da9ebce |
+| RA-2026-11-22-1 | cannot check today | Unrelated parser unary positive/constant lead outside chosen family/ledger scope; retained | 2026-12-15-mining/evidence.json | 2026-12-15 | 0753558f9d44fe24db73518d8e2138267da9ebce |

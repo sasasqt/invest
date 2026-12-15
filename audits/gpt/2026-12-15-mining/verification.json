@@ -1,0 +1,348 @@
+{
+  "date": "2026-12-15",
+  "source_sha": "0753558f9d44fe24db73518d8e2138267da9ebce",
+  "helper_count": 1,
+  "verifier_b_count": 0,
+  "records": [
+    {
+      "id": "REVIEW-67 / BH-2026-11-11-4",
+      "kind": "fix revalidation/drop old current bug",
+      "severity": "low historical; current fix supported",
+      "sources": [
+        "https://github.com/sasasqt/invest/blob/0753558f9d44fe24db73518d8e2138267da9ebce/data-mining-framework/src/invest_mining/search.py#L46-L51",
+        "https://github.com/sasasqt/invest/blob/0753558f9d44fe24db73518d8e2138267da9ebce/data-mining-framework/src/invest_mining/search.py#L274-L302",
+        "https://github.com/sasasqt/invest/blob/0753558f9d44fe24db73518d8e2138267da9ebce/data-mining-framework/tests/test_search_and_inference.py#L174-L197",
+        "https://github.com/sasasqt/invest/blob/0753558f9d44fe24db73518d8e2138267da9ebce/data-mining-framework/tests/test_scale_check.py#L829-L843",
+        "https://github.com/sasasqt/invest/pull/62"
+      ],
+      "r1": "drop unresolved exact-tie claim: unique trial second sort key and version identity",
+      "r2": "same: 6 permutations and one-key reversed counterfactual",
+      "expected": "earlier trial wins exactly equal t, only higher t wins unequal; family order versioned",
+      "actual": "source sorts by dev_t descending/trial ascending; main 24 permutations and independent 6 agreed; test suite aggregate exact SHA green",
+      "control": "positive cap 1, reverse rows, one-key control chooses wrong tied row",
+      "final": "fix supported current static + standard CI aggregate; targeted product rerun unavailable",
+      "confidence": "high for source; no all-CPU near-tie parity",
+      "change": "actual inconsistent exact tie selection or experiment identity omits version",
+      "checked_siblings": [
+        "search freeze and confirmation, CLI identity, export evidence, trial count"
+      ],
+      "unchecked": [
+        "actual cross-CPU/near-tie parity"
+      ],
+      "source_sha": "0753558f9d44fe24db73518d8e2138267da9ebce",
+      "review_status": "independently reconciled; no substantive disagreement",
+      "product_runtime_repeats": 0,
+      "model_repeat_evidence": [
+        "2026-12-15-mining/oracle.json",
+        "2026-12-15-mining/reviewer2-oracle.txt"
+      ],
+      "closing_ref": "2026-12-15-mining/reviewer2.md"
+    },
+    {
+      "id": "BH-2026-10-14-2",
+      "kind": "known invalid-cap root",
+      "severity": "medium conditional",
+      "sources": [
+        "https://github.com/sasasqt/invest/blob/0753558f9d44fe24db73518d8e2138267da9ebce/data-mining-framework/src/invest_mining/search.py#L274-L302",
+        "https://github.com/sasasqt/invest/blob/0753558f9d44fe24db73518d8e2138267da9ebce/data-mining-framework/src/invest_mining/cli.py#L947-L966",
+        "https://github.com/sasasqt/invest/blob/0753558f9d44fe24db73518d8e2138267da9ebce/docs/audits/open-bugs.md#L50-L50"
+      ],
+      "r1": "keep static, len(chosen) checked after append",
+      "r2": "keep independently; invalid unreachable equality",
+      "expected": "refuse top_k 0/-1 before data scoring/output/ledger or explicit documented zero behavior",
+      "actual": "three admissible choices trace selects 3 for 0 and -1; both standalone models repeated identically",
+      "control": "positive 1 and 2 caps select 1/2",
+      "final": "known/open static branch; actual product impact plausible, no new GA",
+      "confidence": "high branch, no measured actual holdout change",
+      "change": "qualified invalid-argument refusal or bounded family control",
+      "checked_siblings": [
+        "CLI parse, run_search public call, ledger append and Holm family"
+      ],
+      "unchecked": [
+        "untouched synthetic product fixture"
+      ],
+      "source_sha": "0753558f9d44fe24db73518d8e2138267da9ebce",
+      "review_status": "independently reconciled; no substantive disagreement",
+      "product_runtime_repeats": 0,
+      "model_repeat_evidence": [
+        "2026-12-15-mining/oracle.json",
+        "2026-12-15-mining/reviewer2-oracle.txt"
+      ],
+      "closing_ref": "2026-12-15-mining/reviewer2.md"
+    },
+    {
+      "id": "BH-2026-10-20-4",
+      "kind": "known invalid-budget root",
+      "severity": "low",
+      "sources": [
+        "https://github.com/sasasqt/invest/blob/0753558f9d44fe24db73518d8e2138267da9ebce/data-mining-framework/src/invest_mining/search.py#L170-L178",
+        "https://github.com/sasasqt/invest/blob/0753558f9d44fe24db73518d8e2138267da9ebce/data-mining-framework/src/invest_mining/search.py#L255-L271",
+        "https://github.com/sasasqt/invest/blob/0753558f9d44fe24db73518d8e2138267da9ebce/docs/audits/open-bugs.md#L57-L57"
+      ],
+      "r1": "keep negative range accepted; templates still built",
+      "r2": "keep; zero is meaningful, actual proposal count 7",
+      "expected": "negative random count fails, zero allowed templates-only",
+      "actual": "range(-1) zero random iterations; negative config setting source, not negative n_proposals",
+      "control": "0 and 1 random proposal counts",
+      "final": "known/open source; runtime acceptance pending",
+      "confidence": "high static",
+      "change": "preflight validates CLI and public API",
+      "checked_siblings": [
+        "n_proposals metadata, evaluator n_trials guard"
+      ],
+      "unchecked": [
+        "actual temporary ledger refusal"
+      ],
+      "source_sha": "0753558f9d44fe24db73518d8e2138267da9ebce",
+      "review_status": "independently reconciled; no substantive disagreement",
+      "product_runtime_repeats": 0,
+      "model_repeat_evidence": [
+        "2026-12-15-mining/oracle.json",
+        "2026-12-15-mining/reviewer2-oracle.txt"
+      ],
+      "closing_ref": "2026-12-15-mining/reviewer2.md"
+    },
+    {
+      "id": "BH-2026-10-26-1 / versioned window",
+      "kind": "drop old empty family and version reset concern",
+      "severity": "medium consequence if regressed",
+      "sources": [
+        "https://github.com/sasasqt/invest/blob/0753558f9d44fe24db73518d8e2138267da9ebce/data-mining-framework/src/invest_mining/ledger.py#L194-L226",
+        "https://github.com/sasasqt/invest/blob/0753558f9d44fe24db73518d8e2138267da9ebce/data-mining-framework/src/invest_mining/ledger.py#L313-L327",
+        "https://github.com/sasasqt/invest/blob/0753558f9d44fe24db73518d8e2138267da9ebce/data-mining-framework/tests/test_ledger.py#L713-L740"
+      ],
+      "r1": "drop; empty excludes confirmation; overlap independent of ID",
+      "r2": "drop; independent set intersection and distinct canonical IDs",
+      "expected": "same ID repeat exploratory, new ID empty no overlap fresh, earlier tested/legacy overlap exploratory",
+      "actual": "both models identical classification across 6 cases; CI aggregate tests current",
+      "control": "disjoint tested window fresh, dev overlap exploratory",
+      "final": "drop current regression claim; do not call new actual runtime",
+      "confidence": "high source",
+      "change": "actual tested old version bypasses overlap or empty prior consumes window",
+      "checked_siblings": [
+        "legacy missing family, previous inspection/dev, _confirm nonempty case"
+      ],
+      "unchecked": [
+        "real qualified version switch and exact bytes"
+      ],
+      "source_sha": "0753558f9d44fe24db73518d8e2138267da9ebce",
+      "review_status": "independently reconciled; no substantive disagreement",
+      "product_runtime_repeats": 0,
+      "model_repeat_evidence": [
+        "2026-12-15-mining/oracle.json",
+        "2026-12-15-mining/reviewer2-oracle.txt"
+      ],
+      "closing_ref": "2026-12-15-mining/reviewer2.md"
+    },
+    {
+      "id": "GA-2026-11-10-1 / REVIEW-45 / BF-2026-11-09-1",
+      "kind": "carried producer provenance root",
+      "severity": "medium/P2",
+      "sources": [
+        "https://github.com/sasasqt/invest/blob/0753558f9d44fe24db73518d8e2138267da9ebce/data-mining-framework/src/invest_mining/cli.py#L71-L93",
+        "https://github.com/sasasqt/invest/blob/0753558f9d44fe24db73518d8e2138267da9ebce/data-mining-framework/src/invest_mining/cli.py#L383-L417",
+        "https://github.com/sasasqt/invest/blob/0753558f9d44fe24db73518d8e2138267da9ebce/data-mining-framework/src/invest_mining/cli.py#L523-L549",
+        "https://github.com/sasasqt/invest/blob/0753558f9d44fe24db73518d8e2138267da9ebce/data-mining-framework/src/invest_mining/cli.py#L657-L687",
+        "https://github.com/sasasqt/invest/blob/0753558f9d44fe24db73518d8e2138267da9ebce/data-mining-framework/src/invest_mining/cli.py#L742-L766"
+      ],
+      "r1": "keep source; rows and identity independently reopened",
+      "r2": "keep; synthetic U1/U2 membership swap A..E vs A..D,F; export consumer fixed",
+      "expected": "rows and hash same immutable read",
+      "actual": "static source uses A rows B hash after alias switch; independent model repeated twice",
+      "control": "no switch U1 rows/hash agree",
+      "final": "existing independently verified source-level defect; current untouched runtime not repeated",
+      "confidence": "high source and mechanism, actual product acceptance missing",
+      "change": "single-read producer matches manifest with rows, repeat A/B acceptance",
+      "checked_siblings": [
+        "universe/fundamentals search/confirm, typed readers, export same-read fix #41"
+      ],
+      "unchecked": [
+        "qualified producer fixture and saved reconciliation"
+      ],
+      "source_sha": "0753558f9d44fe24db73518d8e2138267da9ebce",
+      "review_status": "independently reconciled; no substantive disagreement",
+      "product_runtime_repeats": 0,
+      "model_repeat_evidence": [
+        "2026-12-15-mining/oracle.json",
+        "2026-12-15-mining/reviewer2-oracle.txt"
+      ],
+      "closing_ref": "2026-12-15-mining/reviewer2.md"
+    },
+    {
+      "id": "DROP-HOLM-FAMILY",
+      "kind": "family denominator and evidence",
+      "severity": "medium if regressed",
+      "sources": [
+        "https://github.com/sasasqt/invest/blob/0753558f9d44fe24db73518d8e2138267da9ebce/data-mining-framework/src/invest_mining/search.py#L305-L363",
+        "https://github.com/sasasqt/invest/blob/0753558f9d44fe24db73518d8e2138267da9ebce/data-mining-framework/src/invest_mining/diagnostics.py#L351-L360",
+        "https://github.com/sasasqt/invest/blob/0753558f9d44fe24db73518d8e2138267da9ebce/data-mining-framework/src/invest_mining/cli.py#L619-L631",
+        "https://github.com/sasasqt/invest/blob/0753558f9d44fe24db73518d8e2138267da9ebce/data-mining-framework/src/invest_mining/inference.py#L54-L76",
+        "https://github.com/sasasqt/invest/blob/0753558f9d44fe24db73518d8e2138267da9ebce/strategy-evaluation/src/invest_evaluation/cli.py#L203-L216"
+      ],
+      "r1": "drop omitted-inconclusive claim; all rows retained, non-ok p=1",
+      "r2": "drop; exact fraction arithmetic independently",
+      "expected": "0.02,0.03,1 over 3 gives .06,.06,1; not .04,.04 over 2",
+      "actual": "both repeated reference checks, code aligns; rank export uses IDs, not p-values",
+      "control": "wrong drop would incorrectly pass both at .05",
+      "final": "dropped; source supports ordinary generated evidence, calibration not established",
+      "confidence": "high static/maths",
+      "change": "actually omitted member or generated evidence misbinding",
+      "checked_siblings": [
+        "mark_confirmation_use, horizon and family contract, trial count, evaluator separate verdict"
+      ],
+      "unchecked": [
+        "actual current product tests and saved artifact regeneration"
+      ],
+      "source_sha": "0753558f9d44fe24db73518d8e2138267da9ebce",
+      "review_status": "independently reconciled; no substantive disagreement",
+      "product_runtime_repeats": 0,
+      "model_repeat_evidence": [
+        "2026-12-15-mining/oracle.json",
+        "2026-12-15-mining/reviewer2-oracle.txt"
+      ],
+      "closing_ref": "2026-12-15-mining/reviewer2.md"
+    },
+    {
+      "id": "REVIEW-36 / BF-2026-11-03-2",
+      "kind": "known nonempty zero-pair reservation root",
+      "severity": "low prior; loss of reservation conditional",
+      "sources": [
+        "https://github.com/sasasqt/invest/blob/0753558f9d44fe24db73518d8e2138267da9ebce/data-mining-framework/src/invest_mining/cli.py#L181-L200",
+        "https://github.com/sasasqt/invest/blob/0753558f9d44fe24db73518d8e2138267da9ebce/data-mining-framework/src/invest_mining/cli.py#L563-L590",
+        "https://github.com/sasasqt/invest/blob/0753558f9d44fe24db73518d8e2138267da9ebce/data-mining-framework/src/invest_mining/expressions.py#L167-L168",
+        "https://github.com/sasasqt/invest/blob/0753558f9d44fe24db73518d8e2138267da9ebce/data-mining-framework/src/invest_mining/search.py#L320-L362",
+        "https://github.com/sasasqt/invest/blob/0753558f9d44fe24db73518d8e2138267da9ebce/data-mining-framework/src/invest_mining/ledger.py#L194-L226",
+        "https://github.com/sasasqt/invest/blob/0753558f9d44fe24db73518d8e2138267da9ebce/docs/audits/bug-fix-decisions.md#L33-L33"
+      ],
+      "r1": "keep known; label presence does not ensure actual IC pairs",
+      "r2": "keep; synthetic log(intraday_return) close=open, complete varying forward labels, 65 label dates and 0 usable pairs",
+      "expected": "approved freeze then count candidate pairs before confirmation, no ledger burn if nothing testable",
+      "actual": "label-only gate, nonempty list recorded despite test insufficient_data; synthetic model repeated, not product",
+      "control": "65 positive intraday-return pair dates, no assertion of statistical pass",
+      "final": "known/open, decision recorded answered; actual implementation uncorrected",
+      "confidence": "high source, exact runtime pending",
+      "change": "qualified pair-based preflight; preserve valid family denominator and refusal atomicity",
+      "checked_siblings": [
+        "empty family, fixed confirm, search labels/as-traded mask"
+      ],
+      "unchecked": [
+        "actual nonempty search and fixed-confirm pair fixtures"
+      ],
+      "source_sha": "0753558f9d44fe24db73518d8e2138267da9ebce",
+      "review_status": "independently reconciled; no substantive disagreement",
+      "product_runtime_repeats": 0,
+      "model_repeat_evidence": [
+        "2026-12-15-mining/oracle.json",
+        "2026-12-15-mining/reviewer2-oracle.txt"
+      ],
+      "closing_ref": "2026-12-15-mining/reviewer2.md"
+    },
+    {
+      "id": "REVIEW-35 / BF-2026-11-03-1",
+      "kind": "known calendar/tail issue",
+      "severity": "medium",
+      "sources": [
+        "https://github.com/sasasqt/invest/blob/0753558f9d44fe24db73518d8e2138267da9ebce/data-mining-framework/src/invest_mining/ledger.py#L210-L226",
+        "https://github.com/sasasqt/invest/blob/0753558f9d44fe24db73518d8e2138267da9ebce/data-mining-framework/src/invest_mining/ledger.py#L278-L312",
+        "https://github.com/sasasqt/invest/blob/0753558f9d44fe24db73518d8e2138267da9ebce/docs/audits/bug-fix-decisions.md#L30-L36",
+        "https://github.com/sasasqt/invest/blob/0753558f9d44fe24db73518d8e2138267da9ebce/docs/audits/bug-fix.md#L19-L19"
+      ],
+      "r1": "keep; data-only sessions and any overlap release entire reservation",
+      "r2": "agree; current source and documented known policy gap",
+      "expected": "selected calendar covers head/gaps and preserve untested tail",
+      "actual": "current checks own data sessions only; any overlap uses window; Nov18 policy answered, Nov22 separate prompt-permission conflict later reported",
+      "control": "complete reserved session coverage vs missing head/tail; not executed",
+      "final": "known/open; user behavior choice answered, current other-routine status unavailable",
+      "confidence": "high source; not fresh runtime",
+      "change": "merged correction plus qualified calendar and tail controls",
+      "checked_siblings": [
+        "search/confirm ledger assessment, reserve, used_windows"
+      ],
+      "unchecked": [
+        "actual calendar availability and runtime"
+      ],
+      "source_sha": "0753558f9d44fe24db73518d8e2138267da9ebce",
+      "review_status": "independently reconciled; no substantive disagreement",
+      "product_runtime_repeats": 0,
+      "model_repeat_evidence": [
+        "2026-12-15-mining/oracle.json",
+        "2026-12-15-mining/reviewer2-oracle.txt"
+      ],
+      "closing_ref": "2026-12-15-mining/reviewer2.md"
+    },
+    {
+      "id": "GA-2026-10-31-1 / RA-2026-11-01-2 / REVIEW-28",
+      "kind": "carried membership mask",
+      "severity": "medium/P2",
+      "sources": [
+        "https://github.com/sasasqt/invest/blob/0753558f9d44fe24db73518d8e2138267da9ebce/data-mining-framework/src/invest_mining/expressions.py#L713-L719",
+        "https://github.com/sasasqt/invest/blob/0753558f9d44fe24db73518d8e2138267da9ebce/data-mining-framework/src/invest_mining/expressions.py#L762-L777",
+        "https://github.com/sasasqt/invest/pull/73"
+      ],
+      "r1": "keep known; else branch masks unary too",
+      "r2": "agree static branch; prior peer repeat attributed only",
+      "expected": "full TS history with unary transforms; only cross-section masks",
+      "actual": "source still masks nonbinary/non-windowed operands; #73 unmerged proposes fix, version 1 by analogy to earlier decision",
+      "control": "historical synthetic entrant arithmetic 4+9=13, prior no-universe/all-member control, not rerun product",
+      "final": "known/open source; actual PR acceptance pending",
+      "confidence": "high for static contradiction",
+      "change": "merged fix and isolated entry/reentry/sibling controls",
+      "checked_siblings": [
+        "search restrict, export inference, cross-section"
+      ],
+      "unchecked": [
+        "actual membership/as-of definition and new merge preview"
+      ],
+      "source_sha": "0753558f9d44fe24db73518d8e2138267da9ebce",
+      "review_status": "independently reconciled; no substantive disagreement",
+      "product_runtime_repeats": 0,
+      "model_repeat_evidence": [
+        "2026-12-15-mining/oracle.json",
+        "2026-12-15-mining/reviewer2-oracle.txt"
+      ],
+      "closing_ref": "2026-12-15-mining/reviewer2.md"
+    },
+    {
+      "id": "DROP-FULL-PANEL-LEAKAGE",
+      "kind": "drop unsupported blanket claim",
+      "severity": "potential high if observed",
+      "sources": [
+        "https://github.com/sasasqt/invest/blob/0753558f9d44fe24db73518d8e2138267da9ebce/data-mining-framework/src/invest_mining/search.py#L164-L168",
+        "https://github.com/sasasqt/invest/blob/0753558f9d44fe24db73518d8e2138267da9ebce/data-mining-framework/src/invest_mining/search.py#L199-L254",
+        "https://github.com/sasasqt/invest/blob/0753558f9d44fe24db73518d8e2138267da9ebce/data-mining-framework/tests/test_search_and_inference.py#L59-L66"
+      ],
+      "r1": "drop full panel computation alone as proof",
+      "r2": "drop; dev labels purged and dev values sliced, causal source scope",
+      "expected": "future-only beyond observation cut cannot change dev IC/family",
+      "actual": "no established value/time leak from materialization alone; no runtime pair",
+      "control": "future-only prefix case to run qualified; prior synthetic label test",
+      "final": "dropped as current defect; preserve priority prefix check, REVIEW-36 approved split separate",
+      "confidence": "bounded static, not full causality",
+      "change": "actual future mutation changes dev factor selection or score",
+      "checked_siblings": [
+        "label horizon, freeze, TS/cross sectional evaluation"
+      ],
+      "unchecked": [
+        "full PIT/as-of and dependency-specific behavior"
+      ],
+      "source_sha": "0753558f9d44fe24db73518d8e2138267da9ebce",
+      "review_status": "independently reconciled; no substantive disagreement",
+      "product_runtime_repeats": 0,
+      "model_repeat_evidence": [
+        "2026-12-15-mining/oracle.json",
+        "2026-12-15-mining/reviewer2-oracle.txt"
+      ],
+      "closing_ref": "2026-12-15-mining/reviewer2.md"
+    }
+  ],
+  "new_verified_roots": {
+    "exploitation": 0,
+    "exploration": 0
+  },
+  "new_plausible": 0,
+  "optional_new": 0,
+  "review_status": "Fresh independent reviewer reconciled all bounded candidates. No B. Reviewer source ranges 4228; helper overlap 1954 excluded. Main verdict consolidation recorded after initial helper message; independent main oracle ran before that response.",
+  "review_timing": "Helper initial notes 02:06:43 UTC; oracle 02:08:19; final 02:09:20; exact start not timed. No model/effort/usage metadata.",
+  "closing_question": "Checked search, ledger, frozen order, version identity, Holm, input race, zero-pair controls and evidence consumers. Unchecked priority: full PIT/membership/as-of definitions; near-tie supported CPU/library matrix; qualified synthetic saved-output reconciliation. No actual product runtime.",
+  "remaining": "Qualified exact-source acceptance: invalid family cap and negative count before side effects; tie-order/version and empty versus nonempty-zero-pair reservation; GA-2026-11-10-1 A/B producer path; then REVIEW-57 dense/gapped/constant IC and Dec 8 finite-pair/scale controls. Until qualification, oldest feasible neglected test/evidence and membership/as-of boundary static review."
+}

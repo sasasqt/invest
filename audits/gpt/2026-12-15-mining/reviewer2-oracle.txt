@@ -1,0 +1,19 @@
+TIE: all 6 permutations first=A, family=A,C; one-key reversed control first=B
+CAP: synthetic admissible=3 request=0 static-branch-count=3
+CAP: synthetic admissible=3 request=-1 static-branch-count=3
+CAP: synthetic admissible=3 request=1 static-branch-count=1
+CAP: synthetic admissible=3 request=2 static-branch-count=2
+BUDGET: -1 and 0 both add zero draws (7 templates), positive 1 adds one
+VERSION: different-only-version ids dd906e145092 76f5eeb1292b ; same-version repeat matches
+WINDOW empty-new-version: confirmatory; reservation unused=True
+WINDOW empty-same-id: exploratory; reservation unused=True
+WINDOW tested-new-version: exploratory; reservation unused=False
+WINDOW legacy-new-version: exploratory; reservation unused=False
+WINDOW empty-dev-overlap: exploratory; reservation unused=True
+WINDOW tested-disjoint: confirmatory; reservation unused=False
+HOLM: full=[.06,.06,1] neither candidate passes alpha=.05; dropping missing wrong=[.04,.04] passes both
+IDENTITY alias_switch=True scored=('A', 'B', 'C', 'D', 'E') accepted_evidence_scores=[('A', 'B', 'C', 'D', 'F')] invariant=False
+IDENTITY alias_switch=False scored=('A', 'B', 'C', 'D', 'E') accepted_evidence_scores=[('A', 'B', 'C', 'D', 'E')] invariant=True
+PAIR preflight_dates=65 usable_pair_dates=0 positive_control=False
+PAIR preflight_dates=65 usable_pair_dates=65 positive_control=True
+All independent synthetic model assertions passed, not a product runtime check.

@@ -1,0 +1,64 @@
+{
+  "question": "Does merged tie ordering remain exact and deterministic, and can a changed selection family/version silently bypass reservation bookkeeping or lose family/trial evidence?",
+  "source_sha": "0753558f9d44fe24db73518d8e2138267da9ebce",
+  "expected": "Exact ties by earlier trial; distinct version only changes experiment identity, not prior window use; retain all family members and actual proposal count",
+  "stopping": "Pinned source caller/consumer chain, neglected deterministic tests, two independent synthetic references and bounded review; no unqualified product runtime",
+  "selection": {
+    "seed_sha256": "ed1c35150a3a580af5b22bc55b6b0fff3be9384f11af863e34474f300ff9a7ea",
+    "eligible": [
+      "data-mining-framework/tests/test_cli.py",
+      "data-mining-framework/tests/test_evidence.py",
+      "data-mining-framework/tests/test_ledger.py",
+      "data-mining-framework/tests/test_search_and_inference.py"
+    ],
+    "draw": "data-mining-framework/tests/test_ledger.py",
+    "oldest_feasible": "data-mining-framework/tests/test_evidence.py:31-70",
+    "lens": "cross-version experiment identity and invalid family-cap effects on append-only reservation state; not prior four mining visits’ IC numerical lens",
+    "peer_28day_exact_ranges": "unknown; peer file level stale"
+  },
+  "interfaces": [
+    {
+      "interface": "source data -> bundle",
+      "owner": "data",
+      "chain_owner": "integration",
+      "invariant": "schema/calendar/units/membership/provenance agreement"
+    },
+    {
+      "interface": "bundle -> point-in-time features",
+      "owner": "data",
+      "chain_owner": "integration",
+      "invariant": "no later-availability input changes past features"
+    },
+    {
+      "interface": "features -> diagnostics",
+      "owner": "mining",
+      "chain_owner": "integration",
+      "invariant": "horizons/ties/counts/trial lineage preserved"
+    },
+    {
+      "interface": "frozen expression -> signals",
+      "owner": "mining",
+      "chain_owner": "integration",
+      "invariant": "export/reload identities and causal semantics agree"
+    },
+    {
+      "interface": "signals -> evaluation",
+      "owner": "evaluation",
+      "chain_owner": "integration",
+      "invariant": "timing/fills/cash/cost/accounting agree"
+    },
+    {
+      "interface": "evaluation -> reports/recorder",
+      "owner": "integration",
+      "chain_owner": "integration",
+      "invariant": "tables/statuses/provenance/atomic recovery agree"
+    },
+    {
+      "interface": "trial/confirmation evidence -> verdict",
+      "owner": "mining",
+      "coowner": "evaluation",
+      "chain_owner": "integration",
+      "invariant": "evidence tiers, reserved-data and trial accounting preserved"
+    }
+  ]
+}

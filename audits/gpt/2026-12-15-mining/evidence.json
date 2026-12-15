@@ -1,0 +1,182 @@
+{
+  "date": "2026-12-15",
+  "run_id": "GA-2026-12-15-mining-0300-CET",
+  "scheduled_berlin": "2026-12-15 03:00 CET",
+  "source_sha": "0753558f9d44fe24db73518d8e2138267da9ebce",
+  "source_tree": "d42e1342697a580000930af5f2bf8c8899304348",
+  "output_base": "b5d16b143d99e4e8a2eeca3f66b9b6bf1a5b402f",
+  "started_checkpoint_commit": "5d6b253e038804b9d099e6d2c761f33fa92ba38a",
+  "protocol_commit": "bab6ba12399787496ba1108a9a368e00f8643441",
+  "actual_runner_sha": null,
+  "reviewed_runner_source_sha": "0753558f9d44fe24db73518d8e2138267da9ebce",
+  "model": null,
+  "effort": null,
+  "usage": null,
+  "budget_minutes": {
+    "total": 120,
+    "common": 20,
+    "field": 70,
+    "review_report": 30
+  },
+  "elapsed": {
+    "started_utc": "2026-12-15 02:03:01 UTC",
+    "prepared_utc": "2026-12-15T02:14:41+00:00",
+    "helper_initial_utc": "2026-12-15T02:06:43Z",
+    "helper_final_utc": "2026-12-15T02:09:20Z",
+    "stage_limit": "No remote compute; actual helper start and billing unavailable"
+  },
+  "inventory": {
+    "tracked_files": 168,
+    "known_unread_lines": 32594,
+    "paths_with_known_unread_lines": 111,
+    "unknown_or_nonapplicable_line_counts": 5,
+    "added_current_semantic_lines": 2115,
+    "helper_scope_lines": 4228,
+    "helper_overlap_lines": 1954,
+    "changed_existing_paths": 0,
+    "new_paths": 0
+  },
+  "standard_ci": {
+    "run": 48856461233,
+    "jobs": [
+      150235430472,
+      150235430960,
+      150235430808,
+      150235431002,
+      150235431034,
+      150235431206
+    ],
+    "current_sha": "0753558f9d44fe24db73518d8e2138267da9ebce",
+    "conclusion": "all six successful; both matrix job logs reread verify exact checkout strict mypy 36 files, 1316 passed 1 skipped per Python, 97.06% combined, zero floor fails",
+    "gates": "CI workflow L23-30, pyproject strict=true, coverage total 96/default90, checker requires branch=true"
+  },
+  "isolated_runtime": {
+    "status": "blocked; exact source run search only CI, workflow-specific runs endpoint rejected; workflow_dispatch list empty. No pending jobs; no authorized dispatch capability identified, do not use known unsafe route.",
+    "workflow": "https://github.com/sasasqt/invest/blob/0753558f9d44fe24db73518d8e2138267da9ebce/.github/workflows/audit-runtime.yml",
+    "runner_blocker": "INV-PR32-001 a73149d3cf8df7c133ea436a7787c5d5a2dc88b5; local filesystem isolation and installed package origins unverified; prior same-SHA metadata-only lock check is not execution qualification"
+  },
+  "encoding": {
+    "date": "2026-11-25",
+    "id": "BF-2026-11-14-5",
+    "source_sha": "0753558f9d44fe24db73518d8e2138267da9ebce",
+    "status": "Same-SHA CI suite passed the synthetic malformed encoding fixture scope with named refusal before ledger/output creation. Cases only aggregate log evidence.",
+    "merge39": "613ed5b20c27b4bb8dbbeeec49ef0e88acf4c1c8",
+    "merge51": "e79f0dcb5b7b9ec7c675e57d806ae4e816521003",
+    "fixture": "https://github.com/sasasqt/invest/blob/0753558f9d44fe24db73518d8e2138267da9ebce/data-mining-framework/tests/test_scale_check.py#L657-L693",
+    "run": 48856461233,
+    "scope": "evaluate --data/--universe/--fundamentals with synthetic malformed UTF8; named refusal and no ledger/out; aggregate logs, no individual case transcript; no local repeats",
+    "last_reused_date": "2026-12-15",
+    "reuse_reason": "New exact-main aggregate suite; no per-case transcript.",
+    "history": [
+      {
+        "date": "2026-11-19",
+        "id": "BF-2026-11-14-5",
+        "source_sha": "eb64ad8f317fdb81d652a0c2ac1bbcbedd4b63f2",
+        "status": "verified bounded acceptance through existing exact-main normal CI and source assertions",
+        "merge39": "613ed5b20c27b4bb8dbbeeec49ef0e88acf4c1c8",
+        "merge51": "e79f0dcb5b7b9ec7c675e57d806ae4e816521003",
+        "fixture": "https://github.com/sasasqt/invest/blob/eb64ad8f317fdb81d652a0c2ac1bbcbedd4b63f2/data-mining-framework/tests/test_scale_check.py#L657-L693",
+        "run": 44246922942,
+        "scope": "evaluate --data/--universe/--fundamentals with synthetic malformed UTF8; named refusal and no ledger/out; aggregate logs, no individual case transcript; no local repeats",
+        "last_reused_date": "2026-11-24",
+        "reuse_reason": "Reused exact-main aggregate standard CI and reread all three synthetic assertions. A flag-specific non-UTF-8 error precedes out/ledger creation for --data, --universe, and --fundamentals. Individual case logs and independent reruns unavailable."
+      }
+    ],
+    "latest_evidence": "2026-12-12-performance/evidence.json"
+  },
+  "windows": {
+    "pr66_head": "448fa537cc156ff7dfb71e5b9996b690a06208e1",
+    "state": "open dirty",
+    "historical_job": 138748119619,
+    "missing": "REVIEW-40 successful append LF/CRLF and REVIEW-41 direct captured date bytes not asserted; no current native result"
+  },
+  "related_prs": {
+    "62": {
+      "merge": "43177c6eb53baa108ac15dae341d572ba65f826c",
+      "status": "merged; current source and same-SHA CI aggregate support tie fix"
+    },
+    "73": {
+      "head": "4af78e13970018fcdf99bb4e92ce194c76c74933",
+      "status": "open dirty; REVIEW-28 not merged; proposed operator version 1 by analogy to earlier decision, current PR text checked"
+    },
+    "61": {
+      "head": "a547a793ec90aea87692d549671909d627ea8fbf",
+      "status": "open dirty; REVIEW-57 calibration proposed checkpoint gate; no implementation correction evidenced"
+    }
+  },
+  "peer": {
+    "sha": "4f1a834c1ad92d9248b6fab13b3f7374189ee520",
+    "last_report": "2026-11-29",
+    "status": "16 days old; stale current scope; historical comparisons only"
+  },
+  "new_product_runs": 0,
+  "independent_model_checks": 2,
+  "repeated_same_output": true,
+  "helper_count": 1,
+  "verifier_b_count": 0,
+  "allocation": {
+    "date": "2026-12-15",
+    "run_id": "GA-2026-12-15-mining-0300-CET",
+    "field": "mining",
+    "source_sha": "0753558f9d44fe24db73518d8e2138267da9ebce",
+    "planned_percent": {
+      "exploitation": 70,
+      "exploration": 30
+    },
+    "actual_discretionary_unique_lines": {
+      "exploitation": 588,
+      "exploration": 243,
+      "mandatory": 1218,
+      "common": 258
+    },
+    "actual_percent": {
+      "exploitation": 70.7581227436823,
+      "exploration": 29.24187725631769
+    },
+    "new_verified_distinct_roots": {
+      "exploitation": 0,
+      "exploration": 0
+    },
+    "evidence": "2026-12-15-mining/reading.json",
+    "selection": {
+      "seed_sha256": "ed1c35150a3a580af5b22bc55b6b0fff3be9384f11af863e34474f300ff9a7ea",
+      "eligible": [
+        "data-mining-framework/tests/test_cli.py",
+        "data-mining-framework/tests/test_evidence.py",
+        "data-mining-framework/tests/test_ledger.py",
+        "data-mining-framework/tests/test_search_and_inference.py"
+      ],
+      "draw": "data-mining-framework/tests/test_ledger.py",
+      "oldest_feasible": "data-mining-framework/tests/test_evidence.py:31-70",
+      "lens": "cross-version experiment identity and invalid family-cap effects on append-only reservation state; not prior four mining visits’ IC numerical lens",
+      "peer_28day_exact_ranges": "unknown; peer file level stale"
+    },
+    "new_cumulative_semantic_lines": 2115,
+    "helper_overlap_lines": 1954,
+    "research": "not scheduled",
+    "pooled_eligible_visits": 4,
+    "pooled_dates": [
+      "2026-11-24",
+      "2026-12-01",
+      "2026-12-08",
+      "2026-12-15"
+    ],
+    "pooled_lines": {
+      "exploitation": 1371,
+      "exploration": 566
+    },
+    "pooled_roots": {
+      "exploitation": 2,
+      "exploration": 0
+    },
+    "pooled_rates_per_1000_lines": {
+      "exploitation": 1.4587892049598834,
+      "exploration": 0.0
+    },
+    "next_percent": {
+      "exploitation": 70,
+      "exploration": 30
+    }
+  },
+  "publication": "prepared not published; receipt separate"
+}

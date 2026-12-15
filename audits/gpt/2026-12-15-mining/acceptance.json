@@ -1,0 +1,15 @@
+{
+  "scope": "Proposed future qualified product acceptance, not executed; synthetic only",
+  "source_sha": "0753558f9d44fe24db73518d8e2138267da9ebce",
+  "prerequisites": ["verified filesystem/network/process/child isolation from publishing credentials", "exact installed locked graph and package origins", "qualified runner and matching source identities", "temporary ledger and synthetic data only"],
+  "cases": [
+    {"id":"REVIEW-67","input":"test_search_and_inference.py::test_family_breaks_exact_dev_t_ties_by_trial_order plus synthetic exactly-tied score pairs with a redundant pair, row permutation and two supported CPU/library environments","expected":"earliest trial chosen at exact ties; same order after permutation; frozen family, table and export rank preserve order; not a general near-tie parity claim","control":"unequal dev_t: higher wins regardless of trial; redundant later candidate excluded","repeats":2},
+    {"id":"BH-2026-10-14-2","input":"synthetic market with at least one eligible factor and fresh temporary reservation; invoke search with --top-k 0 and --top-k -1","expected":"refuse invalid cap before scoring/recording/output; existing source trace predicts nonempty family can run instead","control":"--top-k 1 yields exactly one if eligible; --top-k 2 at most two","repeats":2},
+    {"id":"BH-2026-10-20-4","input":"same synthetic market --trials -1 versus --trials 0","expected":"negative refused without mutation; zero random proposals still has 7 templates and actual count 7","repeats":2},
+    {"id":"BH-2026-10-26-1 / REVIEW-36","input":"fresh synthetic reservation; short development yields empty family; different version and same version; then nonempty all-undefined family and valid candidate; separate actual dates and window coverage controls","expected":"empty family data unconsumed; tested prior window still exploratory even when version changes; preserve policy and distinguish nonempty zero-pair case (approved split and count before confirmation/record)","repeats":2},
+    {"id":"GA-2026-11-10-1","input":"two valid immutable synthetic universe and fundamentals bundles A and B; switch alias between rows and hash read in search/confirm separately; stable A/B controls","expected":"one read binds scored A rows to A hash; evidence export with A succeeds and B refuses; no mutation of committed ledger","repeats":2},
+    {"id":"GA-2026-11-24-1 / GA-2026-12-01-1 / GA-2026-12-08-1 / GA-2026-12-08-2 / REVIEW-57","input":"same synthetic dense/gapped/constant IC sequences at confirmation minimum, scale and nonfinite paired scores; exact p-value/family and exported metadata checks","expected":"report lag units, missingness and finite cohort; calibrated uncertainty required before any promotion; use independently derived tails and identical family counts","repeats":2}
+  ],
+  "actual_product_runs":0,
+  "historical_artifacts":"No new real-market or reserved data accessed; no saved product outputs changed. If accepted changes alter prior synthetic ledger/family or factor metadata explicitly reconcile relevant saved artifacts and docs; do not imply regeneration occurred."
+}

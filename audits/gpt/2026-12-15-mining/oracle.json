@@ -1,0 +1,39 @@
+{
+  "scope": "standalone synthetic oracle; no repository execution",
+  "permutations_checked": 24,
+  "expected_top2": [
+    "earlier_high",
+    "third"
+  ],
+  "positive_top1_control": [
+    "earlier_high"
+  ],
+  "zero_cap_static_trace": [
+    "earlier_high",
+    "third",
+    "fourth"
+  ],
+  "negative_cap_static_trace": [
+    "earlier_high",
+    "third",
+    "fourth"
+  ],
+  "version_ids": [
+    "e_98d63c496551",
+    "e_38d2ed587b6d"
+  ],
+  "ledger_cases": {
+    "same_id_empty": "exploratory (repeat)",
+    "new_version_empty": "confirmatory",
+    "new_version_tested": "exploratory (overlap)",
+    "new_version_legacy_missing_family": "exploratory (overlap)",
+    "new_version_disjoint": "confirmatory",
+    "new_version_prior_dev": "exploratory (overlap)"
+  },
+  "holm_with_inconclusive_member": [
+    "3/50",
+    "1",
+    "3/50"
+  ],
+  "counterfactual_drop_inconclusive_adjusted_first": "0.04 (wrong family accounting)"
+}

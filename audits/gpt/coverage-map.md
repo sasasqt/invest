@@ -153,3 +153,38 @@ Ten least semantically covered current source/test files (known lines only, frac
 - `audits/gpt/runner/collection_checks.py` — 0/182 lines
 
 Available per-file standard CI coverage is linked in the structured map with its original revision; reuse exact-source job log evidence separately from semantic ranges. Next data slice: qualified acceptance or oldest feasible remaining typed/source boundary.
+
+## 15 December 2026 · Mining
+
+168 unchanged leaves; 2,115 added current-blob semantic lines, 32,594 known unread on 111 paths, 5 unknown/nonapplicable. [Exact ranges](2026-12-15-mining/reading.json). 87 file records have a semantic review date in last 28 days; 67 known-line files with no current ranges. Peer exact-range union unknown.
+
+| Category | Files | Known lines | Unread |
+|---|---:|---:|---:|
+| binary_saved_asset | 5 | 0 | 0 |
+| configuration | 7 | 295 | 102 |
+| configuration/documentation | 5 | 581 | 274 |
+| documentation | 39 | 6214 | 5485 |
+| first_party_source | 31 | 9736 | 1862 |
+| lockfile | 1 | 1517 | 1517 |
+| research_ledger_metadata | 1 | 2 | 0 |
+| saved_result | 17 | 6948 | 6924 |
+| script_or_input | 3 | 496 | 0 |
+| shell_script | 2 | 270 | 0 |
+| source | 12 | 10457 | 8662 |
+| source/configuration/documentation | 5 | 470 | 342 |
+| test | 11 | 2356 | 1752 |
+| tests | 29 | 10991 | 5674 |
+
+Ten least semantically covered source/test files:
+- `audits/gpt/runner/test_output_collection.py` — 0/2024
+- `audits/gpt/runner/test_host_safety.py` — 0/1096
+- `audits/gpt/runner/output_collection.py` — 0/740
+- `data-pipeline/data-preparation/tests/test_yahoo.py` — 0/464
+- `data-pipeline/data-preparation/src/invest_data/yahoo.py` — 0/441
+- `audits/gpt/runner/test_execution_logs.py` — 0/291
+- `audits/gpt/runner/collection_checks.py` — 0/182
+- `audits/gpt/runner/verify_snapshot.py` — 0/167
+- `strategy-evaluation/tests/test_coverage_reporting.py` — 0/160
+- `tests/test_markdown_links.py` — 0/96
+
+Same-SHA CI branch coverage separate; no new runtime measured.
