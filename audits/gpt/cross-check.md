@@ -268,3 +268,13 @@ Peer head [4f1a834c](https://github.com/sasasqt/invest/tree/4f1a834c1ad92d9248b6
 | GA-2026-11-10-1 counterpart | agree static | Peer Nov22 mining trace matches current CLI, Nov29 row links evaluator sibling not direct proof; independent producer alias model; export guard distinct | 2026-12-15-mining/verification.json | 2026-12-15 | 0753558f9d44fe24db73518d8e2138267da9ebce |
 | GA-2026-11-24-1 / BH-2026-11-25-2 | agree bounded; cannot check calibration | Peer Nov29 historical 400-rep reported size; compression still source-level, no new run | 2026-12-15-mining/verification.json | 2026-12-15 | 0753558f9d44fe24db73518d8e2138267da9ebce |
 | RA-2026-11-22-1 | cannot check today | Unrelated parser unary positive/constant lead outside chosen family/ledger scope; retained | 2026-12-15-mining/evidence.json | 2026-12-15 | 0753558f9d44fe24db73518d8e2138267da9ebce |
+
+## 16 December 2026 · Evaluation
+
+Peer head `4f1a834c1ad92d9248b6fab13b3f7374189ee520`, most recent report 29 November, historical for current execution. [Peer ledger](https://github.com/sasasqt/invest/blob/4f1a834c1ad92d9248b6fab13b3f7374189ee520/audits/claude/findings.md)
+
+| Claude ID | Verdict | Reason | Check path | Date | Main SHA |
+|---|---|---|---|---|---|
+| RA-2026-11-15-1 | agree static; cannot check current runtime | Decision-time ADV can be positive with zero fill-session volume. Current planner checks open and decision estimates. Historical peer runtime separate. | 2026-12-16-evaluation/verification.json | 2026-12-16 | 1d06cd49704ccb706a9994dae0589154694de1bc |
+| RA-2026-11-29-4 | prior bounded agreement retained | December 9 arithmetic and current source scope agree on sensitivity. Convention remains optional. | 2026-12-16-evaluation/evidence.json | 2026-12-16 | 1d06cd49704ccb706a9994dae0589154694de1bc |
+| BH-2026-10-21-2 / GA-2026-10-31-2 | agree historical; fixed direct scope | Revised current benchmark books events as in #58. Paired CLI verdict evidence still pending. | 2026-12-16-evaluation/verification.json | 2026-12-16 | 1d06cd49704ccb706a9994dae0589154694de1bc |

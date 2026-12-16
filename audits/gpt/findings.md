@@ -159,3 +159,7 @@ No new verified defect and no measured slowdown. **OPEN-PERF-NET-SIZING-SCALE-00
 ## 15 December 2026 · Factor mining
 
 No new distinct defect or recommendation. **REVIEW-67 / BH-2026-11-11-4**: merged #62, exact-tie ordering and versioned identity confirmed in current source with exact aggregate CI. Known **BH-2026-10-14-2**, **BH-2026-10-20-4**, **GA-2026-11-10-1/REVIEW-45**, **REVIEW-35/36** remain in respective queues: references and independent synthetic controls in [2026-12-15-mining/verification.json](2026-12-15-mining/verification.json). No fresh actual product runs. GA-2026-10-31-1 remains on main; #73 proposed only. GA-2026-11-24-1, GA-2026-12-01-1 and GA-2026-12-08-1/2 remain open and runtime/calibration pending.
+
+## 16 December 2026 · Strategy evaluation
+
+No new distinct root. **BF-2026-10-26-1 / REVIEW-27** merged in #64 and supported at current static and aggregate CI scope. The dated mirrors preserve earlier dispositions. **RA-2026-11-15-1 / REVIEW-55** remains open in the current planner's priced zero-volume case. **GA-2026-10-31-2** retains its verified direct settlement benchmark fix and pending coupled CLI verdict acceptance. **GA-2026-12-02-1** remains open on settlement price basis. [Verification](2026-12-16-evaluation/verification.json)

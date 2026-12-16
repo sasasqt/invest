@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "run_id": "GA-2026-12-15-mining-0300-CET",
-  "audited_sha": "0753558f9d44fe24db73518d8e2138267da9ebce",
+  "run_id": "GA-2026-12-16-evaluation-0300-CET",
+  "audited_sha": "1d06cd49704ccb706a9994dae0589154694de1bc",
   "findings": [
     {
       "id": "GA-2026-10-31-1",
@@ -223,6 +223,13 @@
           "status": "Direct verified fix remains. Mixed price-basis case is a distinct defect and does not reopen missing inclusion.",
           "related": "GA-2026-12-02-1",
           "evidence": "2026-12-02-evaluation/evidence.json"
+        },
+        {
+          "date": "2026-12-16",
+          "run_id": "GA-2026-12-16-evaluation-0300-CET",
+          "source_sha": "1d06cd49704ccb706a9994dae0589154694de1bc",
+          "status": "Direct event benchmark correction retained. Exact-source same-basis fixtures and consumer trace, qualified paired verdict acceptance pending.",
+          "evidence": "2026-12-16-evaluation/verification.json"
         }
       ],
       "first_seen_unpublished": "2026-10-28",
@@ -263,7 +270,9 @@
           "execution": "Exact-main aggregate CI with direct fixture. Trusted arithmetic and static artifact chain. No fresh product runtime."
         }
       ],
-      "current_source_sha": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6"
+      "current_source_sha": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6",
+      "latest_checked_sha": "1d06cd49704ccb706a9994dae0589154694de1bc",
+      "latest_checked_date": "2026-12-16"
     },
     {
       "id": "GA-2026-11-02-1",
@@ -921,8 +930,17 @@
           "source_sha": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6",
           "status": "confirmed and assigned ID from existing queue",
           "queued_as": "OPEN-SETTLEMENT-PRICE-BASIS-001"
+        },
+        {
+          "date": "2026-12-16",
+          "run_id": "GA-2026-12-16-evaluation-0300-CET",
+          "source_sha": "1d06cd49704ccb706a9994dae0589154694de1bc",
+          "status": "CLI event schema, marks, benchmark and manifest still lack explicit nonzero settlement basis. Known risk retained.",
+          "evidence": "2026-12-16-evaluation/verification.json"
         }
-      ]
+      ],
+      "latest_checked_sha": "1d06cd49704ccb706a9994dae0589154694de1bc",
+      "latest_checked_date": "2026-12-16"
     },
     {
       "id": "GA-2026-12-03-1",
@@ -1552,6 +1570,52 @@
         }
       ],
       "latest_check": "2026-12-15"
+    },
+    {
+      "peer_id": "BF-2026-10-26-1",
+      "aliases": [
+        "REVIEW-27"
+      ],
+      "not_new": true,
+      "history": [
+        {
+          "date": "2026-12-16",
+          "source_sha": "1d06cd49704ccb706a9994dae0589154694de1bc",
+          "status": "Merged #64, bounded static and exact-SHA aggregate CI scope verified. Dated mirrors historical.",
+          "evidence": "2026-12-16-evaluation/verification.json"
+        }
+      ],
+      "latest_check": "2026-12-16"
+    },
+    {
+      "peer_id": "RA-2026-11-15-1",
+      "aliases": [
+        "REVIEW-55"
+      ],
+      "not_new": true,
+      "history": [
+        {
+          "date": "2026-12-16",
+          "source_sha": "1d06cd49704ccb706a9994dae0589154694de1bc",
+          "status": "Current positive trailing ADV with zero fill-session volume still plausible in untouched current runtime; historical peer run reused within scope.",
+          "evidence": "2026-12-16-evaluation/verification.json"
+        }
+      ],
+      "latest_check": "2026-12-16"
+    },
+    {
+      "peer_id": "RA-2026-11-29-4",
+      "aliases": [],
+      "not_new": true,
+      "history": [
+        {
+          "date": "2026-12-16",
+          "source_sha": "1d06cd49704ccb706a9994dae0589154694de1bc",
+          "status": "Carry optional cost estimate convention. December 9 reference and stale peer scope unchanged.",
+          "evidence": "2026-12-16-evaluation/verification.json"
+        }
+      ],
+      "latest_check": "2026-12-16"
     }
   ],
   "dropped_candidates": [
@@ -1838,6 +1902,16 @@
       "reason": "Full panel materialization alone does not establish future-dependent selection; explicit split/count architecture policy still open implementation.",
       "counterfactual": "Future-only mutation changes development scores or frozen family.",
       "evidence": "2026-12-15-mining/verification.json"
+    },
+    {
+      "date": "2026-12-16",
+      "id": "DROP-2026-12-16-NET-CLOSE-CAP",
+      "source_sha": "1d06cd49704ccb706a9994dae0589154694de1bc",
+      "kind": "product regression hypothesis",
+      "disposition": "dropped with independent corroboration",
+      "reason": "Reported net close equity and pre-cost open sizing have separate timing. Model below and above cap with paid costs can both reconcile.",
+      "counterfactual": "Pre-fee open gross beyond feasible cap outside tolerance, or explicit hard post-fee contract.",
+      "evidence": "2026-12-16-evaluation/verification.json"
     }
   ],
   "run_history": [
@@ -2112,6 +2186,21 @@
       "new_plausible": 0,
       "drops": 4,
       "evidence": "2026-12-15-mining/verification.json"
+    },
+    {
+      "date": "2026-12-16",
+      "run_id": "GA-2026-12-16-evaluation-0300-CET",
+      "audited_sha": "1d06cd49704ccb706a9994dae0589154694de1bc",
+      "verified_new": 0,
+      "new_plausible": 0,
+      "existing_rechecked": [
+        "BF-2026-10-26-1",
+        "RA-2026-11-15-1",
+        "GA-2026-10-31-2",
+        "GA-2026-12-02-1"
+      ],
+      "drops": 1,
+      "evidence": "2026-12-16-evaluation/verification.json"
     }
   ],
   "carried_cross_checks": [
@@ -2146,8 +2235,8 @@
       "evidence": "2026-11-19-integration/evidence.json"
     }
   ],
-  "current_visit": "Completed bounded factor-mining static and independent synthetic reference review; no new root, product acceptance blocked; whole audit incomplete.",
-  "date": "2026-12-15",
+  "current_visit": "Partial bounded evaluation; merged sizing verified in static/standard CI scope; qualified execution blocked; whole audit incomplete.",
+  "date": "2026-12-16",
   "performance_leads": [
     {
       "id": "OPEN-PERF-NET-SIZING-SCALE-001",

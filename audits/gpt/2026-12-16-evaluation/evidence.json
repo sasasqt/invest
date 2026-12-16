@@ -1,0 +1,136 @@
+{
+  "run_id": "GA-2026-12-16-evaluation-0300-CET",
+  "scheduled_for_berlin": "2026-12-16 03:00 CET",
+  "started_utc": "2026-12-16 02:04:29 UTC",
+  "prepared_clock_observation": "2026-12-16 02:16:18 UTC",
+  "budget_minutes": {
+    "total": 120,
+    "common": 20,
+    "field": 70,
+    "review_reporting": 30
+  },
+  "time_limits": "Actual compute allowance, helper resource usage and model/effort telemetry unavailable. All standalone references finished as short checks. No remote compute.",
+  "audited_source": {
+    "sha": "1d06cd49704ccb706a9994dae0589154694de1bc",
+    "tree": "d51a60b103dbe0d20eabf25d265854abedef30b7"
+  },
+  "previous_evaluation_source": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6",
+  "output_base": "f58c7912e0d44a80317b37bd10f575f115aa367b",
+  "started_checkpoint": "281c286dbf1b4bcce921cafc431a4dab81c2b412",
+  "pin_rechecked_before_preparation": "1d06cd49704ccb706a9994dae0589154694de1bc",
+  "protocol_commit": "bab6ba12399787496ba1108a9a368e00f8643441",
+  "protocol_verification": "methods.json",
+  "runner": {
+    "actual_sha": null,
+    "workflow_blob": "535399e4583266314fcf09a93fca6a61dd341d4d",
+    "lock_blob": "e9daf12b3804bb615babda39ac3097b30cc17168",
+    "blocked_runner_sha": "a73149d3cf8df7c133ea436a7787c5d5a2dc88b5",
+    "blocker": "INV-PR32-001",
+    "result": "No exact-source Isolated audit runtime run or pending job observed. Repository Actions event query empty. Workflow-specific endpoint unavailable. Available connector has rerun operations only, which do not substitute for permitted dispatch. No local credential filesystem isolation or installed-lock attestation. No product execution or remote dispatch."
+  },
+  "state_continuity": {
+    "prior_published_report": "8f3dcc503dedb7a7c9e6d70c9852afeb7958c29a",
+    "state_and_checkpoint_blob": "6cbb40941f0608cc281abe6ad0b4177b64b02ed6",
+    "prior_status": "published_verified",
+    "pending_jobs": [],
+    "known_missing_days_retained": [
+      "2026-11-01",
+      "2026-11-07",
+      "2026-11-08",
+      "2026-11-13",
+      "2026-11-20",
+      "2026-11-26",
+      "2026-11-27"
+    ],
+    "recorded_started_no_final": "2026-11-26",
+    "known_missing_status": "Other missing days remain unknown or not observed. No resource allowance inference.",
+    "weekly": "W50 already recorded; W51 pending Sunday or first subsequent report."
+  },
+  "standard_ci": {
+    "run": 49475065589,
+    "url": "https://github.com/sasasqt/invest/actions/runs/49475065589",
+    "head_sha": "1d06cd49704ccb706a9994dae0589154694de1bc",
+    "run_attempt": 1,
+    "checkout_logged": true,
+    "results": "6 jobs successful; 1607 passed and 1 skipped per matrix job. Strict mypy 37 files. Combined line+branch total 97.06%, 0 floor failures. Engine 97.03% against 96%. Standalone evaluation 411 passed, mining missing by design.",
+    "jobs": [
+      {
+        "id": 152304529298,
+        "python": "3.11.18",
+        "duration_test_s": 761.25
+      },
+      {
+        "id": 152304529268,
+        "python": "3.13.18",
+        "duration_test_s": 453.73
+      },
+      {
+        "id": 152304529249,
+        "duration_test_s": 135.82
+      }
+    ],
+    "commands": [
+      "uv sync --frozen",
+      "uv run mypy data-pipeline/data-preparation/src data-mining-framework/src strategy-evaluation/src scripts tests/type_checks",
+      "uv run pytest --cov=invest_data --cov=invest_mining --cov=invest_evaluation --cov-branch --cov-report=term-missing",
+      "uv run coverage json -q -o coverage.json",
+      "uv run python scripts/check_coverage_floors.py coverage.json"
+    ],
+    "floors": {
+      "total": 96,
+      "default": 90,
+      "engine": 96,
+      "requires_branch_data": true
+    },
+    "limitations": "Existing product CI jobs only. No auditor isolation or installed-origin proof, per-case test transcripts, or end-to-end rerun. Main failure/cancellation list no entries in visible last 30 days; exact-source run first attempt."
+  },
+  "encoding": {
+    "id": "BF-2026-11-14-5",
+    "merge39": "613ed5b20c27b4bb8dbbeeec49ef0e88acf4c1c8",
+    "merge51": "e79f0dcb5b7b9ec7c675e57d806ae4e816521003",
+    "source_ancestry_checked": true,
+    "inputs": [
+      "--data",
+      "--universe",
+      "--fundamentals"
+    ],
+    "fixture": "https://github.com/sasasqt/invest/blob/1d06cd49704ccb706a9994dae0589154694de1bc/data-mining-framework/tests/test_scale_check.py#L657-L693",
+    "status": "Current standard CI aggregate. Each synthetic non-UTF-8 case asserts flag/path mismatch exit and no ledger/output. Per-case transcripts unavailable."
+  },
+  "windows": {
+    "ids": [
+      "REVIEW-40",
+      "REVIEW-41"
+    ],
+    "owner": "engineering",
+    "current_pr66_head": "448fa537cc156ff7dfb71e5b9996b690a06208e1",
+    "state": "open and stale merge preview compared to current main",
+    "historical_merge_sha": "ff626ba1c1c00c2ab4dbea31287966775dc90d2c",
+    "historical_parent_sha": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6",
+    "observed_job": "https://github.com/sasasqt/invest/actions/runs/45479385159/job/138748119619",
+    "status": "Historical native Git Bash and Python synthetic replay and unchanged bytes after invalid benchmark refusal. Success-path append LF/CRLF and exact capture dates pending. PR36 host tests separate.",
+    "followup": "https://github.com/sasasqt/invest/pull/66#issuecomment-7261749977"
+  },
+  "review": {
+    "blind_helper": 1,
+    "deciding_helpers": 0,
+    "independent_record": "reviewer2-initial.md",
+    "reconciliation": "reviewer2.md",
+    "reviews_complete_for_selected_candidates": 5,
+    "elapsed_limits": "Helper active from about 02:08 to 02:12 UTC; effort metadata unavailable.",
+    "local_product_runs": 0
+  },
+  "peer": {
+    "sha": "4f1a834c1ad92d9248b6fab13b3f7374189ee520",
+    "date": "2026-11-29",
+    "staleness_days": 17,
+    "review": "Current source corroborates zero-volume dataflow; historical peer repeat remains source-specific. RA-2026-11-29-4 earlier arithmetic retained."
+  },
+  "next_checks": [
+    "Qualified synthetic constrained-open matrix including post-fee book, same-side target, reversal, and fill-session zero-volume with positive trailing ADV.",
+    "Paired synthetic 252-session CLI settlement and no-event through daily.csv, metrics, information ratio, verdict and report. Check price basis as separate prerequisite.",
+    "Matching native Windows ledger byte and captured date controls."
+  ],
+  "data_scope": "New calculations used only literal synthetic inputs. Existing CI read via logs, no reserved market files or committed research outputs accessed.",
+  "artifacts": "No fresh saved product artifacts or benchmark comparisons. Audit outputs only. Keep other fields unscheduled; repository incomplete."
+}

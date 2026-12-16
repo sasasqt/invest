@@ -1,0 +1,97 @@
+{
+  "source_sha": "1d06cd49704ccb706a9994dae0589154694de1bc",
+  "source_parent": "1ba70fcd7227678e9fe80414d410b231fb15ac59",
+  "protocol_commit": "bab6ba12399787496ba1108a9a368e00f8643441",
+  "scope": "Static, exact-SHA existing CI, and two independent synthetic reference calculations. Each arithmetic check repeated; no untouched-source reproduction by the audit.",
+  "candidates": [
+    {
+      "id": "BF-2026-10-26-1",
+      "aliases": [
+        "REVIEW-27"
+      ],
+      "kind": "existing product defect fix",
+      "severity": "medium historical",
+      "confidence": "high for static and exact-SHA fixture scope",
+      "reviewer1": "keep bounded fix verification",
+      "reviewer2": "agree; staged 0.5x and 2x books, reversal and paid cost cases",
+      "expected_actual": "Typical pre-fee gross bounded by L times equity except retained exposure alone or numerical tolerance. Reference gross 0.80 against 1.20 blocked prior basis and 0.89 partial prior basis. Fixture assertions and aggregate CI support the current source path.",
+      "controls": "Fully liquid baseline keeps full-equity sizing. Unavoidable retained-only gross 0.90 with zero new allocation. Independent 0.5x and 2x checks, plus repeated reversal.",
+      "source": "engine.py:217–243,437–611,754–759,782–801; test_unsold_value_sizing.py:129–224,257–319,367–436",
+      "siblings_checked": "short cover, capped reversal, repeated trim, stress and quantile caller, manifest warning and close exposure",
+      "final": "bounded resolved; qualified acceptance pending",
+      "change_condition": "Matched parent/head positive-fee product case violates pre-fee budget or cost/cash conservation."
+    },
+    {
+      "id": "DROP-2026-12-16-NET-CLOSE-CAP",
+      "kind": "candidate regression",
+      "severity": "none established",
+      "confidence": "high for distinction",
+      "reviewer1": "drop post-fee reporting as proof of pre-fee sizing regression",
+      "reviewer2": "agree; wording can more precisely name pre-fee equity. No hard net-close cap requirement found.",
+      "expected_actual": "Reference gross 800 / pre-fee equity 1000 = 0.8; 800 / (1000 − 6.20) = 4000/4969 after fees.",
+      "controls": "No-fee reference measures 0.8 at unchanged marks.",
+      "source": "engine.py:447–448,461–479,581,782–792; config.py:30–39,97–104; reporting.py:43–58,135–138",
+      "final": "dropped as product regression; documentation qualifier retained in audit",
+      "drop_counterfactual": "A hard post-fee contractual cap, or excessive pre-fee gross on a feasible opening book outside solver tolerance."
+    },
+    {
+      "id": "BF-2026-10-26-1",
+      "kind": "status contradiction",
+      "severity": "informational dated mirror",
+      "confidence": "high for current PR state",
+      "reviewer1": "keep discrepancy as historical status, same ID",
+      "reviewer2": "agree; both mirrors have explicit snapshot dates",
+      "source": "docs/audits/open-bugs.md:1–14; docs/audits/bug-fix.md:1–14; TODO.md:58",
+      "duplicate": "Earlier #57 docs-only mirror refresh preceding #64 merge by 12 seconds on Dec 11; no new defect ID.",
+      "final": "historical snapshot retained; current source supersedes disposition"
+    },
+    {
+      "id": "RA-2026-11-15-1",
+      "aliases": [
+        "REVIEW-55"
+      ],
+      "kind": "known peer forecast and fill-volume guard",
+      "severity": "low historical; no newly demonstrated impact",
+      "confidence": "high dataflow, current runtime plausible",
+      "reviewer1": "keep historical check and current trace",
+      "reviewer2": "agree, same order planner also applies to exits and covers",
+      "source": "engine.py:217–243,289–296,332–351,483–497,696–713; TODO.md:87",
+      "expected_actual": "A positive trailing estimate can permit a hypothetical 160-share allocation on a priced zero-volume fill date. Exhausted estimate rejects. Source trace lacks a fill-session volume guard.",
+      "controls": "Missing open rejects; all-zero window rejects; current zero-volume run unavailable.",
+      "duplicate": "RA-2026-11-15-2 recommendation; #57 only refreshed mirrors; no new root",
+      "final": "agree static, current runtime not checked",
+      "change_condition": "Qualified synthetic zero-volume execution confirms guard behavior at present-bar and delayed fills."
+    },
+    {
+      "id": "GA-2026-12-02-1",
+      "related": [
+        "GA-2026-10-31-2",
+        "REVIEW-24"
+      ],
+      "kind": "carried settlement contract and acceptance",
+      "severity": "medium existing",
+      "confidence": "high static contract scope",
+      "reviewer1": "keep known unit gap and paired CLI acceptance",
+      "reviewer2": "agree; tested synthetic basis-equal value and constructed different quote basis",
+      "source": "engine.py:124–190,620–655,803–810; cli.py:121–136,254–305; test_stats_and_cli.py:205–281; validation.py:192–203",
+      "expected_actual": "Same-basis book settles ten units marked at 10 using price 8, cash 80 and P&L −20. Using quote 16 unchanged instead produces cash 160 and P&L +60. Supplied input and provenance carry no basis. Direct benchmark event correction present.",
+      "controls": "Zero settlement invariant and current same-basis fixture. Paired 252-session CLI and window edge control not run.",
+      "final": "known basis risk open; existing direct benchmark correction retained",
+      "change_condition": "Explicit settlement quote basis/conversion provenance and qualified paired end-to-end acceptance."
+    }
+  ],
+  "independence_closing": "Reviewer 2 checked engine sizing, public config, CLI settlement provenance and report fixtures. Remaining checks prioritize isolated end-to-end, wider sibling reporting, and numerical evidence near extreme tolerances.",
+  "evidence_paths": [
+    "oracle.py",
+    "oracle.json",
+    "reviewer1-initial.md",
+    "reviewer2-initial.md",
+    "reviewer2.md",
+    "reviewer2-oracle.py",
+    "reviewer2-oracle.txt",
+    "reviewer2-reversal.py",
+    "reviewer2-reversal.txt",
+    "reading.json"
+  ],
+  "verifier_b": "No substantive disagreement."
+}

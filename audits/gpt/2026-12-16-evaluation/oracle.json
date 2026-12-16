@@ -1,0 +1,67 @@
+{
+  "scope": "synthetic arithmetic only; no engine or CLI execution",
+  "open_equity": "1000",
+  "configured_gross": "4/5",
+  "books": {
+    "blocked_exit": {
+      "scale": "500",
+      "retained_gross": "400",
+      "free_gross": "400",
+      "gross_at_open": "4/5",
+      "old_full_equity_gross": "6/5",
+      "cash": "200",
+      "equity": "1000",
+      "costs": "0",
+      "same_mark_reported_gross": "4/5"
+    },
+    "partial_same_side_trim": {
+      "scale": "850",
+      "retained_gross": "290",
+      "free_gross": "510",
+      "gross_at_open": "4/5",
+      "old_full_equity_gross": "89/100",
+      "cash": "969/5",
+      "equity": "4969/5",
+      "costs": "31/5",
+      "same_mark_reported_gross": "4000/4969"
+    },
+    "blocked_short_cover": {
+      "scale": "1375/2",
+      "retained_gross": "250",
+      "free_gross": "550",
+      "gross_at_open": "4/5",
+      "old_full_equity_gross": "21/20",
+      "cash": "700",
+      "equity": "1000",
+      "costs": "0",
+      "same_mark_reported_gross": "4/5"
+    },
+    "full_fill_control": {
+      "scale": "1000",
+      "cash": "200",
+      "equity": "1000",
+      "costs": "0",
+      "same_mark_reported_gross": "4/5"
+    },
+    "unavoidable_excess_control": {
+      "scale": "0",
+      "cash": "100",
+      "equity": "1000",
+      "costs": "0",
+      "same_mark_reported_gross": "9/10"
+    }
+  },
+  "zero_fill_volume_control": {
+    "decision_window_dollar_volumes": [
+      90000,
+      30000,
+      0
+    ],
+    "fill_session_volume": 0,
+    "fill_open": 25,
+    "max_participation": "1/10",
+    "estimated_capacity_shares": "160",
+    "physical_capacity_shares": 0,
+    "all_zero_adv_control_capacity": 0
+  }
+}
