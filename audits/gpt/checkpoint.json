@@ -24,7 +24,7 @@
     "execution": "Blocked without credential isolation and exact installed graph. Audit reference code only.",
     "lock": "Canonical lock recorded. Standard CI frozen sync evidence. No local installed-lock attestation.",
     "platforms": "Same-SHA Linux standard CI, historical Windows PR66 preview only.",
-    "publication": "Started checkpoint verified, final prepared."
+    "publication": "Verified started checkpoint and report publication with a guarded single-parent update."
   },
   "steps": {
     "preflight": "complete for static scope",
@@ -34,8 +34,8 @@
     "workflows": "none dispatched",
     "benchmarks": "unscheduled",
     "research": "unscheduled",
-    "report": "prepared",
-    "publication": "prepared_not_published"
+    "report": "published",
+    "publication": "published_verified"
   },
   "status": "Partial bounded evaluation; merged sizing verified in static/standard CI scope; qualified execution blocked; whole audit incomplete.",
   "last_audited_sha": "1d06cd49704ccb706a9994dae0589154694de1bc",
@@ -1485,7 +1485,204 @@
   ],
   "publication": {
     "run_id": "GA-2026-12-16-evaluation-0300-CET",
-    "status": "prepared_not_published"
+    "status": "published_verified",
+    "branch": "gpt/repo-audits",
+    "report_commit": "8077d582d5be79887ee7635ac8733b9171c5f666",
+    "report_url": "https://github.com/sasasqt/invest/blob/8077d582d5be79887ee7635ac8733b9171c5f666/audits/gpt/2026-12-16.md",
+    "evidence_url": "https://github.com/sasasqt/invest/blob/8077d582d5be79887ee7635ac8733b9171c5f666/audits/gpt/2026-12-16-evaluation/evidence.json",
+    "parent": "281c286dbf1b4bcce921cafc431a4dab81c2b412",
+    "tree": "63db8c6696839f39f721a5b22748605610fc6103",
+    "verified_utc": "2026-12-16T02:17:57+00:00",
+    "elapsed_seconds_from_supplied_start": 808,
+    "audited_sha": "1d06cd49704ccb706a9994dae0589154694de1bc",
+    "source_final": "1d06cd49704ccb706a9994dae0589154694de1bc",
+    "changed_paths": [
+      "audits/gpt/2026-12-16-evaluation/evidence.json",
+      "audits/gpt/2026-12-16-evaluation/methods.json",
+      "audits/gpt/2026-12-16-evaluation/oracle.json",
+      "audits/gpt/2026-12-16-evaluation/oracle.py",
+      "audits/gpt/2026-12-16-evaluation/reading.json",
+      "audits/gpt/2026-12-16-evaluation/reviewer1-initial.md",
+      "audits/gpt/2026-12-16-evaluation/reviewer2-initial.md",
+      "audits/gpt/2026-12-16-evaluation/reviewer2-oracle.py",
+      "audits/gpt/2026-12-16-evaluation/reviewer2-oracle.txt",
+      "audits/gpt/2026-12-16-evaluation/reviewer2-ranges.json",
+      "audits/gpt/2026-12-16-evaluation/reviewer2-reversal.py",
+      "audits/gpt/2026-12-16-evaluation/reviewer2-reversal.txt",
+      "audits/gpt/2026-12-16-evaluation/reviewer2.md",
+      "audits/gpt/2026-12-16-evaluation/verification.json",
+      "audits/gpt/2026-12-16.md",
+      "audits/gpt/checkpoint.json",
+      "audits/gpt/coverage-map.json",
+      "audits/gpt/coverage-map.md",
+      "audits/gpt/coverage.csv",
+      "audits/gpt/cross-check.md",
+      "audits/gpt/exploration.json",
+      "audits/gpt/findings.json",
+      "audits/gpt/findings.md",
+      "audits/gpt/overlap.csv",
+      "audits/gpt/state.json",
+      "audits/gpt/validation.csv"
+    ],
+    "verified_blobs": [
+      {
+        "path": "audits/gpt/2026-12-16-evaluation/evidence.json",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "438930831180ebc473995aa37868f08af83bde1a"
+      },
+      {
+        "path": "audits/gpt/2026-12-16-evaluation/methods.json",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "c7156990e40d90855ee24318eec00ea916984f1f"
+      },
+      {
+        "path": "audits/gpt/2026-12-16-evaluation/oracle.json",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "53f7d6e4eb90a6a9f03ced8cbbb582d369b996a0"
+      },
+      {
+        "path": "audits/gpt/2026-12-16-evaluation/oracle.py",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "a99dc22c526b1911257bc0a4ec34db1e5b8d661c"
+      },
+      {
+        "path": "audits/gpt/2026-12-16-evaluation/reading.json",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "7915eeefae62ab96fb18a95edf637eb51eb0423e"
+      },
+      {
+        "path": "audits/gpt/2026-12-16-evaluation/reviewer1-initial.md",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "5159ed1553099463e4278171042fe56b8907c714"
+      },
+      {
+        "path": "audits/gpt/2026-12-16-evaluation/reviewer2-initial.md",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "376754f4b9f380e2caf83c9f2a9b5e3ffd667261"
+      },
+      {
+        "path": "audits/gpt/2026-12-16-evaluation/reviewer2-oracle.py",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "af56e189cb1917c1c5a6af15c6aa3d9cce047ad3"
+      },
+      {
+        "path": "audits/gpt/2026-12-16-evaluation/reviewer2-oracle.txt",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "f4338473d99f7278e96926a6d9c6465e4d28dbb8"
+      },
+      {
+        "path": "audits/gpt/2026-12-16-evaluation/reviewer2-ranges.json",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "b5fada9857dfab797d9e85804ac003a7aac3b273"
+      },
+      {
+        "path": "audits/gpt/2026-12-16-evaluation/reviewer2-reversal.py",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "33163dffd7eac0cfc6b0fde04c05dacb022702bd"
+      },
+      {
+        "path": "audits/gpt/2026-12-16-evaluation/reviewer2-reversal.txt",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "793bc509e2666d2d8a61d3dcbd63522b55e70424"
+      },
+      {
+        "path": "audits/gpt/2026-12-16-evaluation/reviewer2.md",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "44473d1d20b099679bca8cbff4413225fc644f42"
+      },
+      {
+        "path": "audits/gpt/2026-12-16-evaluation/verification.json",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "0d5f09b90530ecba7c94335892fb7cfffe906cc8"
+      },
+      {
+        "path": "audits/gpt/2026-12-16.md",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "340823d6135966d0fb7d131c906339b8a823c7f4"
+      },
+      {
+        "path": "audits/gpt/checkpoint.json",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "8708006631742ee5631a706c45ae89f1c76a6a16"
+      },
+      {
+        "path": "audits/gpt/coverage-map.json",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "e399d563c29eda7e91339568fc5ef75aafd2d706"
+      },
+      {
+        "path": "audits/gpt/coverage-map.md",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "eecd7ede03251cf474992ec7bbdd99e036fd1e42"
+      },
+      {
+        "path": "audits/gpt/coverage.csv",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "b14b217c6e87bef34e7929795377a3d7e225fb45"
+      },
+      {
+        "path": "audits/gpt/cross-check.md",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "8b2acb1be3f4be706b4598315c5ad91b77057c88"
+      },
+      {
+        "path": "audits/gpt/exploration.json",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "50740d6fba7c5ce3579e33637b3139d486fbc7a0"
+      },
+      {
+        "path": "audits/gpt/findings.json",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "4ed559efe4527f43bb5147aec7d0acfd9f901c9d"
+      },
+      {
+        "path": "audits/gpt/findings.md",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "4f81358e58b33384a95ac2f64b7f803934f1519f"
+      },
+      {
+        "path": "audits/gpt/overlap.csv",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "faa6383c69d21c9ea5b1a571966eb93ed43f4f21"
+      },
+      {
+        "path": "audits/gpt/state.json",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "8708006631742ee5631a706c45ae89f1c76a6a16"
+      },
+      {
+        "path": "audits/gpt/validation.csv",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "2d308c59a22de0cb497b989ed59d473238a2c02a"
+      }
+    ],
+    "verification": "Single-parent diff exactly matched the 26 authorized audit files and canonical Git blob IDs. Non-forced expected-head update read back. Root README and other out-of-scope leaves preserved. Canonical report, evidence, verification and state contents read back from remote commit."
   },
   "safe_resume": {
     "scope": "evaluation",
@@ -1525,7 +1722,7 @@
       "ADV-2026-12-13-2"
     ]
   },
-  "total_elapsed_seconds_to_publication_verified": 795,
+  "total_elapsed_seconds_to_publication_verified": 808,
   "execution_recovery": {
     "date": "2026-10-31",
     "report": "audits/gpt/2026-10-31-runtime-validation.md",
@@ -3488,7 +3685,7 @@
       "effort": null,
       "peer_sha": "4f1a834c1ad92d9248b6fab13b3f7374189ee520",
       "status": "Partial bounded evaluation; merged sizing verified in static/standard CI scope; qualified execution blocked; whole audit incomplete.",
-      "publication_status": "prepared_not_published",
+      "publication_status": "published_verified",
       "report": "2026-12-16.md",
       "evidence": "2026-12-16-evaluation/evidence.json",
       "scope_counts": {
@@ -3503,7 +3700,10 @@
         "helper_scope_lines": 1992,
         "helper_overlap_lines": 996
       },
-      "next": "Qualified pre-fee open-fill matrix including cost and zero fill-session volume, then paired settlement and no-event CLI information ratio/verdict with same-basis and explicit unit controls. While blocked, retain and advance oldest feasible evaluator consumers."
+      "next": "Qualified pre-fee open-fill matrix including cost and zero fill-session volume, then paired settlement and no-event CLI information ratio/verdict with same-basis and explicit unit controls. While blocked, retain and advance oldest feasible evaluator consumers.",
+      "verified_report_commit": "8077d582d5be79887ee7635ac8733b9171c5f666",
+      "publication_receipt": "2026-12-16-evaluation/publication.json",
+      "completed_utc": "2026-12-16T02:17:57+00:00"
     }
   ],
   "latest_current_run_evidence": "2026-12-16-evaluation/evidence.json",
@@ -18220,13 +18420,14 @@
     "current_unread_paths": 69
   },
   "prepared_utc": "2026-12-16T02:16:35+00:00",
-  "elapsed_wall_seconds_from_supplied_run_context": 720,
+  "elapsed_wall_seconds_from_supplied_run_context": 808,
   "elapsed_clock_limitation": "Wall-clock difference from scheduled run start; not exclusive model/tool CPU.",
   "delivery_observation": {
-    "date": "2026-12-15",
-    "main_sha": "0753558f9d44fe24db73518d8e2138267da9ebce",
-    "source_advanced": false,
-    "report_commit": "8f3dcc503dedb7a7c9e6d70c9852afeb7958c29a"
+    "date": "2026-12-16",
+    "source_sha": "1d06cd49704ccb706a9994dae0589154694de1bc",
+    "main_at_verification": "1d06cd49704ccb706a9994dae0589154694de1bc",
+    "outcome": "Verified bounded audit report publication and readback.",
+    "evidence": "2026-12-16-evaluation/publication.json"
   },
   "prior_run_snapshots": [
     {
@@ -19483,7 +19684,7 @@
     "effort": null,
     "peer_sha": "4f1a834c1ad92d9248b6fab13b3f7374189ee520",
     "status": "Partial bounded evaluation; merged sizing verified in static/standard CI scope; qualified execution blocked; whole audit incomplete.",
-    "publication_status": "prepared_not_published",
+    "publication_status": "published_verified",
     "report": "2026-12-16.md",
     "evidence": "2026-12-16-evaluation/evidence.json",
     "scope_counts": {
@@ -19498,7 +19699,10 @@
       "helper_scope_lines": 1992,
       "helper_overlap_lines": 996
     },
-    "next": "Qualified pre-fee open-fill matrix including cost and zero fill-session volume, then paired settlement and no-event CLI information ratio/verdict with same-basis and explicit unit controls. While blocked, retain and advance oldest feasible evaluator consumers."
+    "next": "Qualified pre-fee open-fill matrix including cost and zero fill-session volume, then paired settlement and no-event CLI information ratio/verdict with same-basis and explicit unit controls. While blocked, retain and advance oldest feasible evaluator consumers.",
+    "verified_report_commit": "8077d582d5be79887ee7635ac8733b9171c5f666",
+    "publication_receipt": "2026-12-16-evaluation/publication.json",
+    "completed_utc": "2026-12-16T02:17:57+00:00"
   },
   "publication_history": [
     {
@@ -22061,11 +22265,409 @@
         }
       ],
       "verification": "Single-parent audit-only commit; exact leaf delta and canonical blob SHAs match remote tree; original root README and peer/out-of-scope entries preserved; expected-head nonforced update; canonical report, evidence, verification and state readback matched."
+    },
+    {
+      "run_id": "GA-2026-12-16-evaluation-0300-CET",
+      "status": "published_verified",
+      "branch": "gpt/repo-audits",
+      "report_commit": "8077d582d5be79887ee7635ac8733b9171c5f666",
+      "report_url": "https://github.com/sasasqt/invest/blob/8077d582d5be79887ee7635ac8733b9171c5f666/audits/gpt/2026-12-16.md",
+      "evidence_url": "https://github.com/sasasqt/invest/blob/8077d582d5be79887ee7635ac8733b9171c5f666/audits/gpt/2026-12-16-evaluation/evidence.json",
+      "parent": "281c286dbf1b4bcce921cafc431a4dab81c2b412",
+      "tree": "63db8c6696839f39f721a5b22748605610fc6103",
+      "verified_utc": "2026-12-16T02:17:57+00:00",
+      "elapsed_seconds_from_supplied_start": 808,
+      "audited_sha": "1d06cd49704ccb706a9994dae0589154694de1bc",
+      "source_final": "1d06cd49704ccb706a9994dae0589154694de1bc",
+      "changed_paths": [
+        "audits/gpt/2026-12-16-evaluation/evidence.json",
+        "audits/gpt/2026-12-16-evaluation/methods.json",
+        "audits/gpt/2026-12-16-evaluation/oracle.json",
+        "audits/gpt/2026-12-16-evaluation/oracle.py",
+        "audits/gpt/2026-12-16-evaluation/reading.json",
+        "audits/gpt/2026-12-16-evaluation/reviewer1-initial.md",
+        "audits/gpt/2026-12-16-evaluation/reviewer2-initial.md",
+        "audits/gpt/2026-12-16-evaluation/reviewer2-oracle.py",
+        "audits/gpt/2026-12-16-evaluation/reviewer2-oracle.txt",
+        "audits/gpt/2026-12-16-evaluation/reviewer2-ranges.json",
+        "audits/gpt/2026-12-16-evaluation/reviewer2-reversal.py",
+        "audits/gpt/2026-12-16-evaluation/reviewer2-reversal.txt",
+        "audits/gpt/2026-12-16-evaluation/reviewer2.md",
+        "audits/gpt/2026-12-16-evaluation/verification.json",
+        "audits/gpt/2026-12-16.md",
+        "audits/gpt/checkpoint.json",
+        "audits/gpt/coverage-map.json",
+        "audits/gpt/coverage-map.md",
+        "audits/gpt/coverage.csv",
+        "audits/gpt/cross-check.md",
+        "audits/gpt/exploration.json",
+        "audits/gpt/findings.json",
+        "audits/gpt/findings.md",
+        "audits/gpt/overlap.csv",
+        "audits/gpt/state.json",
+        "audits/gpt/validation.csv"
+      ],
+      "verified_blobs": [
+        {
+          "path": "audits/gpt/2026-12-16-evaluation/evidence.json",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "438930831180ebc473995aa37868f08af83bde1a"
+        },
+        {
+          "path": "audits/gpt/2026-12-16-evaluation/methods.json",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "c7156990e40d90855ee24318eec00ea916984f1f"
+        },
+        {
+          "path": "audits/gpt/2026-12-16-evaluation/oracle.json",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "53f7d6e4eb90a6a9f03ced8cbbb582d369b996a0"
+        },
+        {
+          "path": "audits/gpt/2026-12-16-evaluation/oracle.py",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "a99dc22c526b1911257bc0a4ec34db1e5b8d661c"
+        },
+        {
+          "path": "audits/gpt/2026-12-16-evaluation/reading.json",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "7915eeefae62ab96fb18a95edf637eb51eb0423e"
+        },
+        {
+          "path": "audits/gpt/2026-12-16-evaluation/reviewer1-initial.md",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "5159ed1553099463e4278171042fe56b8907c714"
+        },
+        {
+          "path": "audits/gpt/2026-12-16-evaluation/reviewer2-initial.md",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "376754f4b9f380e2caf83c9f2a9b5e3ffd667261"
+        },
+        {
+          "path": "audits/gpt/2026-12-16-evaluation/reviewer2-oracle.py",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "af56e189cb1917c1c5a6af15c6aa3d9cce047ad3"
+        },
+        {
+          "path": "audits/gpt/2026-12-16-evaluation/reviewer2-oracle.txt",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "f4338473d99f7278e96926a6d9c6465e4d28dbb8"
+        },
+        {
+          "path": "audits/gpt/2026-12-16-evaluation/reviewer2-ranges.json",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "b5fada9857dfab797d9e85804ac003a7aac3b273"
+        },
+        {
+          "path": "audits/gpt/2026-12-16-evaluation/reviewer2-reversal.py",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "33163dffd7eac0cfc6b0fde04c05dacb022702bd"
+        },
+        {
+          "path": "audits/gpt/2026-12-16-evaluation/reviewer2-reversal.txt",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "793bc509e2666d2d8a61d3dcbd63522b55e70424"
+        },
+        {
+          "path": "audits/gpt/2026-12-16-evaluation/reviewer2.md",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "44473d1d20b099679bca8cbff4413225fc644f42"
+        },
+        {
+          "path": "audits/gpt/2026-12-16-evaluation/verification.json",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "0d5f09b90530ecba7c94335892fb7cfffe906cc8"
+        },
+        {
+          "path": "audits/gpt/2026-12-16.md",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "340823d6135966d0fb7d131c906339b8a823c7f4"
+        },
+        {
+          "path": "audits/gpt/checkpoint.json",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "8708006631742ee5631a706c45ae89f1c76a6a16"
+        },
+        {
+          "path": "audits/gpt/coverage-map.json",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "e399d563c29eda7e91339568fc5ef75aafd2d706"
+        },
+        {
+          "path": "audits/gpt/coverage-map.md",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "eecd7ede03251cf474992ec7bbdd99e036fd1e42"
+        },
+        {
+          "path": "audits/gpt/coverage.csv",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "b14b217c6e87bef34e7929795377a3d7e225fb45"
+        },
+        {
+          "path": "audits/gpt/cross-check.md",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "8b2acb1be3f4be706b4598315c5ad91b77057c88"
+        },
+        {
+          "path": "audits/gpt/exploration.json",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "50740d6fba7c5ce3579e33637b3139d486fbc7a0"
+        },
+        {
+          "path": "audits/gpt/findings.json",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "4ed559efe4527f43bb5147aec7d0acfd9f901c9d"
+        },
+        {
+          "path": "audits/gpt/findings.md",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "4f81358e58b33384a95ac2f64b7f803934f1519f"
+        },
+        {
+          "path": "audits/gpt/overlap.csv",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "faa6383c69d21c9ea5b1a571966eb93ed43f4f21"
+        },
+        {
+          "path": "audits/gpt/state.json",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "8708006631742ee5631a706c45ae89f1c76a6a16"
+        },
+        {
+          "path": "audits/gpt/validation.csv",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "2d308c59a22de0cb497b989ed59d473238a2c02a"
+        }
+      ],
+      "verification": "Single-parent diff exactly matched the 26 authorized audit files and canonical Git blob IDs. Non-forced expected-head update read back. Root README and other out-of-scope leaves preserved. Canonical report, evidence, verification and state contents read back from remote commit."
     }
   ],
   "publication_current_run": {
     "run_id": "GA-2026-12-16-evaluation-0300-CET",
-    "status": "prepared_not_published"
+    "status": "published_verified",
+    "branch": "gpt/repo-audits",
+    "report_commit": "8077d582d5be79887ee7635ac8733b9171c5f666",
+    "report_url": "https://github.com/sasasqt/invest/blob/8077d582d5be79887ee7635ac8733b9171c5f666/audits/gpt/2026-12-16.md",
+    "evidence_url": "https://github.com/sasasqt/invest/blob/8077d582d5be79887ee7635ac8733b9171c5f666/audits/gpt/2026-12-16-evaluation/evidence.json",
+    "parent": "281c286dbf1b4bcce921cafc431a4dab81c2b412",
+    "tree": "63db8c6696839f39f721a5b22748605610fc6103",
+    "verified_utc": "2026-12-16T02:17:57+00:00",
+    "elapsed_seconds_from_supplied_start": 808,
+    "audited_sha": "1d06cd49704ccb706a9994dae0589154694de1bc",
+    "source_final": "1d06cd49704ccb706a9994dae0589154694de1bc",
+    "changed_paths": [
+      "audits/gpt/2026-12-16-evaluation/evidence.json",
+      "audits/gpt/2026-12-16-evaluation/methods.json",
+      "audits/gpt/2026-12-16-evaluation/oracle.json",
+      "audits/gpt/2026-12-16-evaluation/oracle.py",
+      "audits/gpt/2026-12-16-evaluation/reading.json",
+      "audits/gpt/2026-12-16-evaluation/reviewer1-initial.md",
+      "audits/gpt/2026-12-16-evaluation/reviewer2-initial.md",
+      "audits/gpt/2026-12-16-evaluation/reviewer2-oracle.py",
+      "audits/gpt/2026-12-16-evaluation/reviewer2-oracle.txt",
+      "audits/gpt/2026-12-16-evaluation/reviewer2-ranges.json",
+      "audits/gpt/2026-12-16-evaluation/reviewer2-reversal.py",
+      "audits/gpt/2026-12-16-evaluation/reviewer2-reversal.txt",
+      "audits/gpt/2026-12-16-evaluation/reviewer2.md",
+      "audits/gpt/2026-12-16-evaluation/verification.json",
+      "audits/gpt/2026-12-16.md",
+      "audits/gpt/checkpoint.json",
+      "audits/gpt/coverage-map.json",
+      "audits/gpt/coverage-map.md",
+      "audits/gpt/coverage.csv",
+      "audits/gpt/cross-check.md",
+      "audits/gpt/exploration.json",
+      "audits/gpt/findings.json",
+      "audits/gpt/findings.md",
+      "audits/gpt/overlap.csv",
+      "audits/gpt/state.json",
+      "audits/gpt/validation.csv"
+    ],
+    "verified_blobs": [
+      {
+        "path": "audits/gpt/2026-12-16-evaluation/evidence.json",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "438930831180ebc473995aa37868f08af83bde1a"
+      },
+      {
+        "path": "audits/gpt/2026-12-16-evaluation/methods.json",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "c7156990e40d90855ee24318eec00ea916984f1f"
+      },
+      {
+        "path": "audits/gpt/2026-12-16-evaluation/oracle.json",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "53f7d6e4eb90a6a9f03ced8cbbb582d369b996a0"
+      },
+      {
+        "path": "audits/gpt/2026-12-16-evaluation/oracle.py",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "a99dc22c526b1911257bc0a4ec34db1e5b8d661c"
+      },
+      {
+        "path": "audits/gpt/2026-12-16-evaluation/reading.json",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "7915eeefae62ab96fb18a95edf637eb51eb0423e"
+      },
+      {
+        "path": "audits/gpt/2026-12-16-evaluation/reviewer1-initial.md",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "5159ed1553099463e4278171042fe56b8907c714"
+      },
+      {
+        "path": "audits/gpt/2026-12-16-evaluation/reviewer2-initial.md",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "376754f4b9f380e2caf83c9f2a9b5e3ffd667261"
+      },
+      {
+        "path": "audits/gpt/2026-12-16-evaluation/reviewer2-oracle.py",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "af56e189cb1917c1c5a6af15c6aa3d9cce047ad3"
+      },
+      {
+        "path": "audits/gpt/2026-12-16-evaluation/reviewer2-oracle.txt",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "f4338473d99f7278e96926a6d9c6465e4d28dbb8"
+      },
+      {
+        "path": "audits/gpt/2026-12-16-evaluation/reviewer2-ranges.json",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "b5fada9857dfab797d9e85804ac003a7aac3b273"
+      },
+      {
+        "path": "audits/gpt/2026-12-16-evaluation/reviewer2-reversal.py",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "33163dffd7eac0cfc6b0fde04c05dacb022702bd"
+      },
+      {
+        "path": "audits/gpt/2026-12-16-evaluation/reviewer2-reversal.txt",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "793bc509e2666d2d8a61d3dcbd63522b55e70424"
+      },
+      {
+        "path": "audits/gpt/2026-12-16-evaluation/reviewer2.md",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "44473d1d20b099679bca8cbff4413225fc644f42"
+      },
+      {
+        "path": "audits/gpt/2026-12-16-evaluation/verification.json",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "0d5f09b90530ecba7c94335892fb7cfffe906cc8"
+      },
+      {
+        "path": "audits/gpt/2026-12-16.md",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "340823d6135966d0fb7d131c906339b8a823c7f4"
+      },
+      {
+        "path": "audits/gpt/checkpoint.json",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "8708006631742ee5631a706c45ae89f1c76a6a16"
+      },
+      {
+        "path": "audits/gpt/coverage-map.json",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "e399d563c29eda7e91339568fc5ef75aafd2d706"
+      },
+      {
+        "path": "audits/gpt/coverage-map.md",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "eecd7ede03251cf474992ec7bbdd99e036fd1e42"
+      },
+      {
+        "path": "audits/gpt/coverage.csv",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "b14b217c6e87bef34e7929795377a3d7e225fb45"
+      },
+      {
+        "path": "audits/gpt/cross-check.md",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "8b2acb1be3f4be706b4598315c5ad91b77057c88"
+      },
+      {
+        "path": "audits/gpt/exploration.json",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "50740d6fba7c5ce3579e33637b3139d486fbc7a0"
+      },
+      {
+        "path": "audits/gpt/findings.json",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "4ed559efe4527f43bb5147aec7d0acfd9f901c9d"
+      },
+      {
+        "path": "audits/gpt/findings.md",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "4f81358e58b33384a95ac2f64b7f803934f1519f"
+      },
+      {
+        "path": "audits/gpt/overlap.csv",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "faa6383c69d21c9ea5b1a571966eb93ed43f4f21"
+      },
+      {
+        "path": "audits/gpt/state.json",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "8708006631742ee5631a706c45ae89f1c76a6a16"
+      },
+      {
+        "path": "audits/gpt/validation.csv",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "2d308c59a22de0cb497b989ed59d473238a2c02a"
+      }
+    ],
+    "verification": "Single-parent diff exactly matched the 26 authorized audit files and canonical Git blob IDs. Non-forced expected-head update read back. Root README and other out-of-scope leaves preserved. Canonical report, evidence, verification and state contents read back from remote commit."
   },
   "remaining_work_current_visit": "Qualified pre-fee open-fill matrix including cost and zero fill-session volume, then paired settlement and no-event CLI information ratio/verdict with same-basis and explicit unit controls. While blocked, retain and advance oldest feasible evaluator consumers.",
   "runtime_validation_history": [
@@ -22105,7 +22707,7 @@
       ]
     }
   ],
-  "completed_utc": "2026-12-15T02:16:16+00:00",
+  "completed_utc": "2026-12-16T02:17:57+00:00",
   "current_standard_ci": {
     "run": 49475065589,
     "source_sha": "1d06cd49704ccb706a9994dae0589154694de1bc",
