@@ -1,0 +1,813 @@
+{
+  "visit": {
+    "date": "2026-12-17",
+    "run_id": "GA-2026-12-17-integration-0300-CET",
+    "field": "integration",
+    "source_sha": "1d06cd49704ccb706a9994dae0589154694de1bc",
+    "planned_percent": {
+      "exploitation": 40,
+      "exploration": 60
+    },
+    "actual_discretionary_unique_lines": {
+      "exploitation": 105,
+      "exploration": 171,
+      "mandatory": 936,
+      "common": 224
+    },
+    "actual_percent": {
+      "exploitation": 38.04347826086956,
+      "exploration": 61.95652173913044
+    },
+    "selection": {
+      "seed_sha256": "34486566e87efd931bda1538867c61deabbf1526f605d2d12b18489495cf760b",
+      "eligible": [
+        "strategy-evaluation/src/invest_evaluation/quantiles.py",
+        "strategy-evaluation/src/invest_evaluation/reporting.py",
+        "tests/test_pipeline.py",
+        "tests/test_save_run.py"
+      ],
+      "draw": "tests/test_pipeline.py",
+      "oldest_feasible": "OPEN-RECORD-TRACKED-LEDGER-001",
+      "lens": "Stored report paths, byte-level ledger evidence and link resolution after a RECORD retry.",
+      "peer_current_exact_ranges": "Unknown at current scope. Peer tree is historical."
+    },
+    "new_verified_distinct_roots": {
+      "exploitation": 0,
+      "exploration": 1
+    },
+    "evidence_advances": {
+      "tracked_ledger_reference": 1,
+      "new_qualified_runtime": 0
+    },
+    "helper_overlap_lines": 1165,
+    "evidence": "2026-12-17-integration/reading.json",
+    "research": "unscheduled; no observations or experiments",
+    "pooled_eligible_visits": 4,
+    "pooled_dates": [
+      "2026-11-19",
+      "2026-12-03",
+      "2026-12-10",
+      "2026-12-17"
+    ],
+    "pooled_lines": {
+      "exploitation": 491,
+      "exploration": 1096
+    },
+    "pooled_roots": {
+      "exploitation": 1,
+      "exploration": 1
+    },
+    "pooled_rates_per_1000_lines": {
+      "exploitation": 2.0366598778004072,
+      "exploration": 0.9124087591240876
+    },
+    "next_percent": {
+      "exploitation": 50,
+      "exploration": 50
+    }
+  },
+  "primary": [
+    {
+      "path": "scripts/historical_workflow.sh",
+      "bucket": "exploitation",
+      "ranges": [
+        [
+          45,
+          73
+        ],
+        [
+          93,
+          111
+        ],
+        [
+          151,
+          182
+        ],
+        [
+          209,
+          233
+        ]
+      ],
+      "source_sha": "1d06cd49704ccb706a9994dae0589154694de1bc",
+      "blob": "82055dc6afe2646e23089a2bcdc2b633367dc73a",
+      "line_count": 105
+    },
+    {
+      "path": "tests/test_pipeline.py",
+      "bucket": "exploration",
+      "ranges": [
+        [
+          372,
+          475
+        ]
+      ],
+      "source_sha": "1d06cd49704ccb706a9994dae0589154694de1bc",
+      "blob": "ac828d2d056c1f2608a7fd93e90bfd09bdc91260",
+      "line_count": 104
+    },
+    {
+      "path": "scripts/save_run.py",
+      "bucket": "exploration",
+      "ranges": [
+        [
+          111,
+          128
+        ],
+        [
+          155,
+          167
+        ],
+        [
+          239,
+          250
+        ]
+      ],
+      "source_sha": "1d06cd49704ccb706a9994dae0589154694de1bc",
+      "blob": "d2c33645772df22ad244c7d92cce7c7e7fdf3f88",
+      "line_count": 43
+    },
+    {
+      "path": "scripts/check_markdown_links.py",
+      "bucket": "exploration",
+      "ranges": [
+        [
+          23,
+          27
+        ],
+        [
+          80,
+          98
+        ]
+      ],
+      "source_sha": "1d06cd49704ccb706a9994dae0589154694de1bc",
+      "blob": "a77add6237d32c2f05840b7834d022467bbd355e",
+      "line_count": 24
+    },
+    {
+      "path": "scripts/historical_workflow.sh",
+      "bucket": "mandatory",
+      "ranges": [
+        [
+          75,
+          91
+        ],
+        [
+          113,
+          148
+        ],
+        [
+          184,
+          207
+        ]
+      ],
+      "source_sha": "1d06cd49704ccb706a9994dae0589154694de1bc",
+      "blob": "82055dc6afe2646e23089a2bcdc2b633367dc73a",
+      "line_count": 77
+    },
+    {
+      "path": "scripts/save_run.py",
+      "bucket": "mandatory",
+      "ranges": [
+        [
+          35,
+          90
+        ],
+        [
+          131,
+          152
+        ],
+        [
+          172,
+          217
+        ],
+        [
+          218,
+          238
+        ],
+        [
+          251,
+          266
+        ]
+      ],
+      "source_sha": "1d06cd49704ccb706a9994dae0589154694de1bc",
+      "blob": "d2c33645772df22ad244c7d92cce7c7e7fdf3f88",
+      "line_count": 161
+    },
+    {
+      "path": "tests/test_pipeline.py",
+      "bucket": "mandatory",
+      "ranges": [
+        [
+          304,
+          321
+        ],
+        [
+          334,
+          369
+        ],
+        [
+          478,
+          584
+        ]
+      ],
+      "source_sha": "1d06cd49704ccb706a9994dae0589154694de1bc",
+      "blob": "ac828d2d056c1f2608a7fd93e90bfd09bdc91260",
+      "line_count": 161
+    },
+    {
+      "path": "tests/test_save_run.py",
+      "bucket": "mandatory",
+      "ranges": [
+        [
+          31,
+          56
+        ],
+        [
+          71,
+          115
+        ],
+        [
+          132,
+          161
+        ],
+        [
+          224,
+          265
+        ]
+      ],
+      "source_sha": "1d06cd49704ccb706a9994dae0589154694de1bc",
+      "blob": "f266a908918ecf4e546185adf269894360f8c092",
+      "line_count": 143
+    },
+    {
+      "path": "data-mining-framework/src/invest_mining/cli.py",
+      "bucket": "mandatory",
+      "ranges": [
+        [
+          203,
+          221
+        ],
+        [
+          280,
+          319
+        ],
+        [
+          347,
+          369
+        ]
+      ],
+      "source_sha": "1d06cd49704ccb706a9994dae0589154694de1bc",
+      "blob": "618af52e4d9c6e926ccc0cbbae2037a3bcb724be",
+      "line_count": 82
+    },
+    {
+      "path": "data-mining-framework/src/invest_mining/ledger.py",
+      "bucket": "mandatory",
+      "ranges": [
+        [
+          100,
+          132
+        ],
+        [
+          161,
+          191
+        ],
+        [
+          246,
+          261
+        ]
+      ],
+      "source_sha": "1d06cd49704ccb706a9994dae0589154694de1bc",
+      "blob": "ddff3090752d10c68399cea117d977deeb532543",
+      "line_count": 80
+    },
+    {
+      "path": "strategy-evaluation/src/invest_evaluation/cli.py",
+      "bucket": "mandatory",
+      "ranges": [
+        [
+          36,
+          64
+        ],
+        [
+          279,
+          305
+        ],
+        [
+          335,
+          362
+        ]
+      ],
+      "source_sha": "1d06cd49704ccb706a9994dae0589154694de1bc",
+      "blob": "fb368d273d0bca62f52ff0ae6bc433764aa40f61",
+      "line_count": 84
+    },
+    {
+      "path": "strategy-evaluation/src/invest_evaluation/quantiles.py",
+      "bucket": "mandatory",
+      "ranges": [
+        [
+          67,
+          95
+        ],
+        [
+          307,
+          343
+        ],
+        [
+          408,
+          438
+        ]
+      ],
+      "source_sha": "1d06cd49704ccb706a9994dae0589154694de1bc",
+      "blob": "ae9c8f21c27525b99f41e8f48b558d1d439a3324",
+      "line_count": 97
+    },
+    {
+      "path": "README.md",
+      "bucket": "mandatory",
+      "ranges": [
+        [
+          119,
+          128
+        ],
+        [
+          198,
+          207
+        ]
+      ],
+      "source_sha": "1d06cd49704ccb706a9994dae0589154694de1bc",
+      "blob": "b02389c0233cb73f69b7eb0a7db6f34fcacf09bd",
+      "line_count": 20
+    },
+    {
+      "path": "docs/REPORTING.md",
+      "bucket": "mandatory",
+      "ranges": [
+        [
+          18,
+          39
+        ]
+      ],
+      "source_sha": "1d06cd49704ccb706a9994dae0589154694de1bc",
+      "blob": "b282ad82773044942ad75c4391ae70c6b7fde09c",
+      "line_count": 22
+    },
+    {
+      "path": "TODO.md",
+      "bucket": "mandatory",
+      "ranges": [
+        [
+          48,
+          48
+        ],
+        [
+          71,
+          72
+        ],
+        [
+          104,
+          104
+        ]
+      ],
+      "source_sha": "1d06cd49704ccb706a9994dae0589154694de1bc",
+      "blob": "4ef54722b58ae6dae1f1cbd60191f2e0ce0fdccf",
+      "line_count": 4
+    },
+    {
+      "path": "docs/audits/open-bugs.md",
+      "bucket": "mandatory",
+      "ranges": [
+        [
+          73,
+          73
+        ],
+        [
+          82,
+          82
+        ],
+        [
+          112,
+          112
+        ],
+        [
+          119,
+          119
+        ],
+        [
+          135,
+          135
+        ]
+      ],
+      "source_sha": "1d06cd49704ccb706a9994dae0589154694de1bc",
+      "blob": "2b25f306de41f762ea3ee0e3b9f4a82e0945f9d8",
+      "line_count": 5
+    },
+    {
+      "path": ".github/workflows/ci.yml",
+      "bucket": "common",
+      "ranges": [
+        [
+          1,
+          30
+        ]
+      ],
+      "source_sha": "1d06cd49704ccb706a9994dae0589154694de1bc",
+      "blob": "5aae1083d0df67a0a047e9f86464f668bed6a422",
+      "line_count": 30
+    },
+    {
+      "path": "pyproject.toml",
+      "bucket": "common",
+      "ranges": [
+        [
+          39,
+          107
+        ]
+      ],
+      "source_sha": "1d06cd49704ccb706a9994dae0589154694de1bc",
+      "blob": "2aaac46bd0a135ce2da7cfef3cf1f9a9ebb2957e",
+      "line_count": 69
+    },
+    {
+      "path": "scripts/check_coverage_floors.py",
+      "bucket": "common",
+      "ranges": [
+        [
+          1,
+          20
+        ],
+        [
+          105,
+          172
+        ]
+      ],
+      "source_sha": "1d06cd49704ccb706a9994dae0589154694de1bc",
+      "blob": "b469ae3184219c852847ac87fe470a8a02900376",
+      "line_count": 88
+    },
+    {
+      "path": "data-mining-framework/tests/test_scale_check.py",
+      "bucket": "common",
+      "ranges": [
+        [
+          657,
+          693
+        ]
+      ],
+      "source_sha": "1d06cd49704ccb706a9994dae0589154694de1bc",
+      "blob": "7402a294974ceb5558703b7c4d39b463add8fe3c",
+      "line_count": 37
+    }
+  ],
+  "helper": [
+    {
+      "path": "scripts/historical_workflow.sh",
+      "ranges": [
+        [
+          1,
+          233
+        ]
+      ],
+      "blob": "82055dc6afe2646e23089a2bcdc2b633367dc73a"
+    },
+    {
+      "path": "scripts/save_run.py",
+      "ranges": [
+        [
+          35,
+          152
+        ],
+        [
+          155,
+          266
+        ],
+        [
+          269,
+          276
+        ]
+      ],
+      "blob": "d2c33645772df22ad244c7d92cce7c7e7fdf3f88"
+    },
+    {
+      "path": "scripts/check_markdown_links.py",
+      "ranges": [
+        [
+          1,
+          111
+        ]
+      ],
+      "blob": "a77add6237d32c2f05840b7834d022467bbd355e"
+    },
+    {
+      "path": "tests/test_pipeline.py",
+      "ranges": [
+        [
+          160,
+          160
+        ],
+        [
+          179,
+          320
+        ],
+        [
+          325,
+          654
+        ]
+      ],
+      "blob": "ac828d2d056c1f2608a7fd93e90bfd09bdc91260"
+    },
+    {
+      "path": "tests/test_save_run.py",
+      "ranges": [
+        [
+          52,
+          175
+        ],
+        [
+          235,
+          275
+        ]
+      ],
+      "blob": "f266a908918ecf4e546185adf269894360f8c092"
+    },
+    {
+      "path": "data-mining-framework/src/invest_mining/ledger.py",
+      "ranges": [
+        [
+          45,
+          202
+        ],
+        [
+          210,
+          238
+        ],
+        [
+          244,
+          282
+        ]
+      ],
+      "blob": "ddff3090752d10c68399cea117d977deeb532543"
+    },
+    {
+      "path": "data-mining-framework/src/invest_mining/cli.py",
+      "ranges": [
+        [
+          96,
+          109
+        ],
+        [
+          198,
+          224
+        ],
+        [
+          270,
+          365
+        ],
+        [
+          875,
+          912
+        ],
+        [
+          1032,
+          1060
+        ]
+      ],
+      "blob": "618af52e4d9c6e926ccc0cbbae2037a3bcb724be"
+    },
+    {
+      "path": "data-mining-framework/src/invest_mining/reporting.py",
+      "ranges": [
+        [
+          19,
+          41
+        ],
+        [
+          90,
+          90
+        ],
+        [
+          113,
+          113
+        ]
+      ],
+      "blob": "9322b7fb22fb3bffbab3edd3a5e44c665d55dc37"
+    },
+    {
+      "path": "data-pipeline/data-preparation/src/invest_data/yahoo.py",
+      "ranges": [
+        [
+          316,
+          441
+        ]
+      ],
+      "blob": "a2ef989b11b83298d51f9b44fbdfe8b42f52a163"
+    },
+    {
+      "path": "data-pipeline/data-preparation/src/invest_data/cli.py",
+      "ranges": [
+        [
+          53,
+          169
+        ]
+      ],
+      "blob": "f06c4d5848dac8d9a97d95a8dd6a4e8a8dc3cee9"
+    },
+    {
+      "path": "data-pipeline/data-preparation/src/invest_data/schemas.py",
+      "ranges": [
+        [
+          399,
+          440
+        ]
+      ],
+      "blob": "a453aadb8b738400967944a9d8021a53d5fd61c8"
+    },
+    {
+      "path": "data-pipeline/data-preparation/src/invest_data/bundle.py",
+      "ranges": [
+        [
+          537,
+          628
+        ]
+      ],
+      "blob": "d8e9ef90f7ab5440c8a8fc8900469e1005b2b994"
+    },
+    {
+      "path": "strategy-evaluation/src/invest_evaluation/cli.py",
+      "ranges": [
+        [
+          36,
+          64
+        ],
+        [
+          146,
+          220
+        ],
+        [
+          232,
+          368
+        ]
+      ],
+      "blob": "fb368d273d0bca62f52ff0ae6bc433764aa40f61"
+    },
+    {
+      "path": "strategy-evaluation/src/invest_evaluation/config.py",
+      "ranges": [
+        [
+          93,
+          236
+        ]
+      ],
+      "blob": "ffb1fae1e3ee27d75c8fde51a869584762cc1f75"
+    },
+    {
+      "path": "strategy-evaluation/src/invest_evaluation/reporting.py",
+      "ranges": [
+        [
+          25,
+          89
+        ],
+        [
+          117,
+          117
+        ],
+        [
+          140,
+          140
+        ],
+        [
+          168,
+          168
+        ],
+        [
+          336,
+          337
+        ]
+      ],
+      "blob": "0810f8e8c86dbd645e695b0b9c81f34037138d03"
+    },
+    {
+      "path": "strategy-evaluation/src/invest_evaluation/quantiles.py",
+      "ranges": [
+        [
+          306,
+          352
+        ],
+        [
+          398,
+          438
+        ]
+      ],
+      "blob": "ae9c8f21c27525b99f41e8f48b558d1d439a3324"
+    },
+    {
+      "path": "strategy-evaluation/tests/test_stats_and_cli.py",
+      "ranges": [
+        [
+          473,
+          505
+        ]
+      ],
+      "blob": "cca968d4819dc078f1775a15d4b24360c4710827"
+    },
+    {
+      "path": ".github/workflows/ci.yml",
+      "ranges": [
+        [
+          1,
+          81
+        ]
+      ],
+      "blob": "5aae1083d0df67a0a047e9f86464f668bed6a422"
+    },
+    {
+      "path": ".github/workflows/audit-runtime.yml",
+      "ranges": [
+        [
+          1,
+          167
+        ]
+      ],
+      "blob": "535399e4583266314fcf09a93fca6a61dd341d4d"
+    },
+    {
+      "path": "README.md",
+      "ranges": [
+        [
+          112,
+          130
+        ],
+        [
+          194,
+          211
+        ]
+      ],
+      "blob": "b02389c0233cb73f69b7eb0a7db6f34fcacf09bd"
+    },
+    {
+      "path": "docs/REPORTING.md",
+      "ranges": [
+        [
+          24,
+          39
+        ]
+      ],
+      "blob": "b282ad82773044942ad75c4391ae70c6b7fde09c"
+    },
+    {
+      "path": "docs/audits/open-bugs.md",
+      "ranges": [
+        [
+          71,
+          71
+        ],
+        [
+          119,
+          119
+        ]
+      ],
+      "blob": "2b25f306de41f762ea3ee0e3b9f4a82e0945f9d8"
+    },
+    {
+      "path": "TODO.md",
+      "ranges": [
+        [
+          45,
+          50
+        ],
+        [
+          68,
+          73
+        ]
+      ],
+      "blob": "4ef54722b58ae6dae1f1cbd60191f2e0ce0fdccf"
+    },
+    {
+      "path": ".gitignore",
+      "ranges": [
+        [
+          1,
+          41
+        ]
+      ],
+      "blob": "7f7180c29a9853a4ba6e7162594c804780c66b3b"
+    }
+  ],
+  "coverage_counts": {
+    "tracked_files": 170,
+    "changed_paths": 0,
+    "new_paths": 0,
+    "removed_paths": 0,
+    "known_unread_lines": 35459,
+    "unread_paths": 112,
+    "unknown_line_counts": 5,
+    "new_semantic_lines": 334,
+    "helper_scope_lines": 2984,
+    "helper_overlap_lines": 1165
+  },
+  "changed_paths": [],
+  "new_paths": [],
+  "removed_paths": [],
+  "scope": "Unique primary lines, with mandatory/common scope and helper overlap excluded from yields."
+}

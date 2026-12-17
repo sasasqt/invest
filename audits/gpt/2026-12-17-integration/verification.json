@@ -1,0 +1,67 @@
+{
+  "source_sha": "1d06cd49704ccb706a9994dae0589154694de1bc",
+  "evidence_scope": "Independently confirmed static and repeated synthetic references. Product runtime unavailable.",
+  "deciding_verifier": "No substantive disagreement.",
+  "candidates": [
+    {
+      "id": "OPEN-RECORD-TRACKED-LEDGER-001",
+      "alias": "K3 / REVIEW-17",
+      "disposition": "keep as evidence advance, merged narrow correction",
+      "confidence": "high for static and exact hosted fixture scope",
+      "severity": "existing rather than new",
+      "main": "Actual Git confirms tracked append dirties even with unchanged code content and a ledger-only commit restores status. External-ledger control remains clean.",
+      "reviewer2": "Independently confirmed first append, staged and unstaged dirty state, and clean metadata-only commit. Existing CI uses external ledger and therefore does not exercise the tracked end-to-end sequence.",
+      "source": "historical_workflow.sh:45–72,151–172; test_pipeline.py:406–475; invest_evaluation/cli.py:36–64,279–305,343–362",
+      "remaining": "Qualified synthetic snapshot with actual tracked ledger and two exact clean output revisions; withhold product pass."
+    },
+    {
+      "id": "REVIEW-40/41",
+      "disposition": "carry native Windows checks open",
+      "confidence": "high evidence scope; exact current runtime unavailable",
+      "main": "Synthetic CRLF and LF files read alike as text but differ in bytes. Existing successful retry fixture uses text comparison.",
+      "reviewer2": "Independent text/byte reference and source scope agree. No native Windows claim.",
+      "source": "test_pipeline.py:455–465,505–549; invest_mining/ledger.py:180–191; historical_workflow.sh:83–91,188–207",
+      "remaining": "Actual native Git Bash and Windows Python successful append/captured bytes; historical refusal evidence separate."
+    },
+    {
+      "id": "DROP-2026-12-17-INSPECTION-DIGEST",
+      "disposition": "drop product defect inference",
+      "main": "Preinspection lacks normal diagnostics digest, but date containment is the documented invariant.",
+      "reviewer2": "Agrees the difference is traceable, no required digest rule found.",
+      "source": "historical_workflow.sh:151–166; invest_mining/cli.py:207–221; ledger.py:256–261; README.md:204",
+      "would_keep": "An authoritative required input-identity contract or mismatched clean market dates that provably trigger a second append."
+    },
+    {
+      "id": "GA-2026-11-19-1",
+      "disposition": "keep historical status mismatch on current source",
+      "main": "README:203 lists REVIEW-17 among defects affecting current results. README:128 and TODO:48 describe the correction.",
+      "reviewer2": "Current text checked. Preserve original ID.",
+      "related": [
+        "#40 merged",
+        "#83 open, changed README sections elsewhere"
+      ],
+      "remaining": "Static recheck after a relevant documentation change."
+    },
+    {
+      "id": "GA-2026-12-17-1",
+      "disposition": "confirmed Low static defect with synthetic byte control",
+      "main": "A large compressible report is recorded exclusively with .gz suffix, but the README link is always the plain path.",
+      "reviewer2": "Independently corroborated for both report links, link checker scope, and recoverability. Confirmed no current default or archived incidence.",
+      "source": "scripts/save_run.py:111–128,155–167,239–250 and scripts/check_markdown_links.py:80–98",
+      "controls": "1,100,020 bytes compress to 2,737, exact decompressed digest and content. Plain path exists only in control. A fresh reviewer derived a separate limit check.",
+      "related": [
+        "BH-2026-11-03-4 is gzip header divergence",
+        "GA-2026-11-14-1 is zero-byte gzip",
+        "GA-2026-12-10-1 is mutable source capture"
+      ],
+      "acceptance": "Resolve links on exact archived path set, assert gzip replacement, exact decompression, digest, and offline link check. Confirm with untouched product fixture."
+    },
+    {
+      "id": "BH-2026-11-19-1",
+      "disposition": "known semantic preflight boundary retained",
+      "source": "historical_workflow.sh:151–154,213–229",
+      "remaining": "Semantic scenario validation and known no-publication refusal cases have distinct scopes. Do not equate loader validation with all evaluator constraints."
+    }
+  ],
+  "closing": "Reviewer 2 checked historical workflow guards, both provenance calls, pipeline assertions, saver code and downstream link checker. Remaining checks prioritize genuine tracked workflow, native Windows and paired complete archive controls. See reviewer2-reconciliation.md."
+}

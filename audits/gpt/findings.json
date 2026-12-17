@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "run_id": "GA-2026-12-16-evaluation-0300-CET",
+  "run_id": "GA-2026-12-17-integration-0300-CET",
   "audited_sha": "1d06cd49704ccb706a9994dae0589154694de1bc",
   "findings": [
     {
@@ -730,12 +730,21 @@
           "status": "new/open",
           "source_sha": "eb64ad8f317fdb81d652a0c2ac1bbcbedd4b63f2",
           "evidence": "2026-11-19-integration/evidence.json"
+        },
+        {
+          "date": "2026-12-17",
+          "run_id": "GA-2026-12-17-integration-0300-CET",
+          "source_sha": "1d06cd49704ccb706a9994dae0589154694de1bc",
+          "status": "Known stale README:203 still lists merged REVIEW-17 as affecting current results. #83 does not edit the passage.",
+          "evidence": "2026-12-17-integration/verification.json"
         }
       ],
       "evidence": [
         "2026-11-19-integration/evidence.json"
       ],
-      "dedup": "Own findings, known external ledger, current docs-audit mirror and current PR40 review history searched; no earlier matching stale-current-limitations root found."
+      "dedup": "Own findings, known external ledger, current docs-audit mirror and current PR40 review history searched; no earlier matching stale-current-limitations root found.",
+      "latest_checked_sha": "1d06cd49704ccb706a9994dae0589154694de1bc",
+      "latest_checked_date": "2026-12-17"
     },
     {
       "id": "GA-2026-11-24-1",
@@ -989,8 +998,17 @@
           "source_sha": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6",
           "status": "confirmed at source level, runtime acceptance pending",
           "discovery_bucket": "mandatory_callers_contracts"
+        },
+        {
+          "date": "2026-12-17",
+          "run_id": "GA-2026-12-17-integration-0300-CET",
+          "source_sha": "1d06cd49704ccb706a9994dae0589154694de1bc",
+          "status": "Preserved mixed-input provenance scope. Untouched product acceptance unavailable.",
+          "evidence": "2026-12-17-integration/verification.json"
         }
-      ]
+      ],
+      "latest_checked_sha": "1d06cd49704ccb706a9994dae0589154694de1bc",
+      "latest_checked_date": "2026-12-17"
     },
     {
       "id": "GA-2026-12-04-1",
@@ -1323,8 +1341,17 @@
         {
           "date": "2026-12-10",
           "status": "Independently confirmed at static contract scope, conditional runtime incidence unverified"
+        },
+        {
+          "date": "2026-12-17",
+          "run_id": "GA-2026-12-17-integration-0300-CET",
+          "source_sha": "1d06cd49704ccb706a9994dae0589154694de1bc",
+          "status": "Preserved metadata generation mismatch during source capture. This visit checked fixed link paths as a distinct mechanism.",
+          "evidence": "2026-12-17-integration/verification.json"
         }
-      ]
+      ],
+      "latest_checked_sha": "1d06cd49704ccb706a9994dae0589154694de1bc",
+      "latest_checked_date": "2026-12-17"
     },
     {
       "id": "GA-2026-12-14-1",
@@ -1365,6 +1392,38 @@
           "source_sha": "0753558f9d44fe24db73518d8e2138267da9ebce",
           "status": "independently confirmed static mismatch and stdlib primitives; product acceptance pending",
           "evidence": "2026-12-14-data/verification.json"
+        }
+      ]
+    },
+    {
+      "id": "GA-2026-12-17-1",
+      "kind": "defect",
+      "category": "integration/recovery",
+      "severity": "Low",
+      "priority": "P3",
+      "status": "new/open",
+      "evidence_label": "confirmed static and independently corroborated; untouched product run pending",
+      "fingerprint": "defect:scripts/save_run.py:generated-report-links-ignore-staged-compression-suffix",
+      "source_sha": "1d06cd49704ccb706a9994dae0589154694de1bc",
+      "first_seen": "2026-12-17",
+      "summary": "Archive README links to plain report paths when compression has stored only the .gz versions.",
+      "scope": "Conditional large compressible report; no observed default-size or existing archive impact. Report bytes recoverable.",
+      "evidence": [
+        "2026-12-17-integration/compression-reference.json",
+        "2026-12-17-integration/verification.json"
+      ],
+      "verification": "two reviewers agree at static scope",
+      "acceptance": "Check plain and compressed report file membership and link resolution with matching uncompressed digest and byte content.",
+      "related": [
+        "BH-2026-11-03-4 distinct gzip header issue",
+        "GA-2026-12-10-1 distinct source-capture issue"
+      ],
+      "history": [
+        {
+          "date": "2026-12-17",
+          "source_sha": "1d06cd49704ccb706a9994dae0589154694de1bc",
+          "status": "confirmed static",
+          "evidence": "2026-12-17-integration/verification.json"
         }
       ]
     }
@@ -1912,6 +1971,16 @@
       "reason": "Reported net close equity and pre-cost open sizing have separate timing. Model below and above cap with paid costs can both reconcile.",
       "counterfactual": "Pre-fee open gross beyond feasible cap outside tolerance, or explicit hard post-fee contract.",
       "evidence": "2026-12-16-evaluation/verification.json"
+    },
+    {
+      "id": "DROP-2026-12-17-INSPECTION-DIGEST",
+      "date": "2026-12-17",
+      "source_sha": "1d06cd49704ccb706a9994dae0589154694de1bc",
+      "kind": "product defect hypothesis",
+      "disposition": "dropped with independent review",
+      "reason": "Date containment is the ledger check. Absence of optional dataset hash in the preinspection row alone does not violate it.",
+      "counterfactual": "A contract requiring hash identity for inspection coverage or failing date-containment on identical clean bytes.",
+      "evidence": "2026-12-17-integration/verification.json"
     }
   ],
   "run_history": [
@@ -2201,6 +2270,21 @@
       ],
       "drops": 1,
       "evidence": "2026-12-16-evaluation/verification.json"
+    },
+    {
+      "date": "2026-12-17",
+      "run_id": "GA-2026-12-17-integration-0300-CET",
+      "audited_sha": "1d06cd49704ccb706a9994dae0589154694de1bc",
+      "verified_new": 1,
+      "new_plausible": 0,
+      "existing_rechecked": [
+        "REVIEW-17/K3",
+        "GA-2026-11-19-1",
+        "GA-2026-12-03-1",
+        "GA-2026-12-10-1"
+      ],
+      "drops": 1,
+      "evidence": "2026-12-17-integration/verification.json"
     }
   ],
   "carried_cross_checks": [
@@ -2235,8 +2319,8 @@
       "evidence": "2026-11-19-integration/evidence.json"
     }
   ],
-  "current_visit": "Partial bounded evaluation; merged sizing verified in static/standard CI scope; qualified execution blocked; whole audit incomplete.",
-  "date": "2026-12-16",
+  "current_visit": "Partial integration audit. One new low static finding, tracked-ledger source and reference advanced, qualified product replay blocked.",
+  "date": "2026-12-17",
   "performance_leads": [
     {
       "id": "OPEN-PERF-NET-SIZING-SCALE-001",

@@ -278,3 +278,13 @@ Peer head `4f1a834c1ad92d9248b6fab13b3f7374189ee520`, most recent report 29 Nove
 | RA-2026-11-15-1 | agree static; cannot check current runtime | Decision-time ADV can be positive with zero fill-session volume. Current planner checks open and decision estimates. Historical peer runtime separate. | 2026-12-16-evaluation/verification.json | 2026-12-16 | 1d06cd49704ccb706a9994dae0589154694de1bc |
 | RA-2026-11-29-4 | prior bounded agreement retained | December 9 arithmetic and current source scope agree on sensitivity. Convention remains optional. | 2026-12-16-evaluation/evidence.json | 2026-12-16 | 1d06cd49704ccb706a9994dae0589154694de1bc |
 | BH-2026-10-21-2 / GA-2026-10-31-2 | agree historical; fixed direct scope | Revised current benchmark books events as in #58. Paired CLI verdict evidence still pending. | 2026-12-16-evaluation/verification.json | 2026-12-16 | 1d06cd49704ccb706a9994dae0589154694de1bc |
+
+## 17 December 2026 · Integration
+
+Latest peer report 29 November. [Peer ledger](https://github.com/sasasqt/invest/blob/4f1a834c1ad92d9248b6fab13b3f7374189ee520/audits/claude/findings.md)
+
+| Lead | Verdict | Reason | Check path | Date | Main SHA |
+|---|---|---|---|---|---|
+| K3 / REVIEW-17 | agree bounded | #40 source still stops after preinspection; CI positive case uses external ledger. Git-only tracked ledger reference verified. | 2026-12-17-integration/verification.json | 2026-12-17 | 1d06cd49704ccb706a9994dae0589154694de1bc |
+| RA-2026-11-08-1 and REVIEW-40/41 | cannot check current native runtime | Scope remains historical native product preview. Ledger append/capture checks remain open under engineering. | 2026-12-17-integration/evidence.json | 2026-12-17 | 1d06cd49704ccb706a9994dae0589154694de1bc |
+| GA-2026-12-17-1 | no duplicate in accessible material | Missing relative report references differ from gzip header variation, missing GZIP member, lineage and capture timing. | 2026-12-17-integration/verification.json | 2026-12-17 | 1d06cd49704ccb706a9994dae0589154694de1bc |

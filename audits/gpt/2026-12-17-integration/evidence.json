@@ -1,0 +1,134 @@
+{
+  "run_id": "GA-2026-12-17-integration-0300-CET",
+  "started_utc": "2026-12-17T02:00:19Z",
+  "field": "integration",
+  "budget_minutes": {
+    "common": 20,
+    "field": 70,
+    "review_reporting": 30,
+    "total": 120
+  },
+  "audited_source": {
+    "sha": "1d06cd49704ccb706a9994dae0589154694de1bc",
+    "tree": "d51a60b103dbe0d20eabf25d265854abedef30b7"
+  },
+  "previous_integration_source": "0c11f751f01c2b4c08b85d2b1e3a9f356a9a083f",
+  "output_base": "22ae28408cd3193d296c9e344252129957a2b5e7",
+  "started_checkpoint": "abe2a30f5d6ddcccffabe27f20117c8436e5b36b",
+  "protocol": "methods.json",
+  "bound_question": "Can a RECORD retry preserve inspection and code provenance into a readable archive? Trace first append, dirty refusal, clean retry and saved report path membership. Stop after pinned static and independent reference checks when runtime isolation blocks product execution.",
+  "interface": "Evaluation to reports and recorder, with bundle/comparability checks and date-only inspection ledger as upstream invariants.",
+  "state_continuity": {
+    "previous_verified_report": "8077d582d5be79887ee7635ac8733b9171c5f666",
+    "state_and_checkpoint_blob": "b31819e7acc7ca1eeca8e6de5d33ee0d9e54658a",
+    "pending_jobs": [],
+    "prior_unfinished_review_count": 0,
+    "report_gaps": "Preserved older unknown dates and recorded Nov 26 interrupted publication. No inferred allowance.",
+    "weekly": "W50 already recorded; W51 Sunday or first subsequent report."
+  },
+  "standard_ci": {
+    "run": 49475065589,
+    "url": "https://github.com/sasasqt/invest/actions/runs/49475065589",
+    "head_sha": "1d06cd49704ccb706a9994dae0589154694de1bc",
+    "checked_builds": [
+      {
+        "job": 152304529298,
+        "python": "3.11.18",
+        "test_s": 761.25
+      },
+      {
+        "job": 152304529268,
+        "python": "3.13.18",
+        "test_s": 453.73
+      }
+    ],
+    "job_count_green": 6,
+    "strict_mypy_files": 37,
+    "passed_per_matrix": 1607,
+    "skipped_per_matrix": 1,
+    "combined_line_branch_percent": 97.06,
+    "coverage_floor_failures": 0,
+    "requirements": {
+      "total": 96,
+      "default_per_file": 90,
+      "configured_per_file": "pinned pyproject.toml",
+      "requires_branch_data": true
+    },
+    "commands": [
+      "uv run mypy data-pipeline/data-preparation/src data-mining-framework/src strategy-evaluation/src scripts tests/type_checks",
+      "uv run pytest --cov=invest_data --cov=invest_mining --cov=invest_evaluation --cov-branch --cov-report=term-missing",
+      "uv run python scripts/check_coverage_floors.py coverage.json"
+    ],
+    "freshness": "Same pinned source as December 16. Logs reread; CI not rerun. No exposed main failures/cancellations in 30 days."
+  },
+  "encoding": {
+    "id": "BF-2026-11-14-5",
+    "confirmed_ancestors": [
+      "613ed5b20c27b4bb8dbbeeec49ef0e88acf4c1c8",
+      "e79f0dcb5b7b9ec7c675e57d806ae4e816521003"
+    ],
+    "fixture": "https://github.com/sasasqt/invest/blob/1d06cd49704ccb706a9994dae0589154694de1bc/data-mining-framework/tests/test_scale_check.py#L657-L693",
+    "cases": [
+      "--data",
+      "--universe",
+      "--fundamentals"
+    ],
+    "scope": "Current aggregate standard CI, synthetic invalid bytes; each flag and path-specific refusal before ledger and output. Individual case transcripts unavailable."
+  },
+  "windows": {
+    "ids": [
+      "REVIEW-40",
+      "REVIEW-41"
+    ],
+    "owner": "engineering",
+    "head": "448fa537cc156ff7dfb71e5b9996b690a06208e1",
+    "status": "#66 open and dirty. No current exact-target native preview result.",
+    "historical_parent": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6",
+    "historical_preview": "ff626ba1c1c00c2ab4dbea31287966775dc90d2c",
+    "historical_job": "https://github.com/sasasqt/invest/actions/runs/45479385159/job/138748119619",
+    "scope": "Native Windows Git Bash/Python historical replay and invalid-benchmark refusal. Success-path append and date capture bytes remain open."
+  },
+  "local": {
+    "commands": [
+      "bash -n scripts/historical_workflow.sh and scripts/synthetic_workflow.sh (syntax only)",
+      "uv lock --project <manifest copy> --check --offline --no-build --no-python-downloads --no-cache --python <actual interpreter>",
+      "python -I -S tracked-ledger-oracle.py twice and cmp",
+      "python -I -S compression-reference.py twice and cmp"
+    ],
+    "syntax_result": "passed",
+    "lock": {
+      "python": "3.12.16",
+      "resolved_packages": 35,
+      "blob": "e9daf12b3804bb615babda39ac3097b30cc17168",
+      "scope": "Metadata, no graph installation or origins attestation."
+    },
+    "artifact_reference": "Byte/path synthetic comparison, no producer imports.",
+    "test_limit_s": 60,
+    "suite_execution": "blocked"
+  },
+  "runner": {
+    "source_reviewed": "1d06cd49704ccb706a9994dae0589154694de1bc",
+    "runner_used": null,
+    "workflow_blob": "535399e4583266314fcf09a93fca6a61dd341d4d",
+    "workflow_url": "https://github.com/sasasqt/invest/blob/1d06cd49704ccb706a9994dae0589154694de1bc/.github/workflows/audit-runtime.yml",
+    "known_blocker": "INV-PR32-001 at a73149d3cf8df7c133ea436a7787c5d5a2dc88b5 (engineering queue)",
+    "existing_match": "No exact-source isolated run in visible Actions results and no workflow_dispatch run returned.",
+    "execution": "No proved credential filesystem isolation or installed origin graph. Available GitHub connector cannot dispatch an authorized run. No pending runtime job or remote compute."
+  },
+  "review": {
+    "helper_count": 1,
+    "verifier_b_count": 0,
+    "stage": "Fresh blind and reconciliation; elapsed approximately 4 minutes to first independent result based on observed times; exact helper compute/usage unavailable.",
+    "model": null,
+    "effort": null,
+    "scope": "Source and independently generated byte/path references."
+  },
+  "peer": {
+    "sha": "4f1a834c1ad92d9248b6fab13b3f7374189ee520",
+    "latest_date": "2026-11-29",
+    "staleness_days": 18,
+    "scope": "Historical for behavior. Cross-check ledger and current accessible mirrors searched for RECORD and compressed report links."
+  },
+  "data": "No committed saved outputs, market observations or real ledger contents used. Synthetic JSON, gzip and Git metadata only.",
+  "next": "Qualified tracked ledger workflow with actual archived manifest/verdict and digest/file-membership gates. Archive link regression control, then staged source correspondence. Native Windows open under engineering."
+}

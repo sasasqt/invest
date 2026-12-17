@@ -163,3 +163,7 @@ No new distinct defect or recommendation. **REVIEW-67 / BH-2026-11-11-4**: merge
 ## 16 December 2026 · Strategy evaluation
 
 No new distinct root. **BF-2026-10-26-1 / REVIEW-27** merged in #64 and supported at current static and aggregate CI scope. The dated mirrors preserve earlier dispositions. **RA-2026-11-15-1 / REVIEW-55** remains open in the current planner's priced zero-volume case. **GA-2026-10-31-2** retains its verified direct settlement benchmark fix and pending coupled CLI verdict acceptance. **GA-2026-12-02-1** remains open on settlement price basis. [Verification](2026-12-16-evaluation/verification.json)
+
+## 17 December 2026 · Integration
+
+**GA-2026-12-17-1 · Low/P3 · Open.** A compressed report is reachable as `report.md.gz`, while the generated README only links to `report.md`. This is a new static archive-link defect with independent corroboration and repeated synthetic checks. Untouched product execution and default incidence remain unverified. #40 and tracked-ledger retry evidence advanced at static/Git-reference scope. [Verification](2026-12-17-integration/verification.json)
