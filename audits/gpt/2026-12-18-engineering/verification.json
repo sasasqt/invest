@@ -1,0 +1,60 @@
+{
+  "source_sha": "1d06cd49704ccb706a9994dae0589154694de1bc",
+  "source_tree": "d51a60b103dbe0d20eabf25d265854abedef30b7",
+  "primary": "reviewer1-initial.md",
+  "independent_initial": "reviewer2-initial.md",
+  "independent_reconciliation": "reviewer2-reconciliation.md",
+  "helpers": 1,
+  "verifier_b": 0,
+  "model_effort": null,
+  "decisions": [
+    {
+      "id": "GA-2026-12-18-1",
+      "initial": "keep low, static mismatch in both consumers",
+      "independent": "keep low, add root README line 51 as additional affected location",
+      "expected": "The documented shared module set describes the actual installed runtime imports.",
+      "actual": "Both runtime consumers also import invest_data.pit outside the documented list.",
+      "control": "Audit parser resolves one allowed and one omitted import on standalone Python source text. Parsed product files as data twice, matching output digest.",
+      "repeat_sha256": "e5644991d9f83813d5d0779297026719c64e9d2702a4eb802fe2358cabd72e11",
+      "independent_evidence": "Static cross-check of implementations, callers, source documents and CI logs. Runtime reproduction is unnecessary for the textual contradiction.",
+      "checked_siblings": [
+        "both consumer manifests",
+        "both CLI imports",
+        "root README",
+        "data PIT docs",
+        "architecture",
+        "independent-install job"
+      ],
+      "missing": "Explicit PIT compatibility policy and broad automated import enforcement evidence. No new isolated product run.",
+      "confidence": "high",
+      "change_condition": "Documented compatibility contract aligned with both actual consumers, or runtime dependency change that restores alignment.",
+      "result": "confirmed static"
+    },
+    {
+      "id": "INV-PR81-DOC-01",
+      "status": "known open",
+      "related_pr": 82,
+      "head": "fb38b66ca1cdc3562b386eeb7abc543f94e2d09e",
+      "decision": "Existing draft explicitly includes both archive kinds and pre-install license gate. Main trace independently checked."
+    }
+  ],
+  "dropped": [
+    {
+      "id": "dec18-archive-equivalence",
+      "kind": "scope",
+      "status": "dropped",
+      "source_sha": "1d06cd49704ccb706a9994dae0589154694de1bc",
+      "reason": "Current license gate claims member identity, one archive per kind, configured license and expected LICENSE bytes. Cross-format release version and complete metadata validation are distinct.",
+      "change_condition": "A current release workflow or acceptance criterion mandates matching source/wheel version or complete metadata validity."
+    },
+    {
+      "id": "dec18-extra-license-entry",
+      "kind": "scope",
+      "status": "dropped",
+      "source_sha": "1d06cd49704ccb706a9994dae0589154694de1bc",
+      "reason": "Neither manifest nor case evidence requires additional license declarations. Current check promises the canonical LICENSE.",
+      "change_condition": "A package declares additional license files and current gate is documented to validate each declaration."
+    }
+  ],
+  "closing": "See the explicit checked and queued locations in reviewer2-initial.md and reconciled candidate record."
+}

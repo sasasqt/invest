@@ -1,29 +1,29 @@
 {
-  "run_id": "GA-2026-12-17-integration-0300-CET",
+  "run_id": "2026-12-18-engineering",
   "planned_percent": {
-    "exploitation": 40,
-    "exploration": 60
+    "exploitation": 70,
+    "exploration": 30
   },
   "actual_primary_unique_lines": {
-    "exploitation": 105,
+    "exploitation": 383,
     "exploration": 171,
-    "mandatory": 936,
-    "common": 224
+    "mandatory": 622,
+    "common": 300
   },
   "new_verified_distinct_root_causes": {
-    "exploitation": 0,
-    "exploration": 1
+    "exploitation": 1,
+    "exploration": 0
   },
   "evidence_scope": "Comparable integration code-reading visits only.",
   "pooled_rates_per_1000_lines": {
-    "exploitation": 2.0366598778004072,
-    "exploration": 0.9124087591240876
+    "exploitation": 2.064,
+    "exploration": 0.0
   },
   "runs": 2,
   "completed_full_audits": 0,
   "next_planned_percent": {
-    "exploitation": 50,
-    "exploration": 50
+    "exploitation": 70,
+    "exploration": 30
   },
   "last_four_completed_runs": [
     {
@@ -1165,21 +1165,22 @@
   ],
   "helper_overlap": 1165,
   "selection": {
-    "seed_sha256": "34486566e87efd931bda1538867c61deabbf1526f605d2d12b18489495cf760b",
+    "seed_sha256": "952a36392a498b426923405e19fb1fadf321dc0e7b9c36b3b26ddc13d4866a5d",
     "eligible": [
-      "strategy-evaluation/src/invest_evaluation/quantiles.py",
-      "strategy-evaluation/src/invest_evaluation/reporting.py",
-      "tests/test_pipeline.py",
-      "tests/test_save_run.py"
+      "DESIGN_BY_CONTRACT.md",
+      "GIT_GUIDELINES.md",
+      "PYTHON_GUIDELINES.md",
+      "RAPID_DEVELOPMENT.md",
+      "docs/ARCHITECTURE.md"
     ],
-    "draw": "tests/test_pipeline.py",
-    "oldest_feasible": "OPEN-RECORD-TRACKED-LEDGER-001",
-    "lens": "Stored report paths, byte-level ledger evidence and link resolution after a RECORD retry.",
-    "peer_current_exact_ranges": "Unknown at current scope. Peer tree is historical."
+    "draw": "RAPID_DEVELOPMENT.md",
+    "lens": "artifact contract versus consumer dependency boundary",
+    "oldest_feasible": "DESIGN_BY_CONTRACT.md 1–62",
+    "peer_exact_ranges": "unavailable"
   },
   "actual_percent": {
-    "exploitation": 38.04347826086956,
-    "exploration": 61.95652173913044
+    "exploitation": 69.134,
+    "exploration": 30.866
   },
   "limitations": "Primary allocations count main unique ranges for the visit. Independent ranges are tracked separately and excluded. Mandatory lines are outside the split.",
   "rotation_v3_visits": [
@@ -10174,9 +10175,72 @@
         "exploitation": 50,
         "exploration": 50
       }
+    },
+    {
+      "date": "2026-12-18",
+      "run_id": "2026-12-18-engineering",
+      "field": "engineering",
+      "source_sha": "1d06cd49704ccb706a9994dae0589154694de1bc",
+      "planned_percent": {
+        "exploitation": 70,
+        "exploration": 30
+      },
+      "actual_discretionary_unique_lines": {
+        "exploitation": 383,
+        "exploration": 171
+      },
+      "actual_unique_lines": {
+        "exploitation": 383,
+        "exploration": 171,
+        "mandatory": 622,
+        "common": 300
+      },
+      "actual_percent": {
+        "exploitation": 69.134,
+        "exploration": 30.866
+      },
+      "new_verified_distinct_roots": {
+        "exploitation": 1,
+        "exploration": 0
+      },
+      "evidence": "2026-12-18-engineering/reading.json",
+      "selection": {
+        "seed_sha256": "952a36392a498b426923405e19fb1fadf321dc0e7b9c36b3b26ddc13d4866a5d",
+        "eligible": [
+          "DESIGN_BY_CONTRACT.md",
+          "GIT_GUIDELINES.md",
+          "PYTHON_GUIDELINES.md",
+          "RAPID_DEVELOPMENT.md",
+          "docs/ARCHITECTURE.md"
+        ],
+        "draw": "RAPID_DEVELOPMENT.md",
+        "lens": "artifact contract versus consumer dependency boundary",
+        "oldest_feasible": "DESIGN_BY_CONTRACT.md 1–62",
+        "peer_exact_ranges": "unavailable"
+      },
+      "new_cumulative_semantic_lines": 2085,
+      "helper_overlap_lines": 925,
+      "research": "not scheduled",
+      "pooled_eligible_visits": 4,
+      "pooled_lines": {
+        "exploitation": 969,
+        "exploration": 584
+      },
+      "pooled_roots": {
+        "exploitation": 2,
+        "exploration": 0
+      },
+      "pooled_rates_per_1000_lines": {
+        "exploitation": 2.064,
+        "exploration": 0.0
+      },
+      "next_percent": {
+        "exploitation": 70,
+        "exploration": 30
+      }
     }
   ],
-  "date": "2026-12-17",
+  "date": "2026-12-18",
   "note": "Research allocations retained separately",
   "latest_research_non_code_visit": {
     "date": "2026-12-13",

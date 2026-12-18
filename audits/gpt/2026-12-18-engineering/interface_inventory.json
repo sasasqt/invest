@@ -1,0 +1,99 @@
+{
+  "scope": "Static absolute imports only. No imports of project modules or product execution.",
+  "documented_modules": [
+    "invest_data.bundle",
+    "invest_data.schemas"
+  ],
+  "consumers": {
+    "invest_mining": {
+      "files_parsed": 10,
+      "cross_component_absolute_imports": [
+        {
+          "path": "data-mining-framework/src/invest_mining/cli.py",
+          "line": 20,
+          "module": "invest_data.bundle"
+        },
+        {
+          "path": "data-mining-framework/src/invest_mining/cli.py",
+          "line": 21,
+          "module": "invest_data.schemas"
+        },
+        {
+          "path": "data-mining-framework/src/invest_mining/expressions.py",
+          "line": 33,
+          "module": "invest_data.pit"
+        },
+        {
+          "path": "data-mining-framework/src/invest_mining/inference.py",
+          "line": 10,
+          "module": "invest_data.bundle"
+        },
+        {
+          "path": "data-mining-framework/src/invest_mining/inference.py",
+          "line": 11,
+          "module": "invest_data.schemas"
+        }
+      ],
+      "outside_documented_data_module_list": [
+        "invest_data.pit"
+      ]
+    },
+    "invest_evaluation": {
+      "files_parsed": 11,
+      "cross_component_absolute_imports": [
+        {
+          "path": "strategy-evaluation/src/invest_evaluation/cli.py",
+          "line": 17,
+          "module": "invest_data.bundle"
+        },
+        {
+          "path": "strategy-evaluation/src/invest_evaluation/cli.py",
+          "line": 18,
+          "module": "invest_data.schemas"
+        },
+        {
+          "path": "strategy-evaluation/src/invest_evaluation/engine.py",
+          "line": 40,
+          "module": "invest_data.bundle"
+        },
+        {
+          "path": "strategy-evaluation/src/invest_evaluation/engine.py",
+          "line": 41,
+          "module": "invest_data.pit"
+        },
+        {
+          "path": "strategy-evaluation/src/invest_evaluation/engine.py",
+          "line": 42,
+          "module": "invest_data.schemas"
+        }
+      ],
+      "outside_documented_data_module_list": [
+        "invest_data.pit"
+      ]
+    }
+  },
+  "workspace_members": {
+    "invest-data": {
+      "expression": "AGPL-3.0-or-later",
+      "license_files": [
+        "LICENSE"
+      ],
+      "copy_matches_root": true
+    },
+    "invest-evaluation": {
+      "expression": "AGPL-3.0-or-later",
+      "license_files": [
+        "LICENSE"
+      ],
+      "copy_matches_root": true
+    },
+    "invest-mining": {
+      "expression": "AGPL-3.0-or-later",
+      "license_files": [
+        "LICENSE"
+      ],
+      "copy_matches_root": true
+    }
+  },
+  "root_license_sha256": "0d96a4ff68ad6d4b6f1f30f713b18d5184912ba8dd389f86aa7710db079abcb0"
+}

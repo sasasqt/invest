@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "run_id": "GA-2026-12-17-integration-0300-CET",
+  "run_id": "2026-12-18-engineering",
   "audited_sha": "1d06cd49704ccb706a9994dae0589154694de1bc",
   "findings": [
     {
@@ -1426,6 +1426,34 @@
           "evidence": "2026-12-17-integration/verification.json"
         }
       ]
+    },
+    {
+      "id": "GA-2026-12-18-1",
+      "kind": "defect",
+      "category": "engineering/interface documentation",
+      "severity": "Low",
+      "priority": "P3",
+      "status": "new/open",
+      "evidence_label": "confirmed static, independently corroborated",
+      "fingerprint": "defect:shared-invest-data-api:documented-public-module-boundary-omits-pit",
+      "first_seen": "2026-12-18",
+      "source_sha": "1d06cd49704ccb706a9994dae0589154694de1bc",
+      "summary": "The documented shared data API omits point-in-time helpers used by mining and evaluation.",
+      "scope": "Documentation and compatibility policy for active runtime imports. No numerical defect observed.",
+      "evidence": [
+        "2026-12-18-engineering/interface_inventory.json",
+        "2026-12-18-engineering/verification.json"
+      ],
+      "verification": "Two reviewers agree on low severity and a static contradiction.",
+      "acceptance": "Align the public module list, README and consumer manifest comments with actual imports and document PIT compatibility guarantees. Keep current data handoff behavior.",
+      "history": [
+        {
+          "date": "2026-12-18",
+          "source_sha": "1d06cd49704ccb706a9994dae0589154694de1bc",
+          "status": "confirmed static",
+          "evidence": "2026-12-18-engineering/verification.json"
+        }
+      ]
     }
   ],
   "known_external": [
@@ -1981,6 +2009,26 @@
       "reason": "Date containment is the ledger check. Absence of optional dataset hash in the preinspection row alone does not violate it.",
       "counterfactual": "A contract requiring hash identity for inspection coverage or failing date-containment on identical clean bytes.",
       "evidence": "2026-12-17-integration/verification.json"
+    },
+    {
+      "id": "dec18-archive-equivalence",
+      "kind": "scope",
+      "status": "dropped",
+      "source_sha": "1d06cd49704ccb706a9994dae0589154694de1bc",
+      "reason": "Current license gate claims member identity, one archive per kind, configured license and expected LICENSE bytes. Cross-format release version and complete metadata validation are distinct.",
+      "change_condition": "A current release workflow or acceptance criterion mandates matching source/wheel version or complete metadata validity.",
+      "date": "2026-12-18",
+      "evidence": "2026-12-18-engineering/verification.json"
+    },
+    {
+      "id": "dec18-extra-license-entry",
+      "kind": "scope",
+      "status": "dropped",
+      "source_sha": "1d06cd49704ccb706a9994dae0589154694de1bc",
+      "reason": "Neither manifest nor case evidence requires additional license declarations. Current check promises the canonical LICENSE.",
+      "change_condition": "A package declares additional license files and current gate is documented to validate each declaration.",
+      "date": "2026-12-18",
+      "evidence": "2026-12-18-engineering/verification.json"
     }
   ],
   "run_history": [
@@ -2285,6 +2333,16 @@
       ],
       "drops": 1,
       "evidence": "2026-12-17-integration/verification.json"
+    },
+    {
+      "date": "2026-12-18",
+      "source_sha": "1d06cd49704ccb706a9994dae0589154694de1bc",
+      "run_id": "2026-12-18-engineering",
+      "field": "engineering",
+      "new": [
+        "GA-2026-12-18-1"
+      ],
+      "evidence": "2026-12-18-engineering/verification.json"
     }
   ],
   "carried_cross_checks": [
@@ -2319,8 +2377,14 @@
       "evidence": "2026-11-19-integration/evidence.json"
     }
   ],
-  "current_visit": "Partial integration audit. One new low static finding, tracked-ledger source and reference advanced, qualified product replay blocked.",
-  "date": "2026-12-17",
+  "current_visit": {
+    "field": "engineering",
+    "new": [
+      "GA-2026-12-18-1"
+    ],
+    "evidence": "2026-12-18-engineering/verification.json"
+  },
+  "date": "2026-12-18",
   "performance_leads": [
     {
       "id": "OPEN-PERF-NET-SIZING-SCALE-001",

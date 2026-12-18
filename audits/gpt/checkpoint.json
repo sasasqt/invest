@@ -1,10 +1,10 @@
 {
-  "run_id": "GA-2026-12-17-integration-0300-CET",
-  "start_date": "2026-12-17",
-  "started_utc": "2026-12-17T02:00:19Z",
+  "run_id": "2026-12-18-engineering",
+  "start_date": "2026-12-18",
+  "started_utc": "2026-12-18T02:03:34Z",
   "audited_sha": "1d06cd49704ccb706a9994dae0589154694de1bc",
   "tree": "d51a60b103dbe0d20eabf25d265854abedef30b7",
-  "profile": "rotating_daily_data_static_slice",
+  "profile": "Rotating engineering field",
   "setup_budget_seconds": 900,
   "total_budget_seconds": 7200,
   "per_case_timeout_seconds": 60,
@@ -18,7 +18,7 @@
     "exploitation": 60,
     "exploration": 40
   },
-  "model_effort": "model/effort unavailable; audit continued as authorized",
+  "model_effort": "unavailable",
   "preflight": {
     "source": "Pinned main tree and hash-verified selected files. Full metadata inventory.",
     "execution": "Blocked without credential isolation and exact installed graph. Audit reference code only.",
@@ -27,31 +27,56 @@
     "publication": "Verified started checkpoint and report publication with a guarded single-parent update."
   },
   "steps": {
-    "preflight": "complete for static scope",
-    "static_analysis": "bounded RECORD trace and archive finding complete",
-    "independent_review": "fresh blind Reviewer 2 and candidate reconciliation",
-    "tests": "existing CI observed and standalone synthetic references repeated; qualified product checks blocked",
-    "workflows": "none dispatched",
-    "benchmarks": "unscheduled",
-    "research": "unscheduled",
-    "report": "published",
-    "publication": "published_verified"
+    "preflight": {
+      "status": "done",
+      "evidence": "2026-12-18-engineering/methods.json"
+    },
+    "static_analysis": {
+      "status": "done",
+      "evidence": "2026-12-18-engineering/reading.json"
+    },
+    "independent_review": {
+      "status": "done",
+      "evidence": "2026-12-18-engineering/verification.json"
+    },
+    "tests": {
+      "status": "existing CI reverified; no local product run",
+      "evidence": "2026-12-18-engineering/evidence.json"
+    },
+    "workflows": {
+      "status": "isolated and native Windows product validation blocked",
+      "evidence": "2026-12-18-engineering/evidence.json"
+    },
+    "benchmarks": {
+      "status": "not scheduled"
+    },
+    "research": {
+      "status": "not scheduled"
+    },
+    "report": {
+      "status": "prepared",
+      "evidence": "2026-12-18.md"
+    },
+    "publication": {
+      "status": "prepared",
+      "evidence": "2026-12-18-engineering/publication.json"
+    }
   },
-  "status": "Partial integration audit. One new low static finding, tracked-ledger source and reference advanced, qualified product replay blocked.",
+  "status": "Partial engineering audit. One independently confirmed documentation defect.",
   "last_audited_sha": "1d06cd49704ccb706a9994dae0589154694de1bc",
-  "last_audited_date": "2026-12-17",
-  "last_run_id": "GA-2026-12-17-integration-0300-CET",
+  "last_audited_date": "2026-12-18",
+  "last_run_id": "2026-12-18-engineering",
   "coverage_counts": {
     "tracked_files": 170,
     "changed_paths": 0,
     "new_paths": 0,
     "removed_paths": 0,
-    "known_unread_lines": 35459,
-    "unread_paths": 112,
+    "known_unread_lines": 33374,
+    "unread_paths": 106,
     "unknown_line_counts": 5,
-    "new_semantic_lines": 334,
-    "helper_scope_lines": 2984,
-    "helper_overlap_lines": 1165
+    "new_semantic_lines": 2085,
+    "helper_scope_lines": 2160,
+    "helper_overlap_lines": 925
   },
   "last_four_completed_runs": [
     {
@@ -3534,6 +3559,21 @@
       "verified_report_commit": "48438dbd7be5fb7d92b0aa25e4d62f80fdf0032b",
       "publication_receipt": "2026-12-17-integration/publication.json",
       "completed_utc": "2026-12-17T02:12:25+00:00"
+    },
+    {
+      "date": "2026-12-18",
+      "field": "engineering",
+      "run_id": "2026-12-18-engineering",
+      "source_sha": "1d06cd49704ccb706a9994dae0589154694de1bc",
+      "report": "2026-12-18.md",
+      "evidence": "2026-12-18-engineering/evidence.json",
+      "status": "partial",
+      "new_confirmed": [
+        "GA-2026-12-18-1"
+      ],
+      "next": "Reconcile public PIT API documentation. After runner qualification verify fail-stop graph, per-component interpreter/origin and hosted uv install mode. On native Windows exercise successful ledger append and captured date bytes, valid replay and invalid-benchmark refusal.",
+      "prepared_utc": "2026-12-18T02:17:39+00:00",
+      "publication_status": "prepared"
     }
   ],
   "latest_current_run_evidence": "2026-12-17-integration/evidence.json",
@@ -3581,23 +3621,8 @@
             "blob": "e31b3d93c4eab0e4b9af6903fe3513e736aeb8e1",
             "unread_ranges": [
               [
-                1,
-                2
-              ],
-              [
                 4,
                 47
-              ]
-            ]
-          },
-          {
-            "path": "data-pipeline/data-preparation/pyproject.toml",
-            "source_sha": "1d06cd49704ccb706a9994dae0589154694de1bc",
-            "blob": "adb36b7c667f2b2cfc102c4efe30642fb5ce48d6",
-            "unread_ranges": [
-              [
-                1,
-                15
               ]
             ]
           },
@@ -5871,17 +5896,6 @@
               [
                 1,
                 358
-              ]
-            ]
-          },
-          {
-            "path": "data-mining-framework/pyproject.toml",
-            "source_sha": "1d06cd49704ccb706a9994dae0589154694de1bc",
-            "blob": "688d49a17914de957f7fa792b6f74f05e4b62542",
-            "unread_ranges": [
-              [
-                1,
-                19
               ]
             ]
           },
@@ -8827,17 +8841,6 @@
             }
           },
           {
-            "path": "strategy-evaluation/pyproject.toml",
-            "source_sha": "1d06cd49704ccb706a9994dae0589154694de1bc",
-            "blob": "9ff617f0a6b4bd0c9553dfaaf58f45ed5259e6cf",
-            "unread_ranges": [
-              [
-                1,
-                19
-              ]
-            ]
-          },
-          {
             "path": "strategy-evaluation/src/invest_evaluation/__init__.py",
             "source_sha": "1d06cd49704ccb706a9994dae0589154694de1bc",
             "blob": "eb517e1412c20b5d64bb62945936f1d4447ec669",
@@ -8855,6 +8858,10 @@
             "unread_ranges": [
               [
                 1,
+                14
+              ],
+              [
+                24,
                 29
               ]
             ]
@@ -13891,8 +13898,8 @@
       },
       "engineering": {
         "weekday": 4,
-        "last_rotation_visit": "2026-12-11",
-        "last_substantive_advance": "2026-12-11",
+        "last_rotation_visit": "2026-12-18",
+        "last_substantive_advance": "2026-12-18",
         "legacy_evidence_commit": "606eae209af0d426aaf83280585e1afaca3b4084",
         "unread_ranges": [
           {
@@ -13901,7 +13908,7 @@
             "blob": "912e9ffa9ca0ea8f7a4462f613864f36d88d11e4",
             "unread_ranges": [
               [
-                1,
+                63,
                 90
               ]
             ]
@@ -13954,6 +13961,22 @@
             "unread_ranges": [
               [
                 1,
+                31
+              ],
+              [
+                41,
+                67
+              ],
+              [
+                69,
+                104
+              ],
+              [
+                110,
+                110
+              ],
+              [
+                138,
                 153
               ]
             ],
@@ -13970,39 +13993,25 @@
             }
           },
           {
-            "path": "RAPID_DEVELOPMENT.md",
-            "source_sha": "1d06cd49704ccb706a9994dae0589154694de1bc",
-            "blob": "535b879a772d4f42f25dce44df5100bd24aba5c0",
-            "unread_ranges": [
-              [
-                1,
-                109
-              ]
-            ],
-            "prior_boundary": {
-              "path": "RAPID_DEVELOPMENT.md",
-              "source_sha": "0753558f9d44fe24db73518d8e2138267da9ebce",
-              "blob": "a1af0fcef538f1d2b5a2d299bd0f8d43590921ed",
-              "unread_ranges": [
-                [
-                  1,
-                  109
-                ]
-              ]
-            }
-          },
-          {
             "path": "README.md",
             "source_sha": "1d06cd49704ccb706a9994dae0589154694de1bc",
             "blob": "b02389c0233cb73f69b7eb0a7db6f34fcacf09bd",
             "unread_ranges": [
               [
                 1,
+                43
+              ],
+              [
+                54,
+                135
+              ],
+              [
+                144,
                 190
               ],
               [
                 206,
-                246
+                233
               ]
             ],
             "prior_boundary": {
@@ -14372,21 +14381,6 @@
             ]
           },
           {
-            "path": "pyproject.toml",
-            "source_sha": "1d06cd49704ccb706a9994dae0589154694de1bc",
-            "blob": "2aaac46bd0a135ce2da7cfef3cf1f9a9ebb2957e",
-            "unread_ranges": [
-              [
-                1,
-                38
-              ],
-              [
-                58,
-                68
-              ]
-            ]
-          },
-          {
             "path": "strategy-evaluation/tests/test_stats_and_cli.py",
             "source_sha": "1d06cd49704ccb706a9994dae0589154694de1bc",
             "blob": "cca968d4819dc078f1775a15d4b24360c4710827",
@@ -14428,28 +14422,6 @@
                 1173
               ]
             ]
-          },
-          {
-            "path": "tests/test_license_files.py",
-            "source_sha": "1d06cd49704ccb706a9994dae0589154694de1bc",
-            "blob": "a04a672aace2464323042be65dccc6b5284f155c",
-            "unread_ranges": [
-              [
-                1,
-                69
-              ]
-            ],
-            "prior_boundary": {
-              "path": "tests/test_license_files.py",
-              "source_sha": "0753558f9d44fe24db73518d8e2138267da9ebce",
-              "blob": "7584644da8ffc623eb1c03f712ec033e9af80d22",
-              "unread_ranges": [
-                [
-                  1,
-                  68
-                ]
-              ]
-            }
           },
           {
             "path": "tests/test_markdown_links.py",
@@ -14499,15 +14471,18 @@
         "queue_refs": [
           "INV-PR32-001",
           "remaining-work:validation-matrix-test-quality-portability",
-          "OPEN-RUNNER-GRAPH-FAILSTOP-001"
+          "OPEN-RUNNER-GRAPH-FAILSTOP-001",
+          "GA-2026-12-18-1",
+          "REVIEW-40",
+          "REVIEW-41"
         ],
         "deferrals": {
           "runner-failstop-runtime-control": {
             "date": "2026-12-04",
             "reason": "Corrected source present. No qualified runtime or matching explicit failed-check transcript.",
-            "consecutive_comparable_visits": 3,
+            "consecutive_comparable_visits": 4,
             "next_check": "Run untouched negative control after runner prerequisites, with installed versions/origins proof and no later repository command.",
-            "still_blocked_as_of": "2026-12-11"
+            "still_blocked_as_of": "2026-12-18"
           }
         },
         "reading_allocation": [
@@ -15202,19 +15177,88 @@
             },
             "new_cumulative_semantic_lines": 440,
             "helper_overlap_lines": 1042
+          },
+          {
+            "date": "2026-12-18",
+            "run_id": "2026-12-18-engineering",
+            "field": "engineering",
+            "source_sha": "1d06cd49704ccb706a9994dae0589154694de1bc",
+            "planned_percent": {
+              "exploitation": 70,
+              "exploration": 30
+            },
+            "actual_discretionary_unique_lines": {
+              "exploitation": 383,
+              "exploration": 171
+            },
+            "actual_unique_lines": {
+              "exploitation": 383,
+              "exploration": 171,
+              "mandatory": 622,
+              "common": 300
+            },
+            "actual_percent": {
+              "exploitation": 69.134,
+              "exploration": 30.866
+            },
+            "new_verified_distinct_roots": {
+              "exploitation": 1,
+              "exploration": 0
+            },
+            "evidence": "2026-12-18-engineering/reading.json",
+            "selection": {
+              "seed_sha256": "952a36392a498b426923405e19fb1fadf321dc0e7b9c36b3b26ddc13d4866a5d",
+              "eligible": [
+                "DESIGN_BY_CONTRACT.md",
+                "GIT_GUIDELINES.md",
+                "PYTHON_GUIDELINES.md",
+                "RAPID_DEVELOPMENT.md",
+                "docs/ARCHITECTURE.md"
+              ],
+              "draw": "RAPID_DEVELOPMENT.md",
+              "lens": "artifact contract versus consumer dependency boundary",
+              "oldest_feasible": "DESIGN_BY_CONTRACT.md 1–62",
+              "peer_exact_ranges": "unavailable"
+            },
+            "new_cumulative_semantic_lines": 2085,
+            "helper_overlap_lines": 925,
+            "research": "not scheduled",
+            "pooled_eligible_visits": 4,
+            "pooled_lines": {
+              "exploitation": 969,
+              "exploration": 584
+            },
+            "pooled_roots": {
+              "exploitation": 2,
+              "exploration": 0
+            },
+            "pooled_rates_per_1000_lines": {
+              "exploitation": 2.064,
+              "exploration": 0.0
+            },
+            "next_percent": {
+              "exploitation": 70,
+              "exploration": 30
+            }
           }
         ],
         "history_note": "Prior whole-audit yields retained as legacy; no per-field history invented.",
-        "last_source_sha": "0c11f751f01c2b4c08b85d2b1e3a9f356a9a083f",
-        "last_substantive_run_id": "GA-2026-12-11-engineering-0300-CET",
+        "last_source_sha": "1d06cd49704ccb706a9994dae0589154694de1bc",
+        "last_substantive_run_id": "2026-12-18-engineering",
         "completed_advances": [
           "OPEN-RUNNER-GRAPH-FAILSTOP-001 independently confirmed at cd4d43b and e0181fc with two static methods and guarded/vulnerable controls; exact acceptance path specified.",
           "Reverified the primary build/runtime fail-stop fix and independently traced the evidence gap for the three separate Python 3.11 interpreters.",
-          "Traced four Linux launcher lanes, six Bash test handoffs and direct subprocesses in all 30 component test files. Distinguished fixed interpreter command selection from missing positive child and independent-venv origin evidence."
+          "Traced four Linux launcher lanes, six Bash test handoffs and direct subprocesses in all 30 component test files. Distinguished fixed interpreter command selection from missing positive child and independent-venv origin evidence.",
+          {
+            "source_sha": "1d06cd49704ccb706a9994dae0589154694de1bc",
+            "date": "2026-12-18",
+            "evidence": "2026-12-18-engineering/evidence.json",
+            "summary": "Verified #81 default license artifact chain via source and CI and independently corroborated the shared PIT documentation gap."
+          }
         ],
-        "validation_freshness": "current standard CI and independent source trace; child and component origin runtime attestation unavailable",
-        "next_item": "On the next engineering visit with a qualified runner, record per-component locked subset, interpreter and positive module origins before tests; verify primary fail-stop and child origin controls. Keep the two native Windows byte assertions separate.",
-        "last_report": "2026-12-11.md",
+        "validation_freshness": "Static and same-SHA standard CI current for demonstrated commands. Isolated and native Windows runtime gates pending.",
+        "next_item": "Reconcile public PIT API documentation. After runner qualification verify fail-stop graph, per-component interpreter/origin and hosted uv install mode. On native Windows exercise successful ledger append and captured date bytes, valid replay and invalid-benchmark refusal.",
+        "last_report": "2026-12-18.md",
         "prior_unread_identities": [
           {
             "path": "GIT_GUIDELINES.md",
@@ -16245,8 +16289,8 @@
     "source_sha": "1d06cd49704ccb706a9994dae0589154694de1bc",
     "migration_base_commit": "606eae209af0d426aaf83280585e1afaca3b4084",
     "migration_is_audit_execution": false,
-    "unread_lines": 35459,
-    "unread_paths": 112,
+    "unread_lines": 33374,
+    "unread_paths": 106,
     "weekly_summaries": [
       {
         "week_id": "2026-W45",
@@ -16669,14 +16713,17 @@
         "blocked_prerequisite": "credential isolation and installed-lock provenance"
       },
       "engineering_visit": {
-        "date": "2026-12-11",
+        "date": "2026-12-18",
         "twice_deferred": [
-          "OPEN-RUNNER-GRAPH-FAILSTOP-001"
+          "OPEN-RUNNER-GRAPH-FAILSTOP-001",
+          "REVIEW-40",
+          "REVIEW-41"
         ],
-        "oldest_feasible_advanced": "OPEN-RUNNER-NESTED-INTERPRETER-001",
-        "next": "On the next engineering visit with a qualified runner, record per-component locked subset, interpreter and positive module origins before tests; verify primary fail-stop and child origin controls. Keep the two native Windows byte assertions separate.",
-        "blocked_prerequisite": "credential isolation and installed-lock identity"
-      }
+        "oldest_feasible_advanced": "DESIGN_BY_CONTRACT.md lines 1–62 and packaging/consumer contract",
+        "next": "Reconcile public PIT API documentation. After runner qualification verify fail-stop graph, per-component interpreter/origin and hosted uv install mode. On native Windows exercise successful ledger append and captured date bytes, valid replay and invalid-benchmark refusal.",
+        "blocked_prerequisite": "credential isolation, installed-lock origins and matching native Windows evidence"
+      },
+      "stalled_fields_14_days": []
     },
     "visit_history": [
       {
@@ -18244,6 +18291,19 @@
           "exploitation": 50,
           "exploration": 50
         }
+      },
+      {
+        "date": "2026-12-18",
+        "field": "engineering",
+        "run_id": "2026-12-18-engineering",
+        "source_sha": "1d06cd49704ccb706a9994dae0589154694de1bc",
+        "report": "2026-12-18.md",
+        "evidence": "2026-12-18-engineering/evidence.json",
+        "status": "partial",
+        "new_confirmed": [
+          "GA-2026-12-18-1"
+        ],
+        "next": "Reconcile public PIT API documentation. After runner qualification verify fail-stop graph, per-component interpreter/origin and hosted uv install mode. On native Windows exercise successful ledger append and captured date bytes, valid replay and invalid-benchmark refusal."
       }
     ],
     "shared_controls": {
@@ -18337,6 +18397,16 @@
         ],
         "last_reused_date": "2026-12-17",
         "latest_evidence": "2026-12-12-performance/evidence.json"
+      },
+      "engineering_2026_12_18": {
+        "source_sha": "1d06cd49704ccb706a9994dae0589154694de1bc",
+        "evidence": "2026-12-18-engineering/evidence.json",
+        "encoding_case_transcript": "pending in mining",
+        "native_windows": [
+          "REVIEW-40",
+          "REVIEW-41"
+        ],
+        "isolated_current_run": "unavailable"
       }
     },
     "peer_leads": [
@@ -18359,41 +18429,41 @@
       {
         "id": "RA-2026-11-29-1",
         "peer_sha": "4f1a834c1ad92d9248b6fab13b3f7374189ee520",
-        "checked": "2026-12-11",
-        "status": "agree for historical uv 0.11.32 observation; exact current hosted uv 0.13.13 positive origins unavailable",
+        "checked": "2026-12-18",
+        "status": "historical checks preserved; current uv 0.13.15 editability and import origins not observed",
         "owners": [
           "engineering"
         ],
         "next": [
           "Trace ci.yml independent-install/source identities and when uv picks editable workspace sources. Verify clean wheel/venv equivalence for claimed scope."
         ],
-        "evidence": "2026-12-11-engineering/evidence.json"
+        "evidence": "2026-12-18-engineering/evidence.json"
       },
       {
         "id": "RA-2026-11-29-2",
         "peer_sha": "4f1a834c1ad92d9248b6fab13b3f7374189ee520",
-        "checked": "2026-12-11",
-        "status": "cannot check at hosted version; peer's historical regular-install control preserved",
+        "checked": "2026-12-18",
+        "status": "historical checks preserved; current uv 0.13.15 editability and import origins not observed",
         "owners": [
           "engineering"
         ],
         "next": [
           "Review the related regular-install proposal after the independent install-source check."
         ],
-        "evidence": "2026-12-11-engineering/evidence.json"
+        "evidence": "2026-12-18-engineering/evidence.json"
       },
       {
         "id": "RA-2026-11-29-3",
         "peer_sha": "4f1a834c1ad92d9248b6fab13b3f7374189ee520",
-        "checked": "2026-12-11",
-        "status": "agree on configuration drift; standard jobs selected uv 0.13.13, isolated workflow pins 0.13.6",
+        "checked": "2026-12-18",
+        "status": "agree on observed tool-version drift: standard uv 0.13.15, isolated 0.13.6",
         "owners": [
           "engineering"
         ],
         "next": [
           "Compare uv version provenance between standard CI and isolated workflow, and distinguish action pinning from uv executable pinning."
         ],
-        "evidence": "2026-12-11-engineering/evidence.json"
+        "evidence": "2026-12-18-engineering/evidence.json"
       },
       {
         "id": "RA-2026-11-29-4",
@@ -18420,8 +18490,8 @@
     "current_unread_lines": 17827,
     "current_unread_paths": 69
   },
-  "prepared_utc": "2026-12-17T02:10:40+00:00",
-  "elapsed_wall_seconds_from_supplied_run_context": 726,
+  "prepared_utc": "2026-12-18T02:17:39+00:00",
+  "elapsed_wall_seconds_from_supplied_run_context": 845,
   "elapsed_clock_limitation": "Wall-clock difference from scheduled run start; not exclusive model/tool CPU.",
   "delivery_observation": {
     "date": "2026-12-17",
@@ -19703,20 +19773,104 @@
       "verified_report_commit": "8077d582d5be79887ee7635ac8733b9171c5f666",
       "publication_receipt": "2026-12-16-evaluation/publication.json",
       "completed_utc": "2026-12-16T02:17:57+00:00"
+    },
+    {
+      "date": "2026-12-17",
+      "field": "integration",
+      "run_id": "GA-2026-12-17-integration-0300-CET",
+      "scheduled_for": "2026-12-17T02:00:00Z",
+      "started_utc": "2026-12-17T02:00:19Z",
+      "prepared_utc": "2026-12-17T02:10:40+00:00",
+      "source_sha": "1d06cd49704ccb706a9994dae0589154694de1bc",
+      "source_tree": "d51a60b103dbe0d20eabf25d265854abedef30b7",
+      "output_base": "22ae28408cd3193d296c9e344252129957a2b5e7",
+      "protocol_commit": "bab6ba12399787496ba1108a9a368e00f8643441",
+      "started_checkpoint_commit": "abe2a30f5d6ddcccffabe27f20117c8436e5b36b",
+      "actual_runner_sha": null,
+      "reviewed_runner_source_sha": "1d06cd49704ccb706a9994dae0589154694de1bc",
+      "pending_jobs": [],
+      "helper_count": 1,
+      "verifier_b_count": 0,
+      "new_product_runs": 0,
+      "remote_compute_dispatched": 0,
+      "new_benchmark_samples": 0,
+      "model": null,
+      "effort": null,
+      "peer_sha": "4f1a834c1ad92d9248b6fab13b3f7374189ee520",
+      "status": "Partial integration audit. One new low static finding, tracked-ledger source and reference advanced, qualified product replay blocked.",
+      "publication_status": "published_verified",
+      "report": "2026-12-17.md",
+      "evidence": "2026-12-17-integration/evidence.json",
+      "scope_counts": {
+        "tracked_files": 170,
+        "changed_paths": 0,
+        "new_paths": 0,
+        "removed_paths": 0,
+        "known_unread_lines": 35459,
+        "unread_paths": 112,
+        "unknown_line_counts": 5,
+        "new_semantic_lines": 334,
+        "helper_scope_lines": 2984,
+        "helper_overlap_lines": 1165
+      },
+      "next": "On a qualified exact-source runtime exercise tracked-ledger first append, uncommitted refusal, ledger-only commit and coherent archive. Verify gzip report link acceptance and then prior staged-source correspondence and mixed-input controls. Native Windows ledger/date bytes stay under engineering.",
+      "verified_report_commit": "48438dbd7be5fb7d92b0aa25e4d62f80fdf0032b",
+      "publication_receipt": "2026-12-17-integration/publication.json",
+      "completed_utc": "2026-12-17T02:12:25+00:00",
+      "steps": {
+        "preflight": "complete for static scope",
+        "static_analysis": "bounded RECORD trace and archive finding complete",
+        "independent_review": "fresh blind Reviewer 2 and candidate reconciliation",
+        "tests": "existing CI observed and standalone synthetic references repeated; qualified product checks blocked",
+        "workflows": "none dispatched",
+        "benchmarks": "unscheduled",
+        "research": "unscheduled",
+        "report": "published",
+        "publication": "published_verified"
+      },
+      "standard_ci": {
+        "run": 49475065589,
+        "source_sha": "1d06cd49704ccb706a9994dae0589154694de1bc",
+        "observed_date": "2026-12-17",
+        "jobs": [
+          152304529298,
+          152304529268
+        ],
+        "outcome": "6 jobs green; reread exact-SHA logs. Both matrices strict mypy 37 files, 1607 passed one skipped, total 97.06%, zero floor failures."
+      },
+      "coverage_counts": {
+        "tracked_files": 170,
+        "changed_paths": 0,
+        "new_paths": 0,
+        "removed_paths": 0,
+        "known_unread_lines": 35459,
+        "unread_paths": 112,
+        "unknown_line_counts": 5,
+        "new_semantic_lines": 334,
+        "helper_scope_lines": 2984,
+        "helper_overlap_lines": 1165
+      }
     }
   ],
   "current_run": {
-    "date": "2026-12-17",
-    "field": "integration",
-    "run_id": "GA-2026-12-17-integration-0300-CET",
-    "scheduled_for": "2026-12-17T02:00:00Z",
-    "started_utc": "2026-12-17T02:00:19Z",
-    "prepared_utc": "2026-12-17T02:10:40+00:00",
+    "date": "2026-12-18",
+    "field": "engineering",
+    "run_id": "2026-12-18-engineering",
     "source_sha": "1d06cd49704ccb706a9994dae0589154694de1bc",
+    "report": "2026-12-18.md",
+    "evidence": "2026-12-18-engineering/evidence.json",
+    "status": "partial",
+    "new_confirmed": [
+      "GA-2026-12-18-1"
+    ],
+    "next": "Reconcile public PIT API documentation. After runner qualification verify fail-stop graph, per-component interpreter/origin and hosted uv install mode. On native Windows exercise successful ledger append and captured date bytes, valid replay and invalid-benchmark refusal.",
+    "scheduled_for": "2026-12-18T03:00:00+01:00",
+    "started_utc": "2026-12-18T02:03:34Z",
+    "prepared_utc": "2026-12-18T02:17:39+00:00",
     "source_tree": "d51a60b103dbe0d20eabf25d265854abedef30b7",
-    "output_base": "22ae28408cd3193d296c9e344252129957a2b5e7",
+    "output_base": "4547a12a311eca4ce2dff1a29cb3067ed44f60cd",
     "protocol_commit": "bab6ba12399787496ba1108a9a368e00f8643441",
-    "started_checkpoint_commit": "abe2a30f5d6ddcccffabe27f20117c8436e5b36b",
+    "started_checkpoint_commit": "96431b40269602a3ac60f9b45618621bb57cf17e",
     "actual_runner_sha": null,
     "reviewed_runner_source_sha": "1d06cd49704ccb706a9994dae0589154694de1bc",
     "pending_jobs": [],
@@ -19728,26 +19882,19 @@
     "model": null,
     "effort": null,
     "peer_sha": "4f1a834c1ad92d9248b6fab13b3f7374189ee520",
-    "status": "Partial integration audit. One new low static finding, tracked-ledger source and reference advanced, qualified product replay blocked.",
-    "publication_status": "published_verified",
-    "report": "2026-12-17.md",
-    "evidence": "2026-12-17-integration/evidence.json",
+    "publication_status": "prepared",
     "scope_counts": {
       "tracked_files": 170,
       "changed_paths": 0,
       "new_paths": 0,
       "removed_paths": 0,
-      "known_unread_lines": 35459,
-      "unread_paths": 112,
+      "known_unread_lines": 33374,
+      "unread_paths": 106,
       "unknown_line_counts": 5,
-      "new_semantic_lines": 334,
-      "helper_scope_lines": 2984,
-      "helper_overlap_lines": 1165
-    },
-    "next": "On a qualified exact-source runtime exercise tracked-ledger first append, uncommitted refusal, ledger-only commit and coherent archive. Verify gzip report link acceptance and then prior staged-source correspondence and mixed-input controls. Native Windows ledger/date bytes stay under engineering.",
-    "verified_report_commit": "48438dbd7be5fb7d92b0aa25e4d62f80fdf0032b",
-    "publication_receipt": "2026-12-17-integration/publication.json",
-    "completed_utc": "2026-12-17T02:12:25+00:00"
+      "new_semantic_lines": 2085,
+      "helper_scope_lines": 2160,
+      "helper_overlap_lines": 925
+    }
   },
   "publication_history": [
     {
@@ -22743,235 +22890,13 @@
     }
   ],
   "publication_current_run": {
-    "run_id": "GA-2026-12-17-integration-0300-CET",
-    "status": "published_verified",
-    "branch": "gpt/repo-audits",
-    "report_commit": "48438dbd7be5fb7d92b0aa25e4d62f80fdf0032b",
-    "report_url": "https://github.com/sasasqt/invest/blob/48438dbd7be5fb7d92b0aa25e4d62f80fdf0032b/audits/gpt/2026-12-17.md",
-    "evidence_url": "https://github.com/sasasqt/invest/blob/48438dbd7be5fb7d92b0aa25e4d62f80fdf0032b/audits/gpt/2026-12-17-integration/evidence.json",
-    "parent": "abe2a30f5d6ddcccffabe27f20117c8436e5b36b",
-    "tree": "a3aeaef6a999526cd6aec933733e19f8a9a51ebd",
-    "verified_utc": "2026-12-17T02:12:25+00:00",
-    "elapsed_seconds_from_supplied_start": 726,
-    "audited_sha": "1d06cd49704ccb706a9994dae0589154694de1bc",
-    "source_final": "1d06cd49704ccb706a9994dae0589154694de1bc",
-    "changed_paths": [
-      "audits/gpt/2026-12-17-integration/compression-candidate-initial.md",
-      "audits/gpt/2026-12-17-integration/compression-reference.json",
-      "audits/gpt/2026-12-17-integration/compression-reference.py",
-      "audits/gpt/2026-12-17-integration/evidence.json",
-      "audits/gpt/2026-12-17-integration/methods.json",
-      "audits/gpt/2026-12-17-integration/reading.json",
-      "audits/gpt/2026-12-17-integration/reviewer1-initial.md",
-      "audits/gpt/2026-12-17-integration/reviewer2-archive-links-blind.md",
-      "audits/gpt/2026-12-17-integration/reviewer2-initial.md",
-      "audits/gpt/2026-12-17-integration/reviewer2-ranges.json",
-      "audits/gpt/2026-12-17-integration/reviewer2-reconciliation.md",
-      "audits/gpt/2026-12-17-integration/reviewer2-synthetic-archive-link-check.py",
-      "audits/gpt/2026-12-17-integration/reviewer2-synthetic-archive-link-results.txt",
-      "audits/gpt/2026-12-17-integration/reviewer2-synthetic-tracked-ledger-check.py",
-      "audits/gpt/2026-12-17-integration/reviewer2-synthetic-tracked-ledger-results.txt",
-      "audits/gpt/2026-12-17-integration/tracked-ledger-oracle.json",
-      "audits/gpt/2026-12-17-integration/tracked-ledger-oracle.py",
-      "audits/gpt/2026-12-17-integration/verification.json",
-      "audits/gpt/2026-12-17.md",
-      "audits/gpt/checkpoint.json",
-      "audits/gpt/coverage-map.json",
-      "audits/gpt/coverage-map.md",
-      "audits/gpt/coverage.csv",
-      "audits/gpt/cross-check.md",
-      "audits/gpt/exploration.json",
-      "audits/gpt/findings.json",
-      "audits/gpt/findings.md",
-      "audits/gpt/overlap.csv",
-      "audits/gpt/state.json",
-      "audits/gpt/validation.csv"
-    ],
-    "verified_blobs": [
-      {
-        "path": "audits/gpt/2026-12-17-integration/compression-candidate-initial.md",
-        "mode": "100644",
-        "type": "blob",
-        "sha": "ef4358dde2ff7a05da6b85b7830f494613fba90f"
-      },
-      {
-        "path": "audits/gpt/2026-12-17-integration/compression-reference.json",
-        "mode": "100644",
-        "type": "blob",
-        "sha": "ad5a9b5ad57d3d573bdbd8a053b17bb10c318ce4"
-      },
-      {
-        "path": "audits/gpt/2026-12-17-integration/compression-reference.py",
-        "mode": "100644",
-        "type": "blob",
-        "sha": "e6e69ee43af6cd1c231fb657a47feed76d61f533"
-      },
-      {
-        "path": "audits/gpt/2026-12-17-integration/evidence.json",
-        "mode": "100644",
-        "type": "blob",
-        "sha": "c322677408841f968a20e6dbb8e1b72cba6cc4de"
-      },
-      {
-        "path": "audits/gpt/2026-12-17-integration/methods.json",
-        "mode": "100644",
-        "type": "blob",
-        "sha": "cc2c828ccbc294a6a5df35313695c6a3af784966"
-      },
-      {
-        "path": "audits/gpt/2026-12-17-integration/reading.json",
-        "mode": "100644",
-        "type": "blob",
-        "sha": "1bde9508b9aeeeb4cec9bbbfe8fdf275be5e4f17"
-      },
-      {
-        "path": "audits/gpt/2026-12-17-integration/reviewer1-initial.md",
-        "mode": "100644",
-        "type": "blob",
-        "sha": "bb0fed17cf848aaba263469409a899b1295e2ab5"
-      },
-      {
-        "path": "audits/gpt/2026-12-17-integration/reviewer2-archive-links-blind.md",
-        "mode": "100644",
-        "type": "blob",
-        "sha": "af84eab1a49366018fc0a1e44c1c29fb5caf61af"
-      },
-      {
-        "path": "audits/gpt/2026-12-17-integration/reviewer2-initial.md",
-        "mode": "100644",
-        "type": "blob",
-        "sha": "d7758368d423d61e9420a6699d848f3c20f57f2a"
-      },
-      {
-        "path": "audits/gpt/2026-12-17-integration/reviewer2-ranges.json",
-        "mode": "100644",
-        "type": "blob",
-        "sha": "6af0137e0a1e17d1e3fcebd8581897bfb229a812"
-      },
-      {
-        "path": "audits/gpt/2026-12-17-integration/reviewer2-reconciliation.md",
-        "mode": "100644",
-        "type": "blob",
-        "sha": "457f058df030a5b9b4a743f13675f69e455ce96f"
-      },
-      {
-        "path": "audits/gpt/2026-12-17-integration/reviewer2-synthetic-archive-link-check.py",
-        "mode": "100644",
-        "type": "blob",
-        "sha": "7b2ddc39930e9357c62c14b0a3d974ce79cc51b7"
-      },
-      {
-        "path": "audits/gpt/2026-12-17-integration/reviewer2-synthetic-archive-link-results.txt",
-        "mode": "100644",
-        "type": "blob",
-        "sha": "f402340f0c6d4980c6dd20ef94ac3f4f9760ea8b"
-      },
-      {
-        "path": "audits/gpt/2026-12-17-integration/reviewer2-synthetic-tracked-ledger-check.py",
-        "mode": "100644",
-        "type": "blob",
-        "sha": "81cdb3be9a802373bda58998a924b839945ea6e3"
-      },
-      {
-        "path": "audits/gpt/2026-12-17-integration/reviewer2-synthetic-tracked-ledger-results.txt",
-        "mode": "100644",
-        "type": "blob",
-        "sha": "e26329271c6e293b5d15eec4967488e98192e431"
-      },
-      {
-        "path": "audits/gpt/2026-12-17-integration/tracked-ledger-oracle.json",
-        "mode": "100644",
-        "type": "blob",
-        "sha": "a2eddf9cd20b649f9671faf97922e826bb739607"
-      },
-      {
-        "path": "audits/gpt/2026-12-17-integration/tracked-ledger-oracle.py",
-        "mode": "100644",
-        "type": "blob",
-        "sha": "d703748465c5fc4a79f45511ff9fdada0ce44309"
-      },
-      {
-        "path": "audits/gpt/2026-12-17-integration/verification.json",
-        "mode": "100644",
-        "type": "blob",
-        "sha": "20e8a6a6d4420325031b91e000a0cded8e6d5a7d"
-      },
-      {
-        "path": "audits/gpt/2026-12-17.md",
-        "mode": "100644",
-        "type": "blob",
-        "sha": "d3653c6c592b9fc1c26adaf6b2611bfb69f14d62"
-      },
-      {
-        "path": "audits/gpt/checkpoint.json",
-        "mode": "100644",
-        "type": "blob",
-        "sha": "36ad5025cff7047350fbf8e8ffdd304e161c877b"
-      },
-      {
-        "path": "audits/gpt/coverage-map.json",
-        "mode": "100644",
-        "type": "blob",
-        "sha": "f046bba20e0fae84ba6ee8287cde07e55712e32c"
-      },
-      {
-        "path": "audits/gpt/coverage-map.md",
-        "mode": "100644",
-        "type": "blob",
-        "sha": "1f7765f9a179029debc4add523a312e9846ca3fd"
-      },
-      {
-        "path": "audits/gpt/coverage.csv",
-        "mode": "100644",
-        "type": "blob",
-        "sha": "32fd02a41e1d55ea3b8bc9650bf5e80ba3e94ae8"
-      },
-      {
-        "path": "audits/gpt/cross-check.md",
-        "mode": "100644",
-        "type": "blob",
-        "sha": "b01b1f7bfd0209f853ed0e331fdd8ab1dcc67e9f"
-      },
-      {
-        "path": "audits/gpt/exploration.json",
-        "mode": "100644",
-        "type": "blob",
-        "sha": "3f4893332012f6ed7dbab33ea9ac684a9530b518"
-      },
-      {
-        "path": "audits/gpt/findings.json",
-        "mode": "100644",
-        "type": "blob",
-        "sha": "63f4b0a6e5302676729891aaed06ac42d0cba371"
-      },
-      {
-        "path": "audits/gpt/findings.md",
-        "mode": "100644",
-        "type": "blob",
-        "sha": "0cb2e7e9084727e3bc401da4ab3defd551ac9ca6"
-      },
-      {
-        "path": "audits/gpt/overlap.csv",
-        "mode": "100644",
-        "type": "blob",
-        "sha": "75b2b2780e0e23cafcb2716d2f9ece7c1045e22b"
-      },
-      {
-        "path": "audits/gpt/state.json",
-        "mode": "100644",
-        "type": "blob",
-        "sha": "36ad5025cff7047350fbf8e8ffdd304e161c877b"
-      },
-      {
-        "path": "audits/gpt/validation.csv",
-        "mode": "100644",
-        "type": "blob",
-        "sha": "b417cb8adf1b65d2468c7ef34b5f2d28b0c0586e"
-      }
-    ],
-    "verification": "Single-parent diff exactly matched the authorized audit files and canonical Git blob IDs. Non-forced expected-head update read back. Out-of-scope leaves preserved. Canonical report, evidence, verification and state contents read back from remote commit."
+    "status": "prepared",
+    "report": "2026-12-18.md",
+    "evidence": "2026-12-18-engineering/evidence.json"
   },
-  "remaining_work_current_visit": "On a qualified exact-source runtime exercise tracked-ledger first append, uncommitted refusal, ledger-only commit and coherent archive. Verify gzip report link acceptance and then prior staged-source correspondence and mixed-input controls. Native Windows ledger/date bytes stay under engineering.",
+  "remaining_work_current_visit": [
+    "Reconcile public PIT API documentation. After runner qualification verify fail-stop graph, per-component interpreter/origin and hosted uv install mode. On native Windows exercise successful ledger append and captured date bytes, valid replay and invalid-benchmark refusal."
+  ],
   "runtime_validation_history": [
     {
       "superseded_as_latest_on": "2026-11-10",
@@ -23011,14 +22936,63 @@
   ],
   "completed_utc": "2026-12-17T02:12:25+00:00",
   "current_standard_ci": {
-    "run": 49475065589,
-    "source_sha": "1d06cd49704ccb706a9994dae0589154694de1bc",
-    "observed_date": "2026-12-17",
-    "jobs": [
-      152304529298,
-      152304529268
+    "run_id": 49475065589,
+    "head": "1d06cd49704ccb706a9994dae0589154694de1bc",
+    "trigger": "push",
+    "checks": {
+      "python_311": {
+        "job": 152304529298,
+        "tests": "1607 passed, 1 skipped",
+        "mypy_files": 37,
+        "combined_coverage_pct": 97.06,
+        "floor_failures": 0
+      },
+      "python_313": {
+        "job": 152304529268,
+        "tests": "1607 passed, 1 skipped",
+        "mypy_files": 37,
+        "combined_coverage_pct": 97.06,
+        "floor_failures": 0
+      }
+    },
+    "wheels": {
+      "job": 152304529229,
+      "python": "3.11.18",
+      "uv": "0.13.15",
+      "sdists": 3,
+      "wheels_from_sdists": 3,
+      "license_failures": 0,
+      "tests": "1197 passed, 1 skipped",
+      "checkout_and_build_log_lines": [
+        100,
+        196
+      ],
+      "wheel_install_urls_log_lines": [
+        227,
+        234
+      ],
+      "runtime_module_origin_list": false
+    },
+    "independent_install": [
+      {
+        "job": 152304529221,
+        "name": "data",
+        "passed": 396
+      },
+      {
+        "job": 152304528911,
+        "name": "mining",
+        "passed": 375,
+        "skipped": 1
+      },
+      {
+        "job": 152304529249,
+        "name": "evaluation",
+        "passed": 411,
+        "mining_absence_probe": "pass"
+      }
     ],
-    "outcome": "6 jobs green; reread exact-SHA logs. Both matrices strict mypy 37 files, 1607 passed one skipped, total 97.06%, zero floor failures."
+    "artifacts": "no uploaded artifacts returned"
   },
   "carried_pr_observations": [
     {

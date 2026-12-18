@@ -167,3 +167,8 @@ No new distinct root. **BF-2026-10-26-1 / REVIEW-27** merged in #64 and supporte
 ## 17 December 2026 · Integration
 
 **GA-2026-12-17-1 · Low/P3 · Open.** A compressed report is reachable as `report.md.gz`, while the generated README only links to `report.md`. This is a new static archive-link defect with independent corroboration and repeated synthetic checks. Untouched product execution and default incidence remain unverified. #40 and tracked-ledger retry evidence advanced at static/Git-reference scope. [Verification](2026-12-17-integration/verification.json)
+
+#### 2026-12-18 engineering
+
+- **GA-2026-12-18-1 · Low · Open.** Both consumer packages use `invest_data.pit` at runtime. The Python guidelines and README omit it from the documented public module list, and both consumer manifests describe the dependency as bundle-only. Both reviewers confirmed the contradiction. Document the actual APIs and PIT compatibility guarantees. [Audit](2026-12-18.md) · [Verification](2026-12-18-engineering/verification.json)
+- **INV-PR81-DOC-01 · Known.** The current CI job table omits the source archive build and license check. Open draft [#82](https://github.com/sasasqt/invest/pull/82/files) proposes the correction. Current main still has the omission.

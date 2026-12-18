@@ -1,0 +1,226 @@
+{
+  "date": "2026-12-18",
+  "scheduled": "2026-12-18T03:00:00+01:00",
+  "source": "1d06cd49704ccb706a9994dae0589154694de1bc",
+  "source_tree": "d51a60b103dbe0d20eabf25d265854abedef30b7",
+  "output_base": "4547a12a311eca4ce2dff1a29cb3067ed44f60cd",
+  "started_commit": "96431b40269602a3ac60f9b45618621bb57cf17e",
+  "peer": "4f1a834c1ad92d9248b6fab13b3f7374189ee520",
+  "runner_checkout": null,
+  "runner_source_for_static_review": "1d06cd49704ccb706a9994dae0589154694de1bc",
+  "model": null,
+  "effort": null,
+  "usage": null,
+  "plan_minutes": {
+    "total": 120,
+    "common": 20,
+    "field": 70,
+    "report": 30
+  },
+  "standard_ci": {
+    "run_id": 49475065589,
+    "head": "1d06cd49704ccb706a9994dae0589154694de1bc",
+    "trigger": "push",
+    "checks": {
+      "python_311": {
+        "job": 152304529298,
+        "tests": "1607 passed, 1 skipped",
+        "mypy_files": 37,
+        "combined_coverage_pct": 97.06,
+        "floor_failures": 0
+      },
+      "python_313": {
+        "job": 152304529268,
+        "tests": "1607 passed, 1 skipped",
+        "mypy_files": 37,
+        "combined_coverage_pct": 97.06,
+        "floor_failures": 0
+      }
+    },
+    "wheels": {
+      "job": 152304529229,
+      "python": "3.11.18",
+      "uv": "0.13.15",
+      "sdists": 3,
+      "wheels_from_sdists": 3,
+      "license_failures": 0,
+      "tests": "1197 passed, 1 skipped",
+      "checkout_and_build_log_lines": [
+        100,
+        196
+      ],
+      "wheel_install_urls_log_lines": [
+        227,
+        234
+      ],
+      "runtime_module_origin_list": false
+    },
+    "independent_install": [
+      {
+        "job": 152304529221,
+        "name": "data",
+        "passed": 396
+      },
+      {
+        "job": 152304528911,
+        "name": "mining",
+        "passed": 375,
+        "skipped": 1
+      },
+      {
+        "job": 152304529249,
+        "name": "evaluation",
+        "passed": 411,
+        "mining_absence_probe": "pass"
+      }
+    ],
+    "artifacts": "no uploaded artifacts returned"
+  },
+  "local": {
+    "lock_check": "uv lock --check --offline --no-build --no-python-downloads --no-cache on four manifest copies and lock, actual Python 3.12.16; 35 resolved",
+    "static_parser": "python -I -S interface_inventory.py <verified source files> <Git tree manifest>; two equal results and benign parser controls",
+    "project_execution": false
+  },
+  "isolated": {
+    "workflow_blob": "535399e4583266314fcf09a93fca6a61dd341d4d",
+    "workflow_state": "active",
+    "runner_source_comparison": {
+      "from": "0c11f751f01c2b4c08b85d2b1e3a9f356a9a083f",
+      "identities": {
+        ".github/workflows/audit-runtime.yml": {
+          "old": "535399e4583266314fcf09a93fca6a61dd341d4d",
+          "new": "535399e4583266314fcf09a93fca6a61dd341d4d"
+        },
+        "audits/gpt/runner/CONTRACT.md": {
+          "old": "cfb25f94de6d731483026570a51ff66a4b6fdecd",
+          "new": "cfb25f94de6d731483026570a51ff66a4b6fdecd"
+        },
+        "audits/gpt/runner/Dockerfile": {
+          "old": "ae438e2ad8047d0304394c95b4cdab2b6ac442cc",
+          "new": "ae438e2ad8047d0304394c95b4cdab2b6ac442cc"
+        },
+        "audits/gpt/runner/README.md": {
+          "old": "c5b197ca2a268f06c24d56ed2429595ba2055e8b",
+          "new": "c5b197ca2a268f06c24d56ed2429595ba2055e8b"
+        },
+        "audits/gpt/runner/build-requirements.txt": {
+          "old": "1611d477d8e032566200303c04cdb5c7516ddb42",
+          "new": "1611d477d8e032566200303c04cdb5c7516ddb42"
+        },
+        "audits/gpt/runner/ci_evidence.py": {
+          "old": "22d6f92ab32738777966ac01b029b0b0776d36a8",
+          "new": "22d6f92ab32738777966ac01b029b0b0776d36a8"
+        },
+        "audits/gpt/runner/collection_checks.py": {
+          "old": "8c30b9cab26b606d8550f5ab9d144e7ed9b50ff7",
+          "new": "8c30b9cab26b606d8550f5ab9d144e7ed9b50ff7"
+        },
+        "audits/gpt/runner/contract.py": {
+          "old": "2f38e30a0d76574ef403da8822b55604d0f7925a",
+          "new": "2f38e30a0d76574ef403da8822b55604d0f7925a"
+        },
+        "audits/gpt/runner/isolated_runner.py": {
+          "old": "13dc1e3177c6c6007bd8b878c51a4518c7ec257f",
+          "new": "13dc1e3177c6c6007bd8b878c51a4518c7ec257f"
+        },
+        "audits/gpt/runner/output_collection.py": {
+          "old": "ef971a23064e95f23ee9724519bb6d25ea3af160",
+          "new": "ef971a23064e95f23ee9724519bb6d25ea3af160"
+        },
+        "audits/gpt/runner/runner_workload.py": {
+          "old": "8a48e64dacc6645cad5a94e13d33de4c8d01aa26",
+          "new": "8a48e64dacc6645cad5a94e13d33de4c8d01aa26"
+        },
+        "audits/gpt/runner/test_execution_logs.py": {
+          "old": "f912c6e7f83154253baaf3bd0b62dbcf3be43f43",
+          "new": "f912c6e7f83154253baaf3bd0b62dbcf3be43f43"
+        },
+        "audits/gpt/runner/test_guards.py": {
+          "old": "e1e3f3e6f751957a923faa853d5283cceb825e8b",
+          "new": "e1e3f3e6f751957a923faa853d5283cceb825e8b"
+        },
+        "audits/gpt/runner/test_host_safety.py": {
+          "old": "8d337c5128dad0b2661478c4c518204e025680b3",
+          "new": "8d337c5128dad0b2661478c4c518204e025680b3"
+        },
+        "audits/gpt/runner/test_output_collection.py": {
+          "old": "a5d0f6527567e1e04b7e7524ddfff9b8f813b0d2",
+          "new": "a5d0f6527567e1e04b7e7524ddfff9b8f813b0d2"
+        },
+        "audits/gpt/runner/verify_installed.py": {
+          "old": "5ea79c9991f9722cb9a2bc149efca6fa2a47ab77",
+          "new": "5ea79c9991f9722cb9a2bc149efca6fa2a47ab77"
+        },
+        "audits/gpt/runner/verify_snapshot.py": {
+          "old": "860b2e010091e24a2e3cc11c222e73dc10947bf3",
+          "new": "860b2e010091e24a2e3cc11c222e73dc10947bf3"
+        }
+      }
+    },
+    "qualifying_current_run": null,
+    "dispatch": false,
+    "job_pending": false,
+    "blockers": [
+      "Publishing credential isolation and installed-lock origins unproved",
+      "INV-PR32-001 prohibited historical runner",
+      "No available authorized dispatch capability after exact-source and dispatch inventory checks"
+    ]
+  },
+  "native_windows": {
+    "current_pr": {
+      "number": 66,
+      "head": "448fa537cc156ff7dfb71e5b9996b690a06208e1",
+      "mergeable_state": "dirty"
+    },
+    "historical_job": 138748119619,
+    "historical_run": 45479385159,
+    "checkout": "ff626ba1c1c00c2ab4dbea31287966775dc90d2c",
+    "target_parent": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6",
+    "head_parent": "448fa537cc156ff7dfb71e5b9996b690a06208e1",
+    "pending": [
+      "REVIEW-40",
+      "REVIEW-41"
+    ]
+  },
+  "non_utf8": {
+    "id": "BF-2026-11-14-5",
+    "present": true,
+    "merged_ancestors": [
+      "613ed5b20c27b4bb8dbbeeec49ef0e88acf4c1c8",
+      "e79f0dcb5b7b9ec7c675e57d806ae4e816521003"
+    ],
+    "exact_case_transcript": "unavailable",
+    "flags": [
+      "--data",
+      "--universe",
+      "--fundamentals"
+    ]
+  },
+  "other": {
+    "branch_rule_state": "rulesets list empty; effective branch rule endpoint unavailable",
+    "reserved_inputs_accessed": false,
+    "remote_compute_dispatched": 0,
+    "comparators_run": 0
+  },
+  "helper": {
+    "count": 1,
+    "identity": "blind_dec18_packaging",
+    "effort": null,
+    "initial": "reviewer2-initial.md",
+    "reconciliation": "reviewer2-reconciliation.md",
+    "verifier_b_count": 0,
+    "initial_notes_saved_utc": "2026-12-18T02:09:12+00:00",
+    "reconciliation_saved_utc": "2026-12-18T02:11:02+00:00",
+    "elapsed_between_saved_passes_seconds": 109.6,
+    "total_agent_compute_seconds": null
+  },
+  "prepared_utc": "2026-12-18T02:17:39+00:00",
+  "elapsed_seconds_to_preparation": 845,
+  "review": {
+    "question": "Do current default build outputs carry the declared license, and what package interface and consumer evidence does the gate establish?",
+    "stopping_condition": "Trace manifests, wheel/sdist checker, current build and install logs, existing tests and dependency boundary, then independent reconciliation.",
+    "scope_completed": "static contract and observed CI",
+    "blocked": "fresh execution and real import origins",
+    "helper_review_window_upper_bound_seconds": 845
+  }
+}

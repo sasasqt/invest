@@ -288,3 +288,13 @@ Latest peer report 29 November. [Peer ledger](https://github.com/sasasqt/invest/
 | K3 / REVIEW-17 | agree bounded | #40 source still stops after preinspection; CI positive case uses external ledger. Git-only tracked ledger reference verified. | 2026-12-17-integration/verification.json | 2026-12-17 | 1d06cd49704ccb706a9994dae0589154694de1bc |
 | RA-2026-11-08-1 and REVIEW-40/41 | cannot check current native runtime | Scope remains historical native product preview. Ledger append/capture checks remain open under engineering. | 2026-12-17-integration/evidence.json | 2026-12-17 | 1d06cd49704ccb706a9994dae0589154694de1bc |
 | GA-2026-12-17-1 | no duplicate in accessible material | Missing relative report references differ from gzip header variation, missing GZIP member, lineage and capture timing. | 2026-12-17-integration/verification.json | 2026-12-17 | 1d06cd49704ccb706a9994dae0589154694de1bc |
+
+#### 2026-12-18 engineering
+
+| Claude ID | Verdict | Concrete reason and evidence | Check path | Date | Main SHA |
+|---|---|---|---|---|---|
+| RA-2026-11-29-1 | Agree for historical scope, cannot check current mode | uv 0.11.32 peer proof retains its scope. Current 0.13.15 source-directory install logs omit module origins and editable metadata. | [2026-12-18-engineering](2026-12-18-engineering/evidence.json) | 2026-12-18 | `1d06cd49704ccb706a9994dae0589154694de1bc` |
+| RA-2026-11-29-2 | Cannot check current version | Prior regular-install control remains historical. Current same-version comparison is unavailable. | [2026-12-18-engineering](2026-12-18-engineering/evidence.json) | 2026-12-18 | `1d06cd49704ccb706a9994dae0589154694de1bc` |
+| RA-2026-11-29-3 | Agree | Standard CI actually selected uv 0.13.15. Isolated workflow pins 0.13.6. No measured impact. | [2026-12-18-engineering](2026-12-18-engineering/evidence.json) | 2026-12-18 | `1d06cd49704ccb706a9994dae0589154694de1bc` |
+
+[Peer report](https://github.com/sasasqt/invest/blob/4f1a834c1ad92d9248b6fab13b3f7374189ee520/audits/claude/2026-11-29.md). Peer exact-range union unavailable.
