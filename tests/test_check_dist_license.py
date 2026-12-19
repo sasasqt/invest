@@ -2665,8 +2665,12 @@ def _wheels_doc_problems(workflow: str, guidelines: str) -> list[str]:
     """Problems with the `wheels` row of the CI_CD_GUIDELINES.md jobs table and the one
     step of the `wheels` job in ci.yml that the row adds: the job must build every wheel and
     source archive (`uv build --all-packages`) and run scripts/check_dist_license.py in a step
-    without `if:` or `continue-on-error:`, and the row must name that and the other steps it
-    lists. Only those words are looked for; an empty list means none is missing."""
+    without an `if` or `continue-on-error` key, and the row must name that and the other
+    steps it lists. Only those words are looked for; an empty list means none is missing.
+
+    It reads ci.yml line by line as ci.yml is written, not as YAML: a step's command on its
+    `run:` line and the build command on one line. Another layout of the same workflow (a
+    `run: |` block, a folded command) makes it report a problem, never pass a wrong row."""
     problems = []
     lines = workflow.splitlines()
     if lines.count("  wheels:") != 1:
@@ -2677,19 +2681,26 @@ def _wheels_doc_problems(workflow: str, guidelines: str) -> list[str]:
             break  # the next job
         if not line.lstrip().startswith("#"):
             job.append(line)
-    found = [i for i, line in enumerate(job) if "scripts/check_dist_license.py" in line]
+    starts = [i for i, line in enumerate(job) if line.lstrip().startswith("- ")]
+    found = [
+        i
+        for i, line in enumerate(job)
+        if any(s <= i for s in starts)  # inside a step, not a job-level key
+        and line.lstrip().removeprefix("- ").startswith("run:")
+        and "scripts/check_dist_license.py" in line
+    ]
     if not found:
         problems.append("the wheels job does not run scripts/check_dist_license.py")
     else:
         # The license step runs from its "- " line to the next step's; it may not carry
-        # either step key that skips it or lets the job pass when it fails.
-        start = max(i for i in range(found[0] + 1) if job[i].lstrip().startswith("- "))
-        end = next(
-            (i for i in range(found[0] + 1, len(job)) if job[i].lstrip().startswith("- ")),
-            len(job),
-        )
-        step = [line.lstrip().removeprefix("- ") for line in job[start:end]]
-        if any(line.startswith(("if:", "continue-on-error:")) for line in step):
+        # either step key that skips it or lets the job pass when it fails, quoted or not.
+        start = max(s for s in starts if s <= found[0])
+        end = min((s for s in starts if s > found[0]), default=len(job))
+        keys = {
+            line.lstrip().removeprefix("- ").split(":", 1)[0].strip().strip("'\"")
+            for line in job[start:end]
+        }
+        if keys & {"if", "continue-on-error"}:
             problems.append("the wheels job can skip or ignore the license check")
     builds = [line for line in job if "uv build" in line]
     if (
@@ -2843,3 +2854,45 @@ def test_other_wheels_job_summaries_name_the_source_archives() -> None:
     assert comment.lstrip().startswith("#")
     assert "source archives" in comment
     assert "license" in comment
+
+
+def test_wheels_doc_check_finds_the_license_step_after_an_earlier_mention() -> None:
+    """A job name or job-level env value that names the script before the steps neither
+    crashes the doc check nor counts as the license step (ChatGPT INV-PR82-O3, 2026-12-15)."""
+    workflow, guidelines = _ci_text()
+    header = "  wheels:\n"
+    assert workflow.count(header) == 1
+    valid = workflow.replace(
+        header, header + "    name: wheels (scripts/check_dist_license.py)\n", 1
+    )
+    assert _wheels_doc_problems(valid, guidelines) == []
+
+
+KeysChange = Literal["quote the skip key", "name the script but run nothing"]
+
+
+@pytest.mark.parametrize(
+    ("change", "expected"),
+    [
+        ("quote the skip key", "can skip or ignore"),
+        ("name the script but run nothing", "does not run scripts/check_dist_license.py"),
+    ],
+)
+def test_wheels_doc_check_reads_keys_and_commands(change: KeysChange, expected: str) -> None:
+    """A quoted `if` key still counts, and a step that only names the script without running
+    it does not (ChatGPT INV-PR82-O1, 2026-12-15)."""
+    workflow, guidelines = _ci_text()
+    step = f"        {_LICENSE_STEP}"
+    assert workflow.count(step) == 1
+    if change == "quote the skip key":
+        broken = workflow.replace(step, f'        "if": false\n{step}')
+    elif change == "name the script but run nothing":
+        broken = workflow.replace(step, "        run: true")
+        assert "Check the license in the built wheels and source archives" in broken
+        broken = broken.replace(
+            "Check the license in the built wheels and source archives",
+            "Check the license (scripts/check_dist_license.py)",
+        )
+    else:
+        assert_never(change)
+    assert any(expected in problem for problem in _wheels_doc_problems(broken, guidelines))
