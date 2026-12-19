@@ -1,5 +1,6 @@
 """The built-archive license check used by CI: good archives pass, and each way a tested
-license entry or license field can go wrong or be shadowed fails."""
+license entry or license field can go wrong or be shadowed fails. At the end, a doc check keeps
+the CI_CD_GUIDELINES.md `wheels` row in step with the `wheels` job that runs it."""
 
 from __future__ import annotations
 
@@ -2661,6 +2662,17 @@ def test_wheel_flag_bits_python_does_not_write_fail(
     assert "has flag bits that Python's zipfile does not write" in out
 
 
+_WHEELS_ROW_WORDS = (
+    "source archive",
+    "scripts/check_dist_license.py",
+    "installs the wheels",
+    "clean venv",
+    "--help",
+    "component tests",
+    "end-to-end test",
+)
+
+
 def _wheels_doc_problems(workflow: str, guidelines: str) -> list[str]:
     """Problems with the `wheels` row of the CI_CD_GUIDELINES.md jobs table and the one
     step of the `wheels` job in ci.yml that the row adds: the job must build every wheel and
@@ -2668,9 +2680,11 @@ def _wheels_doc_problems(workflow: str, guidelines: str) -> list[str]:
     without an `if` or `continue-on-error` key, and the row must name that and the other
     steps it lists. Only those words are looked for; an empty list means none is missing.
 
-    It reads ci.yml line by line as ci.yml is written, not as YAML: a step's command on its
-    `run:` line and the build command on one line. Another layout of the same workflow (a
-    `run: |` block, a folded command) makes it report a problem, never pass a wrong row."""
+    It is a drift check on ci.yml as written, not a YAML parser: it reads the file line by
+    line and expects a step's command on its `run:` line and the build command on one line.
+    The same workflow written another way (the license command in a `run: |` block, the build
+    folded over lines) makes it report a problem, and a workflow rewritten around it can
+    pass."""
     problems = []
     lines = workflow.splitlines()
     if lines.count("  wheels:") != 1:
@@ -2712,15 +2726,7 @@ def _wheels_doc_problems(workflow: str, guidelines: str) -> list[str]:
     rows = [line for line in guidelines.splitlines() if line.startswith("| `wheels` |")]
     if len(rows) != 1:
         return [*problems, f"expected one wheels row, found {len(rows)}"]
-    for words in (
-        "source archive",
-        "scripts/check_dist_license.py",
-        "installs the wheels",
-        "clean venv",
-        "--help",
-        "component tests",
-        "end-to-end test",
-    ):
+    for words in _WHEELS_ROW_WORDS:
         if words not in rows[0]:
             problems.append(f"the wheels row does not name {words!r}")
     return problems
@@ -2808,37 +2814,35 @@ _OLD_WHEELS_ROW = (
 )
 
 
-StaleRow = Literal[
-    "the row before PR #82",
-    "drop the component tests",
-    "drop the wheel install",
-]
+def test_wheels_doc_check_catches_the_row_before_pr_82() -> None:
+    """The row half of the doc check fails on the row #82 replaced (PR #82 round 3)."""
+    workflow, guidelines = _ci_text()
+    (row,) = [line for line in guidelines.splitlines() if line.startswith("| `wheels` |")]
+    problems = _wheels_doc_problems(workflow, guidelines.replace(row, _OLD_WHEELS_ROW))
+    assert "the wheels row does not name 'source archive'" in problems
+    assert "the wheels row does not name 'scripts/check_dist_license.py'" in problems
 
 
 @pytest.mark.parametrize(
-    ("stale", "expected"),
+    "words",
     [
-        ("the row before PR #82", "source archive"),
-        ("drop the component tests", "component tests"),
-        ("drop the wheel install", "installs the wheels"),
+        "source archive",
+        "scripts/check_dist_license.py",
+        "installs the wheels",
+        "clean venv",
+        "--help",
+        "component tests",
+        "end-to-end test",
     ],
 )
-def test_wheels_doc_check_catches_a_stale_row(stale: StaleRow, expected: str) -> None:
-    """The row half of the doc check fails on the row #82 replaced and on a row that leaves
-    out a step the job runs (PR #82 round 3)."""
+def test_wheels_doc_check_catches_a_row_without_one_of_its_words(words: str) -> None:
+    """Each word the row must name has a case that drops it. The list is written out here, not
+    taken from the check, so a word dropped from the check fails its case (PR #82 round 5)."""
     workflow, guidelines = _ci_text()
     (row,) = [line for line in guidelines.splitlines() if line.startswith("| `wheels` |")]
-    if stale == "the row before PR #82":
-        new_row = _OLD_WHEELS_ROW
-    elif stale == "drop the component tests":
-        new_row = row.replace("the component tests and ", "")
-    elif stale == "drop the wheel install":
-        new_row = row.replace("installs the wheels into", "uses")
-    else:
-        assert_never(stale)
-    assert new_row != row
-    problems = _wheels_doc_problems(workflow, guidelines.replace(row, new_row))
-    assert any(expected in problem for problem in problems)
+    assert words in row
+    stale = guidelines.replace(row, row.replace(words, ""))
+    assert _wheels_doc_problems(workflow, stale) == [f"the wheels row does not name {words!r}"]
 
 
 def test_other_wheels_job_summaries_name_the_source_archives() -> None:
@@ -2857,8 +2861,8 @@ def test_other_wheels_job_summaries_name_the_source_archives() -> None:
 
 
 def test_wheels_doc_check_finds_the_license_step_after_an_earlier_mention() -> None:
-    """A job name or job-level env value that names the script before the steps neither
-    crashes the doc check nor counts as the license step (ChatGPT INV-PR82-O3, 2026-12-15)."""
+    """A job name that names the script before the steps neither crashes the doc check nor
+    counts as the license step (ChatGPT INV-PR82-O3, 2026-12-15; PR #82 round 5)."""
     workflow, guidelines = _ci_text()
     header = "  wheels:\n"
     assert workflow.count(header) == 1
@@ -2866,6 +2870,10 @@ def test_wheels_doc_check_finds_the_license_step_after_an_earlier_mention() -> N
         header, header + "    name: wheels (scripts/check_dist_license.py)\n", 1
     )
     assert _wheels_doc_problems(valid, guidelines) == []
+    without_step = _broken_workflow(valid, "comment out the license step")
+    assert "the wheels job does not run scripts/check_dist_license.py" in _wheels_doc_problems(
+        without_step, guidelines
+    )
 
 
 KeysChange = Literal["quote the skip key", "name the script but run nothing"]
