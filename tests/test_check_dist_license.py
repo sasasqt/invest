@@ -1,6 +1,7 @@
 """The built-archive license check used by CI: good archives pass, and each way a tested
-license entry or license field can go wrong or be shadowed fails. At the end, a doc check keeps
-the CI_CD_GUIDELINES.md `wheels` row in step with the `wheels` job that runs it."""
+license entry or license field can go wrong or be shadowed fails. At the end, a drift check on
+the CI_CD_GUIDELINES.md `wheels` row and on the build and license steps of the `wheels` job;
+`_wheels_doc_problems` says what it reads."""
 
 from __future__ import annotations
 
@@ -2683,7 +2684,7 @@ def _wheels_doc_problems(workflow: str, guidelines: str) -> list[str]:
     It is a drift check on ci.yml as written, not a YAML parser: it reads the file line by
     line and expects a step's command on its `run:` line and the build command on one line.
     The same workflow written another way (the license command in a `run: |` block, the build
-    folded over lines) makes it report a problem, and a workflow rewritten around it can
+    folded over lines) can make it report a problem, and a workflow rewritten around it can
     pass."""
     problems = []
     lines = workflow.splitlines()
@@ -2823,21 +2824,27 @@ def test_wheels_doc_check_catches_the_row_before_pr_82() -> None:
     assert "the wheels row does not name 'scripts/check_dist_license.py'" in problems
 
 
-@pytest.mark.parametrize(
-    "words",
-    [
-        "source archive",
-        "scripts/check_dist_license.py",
-        "installs the wheels",
-        "clean venv",
-        "--help",
-        "component tests",
-        "end-to-end test",
-    ],
+_EXPECTED_ROW_WORDS = (
+    "source archive",
+    "scripts/check_dist_license.py",
+    "installs the wheels",
+    "clean venv",
+    "--help",
+    "component tests",
+    "end-to-end test",
 )
+
+
+def test_wheels_doc_check_requires_exactly_the_expected_row_words() -> None:
+    """The check's word list is the list the next test drops word by word, so no word is
+    dropped from the check or added to it without a case (PR #82 rounds 5 and 6)."""
+    assert _WHEELS_ROW_WORDS == _EXPECTED_ROW_WORDS
+
+
+@pytest.mark.parametrize("words", _EXPECTED_ROW_WORDS)
 def test_wheels_doc_check_catches_a_row_without_one_of_its_words(words: str) -> None:
-    """Each word the row must name has a case that drops it. The list is written out here, not
-    taken from the check, so a word dropped from the check fails its case (PR #82 round 5)."""
+    """Each word the row must name has a case that drops it. The list is written out apart
+    from the check's own, so a change to either fails a test (PR #82 round 5)."""
     workflow, guidelines = _ci_text()
     (row,) = [line for line in guidelines.splitlines() if line.startswith("| `wheels` |")]
     assert words in row
