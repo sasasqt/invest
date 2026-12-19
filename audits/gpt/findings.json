@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "run_id": "2026-12-18-engineering",
+  "run_id": "2026-12-19-performance",
   "audited_sha": "1d06cd49704ccb706a9994dae0589154694de1bc",
   "findings": [
     {
@@ -2029,6 +2029,15 @@
       "change_condition": "A package declares additional license files and current gate is documented to validate each declaration.",
       "date": "2026-12-18",
       "evidence": "2026-12-18-engineering/verification.json"
+    },
+    {
+      "id": "GA-2026-11-28-1-D1",
+      "status": "prior W5 defect drop revalidated",
+      "date": "2026-12-19",
+      "source_sha": "1d06cd49704ccb706a9994dae0589154694de1bc",
+      "reason": "W5 expressly compares the observed warm-up. Common omissions fail only the independent required-artifact acceptance in the audit controls.",
+      "counterfactual": "A one-sided loss passes the untouched gate or a documented W5 requirement names independent expected paths.",
+      "evidence": "2026-12-19-performance/verification.json"
     }
   ],
   "run_history": [
@@ -2343,6 +2352,17 @@
         "GA-2026-12-18-1"
       ],
       "evidence": "2026-12-18-engineering/verification.json"
+    },
+    {
+      "date": "2026-12-19",
+      "source_sha": "1d06cd49704ccb706a9994dae0589154694de1bc",
+      "run_id": "2026-12-19-performance",
+      "field": "performance",
+      "new": [],
+      "evidence": "2026-12-19-performance/verification.json",
+      "evidence_advanced": [
+        "OPEN-EXPECTED-ARTIFACT-GATE-001"
+      ]
     }
   ],
   "carried_cross_checks": [
@@ -2378,13 +2398,14 @@
     }
   ],
   "current_visit": {
-    "field": "engineering",
-    "new": [
-      "GA-2026-12-18-1"
+    "field": "performance",
+    "new": [],
+    "evidence_advanced": [
+      "OPEN-EXPECTED-ARTIFACT-GATE-001"
     ],
-    "evidence": "2026-12-18-engineering/verification.json"
+    "evidence": "2026-12-19-performance/verification.json"
   },
-  "date": "2026-12-18",
+  "date": "2026-12-19",
   "performance_leads": [
     {
       "id": "OPEN-PERF-NET-SIZING-SCALE-001",

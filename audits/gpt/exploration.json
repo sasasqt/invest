@@ -1,30 +1,30 @@
 {
-  "run_id": "2026-12-18-engineering",
-  "planned_percent": {
-    "exploitation": 70,
-    "exploration": 30
-  },
+  "run_id": "2026-12-19-performance",
+  "planned_percent": [
+    70,
+    30
+  ],
   "actual_primary_unique_lines": {
-    "exploitation": 383,
-    "exploration": 171,
-    "mandatory": 622,
-    "common": 300
+    "exploitation": 266,
+    "exploration": 100,
+    "mandatory": 1514,
+    "common": 221
   },
-  "new_verified_distinct_root_causes": {
-    "exploitation": 1,
-    "exploration": 0
-  },
+  "new_verified_distinct_root_causes": [
+    0,
+    0
+  ],
   "evidence_scope": "Comparable integration code-reading visits only.",
-  "pooled_rates_per_1000_lines": {
-    "exploitation": 2.064,
-    "exploration": 0.0
-  },
+  "pooled_rates_per_1000_lines": [
+    1.8034265103697025,
+    0.0
+  ],
   "runs": 2,
   "completed_full_audits": 0,
-  "next_planned_percent": {
-    "exploitation": 70,
-    "exploration": 30
-  },
+  "next_planned_percent": [
+    70,
+    30
+  ],
   "last_four_completed_runs": [
     {
       "date": "2026-11-19",
@@ -1165,23 +1165,21 @@
   ],
   "helper_overlap": 1165,
   "selection": {
-    "seed_sha256": "952a36392a498b426923405e19fb1fadf321dc0e7b9c36b3b26ddc13d4866a5d",
+    "seed": "cef87b81784d1b9a961675a09da7cba2e585f04dd2dda81ec2ace0c2632aa0f9",
     "eligible": [
-      "DESIGN_BY_CONTRACT.md",
-      "GIT_GUIDELINES.md",
-      "PYTHON_GUIDELINES.md",
-      "RAPID_DEVELOPMENT.md",
-      "docs/ARCHITECTURE.md"
+      "strategy-evaluation/tests/test_quantiles.py",
+      "strategy-evaluation/tests/test_stats_and_cli.py",
+      "tests/test_pipeline.py"
     ],
-    "draw": "RAPID_DEVELOPMENT.md",
-    "lens": "artifact contract versus consumer dependency boundary",
-    "oldest_feasible": "DESIGN_BY_CONTRACT.md 1–62",
-    "peer_exact_ranges": "unavailable"
+    "draw": "strategy-evaluation/tests/test_stats_and_cli.py",
+    "oldest_feasible": "strategy-evaluation/tests/test_quantiles.py:120-168",
+    "lens": "Separate producer path and workload budgets from repeatability of observed outputs",
+    "peer_exact_range_age": "unavailable"
   },
-  "actual_percent": {
-    "exploitation": 69.134,
-    "exploration": 30.866
-  },
+  "actual_percent": [
+    72.678,
+    27.322
+  ],
   "limitations": "Primary allocations count main unique ranges for the visit. Independent ranges are tracked separately and excluded. Mandatory lines are outside the split.",
   "rotation_v3_visits": [
     {
@@ -10238,9 +10236,73 @@
         "exploitation": 70,
         "exploration": 30
       }
+    },
+    {
+      "date": "2026-12-19",
+      "run_id": "2026-12-19-performance",
+      "source_sha": "1d06cd49704ccb706a9994dae0589154694de1bc",
+      "field": "performance",
+      "planned_percent": [
+        70,
+        30
+      ],
+      "primary_discretionary_lines": [
+        266,
+        100
+      ],
+      "actual_percent": [
+        72.678,
+        27.322
+      ],
+      "mandatory_lines": 1514,
+      "common_check_lines": 221,
+      "new_verified_distinct_root_causes": [
+        0,
+        0
+      ],
+      "evidence": "2026-12-19-performance/reading.json",
+      "selection": {
+        "seed": "cef87b81784d1b9a961675a09da7cba2e585f04dd2dda81ec2ace0c2632aa0f9",
+        "eligible": [
+          "strategy-evaluation/tests/test_quantiles.py",
+          "strategy-evaluation/tests/test_stats_and_cli.py",
+          "tests/test_pipeline.py"
+        ],
+        "draw": "strategy-evaluation/tests/test_stats_and_cli.py",
+        "oldest_feasible": "strategy-evaluation/tests/test_quantiles.py:120-168",
+        "lens": "Separate producer path and workload budgets from repeatability of observed outputs",
+        "peer_exact_range_age": "unavailable"
+      },
+      "evidence_advances": {
+        "producer_anchored_required_paths": 33,
+        "proposal_correspondence_fields": 5,
+        "audit_model_cases": 7,
+        "qualified_benchmark": 0
+      },
+      "helper_lines_excluded_from_allocation": true,
+      "research": "not scheduled",
+      "new_cumulative_semantic_lines": 245,
+      "helper_overlap_lines": 1430,
+      "comparable_visits": 4,
+      "pooled_denominators": [
+        1109,
+        454
+      ],
+      "pooled_roots": [
+        2,
+        0
+      ],
+      "pooled_rates_per_1000_lines": [
+        1.8034265103697025,
+        0.0
+      ],
+      "next_planned_percent": [
+        70,
+        30
+      ]
     }
   ],
-  "date": "2026-12-18",
+  "date": "2026-12-19",
   "note": "Research allocations retained separately",
   "latest_research_non_code_visit": {
     "date": "2026-12-13",

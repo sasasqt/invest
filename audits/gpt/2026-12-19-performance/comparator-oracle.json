@@ -1,0 +1,111 @@
+{
+  "scope": "audit-authored model and toy bytes, not pinned runner execution",
+  "expected_proposals": 27,
+  "static_required_file_set": [
+    "data/fundamentals/data.parquet",
+    "data/fundamentals/manifest.json",
+    "data/market/data.parquet",
+    "data/market/manifest.json",
+    "data/universe/data.parquet",
+    "data/universe/manifest.json",
+    "eval/config.json",
+    "eval/figures/diagnostics.png",
+    "eval/figures/equity_drawdown.png",
+    "eval/figures/scenarios.png",
+    "eval/manifest.json",
+    "eval/metrics.json",
+    "eval/report.md",
+    "eval/statistics.json",
+    "eval/tables/daily.csv",
+    "eval/tables/episodes.csv",
+    "eval/tables/scenarios.csv",
+    "eval/tables/trades.csv",
+    "eval/verdict.json",
+    "mining/ledger.jsonl",
+    "mining/search/config.json",
+    "mining/search/confirmation.csv",
+    "mining/search/ledger.csv",
+    "quantiles/config.json",
+    "quantiles/figures/quantile_portfolios.png",
+    "quantiles/manifest.json",
+    "quantiles/quantiles.json",
+    "quantiles/report.md",
+    "quantiles/tables/daily_returns.csv.gz",
+    "quantiles/tables/memberships.csv.gz",
+    "quantiles/tables/portfolios.csv",
+    "signals/data.parquet",
+    "signals/manifest.json"
+  ],
+  "dynamic_rule": "a file for each family member declared in the experiment ledger",
+  "cases": [
+    {
+      "case": "complete; gzip timestamps differ",
+      "relative_agreement": true,
+      "closure_warmup": [],
+      "closure_measured": []
+    },
+    {
+      "case": "both omit required bundle",
+      "relative_agreement": true,
+      "closure_warmup": [
+        "missing data/fundamentals/data.parquet",
+        "missing data/fundamentals/manifest.json"
+      ],
+      "closure_measured": [
+        "missing data/fundamentals/data.parquet",
+        "missing data/fundamentals/manifest.json"
+      ]
+    },
+    {
+      "case": "only measured run omits bundle",
+      "relative_agreement": false,
+      "closure_warmup": [],
+      "closure_measured": [
+        "missing data/fundamentals/data.parquet",
+        "missing data/fundamentals/manifest.json"
+      ]
+    },
+    {
+      "case": "both omit quantile memberships",
+      "relative_agreement": true,
+      "closure_warmup": [
+        "missing quantiles/tables/memberships.csv.gz"
+      ],
+      "closure_measured": [
+        "missing quantiles/tables/memberships.csv.gz"
+      ]
+    },
+    {
+      "case": "same paths, changed membership content",
+      "relative_agreement": false,
+      "closure_warmup": [],
+      "closure_measured": []
+    },
+    {
+      "case": "both agree on shortened trial budget",
+      "relative_agreement": true,
+      "closure_warmup": [
+        "search CSV rows = 26; expected 27",
+        "experiment n_proposals = 26; expected 27",
+        "signal metadata n_trials = 26; expected 27",
+        "evaluation manifest n_trials = 26; expected 27",
+        "DSR n_trials = 26; expected 27"
+      ],
+      "closure_measured": [
+        "search CSV rows = 26; expected 27",
+        "experiment n_proposals = 26; expected 27",
+        "signal metadata n_trials = 26; expected 27",
+        "evaluation manifest n_trials = 26; expected 27",
+        "DSR n_trials = 26; expected 27"
+      ]
+    },
+    {
+      "case": "only measured run omits declared factor",
+      "relative_agreement": false,
+      "closure_warmup": [],
+      "closure_measured": [
+        "missing declared factor fixture-factor"
+      ]
+    }
+  ]
+}

@@ -172,3 +172,7 @@ No new distinct root. **BF-2026-10-26-1 / REVIEW-27** merged in #64 and supporte
 
 - **GA-2026-12-18-1 · Low · Open.** Both consumer packages use `invest_data.pit` at runtime. The Python guidelines and README omit it from the documented public module list, and both consumer manifests describe the dependency as bundle-only. Both reviewers confirmed the contradiction. Document the actual APIs and PIT compatibility guarantees. [Audit](2026-12-18.md) · [Verification](2026-12-18-engineering/verification.json)
 - **INV-PR81-DOC-01 · Known.** The current CI job table omits the source archive build and license check. Open draft [#82](https://github.com/sasasqt/invest/pull/82/files) proposes the correction. Current main still has the omission.
+
+#### 2026-12-19 performance
+
+No new confirmed defect. **OPEN-EXPECTED-ARTIFACT-GATE-001** gained a producer-anchored list of 33 fixed default artifacts plus declared factors, a five-location 27-proposal contract and a repeatable synthetic admission control. W5 continues to establish relative repeatability. Untouched runtime remains pending. Earlier gzip, JSON, output-root and manifest-label findings retain their scopes. [Report](2026-12-19.md) · [Verification](2026-12-19-performance/verification.json)

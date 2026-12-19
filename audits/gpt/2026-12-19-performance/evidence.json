@@ -1,0 +1,190 @@
+{
+  "date": "2026-12-19",
+  "source": "1d06cd49704ccb706a9994dae0589154694de1bc",
+  "source_tree": "d51a60b103dbe0d20eabf25d265854abedef30b7",
+  "field": "performance",
+  "output_base": "56aea444cbffc98706aafe26ec05127a09e35e48",
+  "started_checkpoint": "e6b3d01869cd58f4cc71d20b63b29f80d08d75f9",
+  "peer": "4f1a834c1ad92d9248b6fab13b3f7374189ee520",
+  "peer_report_date": "2026-11-29",
+  "protocol": "bab6ba12399787496ba1108a9a368e00f8643441",
+  "model": null,
+  "effort": null,
+  "usage": null,
+  "plan_minutes": {
+    "total": 120,
+    "common": 20,
+    "field": 70,
+    "report": 30
+  },
+  "standard_ci": {
+    "run_id": 49475065589,
+    "head": "1d06cd49704ccb706a9994dae0589154694de1bc",
+    "command_source": ".github/workflows/ci.yml:23-30",
+    "strict_config": "pyproject.toml:39-51",
+    "branch_floor_config": "pyproject.toml:69-107",
+    "total_floor_pct": 96,
+    "default_per_file_floor_pct": 90,
+    "checks": [
+      {
+        "python": "3.11",
+        "job": 152304529298,
+        "tests": "1607 passed, 1 skipped",
+        "mypy_files": 37,
+        "coverage_pct": 97.06,
+        "floor_failures": 0
+      },
+      {
+        "python": "3.13",
+        "job": 152304529268,
+        "tests": "1607 passed, 1 skipped",
+        "mypy_files": 37,
+        "coverage_pct": 97.06,
+        "floor_failures": 0
+      }
+    ],
+    "reuse": "15 December existing exact source job logs rechecked",
+    "jobs": [
+      [
+        152304528911,
+        "independent-install (data-mining-framework)",
+        "success"
+      ],
+      [
+        152304529221,
+        "independent-install (data-pipeline/data-preparation)",
+        "success"
+      ],
+      [
+        152304529229,
+        "wheels",
+        "success"
+      ],
+      [
+        152304529249,
+        "independent-install (strategy-evaluation)",
+        "success"
+      ],
+      [
+        152304529268,
+        "checks (3.13)",
+        "success"
+      ],
+      [
+        152304529298,
+        "checks (3.11)",
+        "success"
+      ]
+    ]
+  },
+  "isolated": {
+    "workflow_blob": "535399e4583266314fcf09a93fca6a61dd341d4d",
+    "workflow_url": "https://github.com/sasasqt/invest/actions/workflows/audit-runtime.yml",
+    "runner_source_sha": "1d06cd49704ccb706a9994dae0589154694de1bc",
+    "runner_actual_checkout": null,
+    "runner_workload_blob": "8a48e64dacc6645cad5a94e13d33de4c8d01aa26",
+    "matching_qualified_run": null,
+    "pending_jobs": [],
+    "dispatch": "unavailable on connected Actions route",
+    "historical_blocked_runner": "a73149d3cf8df7c133ea436a7787c5d5a2dc88b5",
+    "blocker": "INV-PR32-001; later static collector evidence retained, current credential boundary and installed origins are unqualified"
+  },
+  "windows": {
+    "status": "REVIEW-40 and REVIEW-41 open",
+    "pr_head": "448fa537cc156ff7dfb71e5b9996b690a06208e1",
+    "current_pr": "open, conflicts with current main",
+    "old_merge": "ff626ba1c1c00c2ab4dbea31287966775dc90d2c",
+    "old_target": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6",
+    "old_head": "448fa537cc156ff7dfb71e5b9996b690a06208e1",
+    "job": "https://github.com/sasasqt/invest/actions/runs/45479385159/job/138748119619",
+    "scope": "old native matched #66 preview replay/refusal aggregate. Valid append bytes and captured date bytes not established.",
+    "author_reply": "https://github.com/sasasqt/invest/pull/40#issuecomment-6806412330"
+  },
+  "encoding": {
+    "id": "BF-2026-11-14-5",
+    "fixture": "data-mining-framework/tests/test_scale_check.py:657-693",
+    "flags": [
+      "--data",
+      "--universe",
+      "--fundamentals"
+    ],
+    "merges_are_ancestors": [
+      "613ed5b20c27b4bb8dbbeeec49ef0e88acf4c1c8",
+      "e79f0dcb5b7b9ec7c675e57d806ae4e816521003"
+    ],
+    "status": "default suite passed on exact main; per-parameter transcript and fresh acceptance unavailable, carried in mining"
+  },
+  "local": {
+    "python": "3.12.16",
+    "lock_check": "uv lock --check --offline --no-build --no-python-downloads --no-cache with pinned four manifest copies and actual interpreter; 35 resolved",
+    "product_execution": false,
+    "remote_compute_dispatched": 0,
+    "new_timing_samples": 0,
+    "synthetic_oracle_cases": 7,
+    "synthetic_oracle_repetitions": 2,
+    "oracle_sha256": "dd32c52188d34f8d88d82f4af3c443899af96f041e4b02dfd1cc14ec18d37205"
+  },
+  "prior_performance": {
+    "date": "2026-12-12",
+    "source": "0753558f9d44fe24db73518d8e2138267da9ebce",
+    "verified_blob_comparison": {
+      "audits/gpt/runner/runner_workload.py": [
+        "8a48e64dacc6645cad5a94e13d33de4c8d01aa26",
+        "8a48e64dacc6645cad5a94e13d33de4c8d01aa26"
+      ],
+      "audits/gpt/runner/CONTRACT.md": [
+        "cfb25f94de6d731483026570a51ff66a4b6fdecd",
+        "cfb25f94de6d731483026570a51ff66a4b6fdecd"
+      ],
+      "scripts/synthetic_workflow.sh": [
+        "e921bcaf6e59150cf739a68f82e42d7179f98d9c",
+        "e921bcaf6e59150cf739a68f82e42d7179f98d9c"
+      ],
+      "data-pipeline/data-preparation/src/invest_data/bundle.py": [
+        "d8e9ef90f7ab5440c8a8fc8900469e1005b2b994",
+        "d8e9ef90f7ab5440c8a8fc8900469e1005b2b994"
+      ],
+      "data-pipeline/data-preparation/src/invest_data/schemas.py": [
+        "a453aadb8b738400967944a9d8021a53d5fd61c8",
+        "a453aadb8b738400967944a9d8021a53d5fd61c8"
+      ],
+      "data-mining-framework/src/invest_mining/search.py": [
+        "8b4a64bffdd25f7464297d691ece9da9cdf7efa3",
+        "8b4a64bffdd25f7464297d691ece9da9cdf7efa3"
+      ],
+      "strategy-evaluation/src/invest_evaluation/quantiles.py": [
+        "ae9c8f21c27525b99f41e8f48b558d1d439a3324",
+        "ae9c8f21c27525b99f41e8f48b558d1d439a3324"
+      ]
+    },
+    "history_raw_sha": "b4a1b10d2c0273418e21045a9179544494d8f1ab",
+    "matching_performance_baseline": null
+  },
+  "scope": {
+    "question": "Can the existing synth-S semantic gate distinguish repeated completeness loss from one-run drift, and what producer/consumer invariants should qualify a future match?",
+    "stop_at": "trace path and proposal expectations, exercise synthetic reference controls, independently reconcile. No timed product run until prerequisites clear.",
+    "artifact_closure_scope": "Pinned default synth-S shell arguments and config only. Typed data decoding, digest provenance, record order and every schema guarantee require separate exact-source product acceptance.",
+    "reserved_data_accessed": false
+  },
+  "prepared_utc": "2026-12-19T02:15:53+00:00",
+  "elapsed_seconds_to_preparation": 679,
+  "helper": {
+    "count": 1,
+    "verifier_b": 0,
+    "independent_initial": "reviewer2-initial.md",
+    "reconciliation": "reviewer2-reconciliation.md",
+    "actual_compute_seconds": null,
+    "wall_seconds_between_saved_passes": 265.4
+  },
+  "workload": {
+    "instruments": 20,
+    "sessions": 300,
+    "random_trials": 20,
+    "templates": 7,
+    "proposals_expected": 27,
+    "scenarios_expected": 8,
+    "verdict_scenarios_configured": 2,
+    "case_timeout_seconds": 60,
+    "runner_gate_version": 2
+  }
+}

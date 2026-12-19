@@ -1,7 +1,7 @@
-# Coverage · 2026-12-18
+# Coverage · 2026-12-19
 
 Source `1d06cd49704ccb706a9994dae0589154694de1bc`. Audit incomplete.
-170 tracked leaves, 0 changed and 0 added since the previous daily source. 33374 known unread lines across 106 paths. 5 line totals unknown or not applicable. 2085 cumulative semantic lines added.
+170 tracked leaves, 0 changed and 0 added since the previous daily source. 33129 known unread lines across 106 paths. 5 line totals unknown or not applicable. 245 cumulative semantic lines added.
 97 paths have matching-content semantic evidence from the past 28 days. 64 paths have no credited current-content reading. Peer exact-range union is unknown.
 
 | Category | Files | Known lines | Known unread |
@@ -9,17 +9,17 @@ Source `1d06cd49704ccb706a9994dae0589154694de1bc`. Audit incomplete.
 | binary_saved_asset | 5 | 0 | 0 |
 | configuration | 7 | 297 | 0 |
 | configuration/documentation | 5 | 581 | 273 |
-| documentation | 39 | 6247 | 5153 |
-| first_party_source | 31 | 9736 | 1360 |
+| documentation | 39 | 6247 | 5135 |
+| first_party_source | 31 | 9736 | 1300 |
 | lockfile | 1 | 1517 | 1517 |
 | research_ledger_metadata | 1 | 2 | 0 |
 | saved_result | 17 | 6948 | 6924 |
 | script_or_input | 3 | 496 | 0 |
 | shell_script | 2 | 270 | 0 |
-| source | 12 | 10457 | 8662 |
+| source | 12 | 10457 | 8653 |
 | source/configuration/documentation | 5 | 471 | 341 |
 | test | 11 | 2356 | 1752 |
-| tests | 30 | 13652 | 7362 |
+| tests | 30 | 13652 | 7204 |
 | tooling | 1 | 959 | 30 |
 
 | Component | Current inspection statuses |
@@ -48,4 +48,4 @@ Source `1d06cd49704ccb706a9994dae0589154694de1bc`. Audit incomplete.
 
 Per-file branch-enabled CI data and floors are available in the linked job. Combined line and branch coverage was 97.06%, with zero floor failures. Source semantic ranges do not represent test branch coverage.
 
-[Reviewed ranges](2026-12-18-engineering/reading.json) · [File inventory](coverage.csv) · [Standard CI per-file results](https://github.com/sasasqt/invest/actions/runs/49475065589/job/152304529298)
+[Reviewed ranges](2026-12-19-performance/reading.json) · [File inventory](coverage.csv) · [Standard CI per-file results](https://github.com/sasasqt/invest/actions/runs/49475065589/job/152304529298)

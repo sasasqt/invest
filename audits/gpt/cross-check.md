@@ -298,3 +298,7 @@ Latest peer report 29 November. [Peer ledger](https://github.com/sasasqt/invest/
 | RA-2026-11-29-3 | Agree | Standard CI actually selected uv 0.13.15. Isolated workflow pins 0.13.6. No measured impact. | [2026-12-18-engineering](2026-12-18-engineering/evidence.json) | 2026-12-18 | `1d06cd49704ccb706a9994dae0589154694de1bc` |
 
 [Peer report](https://github.com/sasasqt/invest/blob/4f1a834c1ad92d9248b6fab13b3f7374189ee520/audits/claude/2026-11-29.md). Peer exact-range union unavailable.
+
+#### 2026-12-19 performance
+
+Peer head `4f1a834c1ad92d9248b6fab13b3f7374189ee520`, most recent report 29 November. GA-2026-11-14-1 and GA-2026-11-28-1 preserve prior agree verdicts within the peer's historical gzip and JSON controls. The peer timings are not compared. No new disagreement or applicable peer defect disposition changed. [Peer cross-check](https://github.com/sasasqt/invest/blob/4f1a834c1ad92d9248b6fab13b3f7374189ee520/audits/claude/cross-check.md#L30-L35) · [Today's evidence](2026-12-19-performance/evidence.json)
