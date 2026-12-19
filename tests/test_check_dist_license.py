@@ -2675,8 +2675,8 @@ _WHEELS_ROW_WORDS = (
 
 
 def _wheels_doc_problems(workflow: str, guidelines: str) -> list[str]:
-    """Problems with the `wheels` row of the CI_CD_GUIDELINES.md jobs table and the one
-    step of the `wheels` job in ci.yml that the row adds: the job must build every wheel and
+    """Problems with the `wheels` row of the CI_CD_GUIDELINES.md jobs table and the build
+    and license steps of the `wheels` job in ci.yml: the job must build every wheel and
     source archive (`uv build --all-packages`) and run scripts/check_dist_license.py in a step
     without an `if` or `continue-on-error` key, and the row must name that and the other
     steps it lists. Only those words are looked for; an empty list means none is missing.
@@ -2793,8 +2793,8 @@ def test_wheels_doc_check_sees_only_live_steps_of_the_wheels_job(
 ) -> None:
     """The doc check reads the `wheels` job's own live steps, so a license step that is
     commented out, moved to another job, or carries a step-level `if:` or
-    `continue-on-error:`, or a build without every wheel and source archive, makes it fail
-    (PR #82 rounds 1, 2 and 4)."""
+    `continue-on-error:`, or a build line with `--wheel` or without `--all-packages`, makes
+    it fail (PR #82 rounds 1, 2 and 4)."""
     workflow, guidelines = _ci_text()
     broken = _broken_workflow(workflow, change)
     assert broken != workflow
