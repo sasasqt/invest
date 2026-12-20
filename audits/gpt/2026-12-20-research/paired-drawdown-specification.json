@@ -1,0 +1,99 @@
+{
+  "id": "GA-2026-11-15-1",
+  "revision": 3,
+  "parent": "2026-12-06-research/paired-specification.json",
+  "source_sha": "1d06cd49704ccb706a9994dae0589154694de1bc",
+  "date": "2026-12-20",
+  "type": "paired drawdown sensitivity protocol supplement",
+  "status": "declared_not_run",
+  "tier": "literature and independent hand arithmetic only",
+  "market": "long-only daily PIT equity policy from revision 2; no dataset selected",
+  "preregistered_variants": 1,
+  "policy_trials_attempted": 0,
+  "prototypes_executed": 0,
+  "seed": null,
+  "randomization": "none in the deterministic fixture or 63-session chronological descriptive check; no inferential resampling declared",
+  "hypothesis": "A larger paired net maximum drawdown can arise from ordering at fixed paired return-row multiset. The 10/20 buffer's observed drawdown contrast may therefore depend on calendar order even when terminal wealth and marginal distributions are held fixed in the control.",
+  "underlying": "Keep revision 2 10/20 actual positive filled shares vs stateless 10/10, shared frozen rank/ties, calendar, input manifests plus external universe and settlement identity, close decision and next open order, gross constraints, halted/absent bars and identical costs, position sizing and financing. No tuning or added signal variants. Keep rev 2 full-run 2 percentage point downside and 5 percentage point gross-exposure guardrails unchanged.",
+  "metric": "Per arm W0=1 and Wt=product(1+r_s) over the declared segment. D=max_t(1-W_t/max_{0<=u<=t}W_u). Delta = D_buffer - D_comparator, positive is deterioration. Output each arm D, own peak/trough/recovery dates and delta. Histories of equity and return must reconcile; do not compare one arm's own peak to the other arm's trough.",
+  "synthetic_expected": [
+    {
+      "name": "matched marginal order sensitivity",
+      "rows": [
+        "-0.1",
+        "+0.1"
+      ],
+      "clustered": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "interleaved": [
+        0,
+        1,
+        0,
+        1
+      ],
+      "terminal_wealth_both": "0.9801",
+      "positive_mdd": [
+        "0.190",
+        "0.109"
+      ],
+      "delta_clustered_minus_interleaved": "0.081",
+      "paired_rows": [
+        [
+          -0.1,
+          -0.1
+        ],
+        [
+          -0.1,
+          0.1
+        ],
+        [
+          0.1,
+          -0.1
+        ],
+        [
+          0.1,
+          0.1
+        ]
+      ],
+      "observed_order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "stress_order": [
+        0,
+        2,
+        1,
+        3
+      ],
+      "signed_delta_by_order": [
+        "+0.081",
+        "-0.081"
+      ]
+    },
+    {
+      "name": "identical arm negative control",
+      "expected": "same ordered nonflat net path for both arms is zero paired MDD delta; swap reverses nonzero contrast"
+    },
+    {
+      "name": "input refusal",
+      "expected": "missing, duplicated, misordered or mismatched session, nonfinite return, missed ledger/equity reconciliation or early termination refuses paired attribution; keep insolvency/end-of-run evidence visible"
+    }
+  ],
+  "absolute_tolerance_fraction": 1e-12,
+  "historical_prerequisites": "Only separately permitted already-inspected pre-2025 PIT prices, eligibility, execution fields, settlement, delisting, fee and licensing identity; no authorized identity selected. No reserved data or test results. Qualified installed-lock credential-inaccessible runtime and prior mechanics required.",
+  "descriptive_if_qualified": "Report full matched path first. Optional 63-session nonoverlapping fixed windows anchored at first eligible matched decision-outcome session with initial wealth reset to 1 per window. Keep chronological alignment, stateful fills generated only on original calendar, record incomplete tail/coverage and do not silently drop bad windows. Report paired deltas versus zero and exposures; separately label full-path guardrails. No new ranking tuned on reports.",
+  "falsifiers": "Synthetic should discriminate known permutations with equal terminal wealth and give zero aligned negative control. If valid aligned paths leave no useful extra risk signal, keep common-calendar full-path two-number report. Exposure or cost drift prevents attribution to temporal dependence. No confidence interval, causal attribution or CED estimate from descriptive fixture/window data.",
+  "papers": [
+    "P23",
+    "P24"
+  ],
+  "timing_control": "For any later simulation stress, use synchronized order within a test and distinguish fixed realized-return rearrangement from recomputing the two trading policies. Missingness, cross-arm alignment, window count and risk of dependence across windows must be carried.",
+  "negative_engine_control": "From cash with no pending orders and all scores absent, both arms preserve identical net paths and produce no fills. Separately test invested absent-score hold and explicit scored zero-target exit.",
+  "refusal_note": "Do not silently re-sort untrusted input or intersect away absent sessions. A fixed-window peak restarts at window NAV without restarting policy state."
+}

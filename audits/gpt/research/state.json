@@ -1,20 +1,20 @@
 {
   "schema_version": 1,
-  "run_id": "GA-2026-12-13-research-Berlin",
-  "search_cutoff": "2026-12-13",
-  "search_range": "7–13 December 2026 publication search; extended to 2002/2003, 2009, 2019 and 2025/2026 primary sources; P1 version recheck",
-  "papers_screened": 5,
-  "primary_bibliographies_verified": 5,
-  "qualified_new_explicit_queue_candidates": 1,
+  "run_id": "2026-12-20-research",
+  "search_cutoff": "2026-12-20",
+  "search_range": "14–20 December targeted search plus foundational and contradictory primary sources",
+  "papers_screened": 2,
+  "primary_bibliographies_verified": 2,
+  "qualified_new_explicit_queue_candidates": 0,
   "experiments_run": 0,
   "planned_minutes": 70,
   "actual_exclusive_minutes": null,
-  "actual_timing_limitation": "Primary research, common checks, reviewer work and reporting interleaved; exclusive per-bucket elapsed unavailable. No rates inferred.",
+  "actual_timing_limitation": "Common, research, helper and reporting work interleaved",
   "planned_split": {
     "exploitation": 60,
     "exploration": 40
   },
-  "actual_split": "unavailable",
+  "actual_split": null,
   "advances": [
     {
       "id": "ADV-2026-10-31-1",
@@ -94,6 +94,13 @@
       "question": "Can a cap-constrained minimum-variance target be interpreted as an actual-fill risk bound, and is clipping then renormalization equivalent?",
       "resolution": "No; primary constrained objective and exact KKT control, eligibility and covariance-shift counterexamples, source actual-fill separation define falsification plan; not an empirical result.",
       "evidence": "../2026-12-13-research/verification.json"
+    },
+    {
+      "id": "ADV-2026-12-20-1",
+      "bucket": "exploration",
+      "item": "GA-2026-11-15-1",
+      "evidence": "../2026-12-20-research/verification.json",
+      "resolution": "Two independent hand falsifiers and exact report mapping separate dependence-sensitive descriptive drawdown from marginal and single-run inference."
     }
   ],
   "rates_advances_per_hour": {
@@ -104,19 +111,8 @@
     "exploitation": 60,
     "exploration": 40
   },
-  "reason": "Missing exclusive measured research hours across four comparable visits; retain 60/40",
+  "reason": "Exclusive per-category hours remain unknown across the four eligible comparable research visits.",
   "last_four_completed_runs": [
-    {
-      "date": "2026-11-22",
-      "run_id": "0bf95b89-f140-8333-9e8c-6eaa33ebac2f",
-      "source_sha": "eb64ad8f317fdb81d652a0c2ac1bbcbedd4b63f2",
-      "search_cutoff": "2026-11-22",
-      "advances": [
-        "ADV-2026-11-22-1"
-      ],
-      "exclusive_minutes": null,
-      "scouting": "complete for bounded question, follow-up experiments blocked"
-    },
     {
       "date": "2026-11-29",
       "run_id": "GA-2026-11-29-research",
@@ -151,6 +147,17 @@
       ],
       "exclusive_minutes": null,
       "scouting": "bounded primary source scouting, static feasibility and oracle math complete; qualification-dependent experiments blocked"
+    },
+    {
+      "date": "2026-12-20",
+      "run_id": "2026-12-20-research",
+      "source_sha": "1d06cd49704ccb706a9994dae0589154694de1bc",
+      "search_cutoff": "2026-12-20",
+      "advances": [
+        "ADV-2026-12-20-1"
+      ],
+      "exclusive_minutes": null,
+      "scouting": "bounded literature, pinned static and independent arithmetic complete; qualified experiments pending"
     }
   ],
   "queued_ids": [
@@ -163,13 +170,13 @@
   ],
   "query_history": "queries.jsonl",
   "source_history": "papers.jsonl",
-  "seed_draw": "6912fdaf4e7e40d60ceb6126de21fafd436f3ad126ffdf75038b68ef33684346",
+  "seed_draw": "79484db0dd2c69bf236c935c429bc0b38633b8c02821b1108c92c6c3a8502d44",
   "preexisting_unpublished_leads": [
     "cohort accounting",
     "lineage balancing",
     "VIX-gated reversal"
   ],
-  "experiments_status": "Two qualification-dependent specifications/updates; zero product or historical attempts",
+  "experiments_status": "No run; existing buffer diagnostic revision extended.",
   "history": [
     {
       "run_id": "GA-2026-10-31T001744Z",
@@ -215,37 +222,37 @@
         "ADV-2026-12-13-2"
       ],
       "evidence": "../2026-12-13-research/evidence.json"
+    },
+    {
+      "date": "2026-12-20",
+      "run_id": "2026-12-20-research",
+      "source_sha": "1d06cd49704ccb706a9994dae0589154694de1bc",
+      "search_cutoff": "2026-12-20",
+      "advances": [
+        "ADV-2026-12-20-1"
+      ],
+      "exclusive_minutes": null,
+      "scouting": "bounded literature, pinned static and independent arithmetic complete; qualified experiments pending",
+      "evidence": "../2026-12-20-research/evidence.json"
     }
   ],
   "new_advances": [
     {
-      "id": "ADV-2026-12-13-1",
-      "candidate": "GA-2026-10-31-3",
-      "date": "2026-12-13",
-      "bucket": "exploitation",
-      "question": "Does the existing symmetric cap oracle distinguish the new reserve sizing and post-fee accounting?",
-      "resolution": "No; six clipped trades unchanged under wrong full equity. Independent asymmetric cap and fee-base contrast now specified with exact outcomes.",
-      "evidence": "../2026-12-13-research/verification.json"
-    },
-    {
-      "id": "ADV-2026-12-13-2",
-      "candidate": "GA-2026-12-13-1",
-      "date": "2026-12-13",
+      "id": "ADV-2026-12-20-1",
       "bucket": "exploration",
-      "question": "Can a cap-constrained minimum-variance target be interpreted as an actual-fill risk bound, and is clipping then renormalization equivalent?",
-      "resolution": "No; primary constrained objective and exact KKT control, eligibility and covariance-shift counterexamples, source actual-fill separation define falsification plan; not an empirical result.",
-      "evidence": "../2026-12-13-research/verification.json"
+      "item": "GA-2026-11-15-1",
+      "evidence": "../2026-12-20-research/verification.json",
+      "resolution": "Two independent hand falsifiers and exact report mapping separate dependence-sensitive descriptive drawdown from marginal and single-run inference."
     }
   ],
-  "topic_draw": "robust portfolio constraints",
-  "peer_research": "Peer branch unchanged; scoped ledger deduplication, no new counterpart verified",
+  "topic_draw": "serial dependence in strategy drawdowns",
+  "peer_research": "29 November peer report historical; no directly matching idea verified",
   "research_envelope": {
-    "first": "2026-12-13T02:07:02.809791+00:00",
-    "last": "2026-12-13T02:18:01+00:00",
-    "exclusive_category_seconds": null,
-    "note": "checkpoint-to-preparation envelope, not exclusive hours"
+    "first": "2026-12-20T02:03:06Z",
+    "last": "2026-12-20T02:13:03+00:00",
+    "exclusive_category_seconds": null
   },
-  "primary_method_reads": 3,
+  "primary_method_reads": 2,
   "deep_primary_method_reads": 2,
   "daily_id_allocation": {
     "date": "2026-12-13",

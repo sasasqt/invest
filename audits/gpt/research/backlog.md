@@ -42,3 +42,9 @@ New topic inspected: cost/capacity and contradictory anomaly replication. No ver
 2. **GA-2026-11-15-1** — retain warm rejected/clipped replay and matched-session dependent inference (12/06). Do not pool with the new allocation hypothesis. **GA-2026-10-31-4**, **GA-2026-11-22-1**, **GA-2026-11-29-1** remain blocked by exact scheduling or data provenance/transport and execution, not failed experiments.
 3. **GA-2026-12-13-1** — new synthetic feasibility queue: verify eligible-name covariance and constrained solve vs 1/N, filter and infeasible cases, next-open fills/costs, actual cap breach. Before any historical trial, identify allowed already-inspected pre-cutoff histories, precise calendar/config/inputs, calibrated inference and fixed exposure comparators. No real data access.
 4. Topic draw: robust portfolio constraints. Implementation shortfall, cohort/lineage search and serial drawdown inference remain eligible. P22 neural optimization remains screened/deferred. [Scouting](scouting-2026-12-13.md).
+
+#### 20 December 2026
+
+1. On a qualified source, run GA-2026-10-31-3 carried accounting controls first, then warmed rejected-versus-clipped GA-2026-11-15-1 replay and exact paired inputs, equity and no-effect/order controls. Retain the other research prerequisites.
+2. For the new diagnostic check full net matched history before any optional fixed-horizon descriptive work. Preserve full-run exposure and drawdown guardrails. No direct CED/interval transfer or new strategy tuning.
+3. Next eligible draw still includes implementation shortfall and lineage-balanced search. Existing monthly, carry, VIX and covariance queues keep their prior dependencies. [Scouting](scouting-2026-12-20.md)

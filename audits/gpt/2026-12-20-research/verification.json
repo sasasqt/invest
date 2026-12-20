@@ -1,0 +1,62 @@
+{
+  "date": "2026-12-20",
+  "run_id": "2026-12-20-research",
+  "source": "1d06cd49704ccb706a9994dae0589154694de1bc",
+  "helper_count": 1,
+  "verifier_b_count": 0,
+  "initial_main": "reviewer1-initial.md",
+  "initial_helper": "reviewer2-initial.md",
+  "reconciliation": "reviewer2-crossover.md",
+  "records": [
+    {
+      "id": "GA-2026-11-15-1",
+      "revision": 3,
+      "kind": "research diagnostic",
+      "evidence_label": "primary literature, pinned static scope and independent hand arithmetic",
+      "decision": "keep existing candidate ID as supplementary protocol; neither product nor economic result",
+      "original_keep": "matched artifacts can support descriptive MDD; separate isolated order sensitivity from marginal returns",
+      "independent_keep": "joint row permutation flips selected control from +8.1 to -8.1 percentage points while terminal NAV is unchanged and identical-arm control gives zero",
+      "expected_control": {
+        "terminal_nav": 0.9801,
+        "clustered_loss": 0.19,
+        "alternating_loss": 0.109,
+        "same_pair_delta": 0
+      },
+      "repeat_runtime": null,
+      "severity": "research-only",
+      "confidence": "high for synthetic identities; untested on product artifacts",
+      "gaps": [
+        "qualified warm actual-fill policy replay",
+        "date/provenance/net balance invariants in actual artifacts",
+        "policy dependence calibration and authorized data"
+      ],
+      "closing": "Current report can support dated descriptive drawdown contrast. To attribute temporal dependence, first preserve paired row identities and prove the underlying policy outcomes."
+    },
+    {
+      "id": "OPEN-EVAL-SIGNED-DRAWDOWN-EXPORT-001",
+      "kind": "static report-interface observation",
+      "severity": "low",
+      "decision": "retain in evaluation queue; no numerical or runtime defect verified",
+      "expected": "METRICS asks for the full signed series; structured numeric output has no explicit signed series",
+      "actual": "Renderer reconstructs it for the PNG. Dated NAV plus initial capital enables recreation, which meets reproducibility but is separate from direct export.",
+      "source_paths": [
+        "strategy-evaluation/METRICS.md#L102-L116",
+        "strategy-evaluation/src/invest_evaluation/reporting.py#L38-L60",
+        "strategy-evaluation/src/invest_evaluation/reporting.py#L95-L117"
+      ],
+      "related": [
+        "METRIC-01",
+        "GA-2026-11-02-1"
+      ],
+      "runtime": "not run",
+      "next": "Verify expected machine-readable carrier and consume a pinned synthetic run with initial peak and censored loss."
+    },
+    {
+      "id": "P23-P24-inference-transfer",
+      "kind": "research drop",
+      "decision": "drop direct conditional expected drawdown or Brownian interval transfer",
+      "reason": "Additive path measure and different dependence assumptions; no calibrated law for this net percentage paired estimand.",
+      "would_reopen": "A validated paired dependent method for compounded percentage drawdown with enough authorized matched paths and cost/exposure checks."
+    }
+  ]
+}

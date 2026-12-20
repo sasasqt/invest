@@ -1,0 +1,129 @@
+{
+  "main": "1d06cd49704ccb706a9994dae0589154694de1bc",
+  "main_tree": "d51a60b103dbe0d20eabf25d265854abedef30b7",
+  "output_base": "9cb84b298800fcbed6154e99ebcf45ab4b46f5e4",
+  "started_checkpoint": "241d55cb30217e0924a4565d222145c04ed58bf4",
+  "peer": "4f1a834c1ad92d9248b6fab13b3f7374189ee520",
+  "method": "d099b81cae1b7f50b6b0a7d448379c88b18a7030614946edec4632f22f1de1fa",
+  "model": {
+    "configured_model": null,
+    "configured_effort": null,
+    "actual_model": null,
+    "actual_effort": null
+  },
+  "standard_ci": {
+    "run_id": 49475065589,
+    "results": [
+      {
+        "id": 152304529298,
+        "checkout": "1d06cd49704ccb706a9994dae0589154694de1bc",
+        "scope": [
+          "2026-12-15T05:56:38.8571736Z ##[group]Run uv run mypy data-pipeline/data-preparation/src data-mining-framework/src strategy-evaluation/src scripts tests/type_checks",
+          "2026-12-15T05:56:38.8573150Z \u001b[36;1muv run mypy data-pipeline/data-preparation/src data-mining-framework/src strategy-evaluation/src scripts tests/type_checks\u001b[0m",
+          "2026-12-15T05:56:43.1941415Z Success: no issues found in 37 source files",
+          "2026-12-15T05:56:43.2217096Z ##[group]Run uv run pytest --cov=invest_data --cov=invest_mining --cov=invest_evaluation --cov-branch --cov-report=term-missing",
+          "2026-12-15T06:09:26.5555632Z 1607 passed, 1 skipped in 761.25s (0:12:41)",
+          "2026-12-15T06:09:27.6268352Z ##[group]Run uv run python scripts/check_coverage_floors.py coverage.json",
+          "2026-12-15T06:09:27.6269326Z \u001b[36;1muv run python scripts/check_coverage_floors.py coverage.json\u001b[0m",
+          "2026-12-15T06:09:27.6950190Z coverage floors: 0 failure(s), total 97.06%"
+        ]
+      },
+      {
+        "id": 152304529268,
+        "checkout": "1d06cd49704ccb706a9994dae0589154694de1bc",
+        "scope": [
+          "2026-12-15T05:56:43.7540954Z ##[group]Run uv run mypy data-pipeline/data-preparation/src data-mining-framework/src strategy-evaluation/src scripts tests/type_checks",
+          "2026-12-15T05:56:43.7541649Z \u001b[36;1muv run mypy data-pipeline/data-preparation/src data-mining-framework/src strategy-evaluation/src scripts tests/type_checks\u001b[0m",
+          "2026-12-15T05:56:47.1553741Z Success: no issues found in 37 source files",
+          "2026-12-15T05:56:47.1675421Z ##[group]Run uv run pytest --cov=invest_data --cov=invest_mining --cov=invest_evaluation --cov-branch --cov-report=term-missing",
+          "2026-12-15T06:04:22.5394733Z 1607 passed, 1 skipped in 453.73s (0:07:33)",
+          "2026-12-15T06:04:23.1378164Z ##[group]Run uv run python scripts/check_coverage_floors.py coverage.json",
+          "2026-12-15T06:04:23.1378700Z \u001b[36;1muv run python scripts/check_coverage_floors.py coverage.json\u001b[0m",
+          "2026-12-15T06:04:23.1809559Z coverage floors: 0 failure(s), total 97.06%"
+        ]
+      }
+    ]
+  },
+  "windows": {
+    "pr66_head": "448fa537cc156ff7dfb71e5b9996b690a06208e1",
+    "open": "open",
+    "job": {
+      "id": 138748119619,
+      "checkout": "ff626ba1c1c00c2ab4dbea31287966775dc90d2c",
+      "scope": [
+        "2026-11-24T20:18:37.5307106Z ##[group]Run uv run mypy data-pipeline/data-preparation/src data-mining-framework/src strategy-evaluation/src scripts tests/type_checks\r",
+        "2026-11-24T20:18:37.5307685Z \u001b[36;1muv run mypy data-pipeline/data-preparation/src data-mining-framework/src strategy-evaluation/src scripts tests/type_checks\u001b[0m\r",
+        "2026-11-24T20:18:40.6300323Z Success: no issues found in 35 source files\r",
+        "2026-11-24T20:18:40.6733846Z ##[group]Run uv run pytest\r",
+        "2026-11-24T20:23:21.2785863Z 1269 passed, 7 skipped in 278.42s (0:04:38)\r"
+      ]
+    },
+    "pending": [
+      "REVIEW-40",
+      "REVIEW-41"
+    ]
+  },
+  "encoding": {
+    "pr39": "613ed5b20c27b4bb8dbbeeec49ef0e88acf4c1c8",
+    "pr51": "e79f0dcb5b7b9ec7c675e57d806ae4e816521003",
+    "test": "data-mining-framework/tests/test_scale_check.py#L657-L693",
+    "cases": [
+      "--data",
+      "--universe",
+      "--fundamentals"
+    ],
+    "result": "case-level transcripts and fresh qualified execution unavailable; suite aggregate passed"
+  },
+  "isolation": {
+    "local_verified": false,
+    "installed_lock_verified": false,
+    "exact_matching_run_visible": false,
+    "authorized_dispatch_route": false,
+    "remote_jobs_dispatched": 0
+  },
+  "inventory": {
+    "tracked_files": 170,
+    "changed_paths": 0,
+    "new_paths": 0,
+    "removed_paths": 0,
+    "known_unread_lines": 32944,
+    "unread_paths": 106,
+    "unknown_line_counts": 5,
+    "new_semantic_lines": 185,
+    "helper_scope_lines": 697,
+    "helper_overlap_lines": 283
+  },
+  "date": "2026-12-20",
+  "run_id": "2026-12-20-research",
+  "source": "1d06cd49704ccb706a9994dae0589154694de1bc",
+  "prepared_utc": "2026-12-20T02:13:03+00:00",
+  "setup_and_field_and_review_envelope_seconds": 597,
+  "plan_minutes": {
+    "common": 20,
+    "field": 70,
+    "verification_and_reporting": 30
+  },
+  "validation": {
+    "new_product_attempts": 0,
+    "paper_methods": 2,
+    "manual_control_derivations": 2,
+    "real_observations": 0,
+    "runtime_pending": true
+  },
+  "helper": {
+    "count": 1,
+    "verifier_b": 0,
+    "compute_seconds": null,
+    "elapsed_between_saved_passes_seconds": 135.8
+  },
+  "source_reading_evidence": "2026-12-20-research/reading.json",
+  "previous_report": "2026-12-19.md",
+  "earlier_w51_report_reconciliation": "All six prior final reports for this week present",
+  "unresolved_environments": [
+    "installed lock provenance",
+    "qualified isolated runtime",
+    "native Windows 40/41"
+  ],
+  "no_case_level_test_transcripts": true,
+  "peer_freshness": "21 days old; audited c6c7191 historical"
+}

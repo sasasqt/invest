@@ -1,10 +1,10 @@
 {
-  "run_id": "2026-12-19-performance",
-  "start_date": "2026-12-19",
-  "started_utc": "2026-12-19T02:04:34Z",
+  "run_id": "2026-12-20-research",
+  "start_date": "2026-12-20",
+  "started_utc": "2026-12-20T02:03:06Z",
   "audited_sha": "1d06cd49704ccb706a9994dae0589154694de1bc",
   "tree": "d51a60b103dbe0d20eabf25d265854abedef30b7",
-  "profile": "Rotating performance field",
+  "profile": "Rotating research scouting",
   "setup_budget_seconds": 900,
   "total_budget_seconds": 7200,
   "per_case_timeout_seconds": 60,
@@ -29,57 +29,56 @@
   "steps": {
     "preflight": {
       "status": "done",
-      "evidence": "2026-12-19-performance/methods.json"
+      "evidence": "2026-12-20-research/methods.json"
     },
     "static_analysis": {
       "status": "done",
-      "evidence": "2026-12-19-performance/reading.json"
+      "evidence": "2026-12-20-research/reading.json"
     },
     "independent_review": {
       "status": "done",
-      "evidence": "2026-12-19-performance/verification.json"
+      "evidence": "2026-12-20-research/verification.json"
     },
     "tests": {
-      "status": "existing exact-source CI verified, no new product execution",
-      "evidence": "2026-12-19-performance/evidence.json"
+      "status": "read existing exact-SHA CI only",
+      "evidence": "2026-12-20-research/evidence.json"
     },
     "workflows": {
-      "status": "qualified runtime blocked",
-      "evidence": "2026-12-19-performance/evidence.json"
+      "status": "isolated qualification unavailable",
+      "evidence": "2026-12-20-research/evidence.json"
     },
     "benchmarks": {
-      "status": "no admissible fresh samples",
-      "evidence": "2026-12-19-performance/evidence.json"
+      "status": "not scheduled",
+      "evidence": "2026-12-20-research/evidence.json"
     },
     "research": {
-      "status": "not scheduled"
+      "status": "bounded scouting complete; experiment not run",
+      "evidence": "research/scouting-2026-12-20.md"
     },
     "report": {
-      "status": "done",
-      "evidence": "2026-12-19.md",
-      "commit": "a74743f38391e640315f8d2c114341b192f63efb"
+      "status": "prepared",
+      "evidence": "2026-12-20.md"
     },
     "publication": {
-      "status": "published_verified",
-      "evidence": "2026-12-19-performance/publication.json",
-      "verified_commit": "a74743f38391e640315f8d2c114341b192f63efb"
+      "status": "prepared",
+      "evidence": "2026-12-20-research/publication.json"
     }
   },
-  "status": "Partial performance audit; source and controls complete, matched timing blocked.",
+  "status": "Bounded scouting complete; investment and runtime validation pending. Audit incomplete.",
   "last_audited_sha": "1d06cd49704ccb706a9994dae0589154694de1bc",
-  "last_audited_date": "2026-12-19",
-  "last_run_id": "2026-12-19-performance",
+  "last_audited_date": "2026-12-20",
+  "last_run_id": "2026-12-20-research",
   "coverage_counts": {
     "tracked_files": 170,
     "changed_paths": 0,
     "new_paths": 0,
     "removed_paths": 0,
-    "known_unread_lines": 33129,
+    "known_unread_lines": 32944,
     "unread_paths": 106,
     "unknown_line_counts": 5,
-    "new_semantic_lines": 245,
-    "helper_scope_lines": 2411,
-    "helper_overlap_lines": 1430
+    "new_semantic_lines": 185,
+    "helper_scope_lines": 697,
+    "helper_overlap_lines": 283
   },
   "last_four_completed_runs": [
     {
@@ -1337,13 +1336,12 @@
     "16": "s",
     "17": "o",
     "18": "n",
-    "latest": "2026-12-13",
+    "latest": "2026-12-20",
     "state_path": "research/state.json",
-    "candidate": "GA-2026-12-13-1",
+    "candidate": "GA-2026-11-15-1",
     "experiments_run": 0,
     "advances": [
-      "ADV-2026-12-13-1",
-      "ADV-2026-12-13-2"
+      "ADV-2026-12-20-1"
     ]
   },
   "total_elapsed_seconds_to_publication_verified": 893,
@@ -2410,6 +2408,21 @@
       "next_check": "Verify the documented shared APIs and explicit PIT compatibility rules against both consumer code paths and actual dependency gate.",
       "deferral_reason": "No product documentation edits authorized in this audit.",
       "evidence": "2026-12-18-engineering/verification.json"
+    },
+    {
+      "id": "OPEN-EVAL-SIGNED-DRAWDOWN-EXPORT-001",
+      "field": "evaluation",
+      "priority": "P3",
+      "originating_item": "GA-2026-11-15-1",
+      "source_sha": "1d06cd49704ccb706a9994dae0589154694de1bc",
+      "source_fingerprint": "report:strategy-evaluation:signed-drawdown-series-not-emitted",
+      "path": "strategy-evaluation/METRICS.md:104; strategy-evaluation/src/invest_evaluation/reporting.py:38–60,95–117",
+      "first_queued_utc": "2026-12-20T02:13:03+00:00",
+      "last_queued_utc": "2026-12-20T02:13:03+00:00",
+      "status": "confirmed static export interface gap; producer/consumer acceptance pending",
+      "next_check": "Identify the intended machine-readable carrier and check a qualified synthetic output from the CLI with initial peak and recovery controls.",
+      "deferral_reason": "Sunday field bounded to literature and static feasibility; runtime prerequisite unchanged",
+      "evidence": "2026-12-20-research/verification.json"
     }
   ],
   "followup_queue_history": [
@@ -3448,9 +3461,29 @@
       "publication_status": "published_verified",
       "publication_commit": "a74743f38391e640315f8d2c114341b192f63efb",
       "completed_utc": "2026-12-19T02:17:52Z"
+    },
+    {
+      "date": "2026-12-20",
+      "field": "research",
+      "run_id": "2026-12-20-research",
+      "source_sha": "1d06cd49704ccb706a9994dae0589154694de1bc",
+      "report": "2026-12-20.md",
+      "evidence": "2026-12-20-research/evidence.json",
+      "status": "bounded scouting complete; portfolio experiments pending",
+      "confirmed_new": [],
+      "evidence_advanced": [
+        "ADV-2026-12-20-1"
+      ],
+      "findings_reviewed": 1,
+      "interface_observations": [
+        "OPEN-EVAL-SIGNED-DRAWDOWN-EXPORT-001"
+      ],
+      "next": "On a qualified source, run GA-2026-10-31-3 carried accounting controls first, then warmed rejected-versus-clipped GA-2026-11-15-1 replay and exact paired inputs, equity and no-effect/order controls. Retain the other research prerequisites.",
+      "prepared_utc": "2026-12-20T02:13:03+00:00",
+      "publication_status": "prepared"
     }
   ],
-  "latest_current_run_evidence": "2026-12-18-engineering/evidence.json",
+  "latest_current_run_evidence": "2026-12-20-research/evidence.json",
   "report_summary_counts": {
     "verified_new": 1,
     "plausible_new": 0,
@@ -8652,19 +8685,23 @@
             "blob": "cc02db4c28cdc974fc7e95f7947fddc7a119aeac",
             "unread_ranges": [
               [
-                1,
-                6
-              ],
-              [
-                21,
+                23,
                 78
               ],
               [
                 80,
+                101
+              ],
+              [
+                120,
                 120
               ],
               [
                 147,
+                168
+              ],
+              [
+                181,
                 183
               ],
               [
@@ -8703,14 +8740,14 @@
               ],
               [
                 21,
-                27
+                23
               ],
               [
                 33,
                 52
               ],
               [
-                84,
+                86,
                 89
               ]
             ],
@@ -8800,7 +8837,7 @@
             "blob": "c59fbbc3d8a7fafbf75ad503d90d1209a01d904f",
             "unread_ranges": [
               [
-                811,
+                842,
                 847
               ]
             ],
@@ -8847,10 +8884,14 @@
             "unread_ranges": [
               [
                 1,
-                142
+                65
               ],
               [
-                156,
+                129,
+                130
+              ],
+              [
+                167,
                 219
               ],
               [
@@ -8860,10 +8901,6 @@
               [
                 431,
                 500
-              ],
-              [
-                536,
-                543
               ]
             ],
             "prior_boundary": {
@@ -9160,7 +9197,8 @@
         "queue_refs": [
           "GA-2026-10-31-2",
           "GA-2026-12-02-1",
-          "OPEN-EVAL-REVIEW27-FEES-001"
+          "OPEN-EVAL-REVIEW27-FEES-001",
+          "OPEN-EVAL-SIGNED-DRAWDOWN-EXPORT-001"
         ],
         "deferrals": {
           "settlement-benchmark-runtime-controls": {
@@ -13955,14 +13993,26 @@
               ],
               [
                 22,
+                32
+              ],
+              [
+                34,
                 46
               ],
               [
                 48,
+                49
+              ],
+              [
+                51,
+                51
+              ],
+              [
+                53,
                 57
               ],
               [
-                60,
+                61,
                 64
               ],
               [
@@ -13974,11 +14024,19 @@
                 79
               ],
               [
-                81,
+                82,
                 86
               ],
               [
                 88,
+                98
+              ],
+              [
+                100,
+                107
+              ],
+              [
+                109,
                 143
               ]
             ],
@@ -14094,11 +14152,11 @@
             "unread_ranges": [
               [
                 1,
-                17
+                2
               ],
               [
-                45,
-                46
+                4,
+                15
               ]
             ]
           },
@@ -14143,6 +14201,10 @@
               ],
               [
                 23,
+                37
+              ],
+              [
+                39,
                 48
               ]
             ]
@@ -14262,14 +14324,30 @@
               ],
               [
                 79,
+                84
+              ],
+              [
+                86,
                 95
               ],
               [
                 97,
+                99
+              ],
+              [
+                101,
+                166
+              ],
+              [
+                168,
+                174
+              ],
+              [
+                176,
                 194
               ],
               [
-                196,
+                197,
                 202
               ]
             ]
@@ -15254,7 +15332,7 @@
                 781
               ],
               [
-                811,
+                842,
                 847
               ]
             ]
@@ -16172,8 +16250,8 @@
       },
       "research": {
         "weekday": 6,
-        "last_rotation_visit": "2026-12-13",
-        "last_substantive_advance": "2026-12-13",
+        "last_rotation_visit": "2026-12-20",
+        "last_substantive_advance": "2026-12-20",
         "legacy_evidence_commit": "606eae209af0d426aaf83280585e1afaca3b4084",
         "unread_ranges": [
           {
@@ -16209,10 +16287,10 @@
         ],
         "deferrals": {
           "research-runtime": {
-            "date": "2026-12-13",
+            "date": "2026-12-20",
             "status": "blocked",
             "reason": "No qualified credential-isolated exact-source runtime or installed lock origins",
-            "next_check": "First on qualified source: run GA-2026-10-31-3 existing six controls and separate fee-bearing asymmetric-cap extension twice; then warmed actual-fill buffer. Keep capped covariance method in synthetic queue, with eligible-subset and actual-fill cap falsifiers; no historical trials before authorization and exact data/solver requirements."
+            "next_check": "On a qualified source, run GA-2026-10-31-3 carried accounting controls first, then warmed rejected-versus-clipped GA-2026-11-15-1 replay and exact paired inputs, equity and no-effect/order controls. Retain the other research prerequisites."
           }
         },
         "reading_allocation": [
@@ -16221,9 +16299,9 @@
         ],
         "field_yield_history": [],
         "history_note": "Prior whole-audit yields retained as legacy; no per-field history invented.",
-        "last_source_sha": "0753558f9d44fe24db73518d8e2138267da9ebce",
-        "last_report": "2026-12-13.md",
-        "next_item": "First on qualified source: run GA-2026-10-31-3 existing six controls and separate fee-bearing asymmetric-cap extension twice; then warmed actual-fill buffer. Keep capped covariance method in synthetic queue, with eligible-subset and actual-fill cap falsifiers; no historical trials before authorization and exact data/solver requirements.",
+        "last_source_sha": "1d06cd49704ccb706a9994dae0589154694de1bc",
+        "last_report": "2026-12-20.md",
+        "next_item": "On a qualified source, run GA-2026-10-31-3 carried accounting controls first, then warmed rejected-versus-clipped GA-2026-11-15-1 replay and exact paired inputs, equity and no-effect/order controls. Retain the other research prerequisites.",
         "completed_advances": [
           "ADV-2026-11-15-1",
           "Pinned source and two opposing synthetic curves establish required cross-maturity inputs. Independent review separately confirmed score transport and return-accounting gaps.",
@@ -16231,16 +16309,17 @@
           "ADV-2026-12-06-1",
           "ADV-2026-12-06-2",
           "ADV-2026-12-13-1",
-          "ADV-2026-12-13-2"
+          "ADV-2026-12-13-2",
+          "ADV-2026-12-20-1"
         ],
         "validation_freshness": {
-          "label": "primary-source, pinned static, independently reviewed synthetic arithmetic; no project/portfolio execution",
-          "source_sha": "0753558f9d44fe24db73518d8e2138267da9ebce",
-          "evidence": "2026-12-13-research/evidence.json",
-          "date": "2026-12-13"
+          "label": "Current primary methods, pinned static scope, independent hand arithmetic; experiments pending",
+          "source_sha": "1d06cd49704ccb706a9994dae0589154694de1bc",
+          "evidence": "2026-12-20-research/evidence.json",
+          "date": "2026-12-20"
         },
-        "last_substantive_run_id": "GA-2026-12-13-research-Berlin",
-        "source_sha": "0753558f9d44fe24db73518d8e2138267da9ebce"
+        "last_substantive_run_id": "2026-12-20-research",
+        "source_sha": "1d06cd49704ccb706a9994dae0589154694de1bc"
       }
     },
     "inherited_queues": {
@@ -16258,7 +16337,7 @@
     "source_sha": "1d06cd49704ccb706a9994dae0589154694de1bc",
     "migration_base_commit": "606eae209af0d426aaf83280585e1afaca3b4084",
     "migration_is_audit_execution": false,
-    "unread_lines": 33129,
+    "unread_lines": 32944,
     "unread_paths": 106,
     "weekly_summaries": [
       {
@@ -16440,6 +16519,52 @@
             "field": "research",
             "date": "2026-12-13",
             "sha": "0753558f9d44fe24db73518d8e2138267da9ebce"
+          }
+        ],
+        "unresolved_jobs": [],
+        "pending_second_reviews": [],
+        "aggregation_only": true
+      },
+      {
+        "week_id": "2026-W51",
+        "report": "weekly-2026-W51.md",
+        "generated_date": "2026-12-20",
+        "run_id": "2026-12-20-research",
+        "field_source_snapshot": [
+          {
+            "field": "data",
+            "date": "2026-12-14",
+            "sha": "0753558f9d44fe24db73518d8e2138267da9ebce"
+          },
+          {
+            "field": "mining",
+            "date": "2026-12-15",
+            "sha": "0753558f9d44fe24db73518d8e2138267da9ebce"
+          },
+          {
+            "field": "evaluation",
+            "date": "2026-12-16",
+            "sha": "1d06cd49704ccb706a9994dae0589154694de1bc"
+          },
+          {
+            "field": "integration",
+            "date": "2026-12-17",
+            "sha": "1d06cd49704ccb706a9994dae0589154694de1bc"
+          },
+          {
+            "field": "engineering",
+            "date": "2026-12-18",
+            "sha": "1d06cd49704ccb706a9994dae0589154694de1bc"
+          },
+          {
+            "field": "performance",
+            "date": "2026-12-19",
+            "sha": "1d06cd49704ccb706a9994dae0589154694de1bc"
+          },
+          {
+            "field": "research",
+            "date": "2026-12-20",
+            "sha": "1d06cd49704ccb706a9994dae0589154694de1bc"
           }
         ],
         "unresolved_jobs": [],
@@ -16652,23 +16777,17 @@
         "blocked_prerequisite": "Verified runtime boundary and installed origins"
       },
       "research_visit": {
-        "date": "2026-12-13",
-        "oldest_feasible": "GA-2026-10-31-3 partial-fill discrimination and fee-bearing case",
-        "status": "advanced specification; product cases still blocked",
-        "next": "First on qualified source: run GA-2026-10-31-3 existing six controls and separate fee-bearing asymmetric-cap extension twice; then warmed actual-fill buffer. Keep capped covariance method in synthetic queue, with eligible-subset and actual-fill cap falsifiers; no historical trials before authorization and exact data/solver requirements.",
+        "date": "2026-12-20",
+        "oldest_carried": "GA-2026-10-31-3; no fresh runtime retry, prerequisite unchanged",
         "items_deferred_twice": [
-          "GA-2026-10-31-3 product execution",
-          "GA-2026-10-31-4 exact monthly/PIT prerequisites",
-          "GA-2026-11-15-1 warmed replay",
-          "GA-2026-11-22-1 contract inputs",
+          "GA-2026-10-31-3 accounting oracle",
+          "GA-2026-10-31-4 exact monthly scheduling and PIT data",
+          "GA-2026-11-15-1 warmed actual-fill replay",
+          "GA-2026-11-22-1 carry contract inputs",
           "GA-2026-11-29-1 VIX inputs"
         ],
-        "blocked_items_retained": true,
-        "reviewer_closing_queue": [
-          "GA-2026-10-31-3 qualified untouched repeated fee-bearing oracle and negative controls",
-          "GA-2026-12-13-1 synchronized eligible subset, solver and insufficient-name policy",
-          "GA-2026-12-13-1 actual holdings risk, net-cost and paired uncertainty"
-        ]
+        "next": "On a qualified source, run GA-2026-10-31-3 carried accounting controls first, then warmed rejected-versus-clipped GA-2026-11-15-1 replay and exact paired inputs, equity and no-effect/order controls. Retain the other research prerequisites.",
+        "blocked_items_retained": true
       },
       "data_visit": {
         "date": "2026-12-14",
@@ -18291,6 +18410,24 @@
         "next": "Qualify the pinned synth-S runtime and installed lock, record a positive inventory plus typed reads of all four bundles, resolve factor paths from the genuine ledger, verify handoff digest/identity and 27 proposal counts, and compare eight scenario rows separately from two verdict scenarios. Reject deliberately equal missing required files before timing admission, while leaving gate v2 relative comparison intact.",
         "publication_commit": "a74743f38391e640315f8d2c114341b192f63efb",
         "completed_utc": "2026-12-19T02:17:52Z"
+      },
+      {
+        "date": "2026-12-20",
+        "field": "research",
+        "run_id": "2026-12-20-research",
+        "source_sha": "1d06cd49704ccb706a9994dae0589154694de1bc",
+        "report": "2026-12-20.md",
+        "evidence": "2026-12-20-research/evidence.json",
+        "status": "bounded scouting complete; portfolio experiments pending",
+        "confirmed_new": [],
+        "evidence_advanced": [
+          "ADV-2026-12-20-1"
+        ],
+        "findings_reviewed": 1,
+        "interface_observations": [
+          "OPEN-EVAL-SIGNED-DRAWDOWN-EXPORT-001"
+        ],
+        "next": "On a qualified source, run GA-2026-10-31-3 carried accounting controls first, then warmed rejected-versus-clipped GA-2026-11-15-1 replay and exact paired inputs, equity and no-effect/order controls. Retain the other research prerequisites."
       }
     ],
     "shared_controls": {
@@ -18304,7 +18441,7 @@
         "fixture": "https://github.com/sasasqt/invest/blob/1d06cd49704ccb706a9994dae0589154694de1bc/data-mining-framework/tests/test_scale_check.py#L657-L693",
         "run": 49475065589,
         "scope": "evaluate --data/--universe/--fundamentals with synthetic malformed UTF8; named refusal and no ledger/out; aggregate logs, no individual case transcript; no local repeats",
-        "last_reused_date": "2026-12-17",
+        "last_reused_date": "2026-12-20",
         "reuse_reason": "Same-source standard CI aggregate reread. Three synthetic cases verified in source. Per-case transcripts unavailable.",
         "history": [
           {
@@ -18354,7 +18491,7 @@
         "result": "New PR66 head integrates c6 main and the Windows command includes tests/type_checks. Git for Windows Bash and native CPython synthetic replay and refusal proved only by current pinned fixture assertions plus aggregate logs. Ledger remains byte-identical after the invalid benchmark. Successful append and direct captured date bytes still unasserted. Linux main and PR36 host tests do not cover these.",
         "evidence": "2026-11-25-evaluation/ci-observations.json",
         "limits": "Workflow tests use synthetic snapshot and temporary ledger; refusal asserts bytewise no mutation. Successful append LF/CRLF and direct captured date bytes not asserted. Standard CI is not installed-lock attestation. No new policy decision requested.",
-        "pr66_state_rechecked": "2026-12-17",
+        "pr66_state_rechecked": "2026-12-20",
         "latest_review_ref": "https://github.com/sasasqt/invest/pull/66#issuecomment-7261749977",
         "parents_rechecked_utc": "2026-12-06T02:14:44Z",
         "job_log_reuse": "New exact PR66 merge jobs compared to the prior source.",
@@ -18488,8 +18625,8 @@
     "current_unread_lines": 17827,
     "current_unread_paths": 69
   },
-  "prepared_utc": "2026-12-19T02:15:53+00:00",
-  "elapsed_wall_seconds_from_supplied_run_context": 798,
+  "prepared_utc": "2026-12-20T02:13:03+00:00",
+  "elapsed_wall_seconds_from_supplied_run_context": 597,
   "elapsed_clock_limitation": "Wall-clock difference from scheduled run start; not exclusive model/tool CPU.",
   "delivery_observation": {
     "date": "2026-12-17",
@@ -20004,28 +20141,191 @@
         "helper_scope_lines": 2160,
         "helper_overlap_lines": 925
       }
+    },
+    {
+      "date": "2026-12-19",
+      "field": "performance",
+      "run_id": "2026-12-19-performance",
+      "source_sha": "1d06cd49704ccb706a9994dae0589154694de1bc",
+      "report": "2026-12-19.md",
+      "evidence": "2026-12-19-performance/evidence.json",
+      "status": "partial",
+      "confirmed_new": [],
+      "evidence_advanced": [
+        "OPEN-EXPECTED-ARTIFACT-GATE-001"
+      ],
+      "next": "Qualify the pinned synth-S runtime and installed lock, record a positive inventory plus typed reads of all four bundles, resolve factor paths from the genuine ledger, verify handoff digest/identity and 27 proposal counts, and compare eight scenario rows separately from two verdict scenarios. Reject deliberately equal missing required files before timing admission, while leaving gate v2 relative comparison intact.",
+      "scheduled_for": "2026-12-19T03:00:00+01:00",
+      "started_utc": "2026-12-19T02:04:34Z",
+      "prepared_utc": "2026-12-19T02:15:53+00:00",
+      "source_tree": "d51a60b103dbe0d20eabf25d265854abedef30b7",
+      "output_base": "56aea444cbffc98706aafe26ec05127a09e35e48",
+      "protocol_commit": "bab6ba12399787496ba1108a9a368e00f8643441",
+      "started_checkpoint_commit": "e6b3d01869cd58f4cc71d20b63b29f80d08d75f9",
+      "actual_runner_sha": null,
+      "reviewed_runner_source_sha": "1d06cd49704ccb706a9994dae0589154694de1bc",
+      "pending_jobs": [],
+      "helper_count": 1,
+      "verifier_b_count": 0,
+      "new_product_runs": 0,
+      "remote_compute_dispatched": 0,
+      "new_benchmark_samples": 0,
+      "model": null,
+      "effort": null,
+      "peer_sha": "4f1a834c1ad92d9248b6fab13b3f7374189ee520",
+      "publication_status": "published_verified",
+      "scope_counts": {
+        "tracked_files": 170,
+        "changed_paths": 0,
+        "new_paths": 0,
+        "removed_paths": 0,
+        "known_unread_lines": 33129,
+        "unread_paths": 106,
+        "unknown_line_counts": 5,
+        "new_semantic_lines": 245,
+        "helper_scope_lines": 2411,
+        "helper_overlap_lines": 1430
+      },
+      "publication_receipt": "2026-12-19-performance/publication.json",
+      "verified_report_commit": "a74743f38391e640315f8d2c114341b192f63efb",
+      "completed_utc": "2026-12-19T02:17:52Z",
+      "steps": {
+        "preflight": {
+          "status": "done",
+          "evidence": "2026-12-19-performance/methods.json"
+        },
+        "static_analysis": {
+          "status": "done",
+          "evidence": "2026-12-19-performance/reading.json"
+        },
+        "independent_review": {
+          "status": "done",
+          "evidence": "2026-12-19-performance/verification.json"
+        },
+        "tests": {
+          "status": "existing exact-source CI verified, no new product execution",
+          "evidence": "2026-12-19-performance/evidence.json"
+        },
+        "workflows": {
+          "status": "qualified runtime blocked",
+          "evidence": "2026-12-19-performance/evidence.json"
+        },
+        "benchmarks": {
+          "status": "no admissible fresh samples",
+          "evidence": "2026-12-19-performance/evidence.json"
+        },
+        "research": {
+          "status": "not scheduled"
+        },
+        "report": {
+          "status": "done",
+          "evidence": "2026-12-19.md",
+          "commit": "a74743f38391e640315f8d2c114341b192f63efb"
+        },
+        "publication": {
+          "status": "published_verified",
+          "evidence": "2026-12-19-performance/publication.json",
+          "verified_commit": "a74743f38391e640315f8d2c114341b192f63efb"
+        }
+      },
+      "standard_ci": {
+        "run_id": 49475065589,
+        "head": "1d06cd49704ccb706a9994dae0589154694de1bc",
+        "command_source": ".github/workflows/ci.yml:23-30",
+        "strict_config": "pyproject.toml:39-51",
+        "branch_floor_config": "pyproject.toml:69-107",
+        "total_floor_pct": 96,
+        "default_per_file_floor_pct": 90,
+        "checks": [
+          {
+            "python": "3.11",
+            "job": 152304529298,
+            "tests": "1607 passed, 1 skipped",
+            "mypy_files": 37,
+            "coverage_pct": 97.06,
+            "floor_failures": 0
+          },
+          {
+            "python": "3.13",
+            "job": 152304529268,
+            "tests": "1607 passed, 1 skipped",
+            "mypy_files": 37,
+            "coverage_pct": 97.06,
+            "floor_failures": 0
+          }
+        ],
+        "reuse": "15 December existing exact source job logs rechecked",
+        "jobs": [
+          [
+            152304528911,
+            "independent-install (data-mining-framework)",
+            "success"
+          ],
+          [
+            152304529221,
+            "independent-install (data-pipeline/data-preparation)",
+            "success"
+          ],
+          [
+            152304529229,
+            "wheels",
+            "success"
+          ],
+          [
+            152304529249,
+            "independent-install (strategy-evaluation)",
+            "success"
+          ],
+          [
+            152304529268,
+            "checks (3.13)",
+            "success"
+          ],
+          [
+            152304529298,
+            "checks (3.11)",
+            "success"
+          ]
+        ]
+      },
+      "coverage_counts": {
+        "tracked_files": 170,
+        "changed_paths": 0,
+        "new_paths": 0,
+        "removed_paths": 0,
+        "known_unread_lines": 33129,
+        "unread_paths": 106,
+        "unknown_line_counts": 5,
+        "new_semantic_lines": 245,
+        "helper_scope_lines": 2411,
+        "helper_overlap_lines": 1430
+      }
     }
   ],
   "current_run": {
-    "date": "2026-12-19",
-    "field": "performance",
-    "run_id": "2026-12-19-performance",
+    "date": "2026-12-20",
+    "field": "research",
+    "run_id": "2026-12-20-research",
     "source_sha": "1d06cd49704ccb706a9994dae0589154694de1bc",
-    "report": "2026-12-19.md",
-    "evidence": "2026-12-19-performance/evidence.json",
-    "status": "partial",
+    "report": "2026-12-20.md",
+    "evidence": "2026-12-20-research/evidence.json",
+    "status": "bounded scouting complete; portfolio experiments pending",
     "confirmed_new": [],
     "evidence_advanced": [
-      "OPEN-EXPECTED-ARTIFACT-GATE-001"
+      "ADV-2026-12-20-1"
     ],
-    "next": "Qualify the pinned synth-S runtime and installed lock, record a positive inventory plus typed reads of all four bundles, resolve factor paths from the genuine ledger, verify handoff digest/identity and 27 proposal counts, and compare eight scenario rows separately from two verdict scenarios. Reject deliberately equal missing required files before timing admission, while leaving gate v2 relative comparison intact.",
-    "scheduled_for": "2026-12-19T03:00:00+01:00",
-    "started_utc": "2026-12-19T02:04:34Z",
-    "prepared_utc": "2026-12-19T02:15:53+00:00",
+    "findings_reviewed": 1,
+    "interface_observations": [
+      "OPEN-EVAL-SIGNED-DRAWDOWN-EXPORT-001"
+    ],
+    "next": "On a qualified source, run GA-2026-10-31-3 carried accounting controls first, then warmed rejected-versus-clipped GA-2026-11-15-1 replay and exact paired inputs, equity and no-effect/order controls. Retain the other research prerequisites.",
+    "scheduled_for": "2026-12-20T03:00:00+01:00",
+    "started_utc": "2026-12-20T02:03:06Z",
+    "prepared_utc": "2026-12-20T02:13:03+00:00",
     "source_tree": "d51a60b103dbe0d20eabf25d265854abedef30b7",
-    "output_base": "56aea444cbffc98706aafe26ec05127a09e35e48",
+    "output_base": "9cb84b298800fcbed6154e99ebcf45ab4b46f5e4",
     "protocol_commit": "bab6ba12399787496ba1108a9a368e00f8643441",
-    "started_checkpoint_commit": "e6b3d01869cd58f4cc71d20b63b29f80d08d75f9",
+    "started_checkpoint_commit": "241d55cb30217e0924a4565d222145c04ed58bf4",
     "actual_runner_sha": null,
     "reviewed_runner_source_sha": "1d06cd49704ccb706a9994dae0589154694de1bc",
     "pending_jobs": [],
@@ -20037,22 +20337,19 @@
     "model": null,
     "effort": null,
     "peer_sha": "4f1a834c1ad92d9248b6fab13b3f7374189ee520",
-    "publication_status": "published_verified",
+    "publication_status": "prepared",
     "scope_counts": {
       "tracked_files": 170,
       "changed_paths": 0,
       "new_paths": 0,
       "removed_paths": 0,
-      "known_unread_lines": 33129,
+      "known_unread_lines": 32944,
       "unread_paths": 106,
       "unknown_line_counts": 5,
-      "new_semantic_lines": 245,
-      "helper_scope_lines": 2411,
-      "helper_overlap_lines": 1430
-    },
-    "publication_receipt": "2026-12-19-performance/publication.json",
-    "verified_report_commit": "a74743f38391e640315f8d2c114341b192f63efb",
-    "completed_utc": "2026-12-19T02:17:52Z"
+      "new_semantic_lines": 185,
+      "helper_scope_lines": 697,
+      "helper_overlap_lines": 283
+    }
   },
   "publication_history": [
     {
@@ -23107,67 +23404,12 @@
     }
   ],
   "publication_current_run": {
-    "date": "2026-12-19",
-    "run_id": "2026-12-19-performance",
-    "status": "published_verified",
-    "branch": "gpt/repo-audits",
-    "report_commit": "a74743f38391e640315f8d2c114341b192f63efb",
-    "report_url": "https://github.com/sasasqt/invest/blob/a74743f38391e640315f8d2c114341b192f63efb/audits/gpt/2026-12-19.md",
-    "evidence_url": "https://github.com/sasasqt/invest/blob/a74743f38391e640315f8d2c114341b192f63efb/audits/gpt/2026-12-19-performance/evidence.json",
-    "parent": "e6b3d01869cd58f4cc71d20b63b29f80d08d75f9",
-    "tree": "d9e213923b579e02c724aca71ad6cba19abbd6da",
-    "verified_utc": "2026-12-19T02:17:52Z",
-    "audited_sha": "1d06cd49704ccb706a9994dae0589154694de1bc",
-    "source_final": "1d06cd49704ccb706a9994dae0589154694de1bc",
-    "changed_paths": [
-      "audits/gpt/2026-12-19-performance/comparator-oracle.json",
-      "audits/gpt/2026-12-19-performance/comparator_oracle.py",
-      "audits/gpt/2026-12-19-performance/evidence.json",
-      "audits/gpt/2026-12-19-performance/methods.json",
-      "audits/gpt/2026-12-19-performance/reading.json",
-      "audits/gpt/2026-12-19-performance/reviewer1-initial.md",
-      "audits/gpt/2026-12-19-performance/reviewer2-control.py",
-      "audits/gpt/2026-12-19-performance/reviewer2-initial.md",
-      "audits/gpt/2026-12-19-performance/reviewer2-reconciliation.md",
-      "audits/gpt/2026-12-19-performance/verification.json",
-      "audits/gpt/2026-12-19.md",
-      "audits/gpt/checkpoint.json",
-      "audits/gpt/coverage-map.json",
-      "audits/gpt/coverage-map.md",
-      "audits/gpt/coverage.csv",
-      "audits/gpt/cross-check.md",
-      "audits/gpt/exploration.json",
-      "audits/gpt/findings.json",
-      "audits/gpt/findings.md",
-      "audits/gpt/state.json",
-      "audits/gpt/validation.csv"
-    ],
-    "verified_blobs": [
-      {
-        "path": "audits/gpt/2026-12-19.md",
-        "sha": "88a8bd774c9dae0214772da1854108f015284f80"
-      },
-      {
-        "path": "audits/gpt/2026-12-19-performance/evidence.json",
-        "sha": "3dfa85da3f7b6d52b2e9eec1f9779c3aae11c81b"
-      },
-      {
-        "path": "audits/gpt/2026-12-19-performance/verification.json",
-        "sha": "23bddba5023d026c0321f95fda98da8fbb82b3c6"
-      },
-      {
-        "path": "audits/gpt/2026-12-19-performance/reading.json",
-        "sha": "a1ef5ffda52d7154f9d2c1a66371a9a418e21f29"
-      },
-      {
-        "path": "audits/gpt/state.json",
-        "sha": "2f95bfe74c0543ed0f12025bd50ee22bf0bf5701"
-      }
-    ],
-    "elapsed_seconds_from_supplied_start": 798
+    "status": "prepared",
+    "report": "2026-12-20.md",
+    "evidence": "2026-12-20-research/evidence.json"
   },
   "remaining_work_current_visit": [
-    "Qualify the pinned synth-S runtime and installed lock, record a positive inventory plus typed reads of all four bundles, resolve factor paths from the genuine ledger, verify handoff digest/identity and 27 proposal counts, and compare eight scenario rows separately from two verdict scenarios. Reject deliberately equal missing required files before timing admission, while leaving gate v2 relative comparison intact."
+    "On a qualified source, run GA-2026-10-31-3 carried accounting controls first, then warmed rejected-versus-clipped GA-2026-11-15-1 replay and exact paired inputs, equity and no-effect/order controls. Retain the other research prerequisites."
   ],
   "runtime_validation_history": [
     {
@@ -23208,63 +23450,18 @@
   ],
   "completed_utc": "2026-12-19T02:17:52Z",
   "current_standard_ci": {
+    "source_sha": "1d06cd49704ccb706a9994dae0589154694de1bc",
     "run_id": 49475065589,
-    "head": "1d06cd49704ccb706a9994dae0589154694de1bc",
-    "command_source": ".github/workflows/ci.yml:23-30",
-    "strict_config": "pyproject.toml:39-51",
-    "branch_floor_config": "pyproject.toml:69-107",
-    "total_floor_pct": 96,
-    "default_per_file_floor_pct": 90,
-    "checks": [
-      {
-        "python": "3.11",
-        "job": 152304529298,
-        "tests": "1607 passed, 1 skipped",
-        "mypy_files": 37,
-        "coverage_pct": 97.06,
-        "floor_failures": 0
-      },
-      {
-        "python": "3.13",
-        "job": 152304529268,
-        "tests": "1607 passed, 1 skipped",
-        "mypy_files": 37,
-        "coverage_pct": 97.06,
-        "floor_failures": 0
-      }
-    ],
-    "reuse": "15 December existing exact source job logs rechecked",
+    "observed_date": "2026-12-15",
+    "rechecked_date": "2026-12-20",
+    "strict_mypy_files": 37,
+    "passed_per_lane": 1607,
+    "skipped_per_lane": 1,
+    "coverage_combined_pct": 97.06,
+    "floor_failures": 0,
     "jobs": [
-      [
-        152304528911,
-        "independent-install (data-mining-framework)",
-        "success"
-      ],
-      [
-        152304529221,
-        "independent-install (data-pipeline/data-preparation)",
-        "success"
-      ],
-      [
-        152304529229,
-        "wheels",
-        "success"
-      ],
-      [
-        152304529249,
-        "independent-install (strategy-evaluation)",
-        "success"
-      ],
-      [
-        152304529268,
-        "checks (3.13)",
-        "success"
-      ],
-      [
-        152304529298,
-        "checks (3.11)",
-        "success"
-      ]
+      152304529298,
+      152304529268
     ]
   },
   "carried_pr_observations": [

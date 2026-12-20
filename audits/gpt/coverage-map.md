@@ -49,3 +49,7 @@ Source `1d06cd49704ccb706a9994dae0589154694de1bc`. Audit incomplete.
 Per-file branch-enabled CI data and floors are available in the linked job. Combined line and branch coverage was 97.06%, with zero floor failures. Source semantic ranges do not represent test branch coverage.
 
 [Reviewed ranges](2026-12-19-performance/reading.json) · [File inventory](coverage.csv) · [Standard CI per-file results](https://github.com/sasasqt/invest/actions/runs/49475065589/job/152304529298)
+
+#### 20 December 2026 · Research feasibility
+
+170 unchanged tracked paths. Added 185 cumulative source lines. 32,944 known unread lines across 106 paths, and 5 unknown or nonapplicable line counts. Research and helper coverage are kept separate from discretionary defect yield. [Exact reviewed ranges](2026-12-20-research/reading.json)

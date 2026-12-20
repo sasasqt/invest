@@ -302,3 +302,7 @@ Latest peer report 29 November. [Peer ledger](https://github.com/sasasqt/invest/
 #### 2026-12-19 performance
 
 Peer head `4f1a834c1ad92d9248b6fab13b3f7374189ee520`, most recent report 29 November. GA-2026-11-14-1 and GA-2026-11-28-1 preserve prior agree verdicts within the peer's historical gzip and JSON controls. The peer timings are not compared. No new disagreement or applicable peer defect disposition changed. [Peer cross-check](https://github.com/sasasqt/invest/blob/4f1a834c1ad92d9248b6fab13b3f7374189ee520/audits/claude/cross-check.md#L30-L35) · [Today's evidence](2026-12-19-performance/evidence.json)
+
+#### 20 December 2026 · Research cross-check
+
+Peer head `4f1a834c1ad92d9248b6fab13b3f7374189ee520` still points to a 29 November report on `c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6`. Historical within its demonstrated scope. Looked for the new paired path-risk mechanism in accessible own and peer ledgers. No counterpart ID or new agreement/disagreement verified. [Primary-source and dedup record](research/scouting-2026-12-20.md).
