@@ -1,0 +1,50 @@
+{
+  "source": "1d06cd49704ccb706a9994dae0589154694de1bc",
+  "status": "not executed against product",
+  "scope": "Qualification-dependent REVIEW-43/BF-2026-11-08-2 synthetic acceptance, owning fix in mining",
+  "prerequisites": [
+    "credential-isolated exact-source runtime",
+    "installed versions and package origins match the lock",
+    "synthetic inputs with fixed dates, frozen scores/parameters and fresh temporary ledger",
+    "no reserved observations, committed artifacts or production data"
+  ],
+  "cases": [
+    {
+      "id": "A",
+      "producer_inputs": "truly absent",
+      "export_inputs": "truly absent",
+      "expected": "evidence can attach on all other exact identity checks; baseline scores unchanged"
+    },
+    {
+      "id": "B",
+      "producer_inputs": "present and legacy hashless",
+      "export_inputs": "omitted",
+      "expected": "new evidence cannot assert matching input; no tagged output or newly certified legacy record"
+    },
+    {
+      "id": "C",
+      "producer_inputs": "present and legacy hashless",
+      "export_inputs": "same legacy object",
+      "expected": "cannot certify match without verified identity; preserve ordinary compatible typed reading"
+    },
+    {
+      "id": "D",
+      "producer_inputs": "present with verified same logical digest",
+      "export_inputs": "separate encoding or original matching typed copy",
+      "expected": "evidence can attach, provenance names the matched input and supported format variants preserve membership/availability semantics"
+    },
+    {
+      "id": "E",
+      "producer_inputs": "present with verified digest A",
+      "export_inputs": "different verified digest B",
+      "expected": "evidence refuses before publishing"
+    },
+    {
+      "id": "F",
+      "producer_inputs": "two point-in-time names, two decision closes, one membership ending on second close",
+      "export_inputs": "identical versus outside universe and true missing feature controls",
+      "expected": "membership cutoff is exclusive, no score on ineligible names, missing required fundamental remains a scoring refusal rather than evidence for successful export"
+    }
+  ],
+  "runs": "Exercise both producers and both evidence-bearing routes, isolating one optional sidecar at a time; mark count and cause of every refusal; assert no evidence-bearing partial output or ledger mutation on the rejected operation. Preserve old artifact evidence and the existing import/format tests. Repeat a qualifying synthetic failure/control pair twice before claiming untouched current behavior observed."
+}

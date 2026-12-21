@@ -306,3 +306,7 @@ Peer head `4f1a834c1ad92d9248b6fab13b3f7374189ee520`, most recent report 29 Nove
 #### 20 December 2026 · Research cross-check
 
 Peer head `4f1a834c1ad92d9248b6fab13b3f7374189ee520` still points to a 29 November report on `c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6`. Historical within its demonstrated scope. Looked for the new paired path-risk mechanism in accessible own and peer ledgers. No counterpart ID or new agreement/disagreement verified. [Primary-source and dedup record](research/scouting-2026-12-20.md).
+
+#### 21 December 2026 · Data identity
+
+Peer head `4f1a834c1ad92d9248b6fab13b3f7374189ee520`, most recent report 29 November on `c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6`. Historical within demonstrated scope. Matched today's existing root to BF-2026-11-08-2 / REVIEW-43 on pinned main. No new peer verdict. PR #63 and #73 remain open/dirty and their draft results do not resolve current main. [Control matrix](2026-12-21-data/verification.json).

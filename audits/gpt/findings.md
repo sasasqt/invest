@@ -176,3 +176,7 @@ No new distinct root. **BF-2026-10-26-1 / REVIEW-27** merged in #64 and supporte
 #### 2026-12-19 performance
 
 No new confirmed defect. **OPEN-EXPECTED-ARTIFACT-GATE-001** gained a producer-anchored list of 33 fixed default artifacts plus declared factors, a five-location 27-proposal contract and a repeatable synthetic admission control. W5 continues to establish relative repeatability. Untouched runtime remains pending. Earlier gzip, JSON, output-root and manifest-label findings retain their scopes. [Report](2026-12-19.md) · [Verification](2026-12-19-performance/verification.json)
+
+#### 21 December 2026 · Current-source follow-up
+
+**REVIEW-43 / BF-2026-11-08-2 · Low/P2 · Existing, open.** Fresh independent static trace and standalone controls distinguish true omission from a supplied legacy input that has no digest. Both producer commands record the same null and both evidence export routes accept null when their option is omitted. A supplied hashless export is refused separately. Universe output membership can differ. The fundamentals provenance problem shares the root, with publication conditional on whether scoring needs the missing field. Counts and ledger-use claims retain their original scope. Product acceptance remains pending under mining. [Evidence](2026-12-21-data/verification.json)

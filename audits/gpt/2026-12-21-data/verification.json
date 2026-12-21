@@ -1,0 +1,84 @@
+{
+  "date": "2026-12-21",
+  "source_sha": "1d06cd49704ccb706a9994dae0589154694de1bc",
+  "source_tree": "d51a60b103dbe0d20eabf25d265854abedef30b7",
+  "run_id": "2026-12-21-data",
+  "helper_count": 1,
+  "verifier_b_count": 0,
+  "initial_main": "reviewer1-initial.md",
+  "initial_helper": "reviewer2-initial.md",
+  "reconciliation": "reviewer2-crossover.md",
+  "records": [
+    {
+      "id": "REVIEW-43",
+      "aliases": [
+        "BF-2026-11-08-2"
+      ],
+      "kind": "known provenance and PIT handoff",
+      "decision": "keep known, new scope and synthetic controls, no new root",
+      "severity": "Low",
+      "priority": "P2",
+      "confidence": "high for pinned static comparison; current product execution unavailable",
+      "expected": "An evidence-bearing export can match a known absence or a matched verified digest. Unknown supplied input cannot prove either.",
+      "observed": "Both producers project optional absent and supplied hashless to null. Omitted export compares equal to stored null. Its actual scoring uses omitted input.",
+      "controlled_consequence": "Correct PIT universe admits one of two synthetic valid bars while no universe admits both. Fundamentals share the identity gap, but a required omitted fund_ field can refuse at scoring; prices-only scoring can be unchanged.",
+      "negative_controls": [
+        "Absent vs absent",
+        "Same verified logical digest",
+        "Different verified digest",
+        "Supplied hashless export refused"
+      ],
+      "checked": [
+        "Typed bundle readers, canonical digest, both identity producers and both export routes",
+        "Ledger canonical identity and same-ID vs overlap reasons",
+        "Score masking and membership intervals",
+        "test_evidence.py:461–491 distinguishes a hashless producer and hashed export refusal from omitted producer replay"
+      ],
+      "out_of_scope": [
+        "All original deployed legacy manifests",
+        "Successful product emission or measured return effect",
+        "Native and cross-format runtime acceptance"
+      ],
+      "duplicate_or_sibling": [
+        "REVIEW-42 market-change notice",
+        "REVIEW-44 output provenance",
+        "REVIEW-45 same-read input identity",
+        "REVIEW-26 quoted CR preservation"
+      ],
+      "next": "See acceptance.json. Separate presence and verified identity; do not make a legacy null retroactively prove genuine absence."
+    },
+    {
+      "id": "OPEN-DATA-METADATA-IDENTITY-001",
+      "kind": "bounded drop",
+      "decision": "drop general digest defect in inspected benchmark boundary",
+      "reasons": [
+        "Contract intentionally hashes schema and rows",
+        "Bench comparison independently requires matching financial metadata"
+      ],
+      "counterfactual": "A scoped consumer equates same row digest with incompatible currency, timing or pricing basis and omits the separate check. This audit did not establish that."
+    },
+    {
+      "id": "hashless-reader-validation-bypass",
+      "kind": "bounded drop",
+      "decision": "drop",
+      "reasons": [
+        "Generic reader validates types, table and exact value formatting before optional digest check",
+        "Existing fixtures remove digest and still check malformed date, decimal and timestamp rejection"
+      ],
+      "counterfactual": "Malformed typed value accepted solely when digest is omitted with all other facts fixed."
+    }
+  ],
+  "evidence_model": {
+    "cases": 32,
+    "repeats": 2,
+    "sha256": "7ac213c366124506f0e1023e0c5a6025ff4ee3f350a910c5d4f609b7ba76546a",
+    "artifact": "identity-model.json",
+    "product_attempts": 0,
+    "commands": [
+      "python -I -S identity_model.py (twice)",
+      "cmp on the two standalone outputs",
+      "sha256sum on the first output"
+    ]
+  },
+  "closing": "Confirm presence/unknown transport on real CLI artifacts after qualification. Independently validate legacy migrations and conditional fundamentals behavior. No impact admitted beyond demonstrated source and model."
+}

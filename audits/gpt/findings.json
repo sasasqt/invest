@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "run_id": "2026-12-19-performance",
+  "run_id": "2026-12-21-data",
   "audited_sha": "1d06cd49704ccb706a9994dae0589154694de1bc",
   "findings": [
     {
@@ -1703,6 +1703,22 @@
         }
       ],
       "latest_check": "2026-12-16"
+    },
+    {
+      "peer_id": "BF-2026-11-08-2",
+      "aliases": [
+        "REVIEW-43"
+      ],
+      "not_new": true,
+      "history": [
+        {
+          "date": "2026-12-21",
+          "source_sha": "1d06cd49704ccb706a9994dae0589154694de1bc",
+          "status": "known/open, independently rechecked with exact branch matrix, sibling boundaries and negative controls",
+          "evidence": "2026-12-21-data/verification.json"
+        }
+      ],
+      "latest_check": "2026-12-21"
     }
   ],
   "dropped_candidates": [
@@ -2363,6 +2379,17 @@
       "evidence_advanced": [
         "OPEN-EXPECTED-ARTIFACT-GATE-001"
       ]
+    },
+    {
+      "date": "2026-12-21",
+      "source_sha": "1d06cd49704ccb706a9994dae0589154694de1bc",
+      "run_id": "2026-12-21-data",
+      "field": "data",
+      "new": [],
+      "evidence": "2026-12-21-data/verification.json",
+      "evidence_advanced": [
+        "REVIEW-43"
+      ]
     }
   ],
   "carried_cross_checks": [
@@ -2398,14 +2425,17 @@
     }
   ],
   "current_visit": {
-    "field": "performance",
+    "date": "2026-12-21",
+    "source_sha": "1d06cd49704ccb706a9994dae0589154694de1bc",
+    "run_id": "2026-12-21-data",
+    "field": "data",
     "new": [],
+    "evidence": "2026-12-21-data/verification.json",
     "evidence_advanced": [
-      "OPEN-EXPECTED-ARTIFACT-GATE-001"
-    ],
-    "evidence": "2026-12-19-performance/verification.json"
+      "REVIEW-43"
+    ]
   },
-  "date": "2026-12-19",
+  "date": "2026-12-21",
   "performance_leads": [
     {
       "id": "OPEN-PERF-NET-SIZING-SCALE-001",

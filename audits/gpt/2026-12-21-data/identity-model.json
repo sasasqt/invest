@@ -1,0 +1,255 @@
+{
+  "test_kind": "standalone reference; no repository modules or product execution",
+  "comparison_only": [
+    {
+      "sidecar": "universe",
+      "recorded": "absent",
+      "exported": "absent",
+      "sourced": "match",
+      "expected": "match"
+    },
+    {
+      "sidecar": "universe",
+      "recorded": "absent",
+      "exported": "legacy_unknown",
+      "sourced": "refuse_hashless_export",
+      "expected": "refuse_or_unbound"
+    },
+    {
+      "sidecar": "universe",
+      "recorded": "absent",
+      "exported": "verified_A",
+      "sourced": "refuse_mismatch",
+      "expected": "refuse_or_unbound"
+    },
+    {
+      "sidecar": "universe",
+      "recorded": "absent",
+      "exported": "verified_B",
+      "sourced": "refuse_mismatch",
+      "expected": "refuse_or_unbound"
+    },
+    {
+      "sidecar": "universe",
+      "recorded": "legacy_unknown",
+      "exported": "absent",
+      "sourced": "match",
+      "expected": "refuse_or_unbound"
+    },
+    {
+      "sidecar": "universe",
+      "recorded": "legacy_unknown",
+      "exported": "legacy_unknown",
+      "sourced": "refuse_hashless_export",
+      "expected": "refuse_or_unbound"
+    },
+    {
+      "sidecar": "universe",
+      "recorded": "legacy_unknown",
+      "exported": "verified_A",
+      "sourced": "refuse_mismatch",
+      "expected": "refuse_or_unbound"
+    },
+    {
+      "sidecar": "universe",
+      "recorded": "legacy_unknown",
+      "exported": "verified_B",
+      "sourced": "refuse_mismatch",
+      "expected": "refuse_or_unbound"
+    },
+    {
+      "sidecar": "universe",
+      "recorded": "verified_A",
+      "exported": "absent",
+      "sourced": "refuse_mismatch",
+      "expected": "refuse_or_unbound"
+    },
+    {
+      "sidecar": "universe",
+      "recorded": "verified_A",
+      "exported": "legacy_unknown",
+      "sourced": "refuse_hashless_export",
+      "expected": "refuse_or_unbound"
+    },
+    {
+      "sidecar": "universe",
+      "recorded": "verified_A",
+      "exported": "verified_A",
+      "sourced": "match",
+      "expected": "match"
+    },
+    {
+      "sidecar": "universe",
+      "recorded": "verified_A",
+      "exported": "verified_B",
+      "sourced": "refuse_mismatch",
+      "expected": "refuse_or_unbound"
+    },
+    {
+      "sidecar": "universe",
+      "recorded": "verified_B",
+      "exported": "absent",
+      "sourced": "refuse_mismatch",
+      "expected": "refuse_or_unbound"
+    },
+    {
+      "sidecar": "universe",
+      "recorded": "verified_B",
+      "exported": "legacy_unknown",
+      "sourced": "refuse_hashless_export",
+      "expected": "refuse_or_unbound"
+    },
+    {
+      "sidecar": "universe",
+      "recorded": "verified_B",
+      "exported": "verified_A",
+      "sourced": "refuse_mismatch",
+      "expected": "refuse_or_unbound"
+    },
+    {
+      "sidecar": "universe",
+      "recorded": "verified_B",
+      "exported": "verified_B",
+      "sourced": "match",
+      "expected": "match"
+    },
+    {
+      "sidecar": "fundamentals",
+      "recorded": "absent",
+      "exported": "absent",
+      "sourced": "match",
+      "expected": "match"
+    },
+    {
+      "sidecar": "fundamentals",
+      "recorded": "absent",
+      "exported": "legacy_unknown",
+      "sourced": "refuse_hashless_export",
+      "expected": "refuse_or_unbound"
+    },
+    {
+      "sidecar": "fundamentals",
+      "recorded": "absent",
+      "exported": "verified_A",
+      "sourced": "refuse_mismatch",
+      "expected": "refuse_or_unbound"
+    },
+    {
+      "sidecar": "fundamentals",
+      "recorded": "absent",
+      "exported": "verified_B",
+      "sourced": "refuse_mismatch",
+      "expected": "refuse_or_unbound"
+    },
+    {
+      "sidecar": "fundamentals",
+      "recorded": "legacy_unknown",
+      "exported": "absent",
+      "sourced": "match",
+      "expected": "refuse_or_unbound"
+    },
+    {
+      "sidecar": "fundamentals",
+      "recorded": "legacy_unknown",
+      "exported": "legacy_unknown",
+      "sourced": "refuse_hashless_export",
+      "expected": "refuse_or_unbound"
+    },
+    {
+      "sidecar": "fundamentals",
+      "recorded": "legacy_unknown",
+      "exported": "verified_A",
+      "sourced": "refuse_mismatch",
+      "expected": "refuse_or_unbound"
+    },
+    {
+      "sidecar": "fundamentals",
+      "recorded": "legacy_unknown",
+      "exported": "verified_B",
+      "sourced": "refuse_mismatch",
+      "expected": "refuse_or_unbound"
+    },
+    {
+      "sidecar": "fundamentals",
+      "recorded": "verified_A",
+      "exported": "absent",
+      "sourced": "refuse_mismatch",
+      "expected": "refuse_or_unbound"
+    },
+    {
+      "sidecar": "fundamentals",
+      "recorded": "verified_A",
+      "exported": "legacy_unknown",
+      "sourced": "refuse_hashless_export",
+      "expected": "refuse_or_unbound"
+    },
+    {
+      "sidecar": "fundamentals",
+      "recorded": "verified_A",
+      "exported": "verified_A",
+      "sourced": "match",
+      "expected": "match"
+    },
+    {
+      "sidecar": "fundamentals",
+      "recorded": "verified_A",
+      "exported": "verified_B",
+      "sourced": "refuse_mismatch",
+      "expected": "refuse_or_unbound"
+    },
+    {
+      "sidecar": "fundamentals",
+      "recorded": "verified_B",
+      "exported": "absent",
+      "sourced": "refuse_mismatch",
+      "expected": "refuse_or_unbound"
+    },
+    {
+      "sidecar": "fundamentals",
+      "recorded": "verified_B",
+      "exported": "legacy_unknown",
+      "sourced": "refuse_hashless_export",
+      "expected": "refuse_or_unbound"
+    },
+    {
+      "sidecar": "fundamentals",
+      "recorded": "verified_B",
+      "exported": "verified_A",
+      "sourced": "refuse_mismatch",
+      "expected": "refuse_or_unbound"
+    },
+    {
+      "sidecar": "fundamentals",
+      "recorded": "verified_B",
+      "exported": "verified_B",
+      "sourced": "match",
+      "expected": "match"
+    }
+  ],
+  "false_equivalence": [
+    [
+      "fundamentals",
+      "legacy_unknown",
+      "absent"
+    ],
+    [
+      "universe",
+      "legacy_unknown",
+      "absent"
+    ]
+  ],
+  "membership_control": {
+    "on_boundary_close": "January 3 (synthetic session)",
+    "observed_bar_names": [
+      "SyntheticA",
+      "SyntheticB"
+    ],
+    "with_membership": [
+      "SyntheticA"
+    ],
+    "without_membership": [
+      "SyntheticA",
+      "SyntheticB"
+    ]
+  }
+}

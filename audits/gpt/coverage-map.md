@@ -53,3 +53,7 @@ Per-file branch-enabled CI data and floors are available in the linked job. Comb
 #### 20 December 2026 · Research feasibility
 
 170 unchanged tracked paths. Added 185 cumulative source lines. 32,944 known unread lines across 106 paths, and 5 unknown or nonapplicable line counts. Research and helper coverage are kept separate from discretionary defect yield. [Exact reviewed ranges](2026-12-20-research/reading.json)
+
+#### 21 December 2026 · Optional input identity
+
+170 unchanged tracked paths. 187 newly covered source lines, 32,757 known unread lines across 106 paths, and 5 unknown or nonapplicable line counts. [Exact reviewed ranges](2026-12-21-data/reading.json)

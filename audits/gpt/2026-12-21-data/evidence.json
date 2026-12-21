@@ -1,0 +1,314 @@
+{
+  "sha": "1d06cd49704ccb706a9994dae0589154694de1bc",
+  "tree": "d51a60b103dbe0d20eabf25d265854abedef30b7",
+  "prior": "4ef9eca7e7b789dea7dc96b557a8d10edb844d51",
+  "peer": "4f1a834c1ad92d9248b6fab13b3f7374189ee520",
+  "started_checkpoint": "0f39bbec39f9c184c2938d6a1216d3a953ade520",
+  "standard_ci": {
+    "run_id": 49475065589,
+    "jobs": [
+      {
+        "id": 152304529298,
+        "checkout": "1d06cd49704ccb706a9994dae0589154694de1bc",
+        "scope": [
+          "2026-12-15T05:56:38.8571736Z ##[group]Run uv run mypy data-pipeline/data-preparation/src data-mining-framework/src strategy-evaluation/src scripts tests/type_checks",
+          "2026-12-15T05:56:38.8573150Z \u001b[36;1muv run mypy data-pipeline/data-preparation/src data-mining-framework/src strategy-evaluation/src scripts tests/type_checks\u001b[0m",
+          "2026-12-15T05:56:43.1941415Z Success: no issues found in 37 source files",
+          "2026-12-15T05:56:43.2217096Z ##[group]Run uv run pytest --cov=invest_data --cov=invest_mining --cov=invest_evaluation --cov-branch --cov-report=term-missing",
+          "2026-12-15T06:09:26.5555632Z 1607 passed, 1 skipped in 761.25s (0:12:41)",
+          "2026-12-15T06:09:27.6268352Z ##[group]Run uv run python scripts/check_coverage_floors.py coverage.json",
+          "2026-12-15T06:09:27.6950190Z coverage floors: 0 failure(s), total 97.06%"
+        ]
+      },
+      {
+        "id": 152304529268,
+        "checkout": "1d06cd49704ccb706a9994dae0589154694de1bc",
+        "scope": [
+          "2026-12-15T05:56:43.7540954Z ##[group]Run uv run mypy data-pipeline/data-preparation/src data-mining-framework/src strategy-evaluation/src scripts tests/type_checks",
+          "2026-12-15T05:56:43.7541649Z \u001b[36;1muv run mypy data-pipeline/data-preparation/src data-mining-framework/src strategy-evaluation/src scripts tests/type_checks\u001b[0m",
+          "2026-12-15T05:56:47.1553741Z Success: no issues found in 37 source files",
+          "2026-12-15T05:56:47.1675421Z ##[group]Run uv run pytest --cov=invest_data --cov=invest_mining --cov=invest_evaluation --cov-branch --cov-report=term-missing",
+          "2026-12-15T06:04:22.5394733Z 1607 passed, 1 skipped in 453.73s (0:07:33)",
+          "2026-12-15T06:04:23.1378164Z ##[group]Run uv run python scripts/check_coverage_floors.py coverage.json",
+          "2026-12-15T06:04:23.1809559Z coverage floors: 0 failure(s), total 97.06%"
+        ]
+      }
+    ],
+    "checks": [
+      [
+        "checks (3.11)",
+        "success"
+      ],
+      [
+        "checks (3.13)",
+        "success"
+      ],
+      [
+        "independent-install (strategy-evaluation)",
+        "success"
+      ],
+      [
+        "wheels",
+        "success"
+      ],
+      [
+        "independent-install (data-pipeline/data-preparation)",
+        "success"
+      ],
+      [
+        "independent-install (data-mining-framework)",
+        "success"
+      ]
+    ]
+  },
+  "windows": {
+    "review_items": [
+      "REVIEW-40",
+      "REVIEW-41"
+    ],
+    "reference": {
+      "id": 138748119619,
+      "checkout": "ff626ba1c1c00c2ab4dbea31287966775dc90d2c",
+      "scope": [
+        "2026-11-24T20:18:37.5307106Z ##[group]Run uv run mypy data-pipeline/data-preparation/src data-mining-framework/src strategy-evaluation/src scripts tests/type_checks\r",
+        "2026-11-24T20:18:37.5307685Z \u001b[36;1muv run mypy data-pipeline/data-preparation/src data-mining-framework/src strategy-evaluation/src scripts tests/type_checks\u001b[0m\r",
+        "2026-11-24T20:18:40.6300323Z Success: no issues found in 35 source files\r",
+        "2026-11-24T20:18:40.6733846Z ##[group]Run uv run pytest\r",
+        "2026-11-24T20:23:21.2785863Z 1269 passed, 7 skipped in 278.42s (0:04:38)\r"
+      ]
+    },
+    "pr66_state": {
+      "n": 66,
+      "head": "448fa537cc156ff7dfb71e5b9996b690a06208e1",
+      "open": "open",
+      "mergeable_state": "dirty",
+      "replies": [
+        {
+          "id": 7049539333,
+          "updated": "2026-11-29T20:01:51Z",
+          "app": "chatgpt-codex-connector"
+        },
+        {
+          "id": 7068677126,
+          "updated": "2026-11-21T20:20:09Z",
+          "app": "chatgpt-codex-connector"
+        },
+        {
+          "id": 7085034351,
+          "updated": "2026-11-22T20:12:32Z",
+          "app": "chatgpt-codex-connector"
+        },
+        {
+          "id": 7112622696,
+          "updated": "2026-11-23T20:08:29Z",
+          "app": "chatgpt-codex-connector"
+        },
+        {
+          "id": 7173229698,
+          "updated": "2026-11-25T20:07:46Z",
+          "app": "chatgpt-codex-connector"
+        },
+        {
+          "id": 7227221566,
+          "updated": "2026-11-27T20:08:56Z",
+          "app": "chatgpt-codex-connector"
+        },
+        {
+          "id": 7245060483,
+          "updated": "2026-11-28T20:08:05Z",
+          "app": "chatgpt-codex-connector"
+        },
+        {
+          "id": 7261749977,
+          "updated": "2026-11-29T20:01:53Z",
+          "app": "chatgpt-codex-connector"
+        }
+      ]
+    }
+  },
+  "encoding": {
+    "merged_both": true,
+    "cases": [
+      "--data",
+      "--universe",
+      "--fundamentals"
+    ],
+    "fixture": "data-mining-framework/tests/test_scale_check.py#L657-L693",
+    "transcripts": false
+  },
+  "model_effort_exposed": false,
+  "pr_observations": [
+    {
+      "n": 63,
+      "head": "8821858acf55940ed502669de21abf7009fe4e86",
+      "open": "open",
+      "mergeable_state": "dirty",
+      "replies": [
+        {
+          "id": 7020963850,
+          "updated": "2026-11-23T20:07:45Z",
+          "app": "chatgpt-codex-connector"
+        },
+        {
+          "id": 7049719279,
+          "updated": "2026-11-20T20:20:45Z",
+          "app": "chatgpt-codex-connector"
+        },
+        {
+          "id": 7068672154,
+          "updated": "2026-11-21T20:19:45Z",
+          "app": "chatgpt-codex-connector"
+        },
+        {
+          "id": 7085035788,
+          "updated": "2026-11-22T20:12:36Z",
+          "app": "chatgpt-codex-connector"
+        },
+        {
+          "id": 7112623887,
+          "updated": "2026-11-23T20:08:31Z",
+          "app": "chatgpt-codex-connector"
+        }
+      ]
+    },
+    {
+      "n": 66,
+      "head": "448fa537cc156ff7dfb71e5b9996b690a06208e1",
+      "open": "open",
+      "mergeable_state": "dirty",
+      "replies": [
+        {
+          "id": 7049539333,
+          "updated": "2026-11-29T20:01:51Z",
+          "app": "chatgpt-codex-connector"
+        },
+        {
+          "id": 7068677126,
+          "updated": "2026-11-21T20:20:09Z",
+          "app": "chatgpt-codex-connector"
+        },
+        {
+          "id": 7085034351,
+          "updated": "2026-11-22T20:12:32Z",
+          "app": "chatgpt-codex-connector"
+        },
+        {
+          "id": 7112622696,
+          "updated": "2026-11-23T20:08:29Z",
+          "app": "chatgpt-codex-connector"
+        },
+        {
+          "id": 7173229698,
+          "updated": "2026-11-25T20:07:46Z",
+          "app": "chatgpt-codex-connector"
+        },
+        {
+          "id": 7227221566,
+          "updated": "2026-11-27T20:08:56Z",
+          "app": "chatgpt-codex-connector"
+        },
+        {
+          "id": 7245060483,
+          "updated": "2026-11-28T20:08:05Z",
+          "app": "chatgpt-codex-connector"
+        },
+        {
+          "id": 7261749977,
+          "updated": "2026-11-29T20:01:53Z",
+          "app": "chatgpt-codex-connector"
+        }
+      ]
+    },
+    {
+      "n": 73,
+      "head": "4af78e13970018fcdf99bb4e92ce194c76c74933",
+      "open": "open",
+      "mergeable_state": "dirty",
+      "replies": [
+        {
+          "id": 7068666881,
+          "updated": "2026-11-29T20:02:00Z",
+          "app": "chatgpt-codex-connector"
+        },
+        {
+          "id": 7085035478,
+          "updated": "2026-11-22T20:12:35Z",
+          "app": "chatgpt-codex-connector"
+        },
+        {
+          "id": 7112626005,
+          "updated": "2026-11-23T20:08:36Z",
+          "app": "chatgpt-codex-connector"
+        },
+        {
+          "id": 7143146940,
+          "updated": "2026-11-24T20:10:34Z",
+          "app": "chatgpt-codex-connector"
+        },
+        {
+          "id": 7173209769,
+          "updated": "2026-11-25T20:06:53Z",
+          "app": "chatgpt-codex-connector"
+        },
+        {
+          "id": 7227214601,
+          "updated": "2026-11-27T20:08:31Z",
+          "app": "chatgpt-codex-connector"
+        },
+        {
+          "id": 7245058665,
+          "updated": "2026-11-28T20:07:56Z",
+          "app": "chatgpt-codex-connector"
+        },
+        {
+          "id": 7261752028,
+          "updated": "2026-11-29T20:02:02Z",
+          "app": "chatgpt-codex-connector"
+        }
+      ]
+    }
+  ],
+  "isolated": {
+    "available": false,
+    "qualified_boundary": false,
+    "installed_lock_verified": false,
+    "dispatch": false,
+    "prior_jobs": [],
+    "new_jobs": []
+  },
+  "date": "2026-12-21",
+  "run_id": "2026-12-21-data",
+  "source": "1d06cd49704ccb706a9994dae0589154694de1bc",
+  "prepared_utc": "2026-12-21T02:06:41+00:00",
+  "elapsed_seconds_to_preparation": 524,
+  "plan_minutes": {
+    "common": 20,
+    "field": 70,
+    "verification_and_reporting": 30
+  },
+  "helper": {
+    "count": 1,
+    "verifier_b": 0,
+    "compute_seconds": null,
+    "elapsed_between_saved_passes_seconds": 108.5
+  },
+  "inventory": {
+    "tracked_files": 170,
+    "changed_paths": 0,
+    "new_paths": 0,
+    "removed_paths": 0,
+    "known_unread_lines": 32757,
+    "unread_paths": 106,
+    "unknown_line_counts": 5,
+    "new_semantic_lines": 187,
+    "helper_scope_lines": 1683,
+    "helper_overlap_lines": 484
+  },
+  "model_scope": "32 branch cells, twice; no repository code executed",
+  "source_reading_evidence": "2026-12-21-data/reading.json",
+  "previous_report": "2026-12-20.md",
+  "historical_missing_dates_retained": 7,
+  "weekly": "W51 already published; W52 aggregation due on ordinary Sunday",
+  "publication_intent": "audit-only paths on guarded output branch",
+  "peer_freshness": "22 days old; earlier main"
+}
