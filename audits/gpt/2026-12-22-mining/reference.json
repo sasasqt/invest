@@ -1,0 +1,134 @@
+{
+  "scope": "Synthetic record and membership relationships only; no product execution.",
+  "observations": [
+    {
+      "option": "universe",
+      "case": "true omission",
+      "current_equality": true,
+      "exact_input_proved": true
+    },
+    {
+      "option": "universe",
+      "case": "legacy hashless vs omitted",
+      "current_equality": true,
+      "exact_input_proved": false
+    },
+    {
+      "option": "universe",
+      "case": "legacy hashless still supplied",
+      "current_equality": false,
+      "exact_input_proved": false
+    },
+    {
+      "option": "universe",
+      "case": "hashed supplied vs omitted",
+      "current_equality": false,
+      "exact_input_proved": false
+    },
+    {
+      "option": "universe",
+      "case": "matching hashed supplied",
+      "current_equality": true,
+      "exact_input_proved": true
+    },
+    {
+      "option": "universe",
+      "case": "different hashed supplied",
+      "current_equality": false,
+      "exact_input_proved": false
+    },
+    {
+      "option": "universe",
+      "case": "omitted vs supplied",
+      "current_equality": false,
+      "exact_input_proved": false
+    },
+    {
+      "option": "universe",
+      "case": "missing key vs omitted",
+      "current_equality": false,
+      "exact_input_proved": false
+    },
+    {
+      "option": "fundamentals",
+      "case": "true omission",
+      "current_equality": true,
+      "exact_input_proved": true
+    },
+    {
+      "option": "fundamentals",
+      "case": "legacy hashless vs omitted",
+      "current_equality": true,
+      "exact_input_proved": false
+    },
+    {
+      "option": "fundamentals",
+      "case": "legacy hashless still supplied",
+      "current_equality": false,
+      "exact_input_proved": false
+    },
+    {
+      "option": "fundamentals",
+      "case": "hashed supplied vs omitted",
+      "current_equality": false,
+      "exact_input_proved": false
+    },
+    {
+      "option": "fundamentals",
+      "case": "matching hashed supplied",
+      "current_equality": true,
+      "exact_input_proved": true
+    },
+    {
+      "option": "fundamentals",
+      "case": "different hashed supplied",
+      "current_equality": false,
+      "exact_input_proved": false
+    },
+    {
+      "option": "fundamentals",
+      "case": "omitted vs supplied",
+      "current_equality": false,
+      "exact_input_proved": false
+    },
+    {
+      "option": "fundamentals",
+      "case": "missing key vs omitted",
+      "current_equality": false,
+      "exact_input_proved": false
+    }
+  ],
+  "ledger_controls": [
+    {
+      "case": "legacy identity alias, previous empty",
+      "classification": "repeat"
+    },
+    {
+      "case": "distinct identity, previous empty",
+      "classification": "confirmatory"
+    },
+    {
+      "case": "distinct identity, previous nonempty",
+      "classification": "overlap"
+    },
+    {
+      "case": "same identity, previous nonempty",
+      "classification": "repeat"
+    }
+  ],
+  "same_observed_legacy_record": {
+    "key": "present",
+    "value": null
+  },
+  "scores_keys_if_nonmissing": {
+    "members_only": [
+      "A",
+      "B"
+    ],
+    "no_membership": [
+      "A",
+      "B",
+      "C"
+    ]
+  }
+}

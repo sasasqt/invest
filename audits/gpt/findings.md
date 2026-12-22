@@ -180,3 +180,7 @@ No new confirmed defect. **OPEN-EXPECTED-ARTIFACT-GATE-001** gained a producer-a
 #### 21 December 2026 · Current-source follow-up
 
 **REVIEW-43 / BF-2026-11-08-2 · Low/P2 · Existing, open.** Fresh independent static trace and standalone controls distinguish true omission from a supplied legacy input that has no digest. Both producer commands record the same null and both evidence export routes accept null when their option is omitted. A supplied hashless export is refused separately. Universe output membership can differ. The fundamentals provenance problem shares the root, with publication conditional on whether scoring needs the missing field. Counts and ledger-use claims retain their original scope. Product acceptance remains pending under mining. [Evidence](2026-12-21-data/verification.json)
+
+#### 22 December 2026 · Mining evidence follow-up
+
+**REVIEW-43 / BF-2026-11-08-2 · Low/P2 · Known, open.** Both confirmation producers record the same null for true omission and supplied hashless inputs; both evidence-export routes accept an omitted flag against that null. Same-window ledger classification stays exploratory once tested. A typed signal's valid evidence shape cannot resolve missing input provenance. Preserve valid omission and matching digest controls, ambiguous legacy history, and evidence-free export. Product acceptance is queued. [Verification](2026-12-22-mining/verification.json)

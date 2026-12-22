@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "run_id": "2026-12-21-data",
+  "run_id": "2026-12-22-mining",
   "audited_sha": "1d06cd49704ccb706a9994dae0589154694de1bc",
   "findings": [
     {
@@ -1716,9 +1716,15 @@
           "source_sha": "1d06cd49704ccb706a9994dae0589154694de1bc",
           "status": "known/open, independently rechecked with exact branch matrix, sibling boundaries and negative controls",
           "evidence": "2026-12-21-data/verification.json"
+        },
+        {
+          "date": "2026-12-22",
+          "source_sha": "1d06cd49704ccb706a9994dae0589154694de1bc",
+          "evidence": "2026-12-22-mining/verification.json",
+          "status": "Known/open. Producer records, legacy compatibility, ledger and evaluator checked independently. Product acceptance pending."
         }
       ],
-      "latest_check": "2026-12-21"
+      "latest_check": "2026-12-22"
     }
   ],
   "dropped_candidates": [
@@ -2054,6 +2060,33 @@
       "reason": "W5 expressly compares the observed warm-up. Common omissions fail only the independent required-artifact acceptance in the audit controls.",
       "counterfactual": "A one-sided loss passes the untouched gate or a documented W5 requirement names independent expected paths.",
       "evidence": "2026-12-19-performance/verification.json"
+    },
+    {
+      "id": "mining-optional-identity-freshness-upgrade",
+      "status": "dropped in bounded scope",
+      "date": "2026-12-22",
+      "source_sha": "1d06cd49704ccb706a9994dae0589154694de1bc",
+      "reason": "Equal IDs yield a repeat reason and different IDs still check overlapping actually used windows. No upgrade from a used confirmation window was established.",
+      "counterfactual": "A distinct-ID attempt overlapping a previously tested window returns confirmatory with all other gates unchanged.",
+      "evidence": "2026-12-22-mining/verification.json"
+    },
+    {
+      "id": "mining-hashless-regression-already-complete",
+      "status": "dropped in bounded scope",
+      "date": "2026-12-22",
+      "source_sha": "1d06cd49704ccb706a9994dae0589154694de1bc",
+      "reason": "Existing test_evidence.py:461–474 takes an explicitly hashed input on export after a hashless search; auxiliary tests cover absent keys, matched hashed inputs and same-read scoring. It never asserts the producer hashless to export omitted combination should refuse and never compares its emitted scores.",
+      "counterfactual": "Regression asserts the omitted flag route refuses before any output for a supplied hashless producer, with matched verified absence and matching stable content controls.",
+      "evidence": "2026-12-22-mining/verification.json"
+    },
+    {
+      "id": "mining-factor-evidence-direct-portfolio-verdict",
+      "status": "dropped in bounded scope",
+      "date": "2026-12-22",
+      "source_sha": "1d06cd49704ccb706a9994dae0589154694de1bc",
+      "reason": "Copied factor status and portfolio validation are separate. A changed signal population may change the portfolio without changing this dependency.",
+      "counterfactual": "Portfolio status changes when only the factor evidence's status changes with identical portfolio inputs, execution and trial count.",
+      "evidence": "2026-12-22-mining/verification.json"
     }
   ],
   "run_history": [
@@ -2390,6 +2423,17 @@
       "evidence_advanced": [
         "REVIEW-43"
       ]
+    },
+    {
+      "date": "2026-12-22",
+      "run_id": "2026-12-22-mining",
+      "source_sha": "1d06cd49704ccb706a9994dae0589154694de1bc",
+      "field": "mining",
+      "new": [],
+      "evidence": "2026-12-22-mining/verification.json",
+      "evidence_advanced": [
+        "REVIEW-43"
+      ]
     }
   ],
   "carried_cross_checks": [
@@ -2425,17 +2469,17 @@
     }
   ],
   "current_visit": {
-    "date": "2026-12-21",
+    "date": "2026-12-22",
+    "run_id": "2026-12-22-mining",
     "source_sha": "1d06cd49704ccb706a9994dae0589154694de1bc",
-    "run_id": "2026-12-21-data",
-    "field": "data",
+    "field": "mining",
     "new": [],
-    "evidence": "2026-12-21-data/verification.json",
+    "evidence": "2026-12-22-mining/verification.json",
     "evidence_advanced": [
       "REVIEW-43"
     ]
   },
-  "date": "2026-12-21",
+  "date": "2026-12-22",
   "performance_leads": [
     {
       "id": "OPEN-PERF-NET-SIZING-SCALE-001",

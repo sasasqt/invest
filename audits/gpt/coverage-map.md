@@ -57,3 +57,7 @@ Per-file branch-enabled CI data and floors are available in the linked job. Comb
 #### 21 December 2026 · Optional input identity
 
 170 unchanged tracked paths. 187 newly covered source lines, 32,757 known unread lines across 106 paths, and 5 unknown or nonapplicable line counts. [Exact reviewed ranges](2026-12-21-data/reading.json)
+
+#### 22 December 2026 · Mining confirmation evidence
+
+170 unchanged tracked paths. 233 newly covered lines; 32,524 known unread lines across 105 paths and 5 unknown or nonapplicable line counts. [Exact ranges](2026-12-22-mining/reading.json)

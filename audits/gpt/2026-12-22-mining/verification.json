@@ -1,0 +1,60 @@
+{
+  "source_sha": "1d06cd49704ccb706a9994dae0589154694de1bc",
+  "run_id": "2026-12-22-mining",
+  "independence": {"main":"reviewer1-initial.md", "blind":"reviewer2-initial.md", "reconciliation":"reviewer2-crossover.md", "verifier_b":0},
+  "reference": {"command":"python -I -B reference.py", "repetitions":2, "repeat":"byte-identical", "sha256":"abb5797283de37a1bd8533b2a5593158432fe14b84634ea942c0dfb43e2436cc", "artifact":"reference.json", "count":20, "scope":"16 optional input checks and 4 ledger-classification cases using only synthetic values and sessions. No repository imports or product execution."},
+  "records": [
+    {
+      "id":"REVIEW-43",
+      "alias":"BF-2026-11-08-2",
+      "decision":"keep existing open, advance scope",
+      "severity":"Low",
+      "priority":"P2",
+      "confidence":"High for pinned control flow; product acceptance unavailable.",
+      "expected":"Confirmation evidence requires a provable matching optional input or provable omission. Experiment identity must distinguish materially different inputs.",
+      "reason":"Both producers encode genuine omission and a valid supplied legacy bundle with no digest as a present null key. Both evidence-export routes accept omitted options against present null. The matching check cannot distinguish the two historical claims. Supplying a hashless bundle to evidence export or removing the identity key is refused before output.",
+      "source":"data-mining-framework/src/invest_mining/cli.py:71-93,383-417,509-549,653-789,829-873",
+      "effect":"Membership can change signal keys when an otherwise scored nonmember is added. Missing fundamentals can cause a required fund_* feature to fail; baseline search draws price/volume features, so no blanket numerical change is asserted. Evaluation carries factor evidence to its own verdict section independently of portfolio gates.",
+      "controls":["Omission vs omission and matching digest supported","Different recorded digest, missing key and supplied hashless export rejected","Conditional three-name membership model with a scored nonmember"],
+      "corroboration":"Independent reviewer verified both producers and branch paths before seeing R1 conclusions, with its own repeated state table. Previously reported cause preserved.",
+      "change_condition":"Untouched synthetic exact-source runs on qualified runtime, with both producers, both export routes and mutation/old-artifact controls."
+    },
+    {
+      "id":"REVIEW-43-empty-family-classification",
+      "decision":"keep as one conditional consequence of existing root",
+      "confidence":"High for ledger branch and represented states; real producer scenario unexecuted.",
+      "expected":"A distinct eligible search can confirm when prior search selected no family, used development dates do not overlap its confirmation, and no other ledger restriction applies.",
+      "reason":"When old hashless search and new omitted-input search have identical recorded identity, assess_confirmation emits a repeat reason even if prior family was empty. Existing ledger tests establish that same-ID empty is repeat and different-ID empty can remain confirmatory. This can unnecessarily send the distinct search to exploratory or refuse --require-confirmatory, without consuming previously untested dates in the ledger's used-window calculation.",
+      "source":"data-mining-framework/src/invest_mining/ledger.py:194-226,313-327; data-mining-framework/tests/test_ledger.py:713-738",
+      "controls":["Distinct ID with empty family and disjoint development is confirmatory","Distinct ID with tested overlapping window is exploratory","Same ID with tested overlapping window remains exploratory"],
+      "corroboration":"Reviewer 2 identified the empty-family case independently. R1 confirmed source ordering and modeled disjoint session sets.",
+      "change_condition":"Record a prior legitimately empty search with supplied hashless optional input and then a distinct omitted-input attempt with otherwise same source and settings; show exact reason and safe window classification."
+    },
+    {
+      "id":"mining-optional-identity-freshness-upgrade",
+      "decision":"drop",
+      "reason":"Equal IDs yield a repeat reason and different IDs still check overlapping actually used windows. No upgrade from a used confirmation window was established.",
+      "counterfactual":"A distinct-ID attempt overlapping a previously tested window returns confirmatory with all other gates unchanged."
+    },
+    {
+      "id":"mining-hashless-regression-already-complete",
+      "decision":"drop",
+      "reason":"Existing test_evidence.py:461–474 takes an explicitly hashed input on export after a hashless search; auxiliary tests cover absent keys, matched hashed inputs and same-read scoring. It never asserts the producer hashless to export omitted combination should refuse and never compares its emitted scores.",
+      "counterfactual":"Regression asserts the omitted flag route refuses before any output for a supplied hashless producer, with matched verified absence and matching stable content controls."
+    },
+    {
+      "id":"mining-factor-evidence-direct-portfolio-verdict",
+      "decision":"drop",
+      "reason":"Copied factor status and portfolio validation are separate. A changed signal population may change the portfolio without changing this dependency.",
+      "counterfactual":"Portfolio status changes when only the factor evidence's status changes with identical portfolio inputs, execution and trial count."
+    },
+    {
+      "id":"GA-2026-11-10-1",
+      "alias":"REVIEW-45 / BF-2026-11-09-1",
+      "decision":"keep known sibling, no new root",
+      "reason":"The producer reads optional rows then digest on a second lookup. Export takes digest and rows from the same read. A correct presence encoding alone does not close the producer read boundary.",
+      "change_condition":"Qualified controlled alias switch confirms rows, recorded hashes and experiment identity match one read in both producers."
+    }
+  ],
+  "closing":"Checked producer records, ledger exception, evidence export, typed signals validation and direct evaluation consumer. Outstanding prioritized checks: real CLI records and publication before/after for both flags; REPLAY compatibility when a historical null has independent reliable absence provenance; qualified alias-switch and ledger controls on matching product."
+}
