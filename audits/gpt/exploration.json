@@ -1,22 +1,22 @@
 {
-  "run_id": "2026-12-22-mining",
+  "run_id": "2026-12-23-evaluation",
   "planned_percent": {
     "exploitation": 70,
     "exploration": 30
   },
   "actual_primary_unique_lines": {
-    "exploitation": 185,
-    "exploration": 79,
-    "mandatory": 1446,
-    "common": 175
+    "exploitation": 211,
+    "exploration": 95,
+    "mandatory": 929,
+    "common": 158
   },
   "new_verified_distinct_root_causes": {
     "exploitation": 0,
     "exploration": 0
   },
-  "evidence_scope": "Four comparable mining visits with exact denominators. Known roots receive no new discovery credit.",
+  "evidence_scope": "Up to four comparable evaluation visits with exact denominators. Known roots receive no new discovery credit.",
   "pooled_rates_per_1000_lines": {
-    "exploitation": 1.4194464158978,
+    "exploitation": 1.148105625717566,
     "exploration": 0.0
   },
   "runs": 2,
@@ -27,34 +27,44 @@
   },
   "last_four_completed_runs": [
     {
-      "date": "2026-12-01",
-      "field": "mining",
-      "run_id": "40ad6228-5ddc-832c-b537-5bb06dde7bcb",
+      "date": "2026-12-02",
+      "field": "evaluation",
+      "run_id": "43094bcd-9304-8332-910c-89f2f1573841",
       "source_sha": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6",
       "planned_percent": {
         "exploitation": 70,
         "exploration": 30
       },
       "actual_discretionary_unique_lines": {
-        "exploitation": 271,
-        "exploration": 114,
-        "mandatory": 534
+        "exploitation": 132,
+        "exploration": 55,
+        "mandatory": 1079
       },
       "actual_percent": {
-        "exploitation": 70.3896103896104,
-        "exploration": 29.61038961038961
+        "exploitation": 70.58823529411765,
+        "exploration": 29.41176470588235
       },
-      "new_distinct_confirmed_roots": {
+      "new_verified_distinct_roots": {
         "exploitation": 1,
         "exploration": 0
       },
       "pooled_eligible_visits": 4,
+      "pooled_dates": [
+        "2026-11-11",
+        "2026-11-18",
+        "2026-11-25",
+        "2026-12-02"
+      ],
       "pooled_lines": {
-        "exploitation": 870,
-        "exploration": 536
+        "exploitation": 724,
+        "exploration": 502
+      },
+      "pooled_roots": {
+        "exploitation": 2,
+        "exploration": 0
       },
       "pooled_rates_per_1000_lines": {
-        "exploitation": 2.2988505747126435,
+        "exploitation": 2.7624309392265194,
         "exploration": 0
       },
       "next_percent": {
@@ -63,18 +73,18 @@
       },
       "selection": {
         "algorithm": "Python random.Random(int(SHA256(Berlin YYYY-MM-DD),16)).choice(sorted(eligible))",
-        "seed_sha256": "50282632e318d12a748762e16b408ef6de64b4e3c2f987ac1e247a27c9314de7",
+        "seed_sha256": "abb32119a9aa0dcaa227d6610ea08ef868a0efd319562be140fa7e20ae671f64",
         "eligible": [
-          "tests/test_cli.py:1-90",
-          "tests/test_coverage_mining.py:1-56",
-          "tests/test_diagnostics.py:182-295",
-          "tests/test_ledger.py:1-80"
+          "METRICS.md:1-55",
+          "tests/test_engine.py:395-459",
+          "tests/test_stats_and_cli.py:413-480",
+          "tests/test_validation.py:52-115"
         ],
-        "draw": "tests/test_diagnostics.py:182-295",
-        "oldest_feasible": "tests/test_diagnostics.py:182-295",
-        "lens": "Numerical tails and zero dispersion through persisted evidence",
-        "peer_exact_ranges": "unavailable",
-        "selection_phase": "Before semantic reading of selected slice"
+        "draw": "METRICS.md:1-55",
+        "oldest_feasible": "METRICS.md:1-55",
+        "lens": "Economic-unit invariance through the settlement boundary",
+        "selection_phase": "Before selected slice reading",
+        "peer_ranges": "unavailable"
       },
       "ranges": [
         {
@@ -84,148 +94,28 @@
           "bucket": "mandatory",
           "ranges": [
             [
-              1,
+              16,
               30
             ]
           ],
-          "count": 30
+          "count": 15
         },
         {
-          "path": "data-mining-framework/ALPHA_VALIDATION.md",
+          "path": "TODO.md",
           "source_sha": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6",
-          "blob": "b02bf5478505329027db917222e9b45b1c8221f5",
+          "blob": "9ec1bfbbbb4e3e0d905f9c7676b10b4110a4dc90",
           "bucket": "mandatory",
           "ranges": [
             [
-              34,
-              64
-            ]
-          ],
-          "count": 31
-        },
-        {
-          "path": "data-mining-framework/src/invest_mining/cli.py",
-          "source_sha": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6",
-          "blob": "618af52e4d9c6e926ccc0cbbae2037a3bcb724be",
-          "bucket": "exploitation",
-          "ranges": [
-            [
-              705,
-              781
-            ]
-          ],
-          "count": 77
-        },
-        {
-          "path": "data-mining-framework/src/invest_mining/cli.py",
-          "source_sha": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6",
-          "blob": "618af52e4d9c6e926ccc0cbbae2037a3bcb724be",
-          "bucket": "mandatory",
-          "ranges": [
-            [
-              473,
-              506
+              54,
+              54
             ],
             [
-              509,
-              521
-            ],
-            [
-              551,
-              610
-            ],
-            [
-              783,
-              785
+              61,
+              63
             ]
           ],
-          "count": 110
-        },
-        {
-          "path": "data-mining-framework/src/invest_mining/diagnostics.py",
-          "source_sha": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6",
-          "blob": "9cc46300ec125226ddf93ac2654389e1bcd6e66c",
-          "bucket": "exploitation",
-          "ranges": [
-            [
-              51,
-              142
-            ]
-          ],
-          "count": 92
-        },
-        {
-          "path": "data-mining-framework/src/invest_mining/diagnostics.py",
-          "source_sha": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6",
-          "blob": "9cc46300ec125226ddf93ac2654389e1bcd6e66c",
-          "bucket": "mandatory",
-          "ranges": [
-            [
-              38,
-              48
-            ],
-            [
-              351,
-              373
-            ]
-          ],
-          "count": 34
-        },
-        {
-          "path": "data-mining-framework/src/invest_mining/search.py",
-          "source_sha": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6",
-          "blob": "a29c456a3d79db924776e7c588c1696582818d81",
-          "bucket": "exploitation",
-          "ranges": [
-            [
-              198,
-              219
-            ],
-            [
-              296,
-              375
-            ]
-          ],
-          "count": 102
-        },
-        {
-          "path": "data-mining-framework/src/invest_mining/search.py",
-          "source_sha": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6",
-          "blob": "a29c456a3d79db924776e7c588c1696582818d81",
-          "bucket": "mandatory",
-          "ranges": [
-            [
-              273,
-              293
-            ]
-          ],
-          "count": 21
-        },
-        {
-          "path": "data-mining-framework/tests/test_diagnostics.py",
-          "source_sha": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6",
-          "blob": "7658cb2a65c0065aae98d4131a0a467e27e1f039",
-          "bucket": "exploration",
-          "ranges": [
-            [
-              182,
-              295
-            ]
-          ],
-          "count": 114
-        },
-        {
-          "path": "data-mining-framework/tests/test_diagnostics.py",
-          "source_sha": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6",
-          "blob": "7658cb2a65c0065aae98d4131a0a467e27e1f039",
-          "bucket": "mandatory",
-          "ranges": [
-            [
-              22,
-              64
-            ]
-          ],
-          "count": 43
+          "count": 4
         },
         {
           "path": "data-mining-framework/tests/test_scale_check.py",
@@ -241,31 +131,14 @@
           "count": 37
         },
         {
-          "path": "data-pipeline/data-preparation/src/invest_data/schemas.py",
-          "source_sha": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6",
-          "blob": "a80f904a1fa37da49f61f2087f17b63fdb99c078",
-          "bucket": "mandatory",
-          "ranges": [
-            [
-              105,
-              116
-            ],
-            [
-              338,
-              375
-            ]
-          ],
-          "count": 50
-        },
-        {
           "path": "docs/DATA_CONTRACT.md",
           "source_sha": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6",
           "blob": "09b2545f2c3a67c48853005acb86bde393923cf6",
           "bucket": "mandatory",
           "ranges": [
             [
-              47,
-              47
+              44,
+              44
             ]
           ],
           "count": 1
@@ -278,14 +151,14 @@
           "ranges": [
             [
               37,
-              60
+              55
             ],
             [
               67,
               105
             ]
           ],
-          "count": 63
+          "count": 58
         },
         {
           "path": "scripts/check_coverage_floors.py",
@@ -295,23 +168,209 @@
           "ranges": [
             [
               111,
+              141
+            ],
+            [
+              150,
               174
             ]
           ],
-          "count": 64
+          "count": 56
         },
         {
-          "path": "strategy-evaluation/src/invest_evaluation/stats.py",
+          "path": "strategy-evaluation/METRICS.md",
           "source_sha": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6",
-          "blob": "29b78494e27dc41cf967332c49084f0e37772aa4",
+          "blob": "5cff2a1e93c457902a6cc1ff8feb3af951e41096",
+          "bucket": "exploration",
+          "ranges": [
+            [
+              1,
+              55
+            ]
+          ],
+          "count": 55
+        },
+        {
+          "path": "strategy-evaluation/METRICS.md",
+          "source_sha": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6",
+          "blob": "5cff2a1e93c457902a6cc1ff8feb3af951e41096",
           "bucket": "mandatory",
           "ranges": [
             [
-              46,
-              69
+              101,
+              139
             ]
           ],
-          "count": 24
+          "count": 39
+        },
+        {
+          "path": "strategy-evaluation/README.md",
+          "source_sha": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6",
+          "blob": "ca93dad0089b3c25e1cdf4370eb43a5c0af08ef4",
+          "bucket": "exploitation",
+          "ranges": [
+            [
+              71,
+              83
+            ]
+          ],
+          "count": 13
+        },
+        {
+          "path": "strategy-evaluation/README.md",
+          "source_sha": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6",
+          "blob": "ca93dad0089b3c25e1cdf4370eb43a5c0af08ef4",
+          "bucket": "mandatory",
+          "ranges": [
+            [
+              1,
+              30
+            ],
+            [
+              67,
+              70
+            ]
+          ],
+          "count": 34
+        },
+        {
+          "path": "strategy-evaluation/src/invest_evaluation/cli.py",
+          "source_sha": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6",
+          "blob": "fb368d273d0bca62f52ff0ae6bc433764aa40f61",
+          "bucket": "mandatory",
+          "ranges": [
+            [
+              68,
+              77
+            ],
+            [
+              121,
+              136
+            ],
+            [
+              220,
+              306
+            ],
+            [
+              330,
+              363
+            ]
+          ],
+          "count": 147
+        },
+        {
+          "path": "strategy-evaluation/src/invest_evaluation/engine.py",
+          "source_sha": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6",
+          "blob": "ba2bd13960eedf5e742706dde0f90acadb6560d6",
+          "bucket": "exploitation",
+          "ranges": [
+            [
+              120,
+              153
+            ],
+            [
+              156,
+              186
+            ],
+            [
+              433,
+              448
+            ],
+            [
+              521,
+              558
+            ]
+          ],
+          "count": 119
+        },
+        {
+          "path": "strategy-evaluation/src/invest_evaluation/engine.py",
+          "source_sha": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6",
+          "blob": "ba2bd13960eedf5e742706dde0f90acadb6560d6",
+          "bucket": "mandatory",
+          "ranges": [
+            [
+              220,
+              256
+            ],
+            [
+              309,
+              341
+            ],
+            [
+              395,
+              414
+            ],
+            [
+              687,
+              744
+            ]
+          ],
+          "count": 148
+        },
+        {
+          "path": "strategy-evaluation/src/invest_evaluation/metrics.py",
+          "source_sha": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6",
+          "blob": "fef2c798d20746c2ffff540fb40d3a4755835733",
+          "bucket": "mandatory",
+          "ranges": [
+            [
+              287,
+              342
+            ],
+            [
+              454,
+              496
+            ]
+          ],
+          "count": 99
+        },
+        {
+          "path": "strategy-evaluation/src/invest_evaluation/quantiles.py",
+          "source_sha": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6",
+          "blob": "ae9c8f21c27525b99f41e8f48b558d1d439a3324",
+          "bucket": "mandatory",
+          "ranges": [
+            [
+              256,
+              292
+            ]
+          ],
+          "count": 37
+        },
+        {
+          "path": "strategy-evaluation/src/invest_evaluation/reporting.py",
+          "source_sha": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6",
+          "blob": "0810f8e8c86dbd645e695b0b9c81f34037138d03",
+          "bucket": "mandatory",
+          "ranges": [
+            [
+              28,
+              81
+            ],
+            [
+              95,
+              119
+            ],
+            [
+              276,
+              332
+            ]
+          ],
+          "count": 136
+        },
+        {
+          "path": "strategy-evaluation/src/invest_evaluation/robustness.py",
+          "source_sha": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6",
+          "blob": "459f64e681e6c2bbcf24f0ee1c2386646a928f70",
+          "bucket": "mandatory",
+          "ranges": [
+            [
+              50,
+              79
+            ]
+          ],
+          "count": 30
         },
         {
           "path": "strategy-evaluation/src/invest_evaluation/validation.py",
@@ -320,113 +379,59 @@
           "bucket": "mandatory",
           "ranges": [
             [
-              25,
-              35
-            ],
-            [
-              228,
-              242
+              177,
+              217
             ]
           ],
-          "count": 26
+          "count": 41
+        },
+        {
+          "path": "strategy-evaluation/tests/test_benchmark_delistings.py",
+          "source_sha": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6",
+          "blob": "54b36f56320d59db9a744c41f0766f5ff096ff39",
+          "bucket": "mandatory",
+          "ranges": [
+            [
+              80,
+              138
+            ],
+            [
+              195,
+              226
+            ]
+          ],
+          "count": 91
+        },
+        {
+          "path": "strategy-evaluation/tests/test_engine.py",
+          "source_sha": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6",
+          "blob": "a9411fc5cb2b3c57fb5f918f7f32c8f4cdafe6c0",
+          "bucket": "mandatory",
+          "ranges": [
+            [
+              225,
+              274
+            ],
+            [
+              395,
+              450
+            ]
+          ],
+          "count": 106
         }
       ],
       "helper_ranges": [
         {
-          "path": "data-mining-framework/src/invest_mining/cli.py",
+          "path": "TODO.md",
           "source_sha": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6",
-          "blob": "618af52e4d9c6e926ccc0cbbae2037a3bcb724be",
+          "blob": "9ec1bfbbbb4e3e0d905f9c7676b10b4110a4dc90",
           "ranges": [
             [
-              323,
-              328
-            ],
-            [
-              619,
-              631
-            ],
-            [
-              647,
-              654
-            ],
-            [
-              704,
-              705
-            ],
-            [
-              767,
-              785
-            ],
-            [
-              831,
-              843
+              63,
+              63
             ]
           ],
-          "count": 61
-        },
-        {
-          "path": "data-mining-framework/src/invest_mining/diagnostics.py",
-          "source_sha": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6",
-          "blob": "9cc46300ec125226ddf93ac2654389e1bcd6e66c",
-          "ranges": [
-            [
-              51,
-              79
-            ],
-            [
-              99,
-              141
-            ]
-          ],
-          "count": 72
-        },
-        {
-          "path": "data-mining-framework/src/invest_mining/reporting.py",
-          "source_sha": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6",
-          "blob": "9322b7fb22fb3bffbab3edd3a5e44c665d55dc37",
-          "ranges": [
-            [
-              38,
-              44
-            ]
-          ],
-          "count": 7
-        },
-        {
-          "path": "data-mining-framework/src/invest_mining/search.py",
-          "source_sha": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6",
-          "blob": "a29c456a3d79db924776e7c588c1696582818d81",
-          "ranges": [
-            [
-              198,
-              217
-            ],
-            [
-              221,
-              253
-            ],
-            [
-              273,
-              292
-            ],
-            [
-              296,
-              375
-            ]
-          ],
-          "count": 153
-        },
-        {
-          "path": "data-mining-framework/tests/test_diagnostics.py",
-          "source_sha": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6",
-          "blob": "7658cb2a65c0065aae98d4131a0a467e27e1f039",
-          "ranges": [
-            [
-              48,
-              57
-            ]
-          ],
-          "count": 10
+          "count": 1
         },
         {
           "path": "data-pipeline/data-preparation/src/invest_data/schemas.py",
@@ -434,19 +439,15 @@
           "blob": "a80f904a1fa37da49f61f2087f17b63fdb99c078",
           "ranges": [
             [
-              104,
-              116
+              98,
+              101
             ],
             [
-              295,
-              305
-            ],
-            [
-              335,
-              375
+              191,
+              219
             ]
           ],
-          "count": 65
+          "count": 33
         },
         {
           "path": "docs/DATA_CONTRACT.md",
@@ -454,23 +455,155 @@
           "blob": "09b2545f2c3a67c48853005acb86bde393923cf6",
           "ranges": [
             [
-              49,
-              61
+              44,
+              44
+            ],
+            [
+              81,
+              81
             ]
           ],
-          "count": 13
+          "count": 2
         },
         {
-          "path": "strategy-evaluation/src/invest_evaluation/stats.py",
+          "path": "strategy-evaluation/METRICS.md",
           "source_sha": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6",
-          "blob": "29b78494e27dc41cf967332c49084f0e37772aa4",
+          "blob": "5cff2a1e93c457902a6cc1ff8feb3af951e41096",
           "ranges": [
             [
-              46,
-              68
+              123,
+              125
             ]
           ],
-          "count": 23
+          "count": 3
+        },
+        {
+          "path": "strategy-evaluation/README.md",
+          "source_sha": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6",
+          "blob": "ca93dad0089b3c25e1cdf4370eb43a5c0af08ef4",
+          "ranges": [
+            [
+              16,
+              18
+            ],
+            [
+              71,
+              83
+            ]
+          ],
+          "count": 16
+        },
+        {
+          "path": "strategy-evaluation/src/invest_evaluation/cli.py",
+          "source_sha": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6",
+          "blob": "fb368d273d0bca62f52ff0ae6bc433764aa40f61",
+          "ranges": [
+            [
+              67,
+              77
+            ],
+            [
+              121,
+              136
+            ],
+            [
+              146,
+              150
+            ],
+            [
+              224,
+              259
+            ],
+            [
+              280,
+              303
+            ],
+            [
+              332,
+              360
+            ]
+          ],
+          "count": 121
+        },
+        {
+          "path": "strategy-evaluation/src/invest_evaluation/engine.py",
+          "source_sha": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6",
+          "blob": "ba2bd13960eedf5e742706dde0f90acadb6560d6",
+          "ranges": [
+            [
+              82,
+              105
+            ],
+            [
+              120,
+              153
+            ],
+            [
+              175,
+              185
+            ],
+            [
+              218,
+              238
+            ],
+            [
+              284,
+              291
+            ],
+            [
+              398,
+              402
+            ],
+            [
+              433,
+              433
+            ],
+            [
+              462,
+              485
+            ],
+            [
+              521,
+              558
+            ],
+            [
+              694,
+              707
+            ]
+          ],
+          "count": 180
+        },
+        {
+          "path": "strategy-evaluation/src/invest_evaluation/metrics.py",
+          "source_sha": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6",
+          "blob": "fef2c798d20746c2ffff540fb40d3a4755835733",
+          "ranges": [
+            [
+              265,
+              284
+            ],
+            [
+              287,
+              342
+            ],
+            [
+              454,
+              496
+            ]
+          ],
+          "count": 119
+        },
+        {
+          "path": "strategy-evaluation/src/invest_evaluation/reporting.py",
+          "source_sha": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6",
+          "blob": "0810f8e8c86dbd645e695b0b9c81f34037138d03",
+          "ranges": [
+            [
+              43,
+              60
+            ]
+          ],
+          "count": 18
         },
         {
           "path": "strategy-evaluation/src/invest_evaluation/validation.py",
@@ -478,672 +611,193 @@
           "blob": "0a83f278bb48f1a87f89edf8f7cce1ddc214e9bb",
           "ranges": [
             [
-              26,
-              35
+              166,
+              195
             ]
           ],
-          "count": 10
+          "count": 30
+        },
+        {
+          "path": "strategy-evaluation/tests/test_benchmark_delistings.py",
+          "source_sha": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6",
+          "blob": "54b36f56320d59db9a744c41f0766f5ff096ff39",
+          "ranges": [
+            [
+              85,
+              111
+            ],
+            [
+              138,
+              148
+            ],
+            [
+              151,
+              158
+            ],
+            [
+              220,
+              226
+            ]
+          ],
+          "count": 53
+        },
+        {
+          "path": "strategy-evaluation/tests/test_engine.py",
+          "source_sha": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6",
+          "blob": "a9411fc5cb2b3c57fb5f918f7f32c8f4cdafe6c0",
+          "ranges": [
+            [
+              231,
+              246
+            ]
+          ],
+          "count": 16
+        },
+        {
+          "path": "strategy-evaluation/tests/test_stats_and_cli.py",
+          "source_sha": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6",
+          "blob": "cca968d4819dc078f1775a15d4b24360c4710827",
+          "ranges": [
+            [
+              205,
+              281
+            ]
+          ],
+          "count": 77
         }
       ],
-      "helper_overlap_excluded": 304,
-      "new_cumulative_lines_all_reviewers": 712,
-      "evidence": "2026-12-01-mining/evidence.json",
-      "research": "not scheduled",
-      "new_verified_distinct_roots": {
-        "exploitation": 1,
-        "exploration": 0
-      }
+      "helper_overlap_excluded": 445,
+      "new_cumulative_lines_all_reviewers": 427,
+      "evidence": "2026-12-02-evaluation/evidence.json",
+      "research": "not scheduled"
     },
     {
-      "date": "2026-12-08",
-      "run_id": "GA-2026-12-08-mining-0300-CET",
-      "field": "mining",
+      "date": "2026-12-09",
+      "field": "evaluation",
+      "run_id": "GA-2026-12-09-evaluation-0300-CET",
       "source_sha": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6",
       "planned_percent": {
         "exploitation": 70,
         "exploration": 30
       },
       "actual_discretionary_unique_lines": {
-        "exploitation": 365,
-        "exploration": 146,
-        "mandatory": 514,
-        "common": 138
+        "exploitation": 100,
+        "exploration": 39,
+        "mandatory": 415,
+        "common": 155
       },
       "actual_percent": {
-        "exploitation": 71.42857142857143,
-        "exploration": 28.571428571428573
+        "exploitation": 71.94244604316546,
+        "exploration": 28.057553956834532
       },
       "new_verified_distinct_roots": {
+        "exploitation": 0,
+        "exploration": 0
+      },
+      "pooled_eligible_visits": 4,
+      "pooled_dates": [
+        "2026-11-18",
+        "2026-11-25",
+        "2026-12-02",
+        "2026-12-09"
+      ],
+      "pooled_lines": {
+        "exploitation": 636,
+        "exploration": 332
+      },
+      "pooled_roots": {
         "exploitation": 1,
         "exploration": 0
       },
-      "root_count_scope": "one confirmed main exploitation root, one independent-first root recorded separately; zero product executions",
-      "pooled_eligible_visits": 4,
-      "pooled_lines": {
-        "exploitation": 1060,
-        "exploration": 507
-      },
-      "pooled_roots": {
-        "exploitation": 2,
-        "exploration": 0
-      },
       "pooled_rates_per_1000_lines": {
-        "exploitation": 1.8867924528301887,
+        "exploitation": 1.5723270440251573,
         "exploration": 0.0
       },
       "next_percent": {
         "exploitation": 70,
         "exploration": 30
       },
-      "new_cumulative_lines_all_reviewers": 1298,
-      "helper_overlap_excluded": 792,
-      "helper_unique_lines_separate": 3016,
       "selection": {
-        "seed": "83c79fdf587a2227a38a1156b9493155ace8c65f62d1294ae99dff196b8d8bc6",
+        "seed": "53907866408553181858530135583864939316361343051817718194544593760606326230517",
         "eligible": [
-          "data-mining-framework/tests/test_evidence.py",
-          "data-mining-framework/tests/test_expressions.py",
-          "data-mining-framework/tests/test_search_and_inference.py"
+          "strategy-evaluation/METRICS.md:140-169",
+          "strategy-evaluation/src/invest_evaluation/config.py:29-67",
+          "strategy-evaluation/src/invest_evaluation/reporting.py:120-135"
         ],
-        "index": 1,
-        "draw": "data-mining-framework/tests/test_expressions.py",
-        "lens": "Invariance under legal score rescaling and numerical finiteness of the decision-date cohort",
-        "rule": "Full SHA256 of Berlin scheduled date modulo sorted, adjacent eligible tests. Comparable peer exact ranges unavailable.",
-        "oldest_feasible": "OPEN-MEMBERSHIP-LABELS-001, source and endpoint arithmetic; product matrix remains blocked."
+        "draw": "strategy-evaluation/src/invest_evaluation/config.py:29-67",
+        "lens": "Separate composition changes from notional and censoring in nonlinear impact dollars",
+        "peer_range_freshness": "unknown. Peer reported a focused prior check but has no compatible exact-range coverage denominator."
       },
-      "ranges": [
-        {
-          "bucket": "exploitation",
-          "path": "data-mining-framework/src/invest_mining/diagnostics.py",
-          "sha": "9cc46300ec125226ddf93ac2654389e1bcd6e66c",
-          "lines": 373,
-          "ranges": [
-            [
-              38,
-              79
-            ],
-            [
-              106,
-              142
-            ]
-          ],
-          "source_sha": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6"
-        },
-        {
-          "bucket": "exploitation",
-          "path": "data-mining-framework/src/invest_mining/search.py",
-          "sha": "a29c456a3d79db924776e7c588c1696582818d81",
-          "lines": 375,
-          "ranges": [
-            [
-              88,
-              167
-            ],
-            [
-              198,
-              219
-            ]
-          ],
-          "source_sha": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6"
-        },
-        {
-          "bucket": "exploitation",
-          "path": "data-mining-framework/src/invest_mining/cli.py",
-          "sha": "618af52e4d9c6e926ccc0cbbae2037a3bcb724be",
-          "lines": 1070,
-          "ranges": [
-            [
-              181,
-              201
-            ],
-            [
-              289,
-              350
-            ]
-          ],
-          "source_sha": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6"
-        },
-        {
-          "bucket": "exploitation",
-          "path": "data-mining-framework/src/invest_mining/expressions.py",
-          "sha": "cc5ea3457592cd5052aa2fb7ab203e3495d9333c",
-          "lines": 831,
-          "ranges": [
-            [
-              707,
-              777
-            ],
-            [
-              826,
-              831
-            ]
-          ],
-          "source_sha": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6"
-        },
-        {
-          "bucket": "exploitation",
-          "path": "data-mining-framework/tests/test_diagnostics.py",
-          "sha": "7658cb2a65c0065aae98d4131a0a467e27e1f039",
-          "lines": 295,
-          "ranges": [
-            [
-              22,
-              45
-            ]
-          ],
-          "source_sha": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6"
-        },
-        {
-          "bucket": "exploration",
-          "path": "data-mining-framework/tests/test_expressions.py",
-          "sha": "bbceb14b08bfda33a3f76e6faed9bae502d581e4",
-          "lines": 146,
-          "ranges": [
-            [
-              1,
-              146
-            ]
-          ],
-          "source_sha": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6"
-        },
-        {
-          "bucket": "mandatory",
-          "path": "data-mining-framework/ALPHA_VALIDATION.md",
-          "sha": "b02bf5478505329027db917222e9b45b1c8221f5",
-          "lines": 155,
-          "ranges": [
-            [
-              29,
-              58
-            ],
-            [
-              126,
-              140
-            ]
-          ],
-          "source_sha": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6"
-        },
-        {
-          "bucket": "mandatory",
-          "path": "data-mining-framework/src/invest_mining/expressions.py",
-          "sha": "cc5ea3457592cd5052aa2fb7ab203e3495d9333c",
-          "lines": 831,
-          "ranges": [
-            [
-              33,
-              50
-            ],
-            [
-              153,
-              160
-            ],
-            [
-              265,
-              289
-            ],
-            [
-              418,
-              450
-            ]
-          ],
-          "source_sha": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6"
-        },
-        {
-          "bucket": "mandatory",
-          "path": "data-mining-framework/src/invest_mining/search.py",
-          "sha": "a29c456a3d79db924776e7c588c1696582818d81",
-          "lines": 375,
-          "ranges": [
-            [
-              231,
-              253
-            ],
-            [
-              296,
-              351
-            ]
-          ],
-          "source_sha": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6"
-        },
-        {
-          "bucket": "mandatory",
-          "path": "data-mining-framework/src/invest_mining/cli.py",
-          "sha": "618af52e4d9c6e926ccc0cbbae2037a3bcb724be",
-          "lines": 1070,
-          "ranges": [
-            [
-              559,
-              588
-            ],
-            [
-              653,
-              687
-            ]
-          ],
-          "source_sha": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6"
-        },
-        {
-          "bucket": "mandatory",
-          "path": "data-mining-framework/src/invest_mining/inference.py",
-          "sha": "1d3e4137678fba58d31b79566d5cffd338f40a44",
-          "lines": 77,
-          "ranges": [
-            [
-              16,
-              76
-            ]
-          ],
-          "source_sha": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6"
-        },
-        {
-          "bucket": "mandatory",
-          "path": "data-mining-framework/src/invest_mining/reporting.py",
-          "sha": "9322b7fb22fb3bffbab3edd3a5e44c665d55dc37",
-          "lines": 114,
-          "ranges": [
-            [
-              18,
-              45
-            ]
-          ],
-          "source_sha": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6"
-        },
-        {
-          "bucket": "mandatory",
-          "path": "data-pipeline/data-preparation/src/invest_data/schemas.py",
-          "sha": "a80f904a1fa37da49f61f2087f17b63fdb99c078",
-          "lines": 562,
-          "ranges": [
-            [
-              141,
-              164
-            ],
-            [
-              191,
-              220
-            ],
-            [
-              382,
-              434
-            ],
-            [
-              437,
-              462
-            ]
-          ],
-          "source_sha": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6"
-        },
-        {
-          "bucket": "mandatory",
-          "path": "docs/DATA_CONTRACT.md",
-          "sha": "09b2545f2c3a67c48853005acb86bde393923cf6",
-          "lines": 85,
-          "ranges": [
-            [
-              42,
-              47
-            ],
-            [
-              65,
-              77
-            ]
-          ],
-          "source_sha": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6"
-        },
-        {
-          "bucket": "common",
-          "path": ".github/workflows/ci.yml",
-          "sha": "a23c929a5e146d1695e26a18076ef8dc4b8a008d",
-          "lines": 79,
-          "ranges": [
-            [
-              1,
-              31
-            ]
-          ],
-          "source_sha": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6"
-        },
-        {
-          "bucket": "common",
-          "path": "pyproject.toml",
-          "sha": "99fb7ad4aa0aa7cc65a2fa880832a1c012fc930e",
-          "lines": 105,
-          "ranges": [
-            [
-              36,
-              54
-            ],
-            [
-              55,
-              105
-            ]
-          ],
-          "source_sha": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6"
-        },
-        {
-          "bucket": "common",
-          "path": "data-mining-framework/tests/test_scale_check.py",
-          "sha": "7402a294974ceb5558703b7c4d39b463add8fe3c",
-          "lines": 902,
-          "ranges": [
-            [
-              657,
-              693
-            ]
-          ],
-          "source_sha": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6"
-        }
-      ],
-      "verifier_ranges": [
-        {
-          "bucket": "verifier_a",
-          "path": "data-mining-framework/src/invest_mining/diagnostics.py",
-          "sha": "9cc46300ec125226ddf93ac2654389e1bcd6e66c",
-          "lines": 373,
-          "ranges": [
-            [
-              1,
-              373
-            ]
-          ],
-          "source_sha": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6"
-        },
-        {
-          "bucket": "verifier_a",
-          "path": "data-mining-framework/src/invest_mining/expressions.py",
-          "sha": "cc5ea3457592cd5052aa2fb7ab203e3495d9333c",
-          "lines": 831,
-          "ranges": [
-            [
-              1,
-              297
-            ],
-            [
-              360,
-              519
-            ],
-            [
-              540,
-              831
-            ]
-          ],
-          "source_sha": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6"
-        },
-        {
-          "bucket": "verifier_a",
-          "path": "data-mining-framework/src/invest_mining/cli.py",
-          "sha": "618af52e4d9c6e926ccc0cbbae2037a3bcb724be",
-          "lines": 1070,
-          "ranges": [
-            [
-              70,
-              150
-            ],
-            [
-              178,
-              610
-            ],
-            [
-              840,
-              902
-            ],
-            [
-              918,
-              982
-            ]
-          ],
-          "source_sha": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6"
-        },
-        {
-          "bucket": "verifier_a",
-          "path": "data-mining-framework/src/invest_mining/search.py",
-          "sha": "a29c456a3d79db924776e7c588c1696582818d81",
-          "lines": 375,
-          "ranges": [
-            [
-              75,
-              375
-            ]
-          ],
-          "source_sha": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6"
-        },
-        {
-          "bucket": "verifier_a",
-          "path": "data-mining-framework/src/invest_mining/reporting.py",
-          "sha": "9322b7fb22fb3bffbab3edd3a5e44c665d55dc37",
-          "lines": 114,
-          "ranges": [
-            [
-              1,
-              114
-            ]
-          ],
-          "source_sha": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6"
-        },
-        {
-          "bucket": "verifier_a",
-          "path": "data-mining-framework/src/invest_mining/inference.py",
-          "sha": "1d3e4137678fba58d31b79566d5cffd338f40a44",
-          "lines": 77,
-          "ranges": [
-            [
-              1,
-              77
-            ]
-          ],
-          "source_sha": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6"
-        },
-        {
-          "bucket": "verifier_a",
-          "path": "data-pipeline/data-preparation/src/invest_data/pit.py",
-          "sha": "420c54dc3d9da263b282352c9d4842f6be32e5f8",
-          "lines": 72,
-          "ranges": [
-            [
-              1,
-              72
-            ]
-          ],
-          "source_sha": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6"
-        },
-        {
-          "bucket": "verifier_a",
-          "path": "data-pipeline/data-preparation/src/invest_data/schemas.py",
-          "sha": "a80f904a1fa37da49f61f2087f17b63fdb99c078",
-          "lines": 562,
-          "ranges": [
-            [
-              69,
-              92
-            ],
-            [
-              138,
-              220
-            ],
-            [
-              240,
-              350
-            ],
-            [
-              382,
-              512
-            ]
-          ],
-          "source_sha": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6"
-        },
-        {
-          "bucket": "verifier_a",
-          "path": "data-pipeline/data-preparation/src/invest_data/bundle.py",
-          "sha": "d8e9ef90f7ab5440c8a8fc8900469e1005b2b994",
-          "lines": 954,
-          "ranges": [
-            [
-              195,
-              199
-            ],
-            [
-              287,
-              315
-            ],
-            [
-              333,
-              351
-            ],
-            [
-              388,
-              419
-            ],
-            [
-              537,
-              596
-            ],
-            [
-              775,
-              803
-            ],
-            [
-              943,
-              954
-            ]
-          ],
-          "source_sha": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6"
-        },
-        {
-          "bucket": "verifier_a",
-          "path": "data-mining-framework/tests/test_diagnostics.py",
-          "sha": "7658cb2a65c0065aae98d4131a0a467e27e1f039",
-          "lines": 295,
-          "ranges": [
-            [
-              1,
-              59
-            ],
-            [
-              105,
-              120
-            ],
-            [
-              167,
-              176
-            ],
-            [
-              272,
-              295
-            ]
-          ],
-          "source_sha": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6"
-        },
-        {
-          "bucket": "verifier_a",
-          "path": "docs/DATA_CONTRACT.md",
-          "sha": "09b2545f2c3a67c48853005acb86bde393923cf6",
-          "lines": 85,
-          "ranges": [
-            [
-              40,
-              52
-            ],
-            [
-              64,
-              70
-            ]
-          ],
-          "source_sha": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6"
-        },
-        {
-          "bucket": "verifier_a",
-          "path": "data-mining-framework/README.md",
-          "sha": "614ae8e442b63d468a7bb8dd411d57ab05c7d155",
-          "lines": 85,
-          "ranges": [
-            [
-              5,
-              15
-            ],
-            [
-              32,
-              36
-            ]
-          ],
-          "source_sha": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6"
-        },
-        {
-          "bucket": "verifier_a",
-          "path": "TODO.md",
-          "sha": "9ec1bfbbbb4e3e0d905f9c7676b10b4110a4dc90",
-          "lines": 139,
-          "ranges": [
-            [
-              58,
-              58
-            ],
-            [
-              74,
-              80
-            ]
-          ],
-          "source_sha": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6"
-        }
-      ],
-      "research": "outside field; denominator unaffected"
+      "evidence": "2026-12-09-evaluation/reading.json",
+      "research": "not scheduled",
+      "evidence_advances": {
+        "independent_peer_reconciliation": 1,
+        "qualified_product_acceptance": 0
+      },
+      "new_cumulative_semantic_lines": 603,
+      "helper_overlap_lines": 431
     },
     {
-      "date": "2026-12-15",
-      "run_id": "GA-2026-12-15-mining-0300-CET",
-      "field": "mining",
-      "source_sha": "0753558f9d44fe24db73518d8e2138267da9ebce",
+      "date": "2026-12-16",
+      "run_id": "GA-2026-12-16-evaluation-0300-CET",
+      "field": "evaluation",
+      "source_sha": "1d06cd49704ccb706a9994dae0589154694de1bc",
       "planned_percent": {
         "exploitation": 70,
         "exploration": 30
       },
       "actual_discretionary_unique_lines": {
-        "exploitation": 588,
-        "exploration": 243,
-        "mandatory": 1218,
-        "common": 258
+        "exploitation": 428,
+        "exploration": 230,
+        "mandatory": 734,
+        "common": 275
       },
       "actual_percent": {
-        "exploitation": 70.7581227436823,
-        "exploration": 29.24187725631769
+        "exploitation": 65.04559270516717,
+        "exploration": 34.954407294832826
+      },
+      "selection": {
+        "seed_sha256": "bf2fa8c8ab18f1736b985e5f04b02838e2bafb5b39b725f678bb5508a9730717",
+        "eligible": [
+          "strategy-evaluation/METRICS.md",
+          "strategy-evaluation/src/invest_evaluation/reporting.py",
+          "strategy-evaluation/src/invest_evaluation/validation.py",
+          "strategy-evaluation/tests/test_engine.py",
+          "strategy-evaluation/tests/test_stats_and_cli.py"
+        ],
+        "draw": "strategy-evaluation/tests/test_stats_and_cli.py",
+        "oldest_feasible": "strategy-evaluation/tests/test_coverage_reporting.py 1–11 and 31–107",
+        "lens": "Signed marked positions and pre-fee target budget versus net saved exposure and warning",
+        "peer_current_exact_ranges": "unknown; peer revision is historical"
       },
       "new_verified_distinct_roots": {
         "exploitation": 0,
         "exploration": 0
       },
-      "evidence": "2026-12-15-mining/reading.json",
-      "selection": {
-        "seed_sha256": "ed1c35150a3a580af5b22bc55b6b0fff3be9384f11af863e34474f300ff9a7ea",
-        "eligible": [
-          "data-mining-framework/tests/test_cli.py",
-          "data-mining-framework/tests/test_evidence.py",
-          "data-mining-framework/tests/test_ledger.py",
-          "data-mining-framework/tests/test_search_and_inference.py"
-        ],
-        "draw": "data-mining-framework/tests/test_ledger.py",
-        "oldest_feasible": "data-mining-framework/tests/test_evidence.py:31-70",
-        "lens": "cross-version experiment identity and invalid family-cap effects on append-only reservation state; not prior four mining visits’ IC numerical lens",
-        "peer_28day_exact_ranges": "unknown; peer file level stale"
+      "evidence_advances": {
+        "merged_scope_verified": 1,
+        "new_qualified_runtime": 0
       },
-      "new_cumulative_semantic_lines": 2115,
-      "helper_overlap_lines": 1954,
-      "research": "not scheduled",
+      "helper_overlap_lines": 996,
+      "evidence": "2026-12-16-evaluation/reading.json",
+      "research": "unscheduled; no observations or experiments",
       "pooled_eligible_visits": 4,
       "pooled_dates": [
-        "2026-11-24",
-        "2026-12-01",
-        "2026-12-08",
-        "2026-12-15"
+        "2026-11-25",
+        "2026-12-02",
+        "2026-12-09",
+        "2026-12-16"
       ],
       "pooled_lines": {
-        "exploitation": 1371,
-        "exploration": 566
+        "exploitation": 803,
+        "exploration": 385
       },
       "pooled_roots": {
-        "exploitation": 2,
+        "exploitation": 1,
         "exploration": 0
       },
       "pooled_rates_per_1000_lines": {
-        "exploitation": 1.4587892049598834,
+        "exploitation": 1.2453300124533002,
         "exploration": 0.0
       },
       "next_percent": {
@@ -1152,59 +806,59 @@
       }
     },
     {
-      "date": "2026-12-22",
-      "run_id": "2026-12-22-mining",
+      "date": "2026-12-23",
+      "run_id": "2026-12-23-evaluation",
       "source_sha": "1d06cd49704ccb706a9994dae0589154694de1bc",
-      "field": "mining",
+      "field": "evaluation",
       "planned_percent": {
         "exploitation": 70,
         "exploration": 30
       },
       "actual_discretionary_unique_lines": {
-        "exploitation": 185,
-        "exploration": 79,
-        "mandatory": 1446,
-        "common": 175
+        "exploitation": 211,
+        "exploration": 95,
+        "mandatory": 929,
+        "common": 158
       },
       "new_verified_distinct_roots": {
         "exploitation": 0,
         "exploration": 0
       },
-      "evidence": "2026-12-22-mining/reading.json",
+      "evidence": "2026-12-23-evaluation/reading.json",
       "selection": {
-        "seed_sha256": "1b15890691719d46e666352a6f75ce4c0ee5b708e0d7c1139d6e80573748a151",
+        "seed_sha256": "26e2652b0ec902832400bdc36a7c839e007eae3ac0ba8806277e92864148ac77",
         "eligible": [
-          "data-mining-framework/tests/test_cli.py",
-          "data-mining-framework/tests/test_evidence.py",
-          "data-mining-framework/tests/test_ledger.py",
-          "data-mining-framework/tests/test_scale_check.py"
+          "strategy-evaluation/tests/test_coverage_reporting.py",
+          "strategy-evaluation/tests/test_metrics.py",
+          "strategy-evaluation/tests/test_quantiles.py",
+          "strategy-evaluation/tests/test_stats_and_cli.py"
         ],
-        "index": 1,
-        "draw": "data-mining-framework/tests/test_evidence.py",
-        "lens": "Same formula ID across different horizons and explicit evidence/export refusal gates."
+        "index": 3,
+        "draw": "strategy-evaluation/tests/test_stats_and_cli.py",
+        "lens": "Terminal settlement, invalid Sharpe evidence and CLI report handoff."
       },
       "research": "not scheduled",
       "actual_percent": {
-        "exploitation": 70.07575757575758,
-        "exploration": 29.924242424242426
+        "exploitation": 68.95424836601308,
+        "exploration": 31.045751633986928
       },
       "pooled_eligible_visits": 4,
       "pooled_dates": [
-        "2026-12-01",
-        "2026-12-08",
-        "2026-12-15",
-        "2026-12-22"
+        "2026-12-02",
+        "2026-12-09",
+        "2026-12-16",
+        "2026-12-23"
       ],
       "pooled_lines": {
-        "exploitation": 1409,
-        "exploration": 582
+        "exploitation": 871,
+        "exploration": 419
       },
       "pooled_roots": {
-        "exploitation": 2,
+        "exploitation": 1,
         "exploration": 0
       },
       "pooled_rates_per_1000_lines": {
-        "exploitation": 1.4194464158978,
+        "exploitation": 1.148105625717566,
         "exploration": 0.0
       },
       "next_percent": {
@@ -1215,20 +869,20 @@
   ],
   "helper_overlap": 1165,
   "selection": {
-    "seed_sha256": "1b15890691719d46e666352a6f75ce4c0ee5b708e0d7c1139d6e80573748a151",
+    "seed_sha256": "26e2652b0ec902832400bdc36a7c839e007eae3ac0ba8806277e92864148ac77",
     "eligible": [
-      "data-mining-framework/tests/test_cli.py",
-      "data-mining-framework/tests/test_evidence.py",
-      "data-mining-framework/tests/test_ledger.py",
-      "data-mining-framework/tests/test_scale_check.py"
+      "strategy-evaluation/tests/test_coverage_reporting.py",
+      "strategy-evaluation/tests/test_metrics.py",
+      "strategy-evaluation/tests/test_quantiles.py",
+      "strategy-evaluation/tests/test_stats_and_cli.py"
     ],
-    "index": 1,
-    "draw": "data-mining-framework/tests/test_evidence.py",
-    "lens": "Same formula ID across different horizons and explicit evidence/export refusal gates."
+    "index": 3,
+    "draw": "strategy-evaluation/tests/test_stats_and_cli.py",
+    "lens": "Terminal settlement, invalid Sharpe evidence and CLI report handoff."
   },
   "actual_percent": {
-    "exploitation": 70.07575757575758,
-    "exploration": 29.924242424242426
+    "exploitation": 68.95424836601308,
+    "exploration": 31.045751633986928
   },
   "limitations": "Primary allocations count main unique ranges for the visit. Independent ranges are tracked separately and excluded. Mandatory lines are outside the split.",
   "rotation_v3_visits": [
@@ -10471,9 +10125,70 @@
         "exploitation": 70,
         "exploration": 30
       }
+    },
+    {
+      "date": "2026-12-23",
+      "run_id": "2026-12-23-evaluation",
+      "source_sha": "1d06cd49704ccb706a9994dae0589154694de1bc",
+      "field": "evaluation",
+      "planned_percent": {
+        "exploitation": 70,
+        "exploration": 30
+      },
+      "actual_discretionary_unique_lines": {
+        "exploitation": 211,
+        "exploration": 95,
+        "mandatory": 929,
+        "common": 158
+      },
+      "new_verified_distinct_roots": {
+        "exploitation": 0,
+        "exploration": 0
+      },
+      "evidence": "2026-12-23-evaluation/reading.json",
+      "selection": {
+        "seed_sha256": "26e2652b0ec902832400bdc36a7c839e007eae3ac0ba8806277e92864148ac77",
+        "eligible": [
+          "strategy-evaluation/tests/test_coverage_reporting.py",
+          "strategy-evaluation/tests/test_metrics.py",
+          "strategy-evaluation/tests/test_quantiles.py",
+          "strategy-evaluation/tests/test_stats_and_cli.py"
+        ],
+        "index": 3,
+        "draw": "strategy-evaluation/tests/test_stats_and_cli.py",
+        "lens": "Terminal settlement, invalid Sharpe evidence and CLI report handoff."
+      },
+      "research": "not scheduled",
+      "actual_percent": {
+        "exploitation": 68.95424836601308,
+        "exploration": 31.045751633986928
+      },
+      "pooled_eligible_visits": 4,
+      "pooled_dates": [
+        "2026-12-02",
+        "2026-12-09",
+        "2026-12-16",
+        "2026-12-23"
+      ],
+      "pooled_lines": {
+        "exploitation": 871,
+        "exploration": 419
+      },
+      "pooled_roots": {
+        "exploitation": 1,
+        "exploration": 0
+      },
+      "pooled_rates_per_1000_lines": {
+        "exploitation": 1.148105625717566,
+        "exploration": 0.0
+      },
+      "next_percent": {
+        "exploitation": 70,
+        "exploration": 30
+      }
     }
   ],
-  "date": "2026-12-22",
+  "date": "2026-12-23",
   "note": "Research allocations retained separately",
   "latest_research_non_code_visit": {
     "date": "2026-12-13",

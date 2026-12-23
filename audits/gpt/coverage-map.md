@@ -61,3 +61,7 @@ Per-file branch-enabled CI data and floors are available in the linked job. Comb
 #### 22 December 2026 · Mining confirmation evidence
 
 170 unchanged tracked paths. 233 newly covered lines; 32,524 known unread lines across 105 paths and 5 unknown or nonapplicable line counts. [Exact ranges](2026-12-22-mining/reading.json)
+
+#### 23 December 2026 · Settlement accounting and benchmark checks
+
+170 unchanged tracked paths. 472 newly covered lines; 32,052 known unread lines across 105 paths and 5 unknown or nonapplicable line counts. [Exact ranges](2026-12-23-evaluation/reading.json)

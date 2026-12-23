@@ -184,3 +184,7 @@ No new confirmed defect. **OPEN-EXPECTED-ARTIFACT-GATE-001** gained a producer-a
 #### 22 December 2026 · Mining evidence follow-up
 
 **REVIEW-43 / BF-2026-11-08-2 · Low/P2 · Known, open.** Both confirmation producers record the same null for true omission and supplied hashless inputs; both evidence-export routes accept an omitted flag against that null. Same-window ledger classification stays exploratory once tested. A typed signal's valid evidence shape cannot resolve missing input provenance. Preserve valid omission and matching digest controls, ambiguous legacy history, and evidence-free export. Product acceptance is queued. [Verification](2026-12-22-mining/verification.json)
+
+#### 23 December 2026 · Benchmark gate and settlement price basis
+
+**GA-2026-10-31-2 / REVIEW-24** remains verified fixed in #58's direct scope. The paired CLI benchmark information-ratio and report gate acceptance is queued. **GA-2026-12-02-1** stays open: the settlement's unit is not declared or checked, and a 252-session synthetic reference with unchanged portfolio returns isolates a pass/fail change in the optional universe benchmark check. This is a new bounded consequence of the known issue, not a product test or overall verdict. **INV-PR58-O1** remains an existing low documentation clarification. [Verification](2026-12-23-evaluation/verification.json)

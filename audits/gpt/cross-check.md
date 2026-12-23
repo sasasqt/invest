@@ -314,3 +314,7 @@ Peer head `4f1a834c1ad92d9248b6fab13b3f7374189ee520`, most recent report 29 Nove
 #### 22 December 2026 · Mining identity and evidence
 
 [Peer 29 November report](https://github.com/sasasqt/invest/blob/4f1a834c1ad92d9248b6fab13b3f7374189ee520/audits/claude/2026-11-29.md) is historical. The [22 November cross-check](https://github.com/sasasqt/invest/blob/4f1a834c1ad92d9248b6fab13b3f7374189ee520/audits/claude/cross-check.md#L29) directly describes GA-2026-11-10-1 / REVIEW-45 in mining. The current trace agrees for those producer reads. The later November entry examines evaluator siblings. REVIEW-43 is the distinct loss of presence information already recorded as BF-2026-11-08-2. No duplicate or current peer runtime corroboration. [Verification](2026-12-22-mining/verification.json)
+
+#### 23 December 2026 · Settlement and variance of active returns
+
+[Peer cross-check](https://github.com/sasasqt/invest/blob/4f1a834c1ad92d9248b6fab13b3f7374189ee520/audits/claude/cross-check.md#L27) records historical old-source failure and pass after #58. The pinned source and readback of current aggregate CI agree in direct scope. The [29 November peer report](https://github.com/sasasqt/invest/blob/4f1a834c1ad92d9248b6fab13b3f7374189ee520/audits/claude/2026-11-29.md) is historical (24 days old, earlier main). Peer execution does not cover the current paired CLI gate scenario or price-basis contract. No unresolved disagreement. [Verification](2026-12-23-evaluation/verification.json)

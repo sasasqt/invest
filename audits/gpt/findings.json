@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "run_id": "2026-12-22-mining",
+  "run_id": "2026-12-23-evaluation",
   "audited_sha": "1d06cd49704ccb706a9994dae0589154694de1bc",
   "findings": [
     {
@@ -230,6 +230,13 @@
           "source_sha": "1d06cd49704ccb706a9994dae0589154694de1bc",
           "status": "Direct event benchmark correction retained. Exact-source same-basis fixtures and consumer trace, qualified paired verdict acceptance pending.",
           "evidence": "2026-12-16-evaluation/verification.json"
+        },
+        {
+          "date": "2026-12-23",
+          "run_id": "2026-12-23-evaluation",
+          "source_sha": "1d06cd49704ccb706a9994dae0589154694de1bc",
+          "status": "Direct #58 benchmark fix remains supported; paired runtime CLI gate still pending.",
+          "evidence": "2026-12-23-evaluation/verification.json"
         }
       ],
       "first_seen_unpublished": "2026-10-28",
@@ -272,7 +279,7 @@
       ],
       "current_source_sha": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6",
       "latest_checked_sha": "1d06cd49704ccb706a9994dae0589154694de1bc",
-      "latest_checked_date": "2026-12-16"
+      "latest_checked_date": "2026-12-23"
     },
     {
       "id": "GA-2026-11-02-1",
@@ -946,10 +953,17 @@
           "source_sha": "1d06cd49704ccb706a9994dae0589154694de1bc",
           "status": "CLI event schema, marks, benchmark and manifest still lack explicit nonzero settlement basis. Known risk retained.",
           "evidence": "2026-12-16-evaluation/verification.json"
+        },
+        {
+          "date": "2026-12-23",
+          "run_id": "2026-12-23-evaluation",
+          "source_sha": "1d06cd49704ccb706a9994dae0589154694de1bc",
+          "status": "Nonzero price-basis gap persists and standalone 252-session model distinguishes optional gate outcomes; no runtime claim.",
+          "evidence": "2026-12-23-evaluation/verification.json"
         }
       ],
       "latest_checked_sha": "1d06cd49704ccb706a9994dae0589154694de1bc",
-      "latest_checked_date": "2026-12-16"
+      "latest_checked_date": "2026-12-23"
     },
     {
       "id": "GA-2026-12-03-1",
@@ -2087,6 +2101,33 @@
       "reason": "Copied factor status and portfolio validation are separate. A changed signal population may change the portfolio without changing this dependency.",
       "counterfactual": "Portfolio status changes when only the factor evidence's status changes with identical portfolio inputs, execution and trial count.",
       "evidence": "2026-12-22-mining/verification.json"
+    },
+    {
+      "id": "evaluation-settlement-prewindow-denominator-defect",
+      "status": "dropped in bounded scope",
+      "date": "2026-12-23",
+      "source_sha": "1d06cd49704ccb706a9994dae0589154694de1bc",
+      "reason": "METRICS.md:125 expressly puts the whole settlement change on event date even when the last close is before the evaluation window; the direct tests support the first-day convention. Dated policy discussion is historical.",
+      "counterfactual": "An authoritative different adopted convention, or an exact product result violating the current window rule, would reopen this candidate.",
+      "evidence": "2026-12-23-evaluation/verification.json"
+    },
+    {
+      "id": "evaluation-settlement-direct-full-verdict-flip",
+      "status": "dropped in bounded scope",
+      "date": "2026-12-23",
+      "source_sha": "1d06cd49704ccb706a9994dae0589154694de1bc",
+      "reason": "Only the optional benchmark check changes in the synthetic fixed-portfolio reference. Solvency, sample, bootstrap, DSR and enabled scenarios still determine the overall result.",
+      "counterfactual": "Qualified paired CLI results prove every other check passes and independently verify the full outcome changes while relevant configuration is identical.",
+      "evidence": "2026-12-23-evaluation/verification.json"
+    },
+    {
+      "id": "evaluation-settlement-direct-external-series-change",
+      "status": "dropped in bounded scope",
+      "date": "2026-12-23",
+      "source_sha": "1d06cd49704ccb706a9994dae0589154694de1bc",
+      "reason": "The external series comes from a separately validated instrument, without the settlement events. Its relative metrics can change via portfolio returns, which is a different mechanism.",
+      "counterfactual": "Identical portfolio and external series but changed external relative output solely from changing the event would reopen the claim.",
+      "evidence": "2026-12-23-evaluation/verification.json"
     }
   ],
   "run_history": [
@@ -2434,6 +2475,19 @@
       "evidence_advanced": [
         "REVIEW-43"
       ]
+    },
+    {
+      "date": "2026-12-23",
+      "run_id": "2026-12-23-evaluation",
+      "source_sha": "1d06cd49704ccb706a9994dae0589154694de1bc",
+      "field": "evaluation",
+      "new": [],
+      "evidence": "2026-12-23-evaluation/verification.json",
+      "evidence_advanced": [
+        "GA-2026-10-31-2",
+        "GA-2026-12-02-1",
+        "INV-PR58-O1"
+      ]
     }
   ],
   "carried_cross_checks": [
@@ -2469,17 +2523,19 @@
     }
   ],
   "current_visit": {
-    "date": "2026-12-22",
-    "run_id": "2026-12-22-mining",
+    "date": "2026-12-23",
+    "run_id": "2026-12-23-evaluation",
     "source_sha": "1d06cd49704ccb706a9994dae0589154694de1bc",
-    "field": "mining",
+    "field": "evaluation",
     "new": [],
-    "evidence": "2026-12-22-mining/verification.json",
+    "evidence": "2026-12-23-evaluation/verification.json",
     "evidence_advanced": [
-      "REVIEW-43"
+      "GA-2026-10-31-2",
+      "GA-2026-12-02-1",
+      "INV-PR58-O1"
     ]
   },
-  "date": "2026-12-22",
+  "date": "2026-12-23",
   "performance_leads": [
     {
       "id": "OPEN-PERF-NET-SIZING-SCALE-001",

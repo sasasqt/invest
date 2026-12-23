@@ -1,0 +1,45 @@
+{
+  "source_sha":"1d06cd49704ccb706a9994dae0589154694de1bc",
+  "run_id":"2026-12-23-evaluation",
+  "independence":{"main":"reviewer1-initial.md","blind":"reviewer2-initial.md","reconciliation":"reviewer2-crossover.md","verifier_b":0},
+  "reference":{"command":"python -I -B reference.py","repetitions":2,"repeat":"byte-identical","sha256":"2c1fa3ff52b77e11d2c68fc8651bbfb206096eab443e889a0f593978cedd0983","artifact":"reference.json","scope":"252 aligned synthetic session returns, seven comparator checks, three separate held-long cash checks. No product execution."},
+  "records":[
+    {
+      "id":"GA-2026-10-31-2","alias":"BH-2026-10-21-2 / REVIEW-24","decision":"keep direct fix; coupled acceptance pending","severity":"Medium for original omission","confidence":"high for source and existing aggregate direct test evidence",
+      "expected":"At event date take settlement divided by last known pre-event close minus one for qualifying member; drop later marks even if supplied.",
+      "reason":"The merged helper uses the latest prior price and membership at that prior close. Tests distinguish an event with no bar, changing prior marks, nonmember, held and unheld names, and subsequent bars. The pinned source restores the intended comparator.",
+      "controls":["test_benchmark_delistings.py:85–135","test_benchmark_delistings.py:151–226","peer historical old-source failure and #58 postmerge pass"],
+      "change_condition":"Untouched product settlement vs no-event at exact pinned source, through daily.csv, metrics, verdict and recorded presentation, with other check statuses captured."
+    },
+    {
+      "id":"GA-2026-12-02-1","decision":"keep existing open, advance benchmark-gate scope","severity":"Medium","priority":"P2","confidence":"high for pinned contract/dataflow and conditional arithmetic, qualified product acceptance pending",
+      "expected":"Nonzero settlement and market mark must express compatible price/quantity and currency units. Consumers must be able to verify or refuse unknown units.",
+      "reason":"CLI event schema requires only date, instrument and settlement_price; the same number enters adjusted-share cash and the universe comparator unchanged. The manifest copies the supplied event without a unit qualifier. A conditional mixed-basis value can change an optional gate while the portfolio is held fixed.",
+      "observed":"Reference with B-only portfolio and 252 aligned returns yields IR -14.330514 absent, +0.763224 matched nonzero, -1.316863 incompatible raw, +0.810509 zero. Value signs are synthetic only. A second held long example reconciles cash 600 vs 1,300 and realized P&L -400 vs +300.",
+      "corroboration":"Independent reviewer derived separate held-A 60-session, same-basis and incompatible-basis arithmetic, including invariance under consistent adjusted rescaling. Main model holds B to isolate comparator effects.",
+      "source":"strategy-evaluation/src/invest_evaluation/cli.py:121–136,224–225,263–305; engine.py:124–190,618–655,803–810; validation.py:192–218",
+      "change_condition":"Matched, mixed, zero and no-event product matrix in clean locked runtime. Preserve admissible same-basis inputs; prove explicit unit metadata and fail-before-output for incompatible values under the correction."
+    },
+    {
+      "id":"INV-PR58-O1","decision":"retain known low wording issue","reason":"Evaluator README paragraph describes ordinary benchmark returns and omits the documented universe settlement exception. The authoritative metrics definition and direct fixture agree. The author acknowledged the wording follow-up.",
+      "evidence":"https://github.com/sasasqt/invest/pull/58#issuecomment-6927869422",
+      "change_condition":"README names the event-session/last-close exception or explicitly limits no-multi-session sentence to the external comparator."
+    },
+    {
+      "id":"evaluation-settlement-prewindow-denominator-defect","decision":"drop",
+      "reason":"METRICS.md:125 expressly puts the whole settlement change on event date even when the last close is before the evaluation window; the direct tests support the first-day convention. Dated policy discussion is historical.",
+      "counterfactual":"An authoritative different adopted convention, or an exact product result violating the current window rule, would reopen this candidate."
+    },
+    {
+      "id":"evaluation-settlement-direct-full-verdict-flip","decision":"drop",
+      "reason":"Only the optional benchmark check changes in the synthetic fixed-portfolio reference. Solvency, sample, bootstrap, DSR and enabled scenarios still determine the overall result.",
+      "counterfactual":"Qualified paired CLI results prove every other check passes and independently verify the full outcome changes while relevant configuration is identical."
+    },
+    {
+      "id":"evaluation-settlement-direct-external-series-change","decision":"drop",
+      "reason":"The external series comes from a separately validated instrument, without the settlement events. Its relative metrics can change via portfolio returns, which is a different mechanism.",
+      "counterfactual":"Identical portfolio and external series but changed external relative output solely from changing the event would reopen the claim."
+    }
+  ],
+  "closing":"Checked input shape, cash, last-mark return, active alignment, optional gate, written tables and text. Outstanding checks: qualified paired CLI with a non-held settled member and exact output reconstruction; explicit unit/source acceptance including long and short; first-session and missing-mark controls in real product."
+}

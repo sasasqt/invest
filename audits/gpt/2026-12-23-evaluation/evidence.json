@@ -1,0 +1,127 @@
+{
+  "run_id": "2026-12-23-evaluation",
+  "date": "2026-12-23",
+  "source_sha": "1d06cd49704ccb706a9994dae0589154694de1bc",
+  "source_tree": "d51a60b103dbe0d20eabf25d265854abedef30b7",
+  "source_at_report_preparation": "1d06cd49704ccb706a9994dae0589154694de1bc",
+  "prior_output": "ee4dd7c2ea4a624f239dd684625d534e2ce1e874",
+  "started_checkpoint": "cd3f426d91ab481a6f724f64f465549313114090",
+  "protocol_commit": "bab6ba12399787496ba1108a9a368e00f8643441",
+  "peer_sha": "4f1a834c1ad92d9248b6fab13b3f7374189ee520",
+  "peer_report": "2026-11-29 earlier main, 24 days old",
+  "standard_ci": {
+    "source_sha": "1d06cd49704ccb706a9994dae0589154694de1bc",
+    "run_id": 49475065589,
+    "observed_date": "2026-12-15",
+    "rechecked_date": "2026-12-23",
+    "strict_mypy_files": 37,
+    "passed_per_lane": 1607,
+    "skipped_per_lane": 1,
+    "coverage_combined_pct": 97.06,
+    "floor_failures": 0,
+    "jobs": [
+      152304529298,
+      152304529268
+    ],
+    "standalone_evaluation": {
+      "job": 152304529249,
+      "passed": 411
+    }
+  },
+  "ci_logs": [
+    {
+      "id": 152304529298,
+      "lines": [
+        "2026-12-15T05:56:35.2689065Z [command]/usr/bin/git log -1 --format=%H",
+        "2026-12-15T05:56:35.2716660Z 1d06cd49704ccb706a9994dae0589154694de1bc",
+        "2026-12-15T05:56:38.8571736Z ##[group]Run uv run mypy data-pipeline/data-preparation/src data-mining-framework/src strategy-evaluation/src scripts tests/type_checks",
+        "2026-12-15T05:56:38.8573150Z \u001b[36;1muv run mypy data-pipeline/data-preparation/src data-mining-framework/src strategy-evaluation/src scripts tests/type_checks\u001b[0m",
+        "2026-12-15T05:56:43.1941415Z Success: no issues found in 37 source files",
+        "2026-12-15T05:56:43.2217096Z ##[group]Run uv run pytest --cov=invest_data --cov=invest_mining --cov=invest_evaluation --cov-branch --cov-report=term-missing",
+        "2026-12-15T05:56:43.2218666Z \u001b[36;1muv run pytest --cov=invest_data --cov=invest_mining --cov=invest_evaluation --cov-branch --cov-report=term-missing\u001b[0m",
+        "2026-12-15T06:09:26.5555632Z 1607 passed, 1 skipped in 761.25s (0:12:41)",
+        "2026-12-15T06:09:27.6950190Z coverage floors: 0 failure(s), total 97.06%"
+      ],
+      "bytes": 31631
+    },
+    {
+      "id": 152304529268,
+      "lines": [
+        "2026-12-15T05:56:39.7215674Z [command]/usr/bin/git log -1 --format=%H",
+        "2026-12-15T05:56:39.7232426Z 1d06cd49704ccb706a9994dae0589154694de1bc",
+        "2026-12-15T05:56:43.7540954Z ##[group]Run uv run mypy data-pipeline/data-preparation/src data-mining-framework/src strategy-evaluation/src scripts tests/type_checks",
+        "2026-12-15T05:56:43.7541649Z \u001b[36;1muv run mypy data-pipeline/data-preparation/src data-mining-framework/src strategy-evaluation/src scripts tests/type_checks\u001b[0m",
+        "2026-12-15T05:56:47.1553741Z Success: no issues found in 37 source files",
+        "2026-12-15T05:56:47.1675421Z ##[group]Run uv run pytest --cov=invest_data --cov=invest_mining --cov=invest_evaluation --cov-branch --cov-report=term-missing",
+        "2026-12-15T05:56:47.1676248Z \u001b[36;1muv run pytest --cov=invest_data --cov=invest_mining --cov=invest_evaluation --cov-branch --cov-report=term-missing\u001b[0m",
+        "2026-12-15T06:04:22.5394733Z 1607 passed, 1 skipped in 453.73s (0:07:33)",
+        "2026-12-15T06:04:23.1809559Z coverage floors: 0 failure(s), total 97.06%"
+      ],
+      "bytes": 31628
+    },
+    {
+      "id": 152304529249,
+      "lines": [
+        "2026-12-15T05:56:35.2161219Z [command]/usr/bin/git log -1 --format=%H",
+        "2026-12-15T05:56:35.2188297Z 1d06cd49704ccb706a9994dae0589154694de1bc",
+        "2026-12-15T05:58:56.5529958Z 411 passed in 135.82s (0:02:15)"
+      ],
+      "bytes": 20867
+    }
+  ],
+  "merged_prs": {
+    "39": "613ed5b20c27b4bb8dbbeeec49ef0e88acf4c1c8",
+    "51": "e79f0dcb5b7b9ec7c675e57d806ae4e816521003",
+    "58": "5fca7eb3d19be42d91930faafcd39d2e5c6e8bac"
+  },
+  "encoding_scope": "Pinned three synthetic non-UTF-8 CSV fixtures and existing aggregate results. No individual transcript or fresh repeat.",
+  "isolated": {
+    "status": "blocked, not run",
+    "workflow_blob": "535399e4583266314fcf09a93fca6a61dd341d4d",
+    "runner_candidate_tree": "d51a60b103dbe0d20eabf25d265854abedef30b7",
+    "actual_runner_sha": null,
+    "known_blocker": "INV-PR32-001",
+    "known_blocked_runner": "a73149d3cf8df7c133ea436a7787c5d5a2dc88b5",
+    "notes": "Same-source listing shows only standard CI. Dispatch listing empty, no authorized dispatch capability exposed, no new job."
+  },
+  "windows": {
+    "open": [
+      "REVIEW-40",
+      "REVIEW-41"
+    ],
+    "owner": "engineering",
+    "pr_head": "448fa537cc156ff7dfb71e5b9996b690a06208e1",
+    "historical_merge": "ff626ba1c1c00c2ab4dbea31287966775dc90d2c",
+    "historical_job": 138748119619,
+    "limits": "Native preview replay/refusal, no raw successful append or direct date-capture bytes."
+  },
+  "inventory": {
+    "tracked_files": 170,
+    "changed_paths": 0,
+    "new_paths": 0,
+    "removed_paths": 0,
+    "known_unread_lines": 32052,
+    "unread_paths": 105,
+    "unknown_line_counts": 5,
+    "new_semantic_lines": 472,
+    "helper_scope_lines": 2389,
+    "helper_overlap_lines": 1162
+  },
+  "missing_history_preserved": 7,
+  "weekly": "W51 exists, W52 not yet due",
+  "runner_compute": 0,
+  "product_tests_new": 0,
+  "helper_count": 1,
+  "verifier_b": 0,
+  "model": null,
+  "effort": null,
+  "prepared_utc": "2026-12-23T02:09:09+00:00",
+  "started_utc": "2026-12-23T02:00:45Z",
+  "elapsed_wall_seconds": 504,
+  "plan_minutes": [
+    20,
+    70,
+    30
+  ],
+  "runtime_note": "Elapsed is from supplied run start; model compute and execution-memory health unavailable."
+}
