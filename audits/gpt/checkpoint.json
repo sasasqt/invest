@@ -56,12 +56,14 @@
       "evidence": "2026-12-23-evaluation/evidence.json"
     },
     "report": {
-      "status": "prepared",
-      "evidence": "2026-12-23.md"
+      "status": "done",
+      "evidence": "2026-12-23.md",
+      "commit": "cde7bdbdac1ea2e2e40a93f59c1484a22bc6b6ec"
     },
     "publication": {
-      "status": "prepared",
-      "evidence": "2026-12-23-evaluation/publication.json"
+      "status": "published_verified",
+      "evidence": "2026-12-23-evaluation/publication.json",
+      "verified_commit": "cde7bdbdac1ea2e2e40a93f59c1484a22bc6b6ec"
     }
   },
   "status": "Bounded static review complete; qualified product acceptance pending. Audit incomplete.",
@@ -3741,7 +3743,9 @@
       ],
       "next": "On a genuinely qualified current-source runner, compare same-basis settlement, no event, and incompatible nonzero payout across daily, metrics, verdict and report. Record the optional universe check separately from full verdict; retain prior #64 open-fill/volume queue.",
       "prepared_utc": "2026-12-23T02:09:09+00:00",
-      "publication_status": "prepared"
+      "publication_status": "published_verified",
+      "publication_commit": "cde7bdbdac1ea2e2e40a93f59c1484a22bc6b6ec",
+      "completed_utc": "2026-12-23T02:09:54Z"
     }
   ],
   "latest_current_run_evidence": "2026-12-23-evaluation/evidence.json",
@@ -18957,7 +18961,9 @@
           "GA-2026-12-02-1",
           "INV-PR58-O1"
         ],
-        "next": "On a genuinely qualified current-source runner, compare same-basis settlement, no event, and incompatible nonzero payout across daily, metrics, verdict and report. Record the optional universe check separately from full verdict; retain prior #64 open-fill/volume queue."
+        "next": "On a genuinely qualified current-source runner, compare same-basis settlement, no event, and incompatible nonzero payout across daily, metrics, verdict and report. Record the optional universe check separately from full verdict; retain prior #64 open-fill/volume queue.",
+        "publication_commit": "cde7bdbdac1ea2e2e40a93f59c1484a22bc6b6ec",
+        "completed_utc": "2026-12-23T02:09:54Z"
       }
     ],
     "shared_controls": {
@@ -19163,13 +19169,14 @@
     "current_unread_paths": 69
   },
   "prepared_utc": "2026-12-23T02:09:09+00:00",
-  "elapsed_wall_seconds_from_supplied_run_context": 504,
+  "elapsed_wall_seconds_from_supplied_run_context": 549,
   "elapsed_clock_limitation": "Wall-clock difference from scheduled run start; not exclusive model/tool CPU.",
   "delivery_observation": {
     "date": "2026-12-23",
     "source_sha": "1d06cd49704ccb706a9994dae0589154694de1bc",
     "outcome": "main unchanged at pre-publication read",
-    "evidence": "2026-12-23-evaluation/evidence.json"
+    "evidence": "2026-12-23-evaluation/evidence.json",
+    "main_at_verification": "1d06cd49704ccb706a9994dae0589154694de1bc"
   },
   "prior_run_snapshots": [
     {
@@ -21374,7 +21381,7 @@
     "model": null,
     "effort": null,
     "peer_sha": "4f1a834c1ad92d9248b6fab13b3f7374189ee520",
-    "publication_status": "prepared",
+    "publication_status": "published_verified",
     "scope_counts": {
       "tracked_files": 170,
       "changed_paths": 0,
@@ -21386,7 +21393,10 @@
       "new_semantic_lines": 472,
       "helper_scope_lines": 2389,
       "helper_overlap_lines": 1162
-    }
+    },
+    "publication_receipt": "2026-12-23-evaluation/publication.json",
+    "verified_report_commit": "cde7bdbdac1ea2e2e40a93f59c1484a22bc6b6ec",
+    "completed_utc": "2026-12-23T02:09:54Z"
   },
   "publication_history": [
     {
@@ -24504,12 +24514,139 @@
         "audits/gpt/state.json": "2d39395c5acd2cd67bf7106252a8d35f7a6bfa67",
         "audits/gpt/validation.csv": "cbf4a4116b7a9a455ba57f58b1e04c556a18db0d"
       }
+    },
+    {
+      "date": "2026-12-23",
+      "run_id": "2026-12-23-evaluation",
+      "status": "published_verified",
+      "branch": "gpt/repo-audits",
+      "report_commit": "cde7bdbdac1ea2e2e40a93f59c1484a22bc6b6ec",
+      "report_url": "https://github.com/sasasqt/invest/blob/cde7bdbdac1ea2e2e40a93f59c1484a22bc6b6ec/audits/gpt/2026-12-23.md",
+      "evidence_url": "https://github.com/sasasqt/invest/blob/cde7bdbdac1ea2e2e40a93f59c1484a22bc6b6ec/audits/gpt/2026-12-23-evaluation/evidence.json",
+      "parent": "cd3f426d91ab481a6f724f64f465549313114090",
+      "tree": "51fbe8064e13b6c2a5c21cbe3435220c37f9e917",
+      "started_checkpoint_commit": "cd3f426d91ab481a6f724f64f465549313114090",
+      "verified_utc": "2026-12-23T02:09:54Z",
+      "elapsed_seconds_from_supplied_start": 549,
+      "audited_sha": "1d06cd49704ccb706a9994dae0589154694de1bc",
+      "source_final": "1d06cd49704ccb706a9994dae0589154694de1bc",
+      "changed_paths": [
+        "audits/gpt/2026-12-23-evaluation/acceptance.json",
+        "audits/gpt/2026-12-23-evaluation/evidence.json",
+        "audits/gpt/2026-12-23-evaluation/independent-reference.py",
+        "audits/gpt/2026-12-23-evaluation/independent-reference.txt",
+        "audits/gpt/2026-12-23-evaluation/methods.json",
+        "audits/gpt/2026-12-23-evaluation/reading.json",
+        "audits/gpt/2026-12-23-evaluation/reference.json",
+        "audits/gpt/2026-12-23-evaluation/reference.py",
+        "audits/gpt/2026-12-23-evaluation/reviewer1-initial.md",
+        "audits/gpt/2026-12-23-evaluation/reviewer2-crossover.md",
+        "audits/gpt/2026-12-23-evaluation/reviewer2-initial.md",
+        "audits/gpt/2026-12-23-evaluation/verification.json",
+        "audits/gpt/2026-12-23.md",
+        "audits/gpt/checkpoint.json",
+        "audits/gpt/coverage-map.json",
+        "audits/gpt/coverage-map.md",
+        "audits/gpt/coverage.csv",
+        "audits/gpt/cross-check.md",
+        "audits/gpt/exploration.json",
+        "audits/gpt/findings.json",
+        "audits/gpt/findings.md",
+        "audits/gpt/state.json",
+        "audits/gpt/validation.csv"
+      ],
+      "verified_blobs": {
+        "audits/gpt/2026-12-23-evaluation/acceptance.json": "f9c9aff8cb5f1e08bc96643197dd195c849a6e1e",
+        "audits/gpt/2026-12-23-evaluation/evidence.json": "2566d425a2857336f912e745da62343586d871eb",
+        "audits/gpt/2026-12-23-evaluation/independent-reference.py": "06f38baf5df1f16539d800323facbf089777486f",
+        "audits/gpt/2026-12-23-evaluation/independent-reference.txt": "44ca4cbf342e0ccdfcfac1d8d0a9326bfd20bf57",
+        "audits/gpt/2026-12-23-evaluation/methods.json": "f0ce3856a024e2c2c9753d5928c323bf4af50e18",
+        "audits/gpt/2026-12-23-evaluation/reading.json": "6401e05b646565b106a1cb1e9ee701923b15d8cc",
+        "audits/gpt/2026-12-23-evaluation/reference.json": "be7be24244e413b270000e700d357e99d2dbb841",
+        "audits/gpt/2026-12-23-evaluation/reference.py": "7ed35bc28f804d9d69f7eeb0c8e114f0cb458366",
+        "audits/gpt/2026-12-23-evaluation/reviewer1-initial.md": "54e5430f5d450f605ec233aac4a45d33fddd850d",
+        "audits/gpt/2026-12-23-evaluation/reviewer2-crossover.md": "19f98eb21b7298803e5b3d9b701dec2bae2c7d49",
+        "audits/gpt/2026-12-23-evaluation/reviewer2-initial.md": "ed66c7c408e081241f76282f1428e652840eabb4",
+        "audits/gpt/2026-12-23-evaluation/verification.json": "cc9158d56d6524b085fec6fb383479b2307692d8",
+        "audits/gpt/2026-12-23.md": "cab9ff379b39a1a52fa7ce9e79acac9e218bd3d7",
+        "audits/gpt/checkpoint.json": "70b90e4366ebed2dea6b9f96d0113e22fc6f7e74",
+        "audits/gpt/coverage-map.json": "a6c9e7fc0445a891688b7ea307e6fa871c0d0344",
+        "audits/gpt/coverage-map.md": "c436818bc8265d69e18304d738f50536e43ec947",
+        "audits/gpt/coverage.csv": "3528603816eb0b39f9aa15001697f6361fc92257",
+        "audits/gpt/cross-check.md": "f152cd77fd278d436e072ce90bd169f25ed93bdf",
+        "audits/gpt/exploration.json": "8467a95c2265ad2216c53a47482b428dff6c9c92",
+        "audits/gpt/findings.json": "b005ee2fbcccb15e19ab9039e841213d3ffb80e2",
+        "audits/gpt/findings.md": "4c6c5d9686e96d2e00cf8ab51c9e1a307c5738b5",
+        "audits/gpt/state.json": "70b90e4366ebed2dea6b9f96d0113e22fc6f7e74",
+        "audits/gpt/validation.csv": "3d2141235d2c516891a925b02b19284ded13ca95"
+      }
     }
   ],
   "publication_current_run": {
-    "status": "prepared",
-    "report": "2026-12-23.md",
-    "evidence": "2026-12-23-evaluation/evidence.json"
+    "date": "2026-12-23",
+    "run_id": "2026-12-23-evaluation",
+    "status": "published_verified",
+    "branch": "gpt/repo-audits",
+    "report_commit": "cde7bdbdac1ea2e2e40a93f59c1484a22bc6b6ec",
+    "report_url": "https://github.com/sasasqt/invest/blob/cde7bdbdac1ea2e2e40a93f59c1484a22bc6b6ec/audits/gpt/2026-12-23.md",
+    "evidence_url": "https://github.com/sasasqt/invest/blob/cde7bdbdac1ea2e2e40a93f59c1484a22bc6b6ec/audits/gpt/2026-12-23-evaluation/evidence.json",
+    "parent": "cd3f426d91ab481a6f724f64f465549313114090",
+    "tree": "51fbe8064e13b6c2a5c21cbe3435220c37f9e917",
+    "started_checkpoint_commit": "cd3f426d91ab481a6f724f64f465549313114090",
+    "verified_utc": "2026-12-23T02:09:54Z",
+    "elapsed_seconds_from_supplied_start": 549,
+    "audited_sha": "1d06cd49704ccb706a9994dae0589154694de1bc",
+    "source_final": "1d06cd49704ccb706a9994dae0589154694de1bc",
+    "changed_paths": [
+      "audits/gpt/2026-12-23-evaluation/acceptance.json",
+      "audits/gpt/2026-12-23-evaluation/evidence.json",
+      "audits/gpt/2026-12-23-evaluation/independent-reference.py",
+      "audits/gpt/2026-12-23-evaluation/independent-reference.txt",
+      "audits/gpt/2026-12-23-evaluation/methods.json",
+      "audits/gpt/2026-12-23-evaluation/reading.json",
+      "audits/gpt/2026-12-23-evaluation/reference.json",
+      "audits/gpt/2026-12-23-evaluation/reference.py",
+      "audits/gpt/2026-12-23-evaluation/reviewer1-initial.md",
+      "audits/gpt/2026-12-23-evaluation/reviewer2-crossover.md",
+      "audits/gpt/2026-12-23-evaluation/reviewer2-initial.md",
+      "audits/gpt/2026-12-23-evaluation/verification.json",
+      "audits/gpt/2026-12-23.md",
+      "audits/gpt/checkpoint.json",
+      "audits/gpt/coverage-map.json",
+      "audits/gpt/coverage-map.md",
+      "audits/gpt/coverage.csv",
+      "audits/gpt/cross-check.md",
+      "audits/gpt/exploration.json",
+      "audits/gpt/findings.json",
+      "audits/gpt/findings.md",
+      "audits/gpt/state.json",
+      "audits/gpt/validation.csv"
+    ],
+    "verified_blobs": {
+      "audits/gpt/2026-12-23-evaluation/acceptance.json": "f9c9aff8cb5f1e08bc96643197dd195c849a6e1e",
+      "audits/gpt/2026-12-23-evaluation/evidence.json": "2566d425a2857336f912e745da62343586d871eb",
+      "audits/gpt/2026-12-23-evaluation/independent-reference.py": "06f38baf5df1f16539d800323facbf089777486f",
+      "audits/gpt/2026-12-23-evaluation/independent-reference.txt": "44ca4cbf342e0ccdfcfac1d8d0a9326bfd20bf57",
+      "audits/gpt/2026-12-23-evaluation/methods.json": "f0ce3856a024e2c2c9753d5928c323bf4af50e18",
+      "audits/gpt/2026-12-23-evaluation/reading.json": "6401e05b646565b106a1cb1e9ee701923b15d8cc",
+      "audits/gpt/2026-12-23-evaluation/reference.json": "be7be24244e413b270000e700d357e99d2dbb841",
+      "audits/gpt/2026-12-23-evaluation/reference.py": "7ed35bc28f804d9d69f7eeb0c8e114f0cb458366",
+      "audits/gpt/2026-12-23-evaluation/reviewer1-initial.md": "54e5430f5d450f605ec233aac4a45d33fddd850d",
+      "audits/gpt/2026-12-23-evaluation/reviewer2-crossover.md": "19f98eb21b7298803e5b3d9b701dec2bae2c7d49",
+      "audits/gpt/2026-12-23-evaluation/reviewer2-initial.md": "ed66c7c408e081241f76282f1428e652840eabb4",
+      "audits/gpt/2026-12-23-evaluation/verification.json": "cc9158d56d6524b085fec6fb383479b2307692d8",
+      "audits/gpt/2026-12-23.md": "cab9ff379b39a1a52fa7ce9e79acac9e218bd3d7",
+      "audits/gpt/checkpoint.json": "70b90e4366ebed2dea6b9f96d0113e22fc6f7e74",
+      "audits/gpt/coverage-map.json": "a6c9e7fc0445a891688b7ea307e6fa871c0d0344",
+      "audits/gpt/coverage-map.md": "c436818bc8265d69e18304d738f50536e43ec947",
+      "audits/gpt/coverage.csv": "3528603816eb0b39f9aa15001697f6361fc92257",
+      "audits/gpt/cross-check.md": "f152cd77fd278d436e072ce90bd169f25ed93bdf",
+      "audits/gpt/exploration.json": "8467a95c2265ad2216c53a47482b428dff6c9c92",
+      "audits/gpt/findings.json": "b005ee2fbcccb15e19ab9039e841213d3ffb80e2",
+      "audits/gpt/findings.md": "4c6c5d9686e96d2e00cf8ab51c9e1a307c5738b5",
+      "audits/gpt/state.json": "70b90e4366ebed2dea6b9f96d0113e22fc6f7e74",
+      "audits/gpt/validation.csv": "3d2141235d2c516891a925b02b19284ded13ca95"
+    }
   },
   "remaining_work_current_visit": [
     "On a genuinely qualified current-source runner, compare same-basis settlement, no event, and incompatible nonzero payout across daily, metrics, verdict and report. Record the optional universe check separately from full verdict; retain prior #64 open-fill/volume queue."
@@ -24551,7 +24688,7 @@
       ]
     }
   ],
-  "completed_utc": "2026-12-22T02:12:53Z",
+  "completed_utc": "2026-12-23T02:09:54Z",
   "current_standard_ci": {
     "source_sha": "1d06cd49704ccb706a9994dae0589154694de1bc",
     "run_id": 49475065589,
