@@ -1,29 +1,29 @@
 {
-  "run_id": "2026-12-23-evaluation",
+  "run_id": "2026-12-24-integration",
   "planned_percent": {
-    "exploitation": 70,
-    "exploration": 30
+    "exploitation": 50,
+    "exploration": 50
   },
   "actual_primary_unique_lines": {
-    "exploitation": 211,
-    "exploration": 95,
-    "mandatory": 929,
-    "common": 158
+    "exploitation": 106,
+    "exploration": 117,
+    "mandatory": 512,
+    "common": 192
   },
   "new_verified_distinct_root_causes": {
-    "exploitation": 0,
+    "exploitation": 1,
     "exploration": 0
   },
-  "evidence_scope": "Up to four comparable evaluation visits with exact denominators. Known roots receive no new discovery credit.",
+  "evidence_scope": "One confirmed static recovery root; no research or runtime yield counted.",
   "pooled_rates_per_1000_lines": {
-    "exploitation": 1.148105625717566,
-    "exploration": 0.0
+    "exploitation": 6.430868167202572,
+    "exploration": 1.7889087656529516
   },
   "runs": 2,
   "completed_full_audits": 0,
   "next_planned_percent": {
-    "exploitation": 70,
-    "exploration": 30
+    "exploitation": 60,
+    "exploration": 40
   },
   "last_four_completed_runs": [
     {
@@ -869,20 +869,21 @@
   ],
   "helper_overlap": 1165,
   "selection": {
-    "seed_sha256": "26e2652b0ec902832400bdc36a7c839e007eae3ac0ba8806277e92864148ac77",
+    "seed_sha256": "f02c3d16039faf434242a4079d9c984e8cb7f7d5d88c4986aca03bd89c38cce6",
     "eligible": [
-      "strategy-evaluation/tests/test_coverage_reporting.py",
-      "strategy-evaluation/tests/test_metrics.py",
-      "strategy-evaluation/tests/test_quantiles.py",
-      "strategy-evaluation/tests/test_stats_and_cli.py"
+      "data-pipeline/data-preparation/tests/test_yahoo.py",
+      "tests/test_pipeline.py",
+      "tests/test_save_run.py"
     ],
-    "index": 3,
-    "draw": "strategy-evaluation/tests/test_stats_and_cli.py",
-    "lens": "Terminal settlement, invalid Sharpe evidence and CLI report handoff."
+    "index": 1,
+    "draw": "tests/test_pipeline.py",
+    "lens": "Process-loss recovery and publication-state observability; unusually terminated writer, not a caught exception",
+    "neglected_slice": "strategy-evaluation/src/invest_evaluation/quantiles.py:1–41 and coverage-floor command entry and path normalization",
+    "peer_exact_range_compatibility": "unavailable"
   },
   "actual_percent": {
-    "exploitation": 68.95424836601308,
-    "exploration": 31.045751633986928
+    "exploitation": 47.53363228699551,
+    "exploration": 52.46636771300449
   },
   "limitations": "Primary allocations count main unique ranges for the visit. Independent ranges are tracked separately and excluded. Mandatory lines are outside the split.",
   "rotation_v3_visits": [
@@ -10186,9 +10187,71 @@
         "exploitation": 70,
         "exploration": 30
       }
+    },
+    {
+      "date": "2026-12-24",
+      "run_id": "2026-12-24-integration",
+      "source_sha": "1d06cd49704ccb706a9994dae0589154694de1bc",
+      "field": "integration",
+      "planned_percent": {
+        "exploitation": 50,
+        "exploration": 50
+      },
+      "actual_discretionary_unique_lines": {
+        "exploitation": 106,
+        "exploration": 117,
+        "mandatory": 512,
+        "common": 192
+      },
+      "new_verified_distinct_roots": {
+        "exploitation": 1,
+        "exploration": 0
+      },
+      "evidence": "2026-12-24-integration/reading.json",
+      "selection": {
+        "seed_sha256": "f02c3d16039faf434242a4079d9c984e8cb7f7d5d88c4986aca03bd89c38cce6",
+        "eligible": [
+          "data-pipeline/data-preparation/tests/test_yahoo.py",
+          "tests/test_pipeline.py",
+          "tests/test_save_run.py"
+        ],
+        "index": 1,
+        "draw": "tests/test_pipeline.py",
+        "lens": "Process-loss recovery and publication-state observability; unusually terminated writer, not a caught exception",
+        "neglected_slice": "strategy-evaluation/src/invest_evaluation/quantiles.py:1–41 and coverage-floor command entry and path normalization",
+        "peer_exact_range_compatibility": "unavailable"
+      },
+      "research": "not scheduled",
+      "actual_percent": {
+        "exploitation": 47.53363228699551,
+        "exploration": 52.46636771300449
+      },
+      "pooled_eligible_visits": 4,
+      "pooled_dates": [
+        "2026-12-03",
+        "2026-12-10",
+        "2026-12-17",
+        "2026-12-24"
+      ],
+      "pooled_lines": {
+        "exploitation": 311,
+        "exploration": 559
+      },
+      "pooled_roots": {
+        "exploitation": 2,
+        "exploration": 1
+      },
+      "pooled_rates_per_1000_lines": {
+        "exploitation": 6.430868167202572,
+        "exploration": 1.7889087656529516
+      },
+      "next_percent": {
+        "exploitation": 60,
+        "exploration": 40
+      }
     }
   ],
-  "date": "2026-12-23",
+  "date": "2026-12-24",
   "note": "Research allocations retained separately",
   "latest_research_non_code_visit": {
     "date": "2026-12-13",

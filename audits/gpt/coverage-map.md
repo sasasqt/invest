@@ -65,3 +65,7 @@ Per-file branch-enabled CI data and floors are available in the linked job. Comb
 #### 23 December 2026 · Settlement accounting and benchmark checks
 
 170 unchanged tracked paths. 472 newly covered lines; 32,052 known unread lines across 105 paths and 5 unknown or nonapplicable line counts. [Exact ranges](2026-12-23-evaluation/reading.json)
+
+#### 24 December 2026 · RECORD interruption and retry
+
+170 tracked files. 214 newly covered unique lines, 31,838 known unread lines across 103 paths, 5 unknown or nonapplicable line counts. 96 paths have a recorded semantic review within 28 days; 63 have no current semantic interval. Peer-compatible union unavailable. [Exact ranges](2026-12-24-integration/reading.json)

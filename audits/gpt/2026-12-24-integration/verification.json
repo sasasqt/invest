@@ -1,0 +1,112 @@
+{
+  "confirmation": {
+    "id": "GA-2026-12-24-1",
+    "kind": "defect",
+    "category": "integration/record publication recovery",
+    "severity": "Low",
+    "priority": "P3",
+    "confidence": "high in static scope",
+    "status": "new/open",
+    "evidence_label": "confirmed static contract and OS behavior; untouched product execution pending",
+    "fingerprint": "defect:scripts/save_run.py:interrupted-publication-leaves-empty-final-reservation-and-blocks-retry",
+    "first_seen": "2026-12-24",
+    "source_sha": "1d06cd49704ccb706a9994dae0589154694de1bc",
+    "source_links": [
+      "https://github.com/sasasqt/invest/blob/1d06cd49704ccb706a9994dae0589154694de1bc/scripts/save_run.py#L251-L265",
+      "https://github.com/sasasqt/invest/blob/1d06cd49704ccb706a9994dae0589154694de1bc/scripts/historical_workflow.sh#L48-L57",
+      "https://github.com/sasasqt/invest/blob/1d06cd49704ccb706a9994dae0589154694de1bc/DESIGN_BY_CONTRACT.md#L31-L40"
+    ],
+    "summary": "Abrupt interruption between POSIX destination reservation and rename can leave an empty RECORD that both entry points refuse on retry.",
+    "scope": "Recoverability and final-directory completeness. No observed archive corruption, metric change, or loss of the complete workflow OUT. Static native-Windows path differs.",
+    "evidence": [
+      "2026-12-24-integration/verification.json",
+      "2026-12-24-integration/reservation-model.json"
+    ],
+    "observed": "Two same-signature SIGKILL boundary failures and before/after controls in an audit-only Linux filesystem reference; a second reviewer independently confirmed phase behavior.",
+    "correction": "Make absence/completeness and retry semantics explicit. A recovery mechanism must preserve pre-existing directories and use positive reservation ownership; emptiness alone is insufficient.",
+    "acceptance": "On an isolated exact-source POSIX runner, interrupt a synthetic recorder invocation before reservation, at the reserved-to-promoted boundary and after promotion. Repeat the boundary twice; assert final record absent/retryable or complete, all required files and decompressed bytes agree, and the ledger is unchanged. Check same-destination retry, ordinary caught rename failure, and caller-owned empty/nonempty destinations. Separately test direct save of complete OUT to fresh DEST and native Windows.",
+    "history": [
+      {
+        "date": "2026-12-24",
+        "source_sha": "1d06cd49704ccb706a9994dae0589154694de1bc",
+        "status": "confirmed static",
+        "evidence": "2026-12-24-integration/verification.json"
+      }
+    ]
+  },
+  "root_cause_disposition": "Keep",
+  "reviewer_1": "Low with a repeated Linux reference",
+  "verifier_a_initial": "Medium provisional due to blocked same-name wrapper recovery",
+  "verifier_a_crossover": "Low after validating retained complete OUT can feed direct save to a fresh destination",
+  "verifier_b": "Low based on the pinned direct-save interface and same-settings retry’s documented pre-publication scope",
+  "severity_change_condition": "A supported existence-only consumer with material downstream effect, or a required original-name workflow lacking recovery.",
+  "source_deciding_check": [
+    "https://github.com/sasasqt/invest/blob/1d06cd49704ccb706a9994dae0589154694de1bc/scripts/save_run.py#L218-L257",
+    "https://github.com/sasasqt/invest/blob/1d06cd49704ccb706a9994dae0589154694de1bc/scripts/historical_workflow.sh#L143-L181",
+    "https://github.com/sasasqt/invest/blob/1d06cd49704ccb706a9994dae0589154694de1bc/docs/HISTORICAL_BASELINE.md#L5-L14"
+  ],
+  "repeated_filesystem_reference": [
+    {
+      "phase": "before",
+      "final_state": "absent",
+      "existence_precheck_refuses": false,
+      "synthetic_readme_in_stage": true,
+      "child_exit": -9
+    },
+    {
+      "phase": "reserved",
+      "final_state": "empty",
+      "existence_precheck_refuses": true,
+      "synthetic_readme_in_stage": true,
+      "child_exit": -9
+    },
+    {
+      "phase": "reserved",
+      "final_state": "empty",
+      "existence_precheck_refuses": true,
+      "synthetic_readme_in_stage": true,
+      "child_exit": -9
+    },
+    {
+      "phase": "promoted",
+      "final_state": "complete",
+      "existence_precheck_refuses": true,
+      "synthetic_readme_in_stage": false,
+      "child_exit": -9
+    }
+  ],
+  "note": "Runtime observation is a standalone stdlib Linux filesystem model. Product reproduction pending.",
+  "checked_siblings": [
+    "Yahoo reservation before I/O (separate RA-2026-11-08-1 Windows issue)",
+    "The recorder’s native Windows branch",
+    "Quantile report, saved table and archived renderer inputs",
+    "Caught-error cleanup and existing-directory test"
+  ],
+  "known_distinct_ids": [
+    "REVIEW-06",
+    "REVIEW-07",
+    "REVIEW-17/K3",
+    "GA-2026-12-03-1",
+    "GA-2026-12-10-1",
+    "GA-2026-12-17-1",
+    "RA-2026-11-08-1"
+  ],
+  "unchecked": [
+    "Untouched POSIX stop and retry",
+    "Native Windows saver and Git Bash wrapper separately",
+    "Provider-free Yahoo reservation interruption and existence-only consumers"
+  ],
+  "dropped": [
+    {
+      "id": "GA-2026-12-24-D1",
+      "rationale": "Native Windows branch skips public destination mkdir; emulation and older preview do not establish native crash behavior.",
+      "counterfactual": "Native recorder retry-blocking final state or a source revision adding a public reservation."
+    },
+    {
+      "id": "GA-2026-12-24-D2",
+      "rationale": "The archived quantile report and figure are retained; README explicitly specifies replay for omitted daily-return and membership tables.",
+      "counterfactual": "An authoritative direct rerender requirement or missing required report/figure at an otherwise coherent archived record."
+    }
+  ],
+  "independent_closing": "See reviewer2-crossover.md and verifier-b.md"
+}

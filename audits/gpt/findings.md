@@ -188,3 +188,7 @@ No new confirmed defect. **OPEN-EXPECTED-ARTIFACT-GATE-001** gained a producer-a
 #### 23 December 2026 · Benchmark gate and settlement price basis
 
 **GA-2026-10-31-2 / REVIEW-24** remains verified fixed in #58's direct scope. The paired CLI benchmark information-ratio and report gate acceptance is queued. **GA-2026-12-02-1** stays open: the settlement's unit is not declared or checked, and a 252-session synthetic reference with unchanged portfolio returns isolates a pass/fail change in the optional universe benchmark check. This is a new bounded consequence of the known issue, not a product test or overall verdict. **INV-PR58-O1** remains an existing low documentation clarification. [Verification](2026-12-23-evaluation/verification.json)
+
+#### 24 December 2026 · GA-2026-12-24-1 · Low · Open
+
+On POSIX the saver makes an empty final directory visible before moving in a complete staged record. A process stop in that interval can leave a destination that neither the wrapper nor direct recorder will reuse. Both reviews and Verifier B agreed on the narrow recovery effect. Existing outputs allow direct saving to a fresh destination. Evidence is an independently corroborated source trace and repeated standalone Linux controls. Untouched product runtime remains pending. [Pinned code](https://github.com/sasasqt/invest/blob/1d06cd49704ccb706a9994dae0589154694de1bc/scripts/save_run.py#L251-L265) · [Verification](2026-12-24-integration/verification.json)

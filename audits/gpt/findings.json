@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "run_id": "2026-12-23-evaluation",
+  "run_id": "2026-12-24-integration",
   "audited_sha": "1d06cd49704ccb706a9994dae0589154694de1bc",
   "findings": [
     {
@@ -1468,6 +1468,41 @@
           "evidence": "2026-12-18-engineering/verification.json"
         }
       ]
+    },
+    {
+      "id": "GA-2026-12-24-1",
+      "kind": "defect",
+      "category": "integration/record publication recovery",
+      "severity": "Low",
+      "priority": "P3",
+      "confidence": "high in static scope",
+      "status": "new/open",
+      "evidence_label": "confirmed static contract and OS behavior; untouched product execution pending",
+      "fingerprint": "defect:scripts/save_run.py:interrupted-publication-leaves-empty-final-reservation-and-blocks-retry",
+      "first_seen": "2026-12-24",
+      "source_sha": "1d06cd49704ccb706a9994dae0589154694de1bc",
+      "source_links": [
+        "https://github.com/sasasqt/invest/blob/1d06cd49704ccb706a9994dae0589154694de1bc/scripts/save_run.py#L251-L265",
+        "https://github.com/sasasqt/invest/blob/1d06cd49704ccb706a9994dae0589154694de1bc/scripts/historical_workflow.sh#L48-L57",
+        "https://github.com/sasasqt/invest/blob/1d06cd49704ccb706a9994dae0589154694de1bc/DESIGN_BY_CONTRACT.md#L31-L40"
+      ],
+      "summary": "Abrupt interruption between POSIX destination reservation and rename can leave an empty RECORD that both entry points refuse on retry.",
+      "scope": "Recoverability and final-directory completeness. No observed archive corruption, metric change, or loss of the complete workflow OUT. Static native-Windows path differs.",
+      "evidence": [
+        "2026-12-24-integration/verification.json",
+        "2026-12-24-integration/reservation-model.json"
+      ],
+      "observed": "Two same-signature SIGKILL boundary failures and before/after controls in an audit-only Linux filesystem reference; a second reviewer independently confirmed phase behavior.",
+      "correction": "Make absence/completeness and retry semantics explicit. A recovery mechanism must preserve pre-existing directories and use positive reservation ownership; emptiness alone is insufficient.",
+      "acceptance": "On an isolated exact-source POSIX runner, interrupt a synthetic recorder invocation before reservation, at the reserved-to-promoted boundary and after promotion. Repeat the boundary twice; assert final record absent/retryable or complete, all required files and decompressed bytes agree, and the ledger is unchanged. Check same-destination retry, ordinary caught rename failure, and caller-owned empty/nonempty destinations. Separately test direct save of complete OUT to fresh DEST and native Windows.",
+      "history": [
+        {
+          "date": "2026-12-24",
+          "source_sha": "1d06cd49704ccb706a9994dae0589154694de1bc",
+          "status": "confirmed static",
+          "evidence": "2026-12-24-integration/verification.json"
+        }
+      ]
     }
   ],
   "known_external": [
@@ -2128,6 +2163,24 @@
       "reason": "The external series comes from a separately validated instrument, without the settlement events. Its relative metrics can change via portfolio returns, which is a different mechanism.",
       "counterfactual": "Identical portfolio and external series but changed external relative output solely from changing the event would reopen the claim.",
       "evidence": "2026-12-23-evaluation/verification.json"
+    },
+    {
+      "id": "GA-2026-12-24-D1",
+      "rationale": "Native Windows branch skips public destination mkdir; emulation and older preview do not establish native crash behavior.",
+      "counterfactual": "Native recorder retry-blocking final state or a source revision adding a public reservation.",
+      "date": "2026-12-24",
+      "source_sha": "1d06cd49704ccb706a9994dae0589154694de1bc",
+      "evidence": "2026-12-24-integration/verification.json",
+      "status": "independently dropped in current scope"
+    },
+    {
+      "id": "GA-2026-12-24-D2",
+      "rationale": "The archived quantile report and figure are retained; README explicitly specifies replay for omitted daily-return and membership tables.",
+      "counterfactual": "An authoritative direct rerender requirement or missing required report/figure at an otherwise coherent archived record.",
+      "date": "2026-12-24",
+      "source_sha": "1d06cd49704ccb706a9994dae0589154694de1bc",
+      "evidence": "2026-12-24-integration/verification.json",
+      "status": "independently dropped in current scope"
     }
   ],
   "run_history": [
@@ -2488,6 +2541,15 @@
         "GA-2026-12-02-1",
         "INV-PR58-O1"
       ]
+    },
+    {
+      "date": "2026-12-24",
+      "run_id": "2026-12-24-integration",
+      "source_sha": "1d06cd49704ccb706a9994dae0589154694de1bc",
+      "confirmed_ids": [
+        "GA-2026-12-24-1"
+      ],
+      "evidence": "2026-12-24-integration/verification.json"
     }
   ],
   "carried_cross_checks": [
@@ -2523,19 +2585,18 @@
     }
   ],
   "current_visit": {
-    "date": "2026-12-23",
-    "run_id": "2026-12-23-evaluation",
-    "source_sha": "1d06cd49704ccb706a9994dae0589154694de1bc",
-    "field": "evaluation",
-    "new": [],
-    "evidence": "2026-12-23-evaluation/verification.json",
-    "evidence_advanced": [
-      "GA-2026-10-31-2",
-      "GA-2026-12-02-1",
-      "INV-PR58-O1"
-    ]
+    "date": "2026-12-24",
+    "new_confirmed": [
+      "GA-2026-12-24-1"
+    ],
+    "unverified_native_sibling": "Existing queue only",
+    "dropped": [
+      "GA-2026-12-24-D1",
+      "GA-2026-12-24-D2"
+    ],
+    "evidence": "2026-12-24-integration/verification.json"
   },
-  "date": "2026-12-23",
+  "date": "2026-12-24",
   "performance_leads": [
     {
       "id": "OPEN-PERF-NET-SIZING-SCALE-001",

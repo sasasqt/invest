@@ -318,3 +318,11 @@ Peer head `4f1a834c1ad92d9248b6fab13b3f7374189ee520`, most recent report 29 Nove
 #### 23 December 2026 · Settlement and variance of active returns
 
 [Peer cross-check](https://github.com/sasasqt/invest/blob/4f1a834c1ad92d9248b6fab13b3f7374189ee520/audits/claude/cross-check.md#L27) records historical old-source failure and pass after #58. The pinned source and readback of current aggregate CI agree in direct scope. The [29 November peer report](https://github.com/sasasqt/invest/blob/4f1a834c1ad92d9248b6fab13b3f7374189ee520/audits/claude/2026-11-29.md) is historical (24 days old, earlier main). Peer execution does not cover the current paired CLI gate scenario or price-basis contract. No unresolved disagreement. [Verification](2026-12-23-evaluation/verification.json)
+
+#### 24 December 2026 · Historical native-preview scope
+
+| Claude ID | Verdict | Concrete reason and evidence | Check path | Date | Main SHA |
+|---|---|---|---|---|---|
+| RA-2026-11-08-1 | Agree on static scope; cannot check native main | Yahoo still reserves then replaces an existing directory. #66 remains open at 448fa537 and the historical native preview only covered its demonstrated scope. The recorder’s Windows branch has a separate direct rename. | [Peer report](https://github.com/sasasqt/invest/blob/4f1a834c1ad92d9248b6fab13b3f7374189ee520/audits/claude/2026-11-29.md) · [Exact Yahoo source](https://github.com/sasasqt/invest/blob/1d06cd49704ccb706a9994dae0589154694de1bc/data-pipeline/data-preparation/src/invest_data/yahoo.py#L203-L260) · [Verification](2026-12-24-integration/verification.json) | 2026-12-24 | 1d06cd49704ccb706a9994dae0589154694de1bc |
+
+The peer report’s source predates current main and it is 25 calendar days old. No compatible line-by-line coverage union or new disagreement was identified for today’s bounded question.

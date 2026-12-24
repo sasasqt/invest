@@ -1,0 +1,15 @@
+#### Verifier B decision for GA-2026-12-24-1
+
+**Keep Low/P3.** Source `1d06cd49704ccb706a9994dae0589154694de1bc`, tree `d51a60b103dbe0d20eabf25d265854abedef30b7` (`started.json`, `main-tree.json`). All six cited source and test files matched their blob IDs in the pinned tree. Static review and existing test inspection only.
+
+**Strongest Medium case.** The final POSIX path is visible as an empty directory between reservation and promotion. Abrupt process termination that skips cleanup can leave it empty persistently, breaking the persistent-publication contract and blocking the documented `RECORD` invocation at the very first destination check. The complete default wrapper cannot reuse the same OUT after this late stop even with a fresh RECORD path, because market and benchmark bundles already exist. For a record under the checkout, the completed private stage may also be untracked and trip the wrapper’s hygiene check. `scripts/save_run.py:251–265`, `scripts/historical_workflow.sh:50–57,143–153,223–233`, `DESIGN_BY_CONTRACT.md:39,129`, `README.md:120–128`.
+
+**Deciding Low evidence.** The recorder is a callable CLI with separate OUT and DEST arguments plus the original snapshot. It validates existing OUT and the recorded revision, then copies from OUT into a fresh stage. Its destination refusal concerns the requested path. It neither reruns bundle publication nor checks current Git status. At the point in dispute, those same inputs had already passed validation and built a complete stage. With the inputs retained and an unused accessible destination, direct saving can recover the record without recomputing the workflow or disturbing the old name. The existing integration test exercises direct saving of a completed OUT to a separate destination, with clean provenance supplied by the test. The POSIX gap is narrow, and the same-name refusal protects extant files. `scripts/save_run.py:3–15,131–152,218–257,269–281`, `scripts/historical_workflow.sh:223–233`, `tests/test_pipeline.py:297–321`.
+
+**Documented scope and change condition.** The same-settings rerun follows a ledger checkpoint before bundle publication. General offline replay specifies a new output directory. The broad atomic-publication requirement still applies to the record. Raise to Medium if a supported consumer treats final-path existence alone as a completed record with material downstream effect, or if an established workflow requires the exact original path and the fresh direct-save path cannot meet that obligation. `README.md:128`, `scripts/historical_workflow.sh:156–181`, `docs/HISTORICAL_BASELINE.md:5–14`, `DESIGN_BY_CONTRACT.md:39,129`.
+
+##### Is that all? What is missing? What else could be wrong that nobody looked at?
+
+- Downstream tooling that watches `runs/` and treats directory existence as readiness.
+- Native-platform interruption and filesystem crash persistence. The source establishes abrupt process interruption on the POSIX branch, with ordinary caught exceptions covered separately.
+- Release or archive conventions that require the interrupted destination name and would reject a fresh record location.
