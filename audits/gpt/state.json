@@ -56,12 +56,14 @@
       "evidence": "2026-12-24-integration/evidence.json"
     },
     "report": {
-      "status": "prepared",
-      "evidence": "2026-12-24.md"
+      "status": "done",
+      "evidence": "2026-12-24.md",
+      "commit": "7e89f472e39f2461a520657eaca1a90478def58d"
     },
     "publication": {
-      "status": "prepared",
-      "evidence": "2026-12-24-integration/publication.json"
+      "status": "published_verified",
+      "evidence": "2026-12-24-integration/publication.json",
+      "verified_commit": "7e89f472e39f2461a520657eaca1a90478def58d"
     }
   },
   "status": "Bounded static recovery review complete; exact product acceptance blocked. Audit incomplete.",
@@ -3842,7 +3844,9 @@
       ],
       "next": "On a qualified POSIX runner, exercise the untouched recorder’s interruption boundary and same-name retry, verify preserving a pre-existing directory and the fresh-destination direct-save control, then resume tracked-ledger, link and staged-correspondence controls. Native bytes remain engineering work.",
       "prepared_utc": "2026-12-24T02:07:10+00:00",
-      "publication_status": "prepared"
+      "publication_status": "published_verified",
+      "publication_commit": "7e89f472e39f2461a520657eaca1a90478def58d",
+      "completed_utc": "2026-12-24T02:07:54Z"
     }
   ],
   "latest_current_run_evidence": "2026-12-24-integration/evidence.json",
@@ -19175,7 +19179,9 @@
           "GA-2026-12-24-1",
           "OPEN-RECORD-TRACKED-LEDGER-001"
         ],
-        "next": "On a qualified POSIX runner, exercise the untouched recorder’s interruption boundary and same-name retry, verify preserving a pre-existing directory and the fresh-destination direct-save control, then resume tracked-ledger, link and staged-correspondence controls. Native bytes remain engineering work."
+        "next": "On a qualified POSIX runner, exercise the untouched recorder’s interruption boundary and same-name retry, verify preserving a pre-existing directory and the fresh-destination direct-save control, then resume tracked-ledger, link and staged-correspondence controls. Native bytes remain engineering work.",
+        "publication_commit": "7e89f472e39f2461a520657eaca1a90478def58d",
+        "completed_utc": "2026-12-24T02:07:54Z"
       }
     ],
     "shared_controls": {
@@ -19381,13 +19387,14 @@
     "current_unread_paths": 69
   },
   "prepared_utc": "2026-12-24T02:07:10+00:00",
-  "elapsed_wall_seconds_from_supplied_run_context": 606,
+  "elapsed_wall_seconds_from_supplied_run_context": 649,
   "elapsed_clock_limitation": "Wall-clock difference from scheduled run start; not exclusive model/tool CPU.",
   "delivery_observation": {
     "date": "2026-12-24",
     "source_sha": "1d06cd49704ccb706a9994dae0589154694de1bc",
     "outcome": "main unchanged at pre-publication read",
-    "evidence": "2026-12-24-integration/evidence.json"
+    "evidence": "2026-12-24-integration/evidence.json",
+    "main_at_verification": "1d06cd49704ccb706a9994dae0589154694de1bc"
   },
   "prior_run_snapshots": [
     {
@@ -21764,7 +21771,7 @@
     "model": null,
     "effort": null,
     "peer_sha": "4f1a834c1ad92d9248b6fab13b3f7374189ee520",
-    "publication_status": "prepared",
+    "publication_status": "published_verified",
     "scope_counts": {
       "tracked_files": 170,
       "changed_paths": 0,
@@ -21776,7 +21783,10 @@
       "new_semantic_lines": 214,
       "helper_scope_lines": 1129,
       "helper_overlap_lines": 637
-    }
+    },
+    "publication_receipt": "2026-12-24-integration/publication.json",
+    "verified_report_commit": "7e89f472e39f2461a520657eaca1a90478def58d",
+    "completed_utc": "2026-12-24T02:07:54Z"
   },
   "publication_history": [
     {
@@ -24960,12 +24970,131 @@
         "audits/gpt/state.json": "70b90e4366ebed2dea6b9f96d0113e22fc6f7e74",
         "audits/gpt/validation.csv": "3d2141235d2c516891a925b02b19284ded13ca95"
       }
+    },
+    {
+      "date": "2026-12-24",
+      "run_id": "2026-12-24-integration",
+      "status": "published_verified",
+      "branch": "gpt/repo-audits",
+      "report_commit": "7e89f472e39f2461a520657eaca1a90478def58d",
+      "report_url": "https://github.com/sasasqt/invest/blob/7e89f472e39f2461a520657eaca1a90478def58d/audits/gpt/2026-12-24.md",
+      "evidence_url": "https://github.com/sasasqt/invest/blob/7e89f472e39f2461a520657eaca1a90478def58d/audits/gpt/2026-12-24-integration/verification.json",
+      "parent": "0193eae74452b0162a365799b7dbaa9cc5359ba8",
+      "tree": "a1ca32786ce40120e8146b81ea3f9127542d08d3",
+      "started_checkpoint_commit": "0193eae74452b0162a365799b7dbaa9cc5359ba8",
+      "verified_utc": "2026-12-24T02:07:54Z",
+      "elapsed_seconds_from_supplied_start": 649,
+      "audited_sha": "1d06cd49704ccb706a9994dae0589154694de1bc",
+      "source_final": "1d06cd49704ccb706a9994dae0589154694de1bc",
+      "changed_paths": [
+        "audits/gpt/2026-12-24-integration/evidence.json",
+        "audits/gpt/2026-12-24-integration/methods.json",
+        "audits/gpt/2026-12-24-integration/reading.json",
+        "audits/gpt/2026-12-24-integration/reservation-model.json",
+        "audits/gpt/2026-12-24-integration/reservation-model.py",
+        "audits/gpt/2026-12-24-integration/reviewer1-initial.md",
+        "audits/gpt/2026-12-24-integration/reviewer2-crossover.md",
+        "audits/gpt/2026-12-24-integration/reviewer2-initial.md",
+        "audits/gpt/2026-12-24-integration/verification.json",
+        "audits/gpt/2026-12-24-integration/verifier-b.md",
+        "audits/gpt/2026-12-24.md",
+        "audits/gpt/checkpoint.json",
+        "audits/gpt/coverage-map.json",
+        "audits/gpt/coverage-map.md",
+        "audits/gpt/coverage.csv",
+        "audits/gpt/cross-check.md",
+        "audits/gpt/exploration.json",
+        "audits/gpt/findings.json",
+        "audits/gpt/findings.md",
+        "audits/gpt/state.json",
+        "audits/gpt/validation.csv"
+      ],
+      "verified_blobs": {
+        "audits/gpt/2026-12-24-integration/evidence.json": "f4a1936e6b9492297c225c0770ab7e50497ec421",
+        "audits/gpt/2026-12-24-integration/methods.json": "3dff2b4fd50e398004e499dddc568c25793d98ae",
+        "audits/gpt/2026-12-24-integration/reading.json": "6ed0bdf2f8bb942915702b071975a80763d85452",
+        "audits/gpt/2026-12-24-integration/reservation-model.json": "7164a6b14c3707f192c8c843b5afac0640124587",
+        "audits/gpt/2026-12-24-integration/reservation-model.py": "52da8f78eae5a1b3164ccb7900a56d4e5b2c14c2",
+        "audits/gpt/2026-12-24-integration/reviewer1-initial.md": "6bd69443bdfc64bae51bd1ed585be424d55bfaaf",
+        "audits/gpt/2026-12-24-integration/reviewer2-crossover.md": "1a2ece376f13ef822ab8a3cf4af6a83617256d3c",
+        "audits/gpt/2026-12-24-integration/reviewer2-initial.md": "d2654ef6980c525c386cc1d87548766acbd97326",
+        "audits/gpt/2026-12-24-integration/verification.json": "fad2c4a746dfd767195a90d985509e0530ffd552",
+        "audits/gpt/2026-12-24-integration/verifier-b.md": "25a968966b9d63e7dc81a93dff474ad5682de4aa",
+        "audits/gpt/2026-12-24.md": "46e2b19f8e5a17b9263d3f132050ca10e4c0812d",
+        "audits/gpt/checkpoint.json": "b105d508937b108580f59103e126c1ca16ef959f",
+        "audits/gpt/coverage-map.json": "f3d832bba2f05aa545ed8e23542763b8b40c5f5c",
+        "audits/gpt/coverage-map.md": "ad345ee50600b647c2832ba65016378029617919",
+        "audits/gpt/coverage.csv": "60ba4bd69dab0b8a90fb5c429c0b0780cd77618b",
+        "audits/gpt/cross-check.md": "51fe9cab9cc9f8a2c485daa7b99119fcb526ce28",
+        "audits/gpt/exploration.json": "b2f1c564c58d5ffc826db0eadc98e79c473f9398",
+        "audits/gpt/findings.json": "45a5892208c5e06e6637e10f035fb3224287d688",
+        "audits/gpt/findings.md": "9237e2b3f8843fa4b378f563c3d79a47a0a7e16e",
+        "audits/gpt/state.json": "b105d508937b108580f59103e126c1ca16ef959f",
+        "audits/gpt/validation.csv": "0cd677ec009b9bf5ff1652f1ca0bf9c0b846ef0e"
+      }
     }
   ],
   "publication_current_run": {
-    "status": "prepared",
-    "report": "2026-12-24.md",
-    "evidence": "2026-12-24-integration/evidence.json"
+    "date": "2026-12-24",
+    "run_id": "2026-12-24-integration",
+    "status": "published_verified",
+    "branch": "gpt/repo-audits",
+    "report_commit": "7e89f472e39f2461a520657eaca1a90478def58d",
+    "report_url": "https://github.com/sasasqt/invest/blob/7e89f472e39f2461a520657eaca1a90478def58d/audits/gpt/2026-12-24.md",
+    "evidence_url": "https://github.com/sasasqt/invest/blob/7e89f472e39f2461a520657eaca1a90478def58d/audits/gpt/2026-12-24-integration/verification.json",
+    "parent": "0193eae74452b0162a365799b7dbaa9cc5359ba8",
+    "tree": "a1ca32786ce40120e8146b81ea3f9127542d08d3",
+    "started_checkpoint_commit": "0193eae74452b0162a365799b7dbaa9cc5359ba8",
+    "verified_utc": "2026-12-24T02:07:54Z",
+    "elapsed_seconds_from_supplied_start": 649,
+    "audited_sha": "1d06cd49704ccb706a9994dae0589154694de1bc",
+    "source_final": "1d06cd49704ccb706a9994dae0589154694de1bc",
+    "changed_paths": [
+      "audits/gpt/2026-12-24-integration/evidence.json",
+      "audits/gpt/2026-12-24-integration/methods.json",
+      "audits/gpt/2026-12-24-integration/reading.json",
+      "audits/gpt/2026-12-24-integration/reservation-model.json",
+      "audits/gpt/2026-12-24-integration/reservation-model.py",
+      "audits/gpt/2026-12-24-integration/reviewer1-initial.md",
+      "audits/gpt/2026-12-24-integration/reviewer2-crossover.md",
+      "audits/gpt/2026-12-24-integration/reviewer2-initial.md",
+      "audits/gpt/2026-12-24-integration/verification.json",
+      "audits/gpt/2026-12-24-integration/verifier-b.md",
+      "audits/gpt/2026-12-24.md",
+      "audits/gpt/checkpoint.json",
+      "audits/gpt/coverage-map.json",
+      "audits/gpt/coverage-map.md",
+      "audits/gpt/coverage.csv",
+      "audits/gpt/cross-check.md",
+      "audits/gpt/exploration.json",
+      "audits/gpt/findings.json",
+      "audits/gpt/findings.md",
+      "audits/gpt/state.json",
+      "audits/gpt/validation.csv"
+    ],
+    "verified_blobs": {
+      "audits/gpt/2026-12-24-integration/evidence.json": "f4a1936e6b9492297c225c0770ab7e50497ec421",
+      "audits/gpt/2026-12-24-integration/methods.json": "3dff2b4fd50e398004e499dddc568c25793d98ae",
+      "audits/gpt/2026-12-24-integration/reading.json": "6ed0bdf2f8bb942915702b071975a80763d85452",
+      "audits/gpt/2026-12-24-integration/reservation-model.json": "7164a6b14c3707f192c8c843b5afac0640124587",
+      "audits/gpt/2026-12-24-integration/reservation-model.py": "52da8f78eae5a1b3164ccb7900a56d4e5b2c14c2",
+      "audits/gpt/2026-12-24-integration/reviewer1-initial.md": "6bd69443bdfc64bae51bd1ed585be424d55bfaaf",
+      "audits/gpt/2026-12-24-integration/reviewer2-crossover.md": "1a2ece376f13ef822ab8a3cf4af6a83617256d3c",
+      "audits/gpt/2026-12-24-integration/reviewer2-initial.md": "d2654ef6980c525c386cc1d87548766acbd97326",
+      "audits/gpt/2026-12-24-integration/verification.json": "fad2c4a746dfd767195a90d985509e0530ffd552",
+      "audits/gpt/2026-12-24-integration/verifier-b.md": "25a968966b9d63e7dc81a93dff474ad5682de4aa",
+      "audits/gpt/2026-12-24.md": "46e2b19f8e5a17b9263d3f132050ca10e4c0812d",
+      "audits/gpt/checkpoint.json": "b105d508937b108580f59103e126c1ca16ef959f",
+      "audits/gpt/coverage-map.json": "f3d832bba2f05aa545ed8e23542763b8b40c5f5c",
+      "audits/gpt/coverage-map.md": "ad345ee50600b647c2832ba65016378029617919",
+      "audits/gpt/coverage.csv": "60ba4bd69dab0b8a90fb5c429c0b0780cd77618b",
+      "audits/gpt/cross-check.md": "51fe9cab9cc9f8a2c485daa7b99119fcb526ce28",
+      "audits/gpt/exploration.json": "b2f1c564c58d5ffc826db0eadc98e79c473f9398",
+      "audits/gpt/findings.json": "45a5892208c5e06e6637e10f035fb3224287d688",
+      "audits/gpt/findings.md": "9237e2b3f8843fa4b378f563c3d79a47a0a7e16e",
+      "audits/gpt/state.json": "b105d508937b108580f59103e126c1ca16ef959f",
+      "audits/gpt/validation.csv": "0cd677ec009b9bf5ff1652f1ca0bf9c0b846ef0e"
+    }
   },
   "remaining_work_current_visit": [
     "On a qualified POSIX runner, exercise the untouched recorder’s interruption boundary and same-name retry, verify preserving a pre-existing directory and the fresh-destination direct-save control, then resume tracked-ledger, link and staged-correspondence controls. Native bytes remain engineering work."
@@ -25007,7 +25136,7 @@
       ]
     }
   ],
-  "completed_utc": "2026-12-23T02:09:54Z",
+  "completed_utc": "2026-12-24T02:07:54Z",
   "current_standard_ci": {
     "source_sha": "1d06cd49704ccb706a9994dae0589154694de1bc",
     "run_id": 49475065589,
