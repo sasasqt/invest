@@ -27,8 +27,10 @@ flowchart TD
   LD -->|"repo rows"| F
   LR -->|"mirror/, copied to docs/audits/"| F
   LI -->|"adopted ideas, copied to docs/audits/"| F
-  F --> PR["Fix, docs and mirrors<br/>pull requests"]
+  F --> PR["Fix and docs<br/>pull requests"]
+  F --> MR["Mirrors<br/>pull request"]
   PR --> U{"User reviews;<br/>merges with the user's word"}
+  MR --> U
   PR -.->|"gated merge, trial:<br/>at most one per run"| M
   U --> M[("main")]
 ```
