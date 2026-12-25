@@ -1,0 +1,207 @@
+{
+  "dependency_lanes": {
+    "checks-3.11": {
+      "job_id": 152304529298,
+      "versions": {
+        "matplotlib": "3.11.2",
+        "numpy": "2.4.6",
+        "packaging": "26.3",
+        "pandas": "3.0.6",
+        "pyarrow": "25.0.1",
+        "pytest": "9.1.1"
+      },
+      "lock_membership_differences": {}
+    },
+    "checks-3.13": {
+      "job_id": 152304529268,
+      "versions": {
+        "matplotlib": "3.11.2",
+        "numpy": "2.5.3",
+        "packaging": "26.3",
+        "pandas": "3.0.6",
+        "pyarrow": "25.0.1",
+        "pytest": "9.1.1"
+      },
+      "lock_membership_differences": {}
+    },
+    "wheels": {
+      "job_id": 152304529229,
+      "versions": {
+        "matplotlib": "3.11.2",
+        "numpy": "2.4.6",
+        "packaging": "26.4",
+        "pandas": "3.1.2",
+        "pyarrow": "26.0.1",
+        "pytest": "9.2.0"
+      },
+      "lock_membership_differences": {
+        "packaging": {
+          "installed": "26.4",
+          "locked": [
+            "26.3"
+          ]
+        },
+        "pandas": {
+          "installed": "3.1.2",
+          "locked": [
+            "3.0.6"
+          ]
+        },
+        "pyarrow": {
+          "installed": "26.0.1",
+          "locked": [
+            "25.0.1"
+          ]
+        },
+        "pytest": {
+          "installed": "9.2.0",
+          "locked": [
+            "9.1.1"
+          ]
+        }
+      }
+    },
+    "independent-data": {
+      "job_id": 152304529221,
+      "versions": {
+        "numpy": "2.4.6",
+        "packaging": "26.4",
+        "pandas": "3.1.2",
+        "pyarrow": "26.0.1",
+        "pytest": "9.2.0"
+      },
+      "lock_membership_differences": {
+        "packaging": {
+          "installed": "26.4",
+          "locked": [
+            "26.3"
+          ]
+        },
+        "pandas": {
+          "installed": "3.1.2",
+          "locked": [
+            "3.0.6"
+          ]
+        },
+        "pyarrow": {
+          "installed": "26.0.1",
+          "locked": [
+            "25.0.1"
+          ]
+        },
+        "pytest": {
+          "installed": "9.2.0",
+          "locked": [
+            "9.1.1"
+          ]
+        }
+      }
+    },
+    "independent-mining": {
+      "job_id": 152304528911,
+      "versions": {
+        "matplotlib": "3.11.2",
+        "numpy": "2.4.6",
+        "packaging": "26.4",
+        "pandas": "3.1.2",
+        "pyarrow": "26.0.1",
+        "pytest": "9.2.0"
+      },
+      "lock_membership_differences": {
+        "packaging": {
+          "installed": "26.4",
+          "locked": [
+            "26.3"
+          ]
+        },
+        "pandas": {
+          "installed": "3.1.2",
+          "locked": [
+            "3.0.6"
+          ]
+        },
+        "pyarrow": {
+          "installed": "26.0.1",
+          "locked": [
+            "25.0.1"
+          ]
+        },
+        "pytest": {
+          "installed": "9.2.0",
+          "locked": [
+            "9.1.1"
+          ]
+        }
+      }
+    },
+    "independent-evaluation": {
+      "job_id": 152304529249,
+      "versions": {
+        "matplotlib": "3.11.2",
+        "numpy": "2.4.6",
+        "packaging": "26.4",
+        "pandas": "3.1.2",
+        "pyarrow": "26.0.1",
+        "pytest": "9.2.0"
+      },
+      "lock_membership_differences": {
+        "packaging": {
+          "installed": "26.4",
+          "locked": [
+            "26.3"
+          ]
+        },
+        "pandas": {
+          "installed": "3.1.2",
+          "locked": [
+            "3.0.6"
+          ]
+        },
+        "pyarrow": {
+          "installed": "26.0.1",
+          "locked": [
+            "25.0.1"
+          ]
+        },
+        "pytest": {
+          "installed": "9.2.0",
+          "locked": [
+            "9.1.1"
+          ]
+        }
+      }
+    }
+  },
+  "acceptance_branch": [
+    459,
+    461
+  ],
+  "record_presence_assertion_is_exit_correlated": true,
+  "worksheet": [
+    {
+      "case": "clean checkout; success",
+      "contract": "accept",
+      "fixture": "accept"
+    },
+    {
+      "case": "clean checkout; refusal",
+      "contract": "reject",
+      "fixture": "reject"
+    },
+    {
+      "case": "unknown checkout; specific refusal",
+      "contract": "accept",
+      "fixture": "accept"
+    },
+    {
+      "case": "unknown checkout remains unknown in child; unexpected successful archive",
+      "contract": "reject",
+      "fixture": "accept"
+    },
+    {
+      "case": "dirty checkout remains dirty in child; unexpected successful archive",
+      "contract": "reject",
+      "fixture": "accept"
+    }
+  ]
+}

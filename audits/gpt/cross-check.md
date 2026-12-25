@@ -326,3 +326,12 @@ Peer head `4f1a834c1ad92d9248b6fab13b3f7374189ee520`, most recent report 29 Nove
 | RA-2026-11-08-1 | Agree on static scope; cannot check native main | Yahoo still reserves then replaces an existing directory. #66 remains open at 448fa537 and the historical native preview only covered its demonstrated scope. The recorder’s Windows branch has a separate direct rename. | [Peer report](https://github.com/sasasqt/invest/blob/4f1a834c1ad92d9248b6fab13b3f7374189ee520/audits/claude/2026-11-29.md) · [Exact Yahoo source](https://github.com/sasasqt/invest/blob/1d06cd49704ccb706a9994dae0589154694de1bc/data-pipeline/data-preparation/src/invest_data/yahoo.py#L203-L260) · [Verification](2026-12-24-integration/verification.json) | 2026-12-24 | 1d06cd49704ccb706a9994dae0589154694de1bc |
 
 The peer report’s source predates current main and it is 25 calendar days old. No compatible line-by-line coverage union or new disagreement was identified for today’s bounded question.
+
+#### 25 December 2026 · Installed delivery
+
+| Claude ID | Verdict | Concrete reason and evidence | Check path | Date | Main SHA |
+|---|---|---|---|---|---|
+| RA-2026-11-29-1 / -2 | Cannot check current actual module path or editability | Historical uv 0.11.32 observations remain historical. Current hosted source-directory build/install commands and results are observed. CLI/pytest child paths and editable status were not logged. | [Peer report](https://github.com/sasasqt/invest/blob/4f1a834c1ad92d9248b6fab13b3f7374189ee520/audits/claude/2026-11-29.md) · [Existing CI](https://github.com/sasasqt/invest/actions/runs/49475065589) · [Evidence](2026-12-25-engineering/evidence.json) | 2026-12-25 | 1d06cd49704ccb706a9994dae0589154694de1bc |
+| RA-2026-11-29-3 | Agree in prior tool-version scope | Existing hosted and historical isolated uv versions differ. The newly transcribed lock differences concern dependency versions, separately tracked by REVIEW-65. | [Peer report](https://github.com/sasasqt/invest/blob/4f1a834c1ad92d9248b6fab13b3f7374189ee520/audits/claude/2026-11-29.md) · [Evidence](2026-12-25-engineering/evidence.json) | 2026-12-25 | 1d06cd49704ccb706a9994dae0589154694de1bc |
+
+The peer report is 26 calendar days old and based on earlier main. No exact-range coverage union or new disagreement was identified for today’s bounded question.

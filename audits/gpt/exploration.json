@@ -1,14 +1,14 @@
 {
-  "run_id": "2026-12-24-integration",
+  "run_id": "2026-12-25-engineering",
   "planned_percent": {
-    "exploitation": 50,
-    "exploration": 50
+    "exploitation": 70,
+    "exploration": 30
   },
   "actual_primary_unique_lines": {
-    "exploitation": 106,
-    "exploration": 117,
-    "mandatory": 512,
-    "common": 192
+    "exploitation": 166,
+    "exploration": 75,
+    "mandatory": 600,
+    "common": 179
   },
   "new_verified_distinct_root_causes": {
     "exploitation": 1,
@@ -16,14 +16,14 @@
   },
   "evidence_scope": "One confirmed static recovery root; no research or runtime yield counted.",
   "pooled_rates_per_1000_lines": {
-    "exploitation": 6.430868167202572,
-    "exploration": 1.7889087656529516
+    "exploitation": 3.0349013657056148,
+    "exploration": 0.0
   },
   "runs": 2,
   "completed_full_audits": 0,
   "next_planned_percent": {
-    "exploitation": 60,
-    "exploration": 40
+    "exploitation": 70,
+    "exploration": 30
   },
   "last_four_completed_runs": [
     {
@@ -869,21 +869,21 @@
   ],
   "helper_overlap": 1165,
   "selection": {
-    "seed_sha256": "f02c3d16039faf434242a4079d9c984e8cb7f7d5d88c4986aca03bd89c38cce6",
+    "seed_sha256": "cdb5fa473e748ce90610cbf3b7ac8eeac6bc40656fd84a8918f3e7aa2a63422d",
     "eligible": [
-      "data-pipeline/data-preparation/tests/test_yahoo.py",
-      "tests/test_pipeline.py",
-      "tests/test_save_run.py"
+      "GIT_GUIDELINES.md",
+      "PYTHON_GUIDELINES.md",
+      "tests/test_pipeline.py"
     ],
-    "index": 1,
+    "index": 2,
     "draw": "tests/test_pipeline.py",
-    "lens": "Process-loss recovery and publication-state observability; unusually terminated writer, not a caught exception",
-    "neglected_slice": "strategy-evaluation/src/invest_evaluation/quantiles.py:1–41 and coverage-floor command entry and path normalization",
+    "lens": "Installed interpreter provenance and negative RECORD admission",
+    "neglected_slice": "GIT_GUIDELINES.md:24–44,54–65,97–112",
     "peer_exact_range_compatibility": "unavailable"
   },
   "actual_percent": {
-    "exploitation": 47.53363228699551,
-    "exploration": 52.46636771300449
+    "exploitation": 68.87966804979253,
+    "exploration": 31.12033195020747
   },
   "limitations": "Primary allocations count main unique ranges for the visit. Independent ranges are tracked separately and excluded. Mandatory lines are outside the split.",
   "rotation_v3_visits": [
@@ -10249,9 +10249,70 @@
         "exploitation": 60,
         "exploration": 40
       }
+    },
+    {
+      "date": "2026-12-25",
+      "run_id": "2026-12-25-engineering",
+      "source_sha": "1d06cd49704ccb706a9994dae0589154694de1bc",
+      "field": "engineering",
+      "planned_percent": {
+        "exploitation": 70,
+        "exploration": 30
+      },
+      "actual_discretionary_unique_lines": {
+        "exploitation": 166,
+        "exploration": 75,
+        "mandatory": 600,
+        "common": 179
+      },
+      "new_verified_distinct_roots": {
+        "exploitation": 1,
+        "exploration": 0
+      },
+      "evidence": "2026-12-25-engineering/reading.json",
+      "selection": {
+        "seed_sha256": "cdb5fa473e748ce90610cbf3b7ac8eeac6bc40656fd84a8918f3e7aa2a63422d",
+        "eligible": [
+          "GIT_GUIDELINES.md",
+          "PYTHON_GUIDELINES.md",
+          "tests/test_pipeline.py"
+        ],
+        "index": 2,
+        "draw": "tests/test_pipeline.py",
+        "lens": "Installed interpreter provenance and negative RECORD admission",
+        "neglected_slice": "GIT_GUIDELINES.md:24–44,54–65,97–112",
+        "peer_exact_range_compatibility": "unavailable"
+      },
+      "research": "not scheduled",
+      "actual_percent": {
+        "exploitation": 68.87966804979253,
+        "exploration": 31.12033195020747
+      },
+      "pooled_eligible_visits": 3,
+      "pooled_dates": [
+        "2026-12-11",
+        "2026-12-18",
+        "2026-12-25"
+      ],
+      "pooled_lines": {
+        "exploitation": 659,
+        "exploration": 315
+      },
+      "pooled_roots": {
+        "exploitation": 2,
+        "exploration": 0
+      },
+      "pooled_rates_per_1000_lines": {
+        "exploitation": 3.0349013657056148,
+        "exploration": 0.0
+      },
+      "next_percent": {
+        "exploitation": 70,
+        "exploration": 30
+      }
     }
   ],
-  "date": "2026-12-24",
+  "date": "2026-12-25",
   "note": "Research allocations retained separately",
   "latest_research_non_code_visit": {
     "date": "2026-12-13",

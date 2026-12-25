@@ -1,0 +1,292 @@
+{
+  "run_id": "2026-12-25-engineering",
+  "date": "2026-12-25",
+  "source_sha": "1d06cd49704ccb706a9994dae0589154694de1bc",
+  "source_tree": "d51a60b103dbe0d20eabf25d265854abedef30b7",
+  "output_base": "8e2d72feab9acfd0662ec8811ce594cc7ef94ce2",
+  "started_checkpoint": "3109a738e305b06ec75e6be9747a778bd6e687d0",
+  "protocol_commit": "bab6ba12399787496ba1108a9a368e00f8643441",
+  "standard_ci": {
+    "source_sha": "1d06cd49704ccb706a9994dae0589154694de1bc",
+    "run_id": 49475065589,
+    "observed_date": "2026-12-15",
+    "rechecked_date": "2026-12-25",
+    "strict_mypy_files": 37,
+    "passed_per_lane": 1607,
+    "skipped_per_lane": 1,
+    "coverage_combined_pct": 97.06,
+    "floor_failures": 0,
+    "jobs": [
+      152304529298,
+      152304529268
+    ],
+    "standalone_evaluation": {
+      "job": 152304529249,
+      "passed": 411
+    },
+    "delivery_version_observations": "2026-12-25-engineering/delivery-reference.json"
+  },
+  "isolation": {
+    "status": "blocked, not run",
+    "actual_runner_sha": null,
+    "workflow": "https://github.com/sasasqt/invest/blob/1d06cd49704ccb706a9994dae0589154694de1bc/.github/workflows/audit-runtime.yml#L1-L35",
+    "workflow_blob": "535399e4583266314fcf09a93fca6a61dd341d4d",
+    "exact_source_runs": [
+      49475065589
+    ],
+    "workflow_dispatch_runs_observed": 0,
+    "dispatch_route": "unavailable, no jobs dispatched",
+    "known_blocker": "INV-PR32-001",
+    "blocked_revision": "a73149d3cf8df7c133ea436a7787c5d5a2dc88b5",
+    "local_credential_boundary": "not qualified",
+    "installed_lock_origins": "not verified"
+  },
+  "package_jobs": {
+    "wheels": {
+      "job": 152304529229,
+      "passed": 1197,
+      "skipped": 1,
+      "archives": 6
+    },
+    "independent_data": {
+      "job": 152304529221,
+      "passed": 396
+    },
+    "independent_mining": {
+      "job": 152304528911,
+      "passed": 375,
+      "skipped": 1
+    },
+    "independent_evaluation": {
+      "job": 152304529249,
+      "passed": 411,
+      "mining_discovery": "absent in probe"
+    }
+  },
+  "delivery_dependency_observations": {
+    "checks-3.11": {
+      "job_id": 152304529298,
+      "versions": {
+        "matplotlib": "3.11.2",
+        "numpy": "2.4.6",
+        "packaging": "26.3",
+        "pandas": "3.0.6",
+        "pyarrow": "25.0.1",
+        "pytest": "9.1.1"
+      },
+      "lock_membership_differences": {}
+    },
+    "checks-3.13": {
+      "job_id": 152304529268,
+      "versions": {
+        "matplotlib": "3.11.2",
+        "numpy": "2.5.3",
+        "packaging": "26.3",
+        "pandas": "3.0.6",
+        "pyarrow": "25.0.1",
+        "pytest": "9.1.1"
+      },
+      "lock_membership_differences": {}
+    },
+    "wheels": {
+      "job_id": 152304529229,
+      "versions": {
+        "matplotlib": "3.11.2",
+        "numpy": "2.4.6",
+        "packaging": "26.4",
+        "pandas": "3.1.2",
+        "pyarrow": "26.0.1",
+        "pytest": "9.2.0"
+      },
+      "lock_membership_differences": {
+        "packaging": {
+          "installed": "26.4",
+          "locked": [
+            "26.3"
+          ]
+        },
+        "pandas": {
+          "installed": "3.1.2",
+          "locked": [
+            "3.0.6"
+          ]
+        },
+        "pyarrow": {
+          "installed": "26.0.1",
+          "locked": [
+            "25.0.1"
+          ]
+        },
+        "pytest": {
+          "installed": "9.2.0",
+          "locked": [
+            "9.1.1"
+          ]
+        }
+      }
+    },
+    "independent-data": {
+      "job_id": 152304529221,
+      "versions": {
+        "numpy": "2.4.6",
+        "packaging": "26.4",
+        "pandas": "3.1.2",
+        "pyarrow": "26.0.1",
+        "pytest": "9.2.0"
+      },
+      "lock_membership_differences": {
+        "packaging": {
+          "installed": "26.4",
+          "locked": [
+            "26.3"
+          ]
+        },
+        "pandas": {
+          "installed": "3.1.2",
+          "locked": [
+            "3.0.6"
+          ]
+        },
+        "pyarrow": {
+          "installed": "26.0.1",
+          "locked": [
+            "25.0.1"
+          ]
+        },
+        "pytest": {
+          "installed": "9.2.0",
+          "locked": [
+            "9.1.1"
+          ]
+        }
+      }
+    },
+    "independent-mining": {
+      "job_id": 152304528911,
+      "versions": {
+        "matplotlib": "3.11.2",
+        "numpy": "2.4.6",
+        "packaging": "26.4",
+        "pandas": "3.1.2",
+        "pyarrow": "26.0.1",
+        "pytest": "9.2.0"
+      },
+      "lock_membership_differences": {
+        "packaging": {
+          "installed": "26.4",
+          "locked": [
+            "26.3"
+          ]
+        },
+        "pandas": {
+          "installed": "3.1.2",
+          "locked": [
+            "3.0.6"
+          ]
+        },
+        "pyarrow": {
+          "installed": "26.0.1",
+          "locked": [
+            "25.0.1"
+          ]
+        },
+        "pytest": {
+          "installed": "9.2.0",
+          "locked": [
+            "9.1.1"
+          ]
+        }
+      }
+    },
+    "independent-evaluation": {
+      "job_id": 152304529249,
+      "versions": {
+        "matplotlib": "3.11.2",
+        "numpy": "2.4.6",
+        "packaging": "26.4",
+        "pandas": "3.1.2",
+        "pyarrow": "26.0.1",
+        "pytest": "9.2.0"
+      },
+      "lock_membership_differences": {
+        "packaging": {
+          "installed": "26.4",
+          "locked": [
+            "26.3"
+          ]
+        },
+        "pandas": {
+          "installed": "3.1.2",
+          "locked": [
+            "3.0.6"
+          ]
+        },
+        "pyarrow": {
+          "installed": "26.0.1",
+          "locked": [
+            "25.0.1"
+          ]
+        },
+        "pytest": {
+          "installed": "9.2.0",
+          "locked": [
+            "9.1.1"
+          ]
+        }
+      }
+    }
+  },
+  "review65": {
+    "state": "recorded as later in open unmerged #61",
+    "head": "a547a793ec90aea87692d549671909d627ea8fbf",
+    "link": "https://github.com/sasasqt/invest/blob/a547a793ec90aea87692d549671909d627ea8fbf/TODO.md#L94"
+  },
+  "windows": {
+    "open": [
+      "REVIEW-40",
+      "REVIEW-41"
+    ],
+    "owner": "engineering",
+    "pr66": "open, head 448fa537cc156ff7dfb71e5b9996b690a06208e1",
+    "historical_merge": "ff626ba1c1c00c2ab4dbea31287966775dc90d2c",
+    "historical_parent": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6",
+    "job": "https://github.com/sasasqt/invest/actions/runs/45479385159/job/138748119619",
+    "limits": "Native synthetic replay and invalid-benchmark refusal; successful append and captured-date raw bytes remain unverified."
+  },
+  "encoding": {
+    "id": "BF-2026-11-14-5",
+    "fixture": "https://github.com/sasasqt/invest/blob/1d06cd49704ccb706a9994dae0589154694de1bc/data-mining-framework/tests/test_scale_check.py#L657-L693",
+    "evidence": "https://github.com/sasasqt/invest/actions/runs/49475065589",
+    "scope": "Same-source aggregate pass for all three synthetic non-UTF-8 flag cases after #39 and #51; no individual transcripts or fresh repeats."
+  },
+  "peer": {
+    "date": "2026-11-29",
+    "head": "4f1a834c1ad92d9248b6fab13b3f7374189ee520",
+    "scope": "Historical static lead; exact-range comparison unavailable",
+    "report": "https://github.com/sasasqt/invest/blob/4f1a834c1ad92d9248b6fab13b3f7374189ee520/audits/claude/2026-11-29.md"
+  },
+  "coverage": {
+    "tracked_files": 170,
+    "changed_paths": 0,
+    "new_paths": 0,
+    "removed_paths": 0,
+    "known_unread_lines": 31710,
+    "unread_paths": 101,
+    "unknown_line_counts": 5,
+    "new_semantic_lines": 128,
+    "helper_scope_lines": 1607,
+    "helper_overlap_lines": 729
+  },
+  "missing_history_records_preserved": 7,
+  "weekly": "W51 exists; W52 aggregation on Sunday or first subsequent report.",
+  "plan_minutes": [
+    20,
+    70,
+    30
+  ],
+  "elapsed_wall_seconds_to_preparation": 505,
+  "remote_compute_dispatched": 0,
+  "helpers": 1,
+  "actual_model": null,
+  "actual_effort": null
+}

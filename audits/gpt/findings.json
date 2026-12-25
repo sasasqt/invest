@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "run_id": "2026-12-24-integration",
+  "run_id": "2026-12-25-engineering",
   "audited_sha": "1d06cd49704ccb706a9994dae0589154694de1bc",
   "findings": [
     {
@@ -1466,6 +1466,13 @@
           "source_sha": "1d06cd49704ccb706a9994dae0589154694de1bc",
           "status": "confirmed static",
           "evidence": "2026-12-18-engineering/verification.json"
+        },
+        {
+          "date": "2026-12-25",
+          "source_sha": "1d06cd49704ccb706a9994dae0589154694de1bc",
+          "status": "open, related enforcement overclaim verified",
+          "scope": "CI_CD_GUIDELINES.md:57 attributes the entire private-import rule to the independent-install job; the separate data distribution contains public and private modules and only evaluation→mining absence is explicitly probed.",
+          "evidence": "2026-12-25-engineering/verification.json"
         }
       ]
     },
@@ -1501,6 +1508,39 @@
           "source_sha": "1d06cd49704ccb706a9994dae0589154694de1bc",
           "status": "confirmed static",
           "evidence": "2026-12-24-integration/verification.json"
+        }
+      ]
+    },
+    {
+      "id": "GA-2026-12-25-1",
+      "kind": "test-gap",
+      "category": "engineering/delivery validation",
+      "severity": "Low",
+      "priority": "P3",
+      "confidence": "high in static test scope",
+      "status": "new/open",
+      "first_seen": "2026-12-25",
+      "source_sha": "1d06cd49704ccb706a9994dae0589154694de1bc",
+      "evidence_label": "independently corroborated static assertion gap; no product failure observed",
+      "fingerprint": "test-gap:tests/test_pipeline.py:record-rerun-does-not-require-refusal-for-invalid-provenance",
+      "summary": "The wheel-selected historical RECORD rerun checks refusal text only after observing failure, allowing a hypothetical invalid-provenance success.",
+      "impact": "An installed or dirty evaluator producing a record despite invalid manifest provenance could escape this integration fixture. Direct saver negative tests in full workspace checks reduce risk. Existing outputs and product behavior were not observed to be wrong.",
+      "evidence": [
+        "2026-12-25-engineering/verification.json",
+        "2026-12-25-engineering/delivery-reference.json"
+      ],
+      "source_links": [
+        "https://github.com/sasasqt/invest/blob/1d06cd49704ccb706a9994dae0589154694de1bc/tests/test_pipeline.py#L453-L465",
+        "https://github.com/sasasqt/invest/blob/1d06cd49704ccb706a9994dae0589154694de1bc/CI_CD_GUIDELINES.md#L68-L75",
+        "https://github.com/sasasqt/invest/blob/1d06cd49704ccb706a9994dae0589154694de1bc/scripts/save_run.py#L131-L152"
+      ],
+      "acceptance": "Use untouched synthetic workflow outputs in independently verified clean source and regular installed-wheel environments. Assert package origins in CLI and pytest processes, both evaluator manifests, success only for clean tracked provenance, explicit refusal and no RECORD for missing or dirty provenance, and unchanged ledger after rerun. Keep direct saver tests for missing/dirty metadata and the separate tracked-ledger commit cycle.",
+      "history": [
+        {
+          "date": "2026-12-25",
+          "source_sha": "1d06cd49704ccb706a9994dae0589154694de1bc",
+          "status": "confirmed static test gap",
+          "evidence": "2026-12-25-engineering/verification.json"
         }
       ]
     }
@@ -2181,6 +2221,33 @@
       "source_sha": "1d06cd49704ccb706a9994dae0589154694de1bc",
       "evidence": "2026-12-24-integration/verification.json",
       "status": "independently dropped in current scope"
+    },
+    {
+      "id": "GA-2026-12-25-D1",
+      "rationale": "Logs support venv setup and three local wheel installs, and no inconsistent module origin is observed. Inherited environment and actual import paths are unobserved, not evidence of contamination.",
+      "counterfactual": "Observed evaluator or mining module loaded from outside the expected installed distribution.",
+      "date": "2026-12-25",
+      "source_sha": "1d06cd49704ccb706a9994dae0589154694de1bc",
+      "evidence": "2026-12-25-engineering/verification.json",
+      "status": "dropped in current scope"
+    },
+    {
+      "id": "GA-2026-12-25-D2",
+      "rationale": "The direct archive fixture explicitly supplies clean synthetic manifest values to isolate archive contents; it is not the independent product refusal test.",
+      "counterfactual": "A documented claim that this fixture exercises unchanged manifest admission, or a separately demonstrated archive content failure.",
+      "date": "2026-12-25",
+      "source_sha": "1d06cd49704ccb706a9994dae0589154694de1bc",
+      "evidence": "2026-12-25-engineering/verification.json",
+      "status": "dropped in current scope"
+    },
+    {
+      "id": "GA-2026-12-25-D3",
+      "rationale": "Because CI requests the data package explicitly, a dependency metadata omission could evade those jobs. Both consumer manifests declare invest-data today, and no malformed wheel was observed.",
+      "counterfactual": "An inspected built consumer wheel missing its required data dependency or a consumer-only install failure caused by that omission.",
+      "date": "2026-12-25",
+      "source_sha": "1d06cd49704ccb706a9994dae0589154694de1bc",
+      "evidence": "2026-12-25-engineering/verification.json",
+      "status": "dropped in current scope"
     }
   ],
   "run_history": [
@@ -2550,6 +2617,15 @@
         "GA-2026-12-24-1"
       ],
       "evidence": "2026-12-24-integration/verification.json"
+    },
+    {
+      "date": "2026-12-25",
+      "run_id": "2026-12-25-engineering",
+      "source_sha": "1d06cd49704ccb706a9994dae0589154694de1bc",
+      "confirmed_ids": [
+        "GA-2026-12-25-1"
+      ],
+      "evidence": "2026-12-25-engineering/verification.json"
     }
   ],
   "carried_cross_checks": [
@@ -2585,18 +2661,23 @@
     }
   ],
   "current_visit": {
-    "date": "2026-12-24",
+    "date": "2026-12-25",
     "new_confirmed": [
-      "GA-2026-12-24-1"
+      "GA-2026-12-25-1"
     ],
-    "unverified_native_sibling": "Existing queue only",
+    "known_advanced": [
+      "REVIEW-65",
+      "GA-2026-12-18-1",
+      "OPEN-RECORD-TRACKED-LEDGER-001"
+    ],
     "dropped": [
-      "GA-2026-12-24-D1",
-      "GA-2026-12-24-D2"
+      "GA-2026-12-25-D1",
+      "GA-2026-12-25-D2",
+      "GA-2026-12-25-D3"
     ],
-    "evidence": "2026-12-24-integration/verification.json"
+    "evidence": "2026-12-25-engineering/verification.json"
   },
-  "date": "2026-12-24",
+  "date": "2026-12-25",
   "performance_leads": [
     {
       "id": "OPEN-PERF-NET-SIZING-SCALE-001",

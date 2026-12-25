@@ -1,0 +1,281 @@
+{
+  "confirmation": {
+    "id": "GA-2026-12-25-1",
+    "kind": "test-gap",
+    "category": "engineering/delivery validation",
+    "severity": "Low",
+    "priority": "P3",
+    "confidence": "high in static test scope",
+    "status": "new/open",
+    "first_seen": "2026-12-25",
+    "source_sha": "1d06cd49704ccb706a9994dae0589154694de1bc",
+    "evidence_label": "independently corroborated static assertion gap; no product failure observed",
+    "fingerprint": "test-gap:tests/test_pipeline.py:record-rerun-does-not-require-refusal-for-invalid-provenance",
+    "summary": "The wheel-selected historical RECORD rerun checks refusal text only after observing failure, allowing a hypothetical invalid-provenance success.",
+    "impact": "An installed or dirty evaluator producing a record despite invalid manifest provenance could escape this integration fixture. Direct saver negative tests in full workspace checks reduce risk. Existing outputs and product behavior were not observed to be wrong.",
+    "evidence": [
+      "2026-12-25-engineering/verification.json",
+      "2026-12-25-engineering/delivery-reference.json"
+    ],
+    "source_links": [
+      "https://github.com/sasasqt/invest/blob/1d06cd49704ccb706a9994dae0589154694de1bc/tests/test_pipeline.py#L453-L465",
+      "https://github.com/sasasqt/invest/blob/1d06cd49704ccb706a9994dae0589154694de1bc/CI_CD_GUIDELINES.md#L68-L75",
+      "https://github.com/sasasqt/invest/blob/1d06cd49704ccb706a9994dae0589154694de1bc/scripts/save_run.py#L131-L152"
+    ],
+    "acceptance": "Use untouched synthetic workflow outputs in independently verified clean source and regular installed-wheel environments. Assert package origins in CLI and pytest processes, both evaluator manifests, success only for clean tracked provenance, explicit refusal and no RECORD for missing or dirty provenance, and unchanged ledger after rerun. Keep direct saver tests for missing/dirty metadata and the separate tracked-ledger commit cycle.",
+    "history": [
+      {
+        "date": "2026-12-25",
+        "source_sha": "1d06cd49704ccb706a9994dae0589154694de1bc",
+        "status": "confirmed static test gap",
+        "evidence": "2026-12-25-engineering/verification.json"
+      }
+    ]
+  },
+  "reviewer_1": "keep Low, static test assertion scope",
+  "verifier_a": "keep Low, independently matched workflow test selection and exact test predicate",
+  "verifier_b": null,
+  "known": [
+    {
+      "id": "REVIEW-65",
+      "status": "open, installed versions differ in original hosted logs",
+      "scope": "standard CI only",
+      "evidence": {
+        "checks-3.11": {
+          "job_id": 152304529298,
+          "versions": {
+            "matplotlib": "3.11.2",
+            "numpy": "2.4.6",
+            "packaging": "26.3",
+            "pandas": "3.0.6",
+            "pyarrow": "25.0.1",
+            "pytest": "9.1.1"
+          },
+          "lock_membership_differences": {}
+        },
+        "checks-3.13": {
+          "job_id": 152304529268,
+          "versions": {
+            "matplotlib": "3.11.2",
+            "numpy": "2.5.3",
+            "packaging": "26.3",
+            "pandas": "3.0.6",
+            "pyarrow": "25.0.1",
+            "pytest": "9.1.1"
+          },
+          "lock_membership_differences": {}
+        },
+        "wheels": {
+          "job_id": 152304529229,
+          "versions": {
+            "matplotlib": "3.11.2",
+            "numpy": "2.4.6",
+            "packaging": "26.4",
+            "pandas": "3.1.2",
+            "pyarrow": "26.0.1",
+            "pytest": "9.2.0"
+          },
+          "lock_membership_differences": {
+            "packaging": {
+              "installed": "26.4",
+              "locked": [
+                "26.3"
+              ]
+            },
+            "pandas": {
+              "installed": "3.1.2",
+              "locked": [
+                "3.0.6"
+              ]
+            },
+            "pyarrow": {
+              "installed": "26.0.1",
+              "locked": [
+                "25.0.1"
+              ]
+            },
+            "pytest": {
+              "installed": "9.2.0",
+              "locked": [
+                "9.1.1"
+              ]
+            }
+          }
+        },
+        "independent-data": {
+          "job_id": 152304529221,
+          "versions": {
+            "numpy": "2.4.6",
+            "packaging": "26.4",
+            "pandas": "3.1.2",
+            "pyarrow": "26.0.1",
+            "pytest": "9.2.0"
+          },
+          "lock_membership_differences": {
+            "packaging": {
+              "installed": "26.4",
+              "locked": [
+                "26.3"
+              ]
+            },
+            "pandas": {
+              "installed": "3.1.2",
+              "locked": [
+                "3.0.6"
+              ]
+            },
+            "pyarrow": {
+              "installed": "26.0.1",
+              "locked": [
+                "25.0.1"
+              ]
+            },
+            "pytest": {
+              "installed": "9.2.0",
+              "locked": [
+                "9.1.1"
+              ]
+            }
+          }
+        },
+        "independent-mining": {
+          "job_id": 152304528911,
+          "versions": {
+            "matplotlib": "3.11.2",
+            "numpy": "2.4.6",
+            "packaging": "26.4",
+            "pandas": "3.1.2",
+            "pyarrow": "26.0.1",
+            "pytest": "9.2.0"
+          },
+          "lock_membership_differences": {
+            "packaging": {
+              "installed": "26.4",
+              "locked": [
+                "26.3"
+              ]
+            },
+            "pandas": {
+              "installed": "3.1.2",
+              "locked": [
+                "3.0.6"
+              ]
+            },
+            "pyarrow": {
+              "installed": "26.0.1",
+              "locked": [
+                "25.0.1"
+              ]
+            },
+            "pytest": {
+              "installed": "9.2.0",
+              "locked": [
+                "9.1.1"
+              ]
+            }
+          }
+        },
+        "independent-evaluation": {
+          "job_id": 152304529249,
+          "versions": {
+            "matplotlib": "3.11.2",
+            "numpy": "2.4.6",
+            "packaging": "26.4",
+            "pandas": "3.1.2",
+            "pyarrow": "26.0.1",
+            "pytest": "9.2.0"
+          },
+          "lock_membership_differences": {
+            "packaging": {
+              "installed": "26.4",
+              "locked": [
+                "26.3"
+              ]
+            },
+            "pandas": {
+              "installed": "3.1.2",
+              "locked": [
+                "3.0.6"
+              ]
+            },
+            "pyarrow": {
+              "installed": "26.0.1",
+              "locked": [
+                "25.0.1"
+              ]
+            },
+            "pytest": {
+              "installed": "9.2.0",
+              "locked": [
+                "9.1.1"
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "GA-2026-12-18-1",
+      "status": "open, related CI-enforcement scope corroborated",
+      "source": "https://github.com/sasasqt/invest/blob/1d06cd49704ccb706a9994dae0589154694de1bc/CI_CD_GUIDELINES.md#L54-L57"
+    }
+  ],
+  "expected": "Each saved output needs committed clean provenance; complete malformed output must not become a record.",
+  "actual_check_scope": "AST of the existing test, synthetic outcome worksheet, original hosted CI log comparison. No untouched product runtime or actual false success.",
+  "controls": [
+    {
+      "case": "clean checkout; success",
+      "contract": "accept",
+      "fixture": "accept"
+    },
+    {
+      "case": "clean checkout; refusal",
+      "contract": "reject",
+      "fixture": "reject"
+    },
+    {
+      "case": "unknown checkout; specific refusal",
+      "contract": "accept",
+      "fixture": "accept"
+    },
+    {
+      "case": "unknown checkout remains unknown in child; unexpected successful archive",
+      "contract": "reject",
+      "fixture": "accept"
+    },
+    {
+      "case": "dirty checkout remains dirty in child; unexpected successful archive",
+      "contract": "reject",
+      "fixture": "accept"
+    }
+  ],
+  "repeat": "reference parser twice; byte-identical JSON",
+  "sibling_checks": [
+    "https://github.com/sasasqt/invest/blob/1d06cd49704ccb706a9994dae0589154694de1bc/tests/test_save_run.py#L245-L265",
+    "https://github.com/sasasqt/invest/blob/1d06cd49704ccb706a9994dae0589154694de1bc/strategy-evaluation/tests/test_stats_and_cli.py#L473-L505",
+    "https://github.com/sasasqt/invest/blob/1d06cd49704ccb706a9994dae0589154694de1bc/tests/test_pipeline.py#L297-L321"
+  ],
+  "distinct_roots": [
+    "REVIEW-17/K3 first-inspection timing",
+    "BH-2026-10-12-3 mixed clean revisions",
+    "GA-2026-12-24-1 abrupt retry blockage"
+  ],
+  "dropped": [
+    {
+      "id": "GA-2026-12-25-D1",
+      "rationale": "Logs support venv setup and three local wheel installs, and no inconsistent module origin is observed. Inherited environment and actual import paths are unobserved, not evidence of contamination.",
+      "counterfactual": "Observed evaluator or mining module loaded from outside the expected installed distribution."
+    },
+    {
+      "id": "GA-2026-12-25-D2",
+      "rationale": "The direct archive fixture explicitly supplies clean synthetic manifest values to isolate archive contents; it is not the independent product refusal test.",
+      "counterfactual": "A documented claim that this fixture exercises unchanged manifest admission, or a separately demonstrated archive content failure."
+    },
+    {
+      "id": "GA-2026-12-25-D3",
+      "rationale": "Because CI requests the data package explicitly, a dependency metadata omission could evade those jobs. Both consumer manifests declare invest-data today, and no malformed wheel was observed.",
+      "counterfactual": "An inspected built consumer wheel missing its required data dependency or a consumer-only install failure caused by that omission."
+    }
+  ],
+  "closing": "See the independent initial and crossover notes. Actual child import origins, controlled dirty/unknown acceptance and native Windows remain queued."
+}

@@ -1,10 +1,10 @@
 {
-  "run_id": "2026-12-24-integration",
-  "start_date": "2026-12-24",
-  "started_utc": "2026-12-24T01:57:04.020932+00:00",
+  "run_id": "2026-12-25-engineering",
+  "start_date": "2026-12-25",
+  "started_utc": "2026-12-25T02:02:37.743999+00:00",
   "audited_sha": "1d06cd49704ccb706a9994dae0589154694de1bc",
   "tree": "d51a60b103dbe0d20eabf25d265854abedef30b7",
-  "profile": "Rotating integration, artifacts, reporting and recovery",
+  "profile": "Rotating engineering, interfaces and delivery",
   "setup_budget_seconds": 900,
   "total_budget_seconds": 7200,
   "per_case_timeout_seconds": 60,
@@ -29,58 +29,56 @@
   "steps": {
     "preflight": {
       "status": "done",
-      "evidence": "2026-12-24-integration/methods.json"
+      "evidence": "2026-12-25-engineering/methods.json"
     },
     "static_analysis": {
       "status": "done",
-      "evidence": "2026-12-24-integration/reading.json"
+      "evidence": "2026-12-25-engineering/reading.json"
     },
     "independent_review": {
       "status": "done",
-      "evidence": "2026-12-24-integration/verification.json"
+      "evidence": "2026-12-25-engineering/verification.json"
     },
     "tests": {
-      "status": "exact-source standard CI reused; fresh standalone references",
-      "evidence": "2026-12-24-integration/evidence.json"
+      "status": "exact-source standard CI reused; fresh evidence parsing",
+      "evidence": "2026-12-25-engineering/evidence.json"
     },
     "workflows": {
       "status": "isolated qualification unavailable",
-      "evidence": "2026-12-24-integration/evidence.json"
+      "evidence": "2026-12-25-engineering/evidence.json"
     },
     "benchmarks": {
       "status": "not scheduled",
-      "evidence": "2026-12-24-integration/evidence.json"
+      "evidence": "2026-12-25-engineering/evidence.json"
     },
     "research": {
       "status": "not scheduled",
-      "evidence": "2026-12-24-integration/evidence.json"
+      "evidence": "2026-12-25-engineering/evidence.json"
     },
     "report": {
-      "status": "done",
-      "evidence": "2026-12-24.md",
-      "commit": "7e89f472e39f2461a520657eaca1a90478def58d"
+      "status": "prepared",
+      "evidence": "2026-12-25.md"
     },
     "publication": {
-      "status": "published_verified",
-      "evidence": "2026-12-24-integration/publication.json",
-      "verified_commit": "7e89f472e39f2461a520657eaca1a90478def58d"
+      "status": "prepared",
+      "evidence": "2026-12-25-engineering/publication.json"
     }
   },
-  "status": "Bounded static recovery review complete; exact product acceptance blocked. Audit incomplete.",
+  "status": "Bounded static delivery review complete; product runtime and native acceptance pending. Audit incomplete.",
   "last_audited_sha": "1d06cd49704ccb706a9994dae0589154694de1bc",
-  "last_audited_date": "2026-12-24",
-  "last_run_id": "2026-12-24-integration",
+  "last_audited_date": "2026-12-25",
+  "last_run_id": "2026-12-25-engineering",
   "coverage_counts": {
     "tracked_files": 170,
     "changed_paths": 0,
     "new_paths": 0,
     "removed_paths": 0,
-    "known_unread_lines": 31838,
-    "unread_paths": 103,
+    "known_unread_lines": 31710,
+    "unread_paths": 101,
     "unknown_line_counts": 5,
-    "new_semantic_lines": 214,
-    "helper_scope_lines": 1129,
-    "helper_overlap_lines": 637
+    "new_semantic_lines": 128,
+    "helper_scope_lines": 1607,
+    "helper_overlap_lines": 729
   },
   "last_four_completed_runs": [
     {
@@ -1310,10 +1308,10 @@
     ]
   },
   "safe_resume": {
-    "scope": "integration",
+    "scope": "engineering",
     "source_sha": "1d06cd49704ccb706a9994dae0589154694de1bc",
-    "report": "2026-12-24.md",
-    "next": "On a qualified POSIX runner, exercise the untouched recorder’s interruption boundary and same-name retry, verify preserving a pre-existing directory and the fresh-destination direct-save control, then resume tracked-ledger, link and staged-correspondence controls. Native bytes remain engineering work.",
+    "report": "2026-12-25.md",
+    "next": "On qualified installed-wheel and source-checkout lanes, prove actual parent/child package origins and assert mutually exclusive RECORD results for clean, untracked and dirty evaluator manifests. Then resume the isolated per-component lock/origin controls and native Windows byte tests.",
     "current_runner_sha": null,
     "remaining_job_ids": [],
     "data": "synthetic only",
@@ -1336,6 +1334,13 @@
       "run_id": "2026-12-24-integration",
       "evidence": "2026-12-24-integration/verification.json",
       "next": "On a qualified POSIX runner, exercise the untouched recorder’s interruption boundary and same-name retry, verify preserving a pre-existing directory and the fresh-destination direct-save control, then resume tracked-ledger, link and staged-correspondence controls. Native bytes remain engineering work.",
+      "pending_jobs": []
+    },
+    "engineering": {
+      "source_sha": "1d06cd49704ccb706a9994dae0589154694de1bc",
+      "run_id": "2026-12-25-engineering",
+      "evidence": "2026-12-25-engineering/verification.json",
+      "next": "On qualified installed-wheel and source-checkout lanes, prove actual parent/child package origins and assert mutually exclusive RECORD results for clean, untracked and dirty evaluator manifests. Then resume the isolated per-component lock/origin controls and native Windows byte tests.",
       "pending_jobs": []
     }
   },
@@ -1583,7 +1588,7 @@
       "next_check": "On a qualified exact-source runtime exercise tracked-ledger first append, uncommitted refusal, ledger-only commit and coherent archive. Verify gzip report link acceptance and then prior staged-source correspondence and mixed-input controls. Native Windows ledger/date bytes stay under engineering.",
       "deferral_reason": "Current normal CI covers external-ledger fixture; isolated genuine tracked-ledger case unavailable",
       "last_verified_source_sha": "9e7dd61a679cc567d059ce3ded626f9dec10f3e8",
-      "latest_evidence": "2026-12-24-integration/evidence.json",
+      "latest_evidence": "2026-12-25-engineering/evidence.json",
       "current_source_sha": "1d06cd49704ccb706a9994dae0589154694de1bc",
       "history": [
         {
@@ -1602,11 +1607,12 @@
           "status": "Current source and standalone Git state advanced. Exact product tracked-ledger workflow and archive acceptance pending."
         }
       ],
-      "last_checked": "2026-12-24",
+      "last_checked": "2026-12-25",
       "latest_scope_check": {
-        "date": "2026-12-24",
-        "evidence": "2026-12-24-integration/verification.json",
-        "status": "First-append and before-output rerun contract persists; its product test does not exercise post-reservation abrupt stop. Standalone Git reference remains historical."
+        "date": "2026-12-25",
+        "source_sha": "1d06cd49704ccb706a9994dae0589154694de1bc",
+        "evidence": "2026-12-25-engineering/verification.json",
+        "status": "Existing wheel-selected fixture uses a temporary ledger outside a scripts-only scratch checkout. It does not execute the tracked-ledger commit cycle."
       }
     },
     {
@@ -2109,7 +2115,16 @@
       "last_queued_utc": "2026-12-04T02:11:09Z",
       "next_check": "On a qualified runner, prove the locked subset and expected workspace origins in each Python 3.11 component environment before invoking its probe or tests. Retain the component-only closure and mining-absence control.",
       "deferral_reason": "No qualified exact-source isolated runner evidence and no verified local runtime boundary",
-      "evidence": "2026-12-04-engineering/evidence.json"
+      "evidence": "2026-12-04-engineering/evidence.json",
+      "last_checked": "2026-12-25",
+      "current_source_sha": "1d06cd49704ccb706a9994dae0589154694de1bc",
+      "latest_evidence": "2026-12-25-engineering/evidence.json",
+      "latest_scope_check": {
+        "date": "2026-12-25",
+        "source_sha": "1d06cd49704ccb706a9994dae0589154694de1bc",
+        "evidence": "2026-12-25-engineering/verification.json",
+        "status": "Today advanced standard-hosted dependency identity only. Isolated lane locked graph and origins still unavailable."
+      }
     },
     {
       "id": "OPEN-RUNNER-NESTED-INTERPRETER-001",
@@ -2124,8 +2139,8 @@
       "last_queued_utc": "2026-12-04T02:12:04Z",
       "next_check": "On the next engineering visit with a qualified runner, record per-component locked subset, interpreter and positive module origins before tests; verify primary fail-stop and child origin controls. Keep the two native Windows byte assertions separate.",
       "deferral_reason": "No qualified source-matched runtime or current native Windows product CI",
-      "last_checked": "2026-12-11",
-      "latest_evidence": "2026-12-11-engineering/evidence.json",
+      "last_checked": "2026-12-25",
+      "latest_evidence": "2026-12-25-engineering/evidence.json",
       "history": [
         {
           "date": "2026-12-11",
@@ -2133,7 +2148,14 @@
           "status": "bounded static trace complete; runtime positive origins pending",
           "evidence": "2026-12-11-engineering/evidence.json"
         }
-      ]
+      ],
+      "current_source_sha": "1d06cd49704ccb706a9994dae0589154694de1bc",
+      "latest_scope_check": {
+        "date": "2026-12-25",
+        "source_sha": "1d06cd49704ccb706a9994dae0589154694de1bc",
+        "evidence": "2026-12-25-engineering/verification.json",
+        "status": "Today's wheel and test PATH/sys.executable trace does not qualify isolated nested runtime origins."
+      }
     },
     {
       "id": "OPEN-PERF-OUTPUT-ROOT-001",
@@ -2436,7 +2458,16 @@
       "status": "documentation contradiction independently confirmed",
       "next_check": "Verify the documented shared APIs and explicit PIT compatibility rules against both consumer code paths and actual dependency gate.",
       "deferral_reason": "No product documentation edits authorized in this audit.",
-      "evidence": "2026-12-18-engineering/verification.json"
+      "evidence": "2026-12-18-engineering/verification.json",
+      "last_checked": "2026-12-25",
+      "current_source_sha": "1d06cd49704ccb706a9994dae0589154694de1bc",
+      "latest_evidence": "2026-12-25-engineering/evidence.json",
+      "latest_scope_check": {
+        "date": "2026-12-25",
+        "source_sha": "1d06cd49704ccb706a9994dae0589154694de1bc",
+        "evidence": "2026-12-25-engineering/verification.json",
+        "status": "Independent-install enforcement wording corroborated in CI guide and exact workflow. Public PIT policy still unresolved."
+      }
     },
     {
       "id": "OPEN-EVAL-SIGNED-DRAWDOWN-EXPORT-001",
@@ -2482,6 +2513,21 @@
       "next_check": "On an isolated exact-source POSIX runner, interrupt a synthetic recorder invocation before reservation, at the reserved-to-promoted boundary and after promotion. Repeat the boundary twice; assert final record absent/retryable or complete, all required files and decompressed bytes agree, and the ledger is unchanged. Check same-destination retry, ordinary caught rename failure, and caller-owned empty/nonempty destinations. Separately test direct save of complete OUT to fresh DEST and native Windows.",
       "evidence": "2026-12-24-integration/verification.json",
       "deferral_reason": "Credential isolation and installed-lock origins unqualified."
+    },
+    {
+      "id": "OPEN-RECORD-RERUN-PROVENANCE-ORACLE-001",
+      "owner_field": "engineering",
+      "priority": "P3",
+      "originating_item": "GA-2026-12-25-1",
+      "source_sha": "1d06cd49704ccb706a9994dae0589154694de1bc",
+      "source_fingerprint": "test-gap:tests/test_pipeline.py:record-rerun-does-not-require-refusal-for-invalid-provenance",
+      "path": "tests/test_pipeline.py:453–465",
+      "first_queued_utc": "2026-12-25T02:11:03+00:00",
+      "last_queued_utc": "2026-12-25T02:11:03+00:00",
+      "status": "independently corroborated static assertion gap; no product failure observed",
+      "next_check": "Use untouched synthetic workflow outputs in independently verified clean source and regular installed-wheel environments. Assert package origins in CLI and pytest processes, both evaluator manifests, success only for clean tracked provenance, explicit refusal and no RECORD for missing or dirty provenance, and unchanged ledger after rerun. Keep direct saver tests for missing/dirty metadata and the separate tracked-ledger commit cycle.",
+      "evidence": "2026-12-25-engineering/verification.json",
+      "deferral_reason": "No credential-inaccessible, lock-verified exact-source runtime."
     }
   ],
   "followup_queue_history": [
@@ -2577,13 +2623,13 @@
     }
   ],
   "latest_runtime_validation": {
-    "date": "2026-12-24",
+    "date": "2026-12-25",
     "source_sha": "1d06cd49704ccb706a9994dae0589154694de1bc",
     "standard_ci": {
       "source_sha": "1d06cd49704ccb706a9994dae0589154694de1bc",
       "run_id": 49475065589,
       "observed_date": "2026-12-15",
-      "rechecked_date": "2026-12-24",
+      "rechecked_date": "2026-12-25",
       "strict_mypy_files": 37,
       "passed_per_lane": 1607,
       "skipped_per_lane": 1,
@@ -2596,9 +2642,24 @@
       "standalone_evaluation": {
         "job": 152304529249,
         "passed": 411
-      }
+      },
+      "delivery_version_observations": "2026-12-25-engineering/delivery-reference.json"
     },
-    "isolated_ci": "No qualifying exact-source run observed",
+    "isolated_ci": {
+      "status": "blocked, not run",
+      "actual_runner_sha": null,
+      "workflow": "https://github.com/sasasqt/invest/blob/1d06cd49704ccb706a9994dae0589154694de1bc/.github/workflows/audit-runtime.yml#L1-L35",
+      "workflow_blob": "535399e4583266314fcf09a93fca6a61dd341d4d",
+      "exact_source_runs": [
+        49475065589
+      ],
+      "workflow_dispatch_runs_observed": 0,
+      "dispatch_route": "unavailable, no jobs dispatched",
+      "known_blocker": "INV-PR32-001",
+      "blocked_revision": "a73149d3cf8df7c133ea436a7787c5d5a2dc88b5",
+      "local_credential_boundary": "not qualified",
+      "installed_lock_origins": "not verified"
+    },
     "local": "Credential isolation and installed-lock checks unavailable",
     "new_product_runs": 0
   },
@@ -3847,15 +3908,87 @@
       "publication_status": "published_verified",
       "publication_commit": "7e89f472e39f2461a520657eaca1a90478def58d",
       "completed_utc": "2026-12-24T02:07:54Z"
+    },
+    {
+      "date": "2026-12-25",
+      "run_id": "2026-12-25-engineering",
+      "source_sha": "1d06cd49704ccb706a9994dae0589154694de1bc",
+      "field": "engineering",
+      "planned_percent": {
+        "exploitation": 70,
+        "exploration": 30
+      },
+      "actual_discretionary_unique_lines": {
+        "exploitation": 166,
+        "exploration": 75,
+        "mandatory": 600,
+        "common": 179
+      },
+      "new_verified_distinct_roots": {
+        "exploitation": 1,
+        "exploration": 0
+      },
+      "evidence": "2026-12-25-engineering/reading.json",
+      "selection": {
+        "seed_sha256": "cdb5fa473e748ce90610cbf3b7ac8eeac6bc40656fd84a8918f3e7aa2a63422d",
+        "eligible": [
+          "GIT_GUIDELINES.md",
+          "PYTHON_GUIDELINES.md",
+          "tests/test_pipeline.py"
+        ],
+        "index": 2,
+        "draw": "tests/test_pipeline.py",
+        "lens": "Installed interpreter provenance and negative RECORD admission",
+        "neglected_slice": "GIT_GUIDELINES.md:24–44,54–65,97–112",
+        "peer_exact_range_compatibility": "unavailable"
+      },
+      "research": "not scheduled",
+      "actual_percent": {
+        "exploitation": 68.87966804979253,
+        "exploration": 31.12033195020747
+      },
+      "pooled_eligible_visits": 3,
+      "pooled_dates": [
+        "2026-12-11",
+        "2026-12-18",
+        "2026-12-25"
+      ],
+      "pooled_lines": {
+        "exploitation": 659,
+        "exploration": 315
+      },
+      "pooled_roots": {
+        "exploitation": 2,
+        "exploration": 0
+      },
+      "pooled_rates_per_1000_lines": {
+        "exploitation": 3.0349013657056148,
+        "exploration": 0.0
+      },
+      "next_percent": {
+        "exploitation": 70,
+        "exploration": 30
+      },
+      "status": "bounded static delivery review complete; exact installed origins and native acceptance pending",
+      "report": "2026-12-25.md",
+      "evidence_advanced": [
+        "GA-2026-12-25-1",
+        "REVIEW-65",
+        "GA-2026-12-18-1",
+        "OPEN-RECORD-TRACKED-LEDGER-001"
+      ],
+      "next": "On qualified installed-wheel and source-checkout lanes, prove actual parent/child package origins and assert mutually exclusive RECORD results for clean, untracked and dirty evaluator manifests. Then resume the isolated per-component lock/origin controls and native Windows byte tests.",
+      "prepared_utc": "2026-12-25T02:11:03+00:00",
+      "publication_status": "prepared"
     }
   ],
-  "latest_current_run_evidence": "2026-12-24-integration/evidence.json",
+  "latest_current_run_evidence": "2026-12-25-engineering/evidence.json",
   "report_summary_counts": {
     "verified_new": 1,
     "plausible_new": 0,
     "optional_recommendations_new": 0,
-    "helper_count": 2,
-    "verifier_b_count": 1,
+    "helper_count": 1,
+    "verifier_b_count": 0,
     "new_product_runs": 0,
     "remote_compute_dispatched": 0
   },
@@ -14284,8 +14417,8 @@
       },
       "engineering": {
         "weekday": 4,
-        "last_rotation_visit": "2026-12-18",
-        "last_substantive_advance": "2026-12-18",
+        "last_rotation_visit": "2026-12-25",
+        "last_substantive_advance": "2026-12-25",
         "legacy_evidence_commit": "606eae209af0d426aaf83280585e1afaca3b4084",
         "unread_ranges": [
           {
@@ -14306,6 +14439,18 @@
             "unread_ranges": [
               [
                 1,
+                23
+              ],
+              [
+                45,
+                53
+              ],
+              [
+                66,
+                96
+              ],
+              [
+                113,
                 160
               ]
             ],
@@ -14350,20 +14495,16 @@
                 31
               ],
               [
-                41,
+                42,
                 67
               ],
               [
                 69,
-                104
+                93
               ],
               [
                 110,
                 110
-              ],
-              [
-                138,
-                153
               ]
             ],
             "prior_boundary": {
@@ -14388,11 +14529,11 @@
                 43
               ],
               [
-                54,
-                135
+                55,
+                119
               ],
               [
-                144,
+                146,
                 146
               ],
               [
@@ -14929,15 +15070,18 @@
           "GA-2026-12-18-1",
           "REVIEW-40",
           "REVIEW-41",
-          "OPEN-ENG-PIT-PUBLIC-API-001"
+          "OPEN-ENG-PIT-PUBLIC-API-001",
+          "OPEN-RECORD-RERUN-PROVENANCE-ORACLE-001"
         ],
         "deferrals": {
           "runner-failstop-runtime-control": {
             "date": "2026-12-04",
             "reason": "Corrected source present. No qualified runtime or matching explicit failed-check transcript.",
-            "consecutive_comparable_visits": 4,
+            "consecutive_comparable_visits": 5,
             "next_check": "Run untouched negative control after runner prerequisites, with installed versions/origins proof and no later repository command.",
-            "still_blocked_as_of": "2026-12-18"
+            "still_blocked_as_of": "2026-12-25",
+            "current_evidence": "2026-12-25-engineering/evidence.json",
+            "new_progress": "Standard job package evidence only; no runner fail-stop retry or qualification."
           }
         },
         "reading_allocation": [
@@ -15695,11 +15839,81 @@
               "exploitation": 70,
               "exploration": 30
             }
+          },
+          {
+            "date": "2026-12-25",
+            "run_id": "2026-12-25-engineering",
+            "source_sha": "1d06cd49704ccb706a9994dae0589154694de1bc",
+            "field": "engineering",
+            "planned_percent": {
+              "exploitation": 70,
+              "exploration": 30
+            },
+            "actual_discretionary_unique_lines": {
+              "exploitation": 166,
+              "exploration": 75,
+              "mandatory": 600,
+              "common": 179
+            },
+            "new_verified_distinct_roots": {
+              "exploitation": 1,
+              "exploration": 0
+            },
+            "evidence": "2026-12-25-engineering/reading.json",
+            "selection": {
+              "seed_sha256": "cdb5fa473e748ce90610cbf3b7ac8eeac6bc40656fd84a8918f3e7aa2a63422d",
+              "eligible": [
+                "GIT_GUIDELINES.md",
+                "PYTHON_GUIDELINES.md",
+                "tests/test_pipeline.py"
+              ],
+              "index": 2,
+              "draw": "tests/test_pipeline.py",
+              "lens": "Installed interpreter provenance and negative RECORD admission",
+              "neglected_slice": "GIT_GUIDELINES.md:24–44,54–65,97–112",
+              "peer_exact_range_compatibility": "unavailable"
+            },
+            "research": "not scheduled",
+            "actual_percent": {
+              "exploitation": 68.87966804979253,
+              "exploration": 31.12033195020747
+            },
+            "pooled_eligible_visits": 3,
+            "pooled_dates": [
+              "2026-12-11",
+              "2026-12-18",
+              "2026-12-25"
+            ],
+            "pooled_lines": {
+              "exploitation": 659,
+              "exploration": 315
+            },
+            "pooled_roots": {
+              "exploitation": 2,
+              "exploration": 0
+            },
+            "pooled_rates_per_1000_lines": {
+              "exploitation": 3.0349013657056148,
+              "exploration": 0.0
+            },
+            "next_percent": {
+              "exploitation": 70,
+              "exploration": 30
+            },
+            "status": "bounded static delivery review complete; exact installed origins and native acceptance pending",
+            "report": "2026-12-25.md",
+            "evidence_advanced": [
+              "GA-2026-12-25-1",
+              "REVIEW-65",
+              "GA-2026-12-18-1",
+              "OPEN-RECORD-TRACKED-LEDGER-001"
+            ],
+            "next": "On qualified installed-wheel and source-checkout lanes, prove actual parent/child package origins and assert mutually exclusive RECORD results for clean, untracked and dirty evaluator manifests. Then resume the isolated per-component lock/origin controls and native Windows byte tests."
           }
         ],
         "history_note": "Prior whole-audit yields retained as legacy; no per-field history invented.",
         "last_source_sha": "1d06cd49704ccb706a9994dae0589154694de1bc",
-        "last_substantive_run_id": "2026-12-18-engineering",
+        "last_substantive_run_id": "2026-12-25-engineering",
         "completed_advances": [
           "OPEN-RUNNER-GRAPH-FAILSTOP-001 independently confirmed at cd4d43b and e0181fc with two static methods and guarded/vulnerable controls; exact acceptance path specified.",
           "Reverified the primary build/runtime fail-stop fix and independently traced the evidence gap for the three separate Python 3.11 interpreters.",
@@ -15709,11 +15923,12 @@
             "date": "2026-12-18",
             "evidence": "2026-12-18-engineering/evidence.json",
             "summary": "Verified #81 default license artifact chain via source and CI and independently corroborated the shared PIT documentation gap."
-          }
+          },
+          "Traced standard packaging job provenance into its shells and RECORD fixtures, and measured the four known REVIEW-65 version differences from original exact-source CI logs."
         ],
-        "validation_freshness": "Static and same-SHA standard CI current for demonstrated commands. Isolated and native Windows runtime gates pending.",
-        "next_item": "Reconcile public PIT API documentation. After runner qualification verify fail-stop graph, per-component interpreter/origin and hosted uv install mode. On native Windows exercise successful ledger append and captured date bytes, valid replay and invalid-benchmark refusal.",
-        "last_report": "2026-12-18.md",
+        "validation_freshness": "Current independent static trace plus exact-main hosted log matrix; actual isolated runtime origins and native Windows byte assertions pending.",
+        "next_item": "On qualified installed-wheel and source-checkout lanes, prove actual parent/child package origins and assert mutually exclusive RECORD results for clean, untracked and dirty evaluator manifests. Then resume the isolated per-component lock/origin controls and native Windows byte tests.",
+        "last_report": "2026-12-25.md",
         "prior_unread_identities": [
           {
             "path": "GIT_GUIDELINES.md",
@@ -15765,7 +15980,8 @@
               ]
             }
           }
-        ]
+        ],
+        "source_sha": "1d06cd49704ccb706a9994dae0589154694de1bc"
       },
       "performance": {
         "weekday": 5,
@@ -16811,8 +17027,8 @@
     "source_sha": "1d06cd49704ccb706a9994dae0589154694de1bc",
     "migration_base_commit": "606eae209af0d426aaf83280585e1afaca3b4084",
     "migration_is_audit_execution": false,
-    "unread_lines": 31838,
-    "unread_paths": 103,
+    "unread_lines": 31710,
+    "unread_paths": 101,
     "weekly_summaries": [
       {
         "week_id": "2026-W45",
@@ -17274,15 +17490,17 @@
         "blocked_prerequisite": "credential isolation and installed-lock provenance"
       },
       "engineering_visit": {
-        "date": "2026-12-18",
+        "date": "2026-12-25",
+        "status": "bounded static delivery review complete; exact installed origins and native acceptance pending",
         "twice_deferred": [
           "OPEN-RUNNER-GRAPH-FAILSTOP-001",
+          "OPEN-INDEPENDENT-LANE-LOCK-001",
           "REVIEW-40",
           "REVIEW-41"
         ],
-        "oldest_feasible_advanced": "DESIGN_BY_CONTRACT.md lines 1–62 and packaging/consumer contract",
-        "next": "Reconcile public PIT API documentation. After runner qualification verify fail-stop graph, per-component interpreter/origin and hosted uv install mode. On native Windows exercise successful ledger append and captured date bytes, valid replay and invalid-benchmark refusal.",
-        "blocked_prerequisite": "credential isolation, installed-lock origins and matching native Windows evidence"
+        "oldest_feasible_advanced": "Previously unread Git delivery rules and same-source RECORD test coverage; existing standard install versions rechecked against pinned lock.",
+        "blocked_prerequisite": "Unverified credential isolation and installed-lock origins; matching native Windows evidence lacks the two byte assertions.",
+        "next": "On qualified installed-wheel and source-checkout lanes, prove actual parent/child package origins and assert mutually exclusive RECORD results for clean, untracked and dirty evaluator manifests. Then resume the isolated per-component lock/origin controls and native Windows byte tests."
       },
       "stalled_fields_14_days": []
     },
@@ -19182,6 +19400,76 @@
         "next": "On a qualified POSIX runner, exercise the untouched recorder’s interruption boundary and same-name retry, verify preserving a pre-existing directory and the fresh-destination direct-save control, then resume tracked-ledger, link and staged-correspondence controls. Native bytes remain engineering work.",
         "publication_commit": "7e89f472e39f2461a520657eaca1a90478def58d",
         "completed_utc": "2026-12-24T02:07:54Z"
+      },
+      {
+        "date": "2026-12-25",
+        "run_id": "2026-12-25-engineering",
+        "source_sha": "1d06cd49704ccb706a9994dae0589154694de1bc",
+        "field": "engineering",
+        "planned_percent": {
+          "exploitation": 70,
+          "exploration": 30
+        },
+        "actual_discretionary_unique_lines": {
+          "exploitation": 166,
+          "exploration": 75,
+          "mandatory": 600,
+          "common": 179
+        },
+        "new_verified_distinct_roots": {
+          "exploitation": 1,
+          "exploration": 0
+        },
+        "evidence": "2026-12-25-engineering/reading.json",
+        "selection": {
+          "seed_sha256": "cdb5fa473e748ce90610cbf3b7ac8eeac6bc40656fd84a8918f3e7aa2a63422d",
+          "eligible": [
+            "GIT_GUIDELINES.md",
+            "PYTHON_GUIDELINES.md",
+            "tests/test_pipeline.py"
+          ],
+          "index": 2,
+          "draw": "tests/test_pipeline.py",
+          "lens": "Installed interpreter provenance and negative RECORD admission",
+          "neglected_slice": "GIT_GUIDELINES.md:24–44,54–65,97–112",
+          "peer_exact_range_compatibility": "unavailable"
+        },
+        "research": "not scheduled",
+        "actual_percent": {
+          "exploitation": 68.87966804979253,
+          "exploration": 31.12033195020747
+        },
+        "pooled_eligible_visits": 3,
+        "pooled_dates": [
+          "2026-12-11",
+          "2026-12-18",
+          "2026-12-25"
+        ],
+        "pooled_lines": {
+          "exploitation": 659,
+          "exploration": 315
+        },
+        "pooled_roots": {
+          "exploitation": 2,
+          "exploration": 0
+        },
+        "pooled_rates_per_1000_lines": {
+          "exploitation": 3.0349013657056148,
+          "exploration": 0.0
+        },
+        "next_percent": {
+          "exploitation": 70,
+          "exploration": 30
+        },
+        "status": "bounded static delivery review complete; exact installed origins and native acceptance pending",
+        "report": "2026-12-25.md",
+        "evidence_advanced": [
+          "GA-2026-12-25-1",
+          "REVIEW-65",
+          "GA-2026-12-18-1",
+          "OPEN-RECORD-TRACKED-LEDGER-001"
+        ],
+        "next": "On qualified installed-wheel and source-checkout lanes, prove actual parent/child package origins and assert mutually exclusive RECORD results for clean, untracked and dirty evaluator manifests. Then resume the isolated per-component lock/origin controls and native Windows byte tests."
       }
     ],
     "shared_controls": {
@@ -19195,7 +19483,7 @@
         "fixture": "https://github.com/sasasqt/invest/blob/1d06cd49704ccb706a9994dae0589154694de1bc/data-mining-framework/tests/test_scale_check.py#L657-L693",
         "run": 49475065589,
         "scope": "evaluate --data/--universe/--fundamentals with synthetic malformed UTF8; named refusal and no ledger/out; aggregate logs, no individual case transcript; no local repeats",
-        "last_reused_date": "2026-12-24",
+        "last_reused_date": "2026-12-25",
         "reuse_reason": "Same-source standard CI aggregate reread. Three synthetic cases verified in source. Per-case transcripts unavailable.",
         "history": [
           {
@@ -19252,7 +19540,7 @@
         "result": "New PR66 head integrates c6 main and the Windows command includes tests/type_checks. Git for Windows Bash and native CPython synthetic replay and refusal proved only by current pinned fixture assertions plus aggregate logs. Ledger remains byte-identical after the invalid benchmark. Successful append and direct captured date bytes still unasserted. Linux main and PR36 host tests do not cover these.",
         "evidence": "2026-11-25-evaluation/ci-observations.json",
         "limits": "Workflow tests use synthetic snapshot and temporary ledger; refusal asserts bytewise no mutation. Successful append LF/CRLF and direct captured date bytes not asserted. Standard CI is not installed-lock attestation. No new policy decision requested.",
-        "pr66_state_rechecked": "2026-12-24",
+        "pr66_state_rechecked": "2026-12-25",
         "latest_review_ref": "https://github.com/sasasqt/invest/pull/66#issuecomment-7261749977",
         "parents_rechecked_utc": "2026-12-06T02:14:44Z",
         "job_log_reuse": "New exact PR66 merge jobs compared to the prior source.",
@@ -19386,15 +19674,14 @@
     "current_unread_lines": 17827,
     "current_unread_paths": 69
   },
-  "prepared_utc": "2026-12-24T02:07:10+00:00",
-  "elapsed_wall_seconds_from_supplied_run_context": 649,
+  "prepared_utc": "2026-12-25T02:11:03+00:00",
+  "elapsed_wall_seconds_from_supplied_run_context": 505,
   "elapsed_clock_limitation": "Wall-clock difference from scheduled run start; not exclusive model/tool CPU.",
   "delivery_observation": {
-    "date": "2026-12-24",
+    "date": "2026-12-25",
     "source_sha": "1d06cd49704ccb706a9994dae0589154694de1bc",
     "outcome": "main unchanged at pre-publication read",
-    "evidence": "2026-12-24-integration/evidence.json",
-    "main_at_verification": "1d06cd49704ccb706a9994dae0589154694de1bc"
+    "evidence": "2026-12-25-engineering/evidence.json"
   },
   "prior_run_snapshots": [
     {
@@ -21685,108 +21972,278 @@
         "helper_scope_lines": 2389,
         "helper_overlap_lines": 1162
       }
+    },
+    {
+      "date": "2026-12-24",
+      "run_id": "2026-12-24-integration",
+      "source_sha": "1d06cd49704ccb706a9994dae0589154694de1bc",
+      "field": "integration",
+      "planned_percent": {
+        "exploitation": 50,
+        "exploration": 50
+      },
+      "actual_discretionary_unique_lines": {
+        "exploitation": 106,
+        "exploration": 117,
+        "mandatory": 512,
+        "common": 192
+      },
+      "new_verified_distinct_roots": {
+        "exploitation": 1,
+        "exploration": 0
+      },
+      "evidence": "2026-12-24-integration/evidence.json",
+      "selection": {
+        "seed_sha256": "f02c3d16039faf434242a4079d9c984e8cb7f7d5d88c4986aca03bd89c38cce6",
+        "eligible": [
+          "data-pipeline/data-preparation/tests/test_yahoo.py",
+          "tests/test_pipeline.py",
+          "tests/test_save_run.py"
+        ],
+        "index": 1,
+        "draw": "tests/test_pipeline.py",
+        "lens": "Process-loss recovery and publication-state observability; unusually terminated writer, not a caught exception",
+        "neglected_slice": "strategy-evaluation/src/invest_evaluation/quantiles.py:1–41 and coverage-floor command entry and path normalization",
+        "peer_exact_range_compatibility": "unavailable"
+      },
+      "research": "not scheduled",
+      "actual_percent": {
+        "exploitation": 47.53363228699551,
+        "exploration": 52.46636771300449
+      },
+      "pooled_eligible_visits": 4,
+      "pooled_dates": [
+        "2026-12-03",
+        "2026-12-10",
+        "2026-12-17",
+        "2026-12-24"
+      ],
+      "pooled_lines": {
+        "exploitation": 311,
+        "exploration": 559
+      },
+      "pooled_roots": {
+        "exploitation": 2,
+        "exploration": 1
+      },
+      "pooled_rates_per_1000_lines": {
+        "exploitation": 6.430868167202572,
+        "exploration": 1.7889087656529516
+      },
+      "next_percent": {
+        "exploitation": 60,
+        "exploration": 40
+      },
+      "status": "bounded static review complete; exact product acceptance blocked",
+      "report": "2026-12-24.md",
+      "evidence_advanced": [
+        "GA-2026-12-24-1",
+        "OPEN-RECORD-TRACKED-LEDGER-001"
+      ],
+      "next": "On a qualified POSIX runner, exercise the untouched recorder’s interruption boundary and same-name retry, verify preserving a pre-existing directory and the fresh-destination direct-save control, then resume tracked-ledger, link and staged-correspondence controls. Native bytes remain engineering work.",
+      "started_utc": "2026-12-24T01:57:04.020932+00:00",
+      "prepared_utc": "2026-12-24T02:07:10+00:00",
+      "scheduled_for": "2026-12-24T03:00:00+01:00",
+      "source_tree": "d51a60b103dbe0d20eabf25d265854abedef30b7",
+      "output_base": "39b1774618b4b5b7b16ce45fdf4a968d2d2e6589",
+      "protocol_commit": "bab6ba12399787496ba1108a9a368e00f8643441",
+      "started_checkpoint_commit": "0193eae74452b0162a365799b7dbaa9cc5359ba8",
+      "actual_runner_sha": null,
+      "pending_jobs": [],
+      "helper_count": 2,
+      "verifier_b_count": 1,
+      "new_product_runs": 0,
+      "remote_compute_dispatched": 0,
+      "model": null,
+      "effort": null,
+      "peer_sha": "4f1a834c1ad92d9248b6fab13b3f7374189ee520",
+      "publication_status": "published_verified",
+      "scope_counts": {
+        "tracked_files": 170,
+        "changed_paths": 0,
+        "new_paths": 0,
+        "removed_paths": 0,
+        "known_unread_lines": 31838,
+        "unread_paths": 103,
+        "unknown_line_counts": 5,
+        "new_semantic_lines": 214,
+        "helper_scope_lines": 1129,
+        "helper_overlap_lines": 637
+      },
+      "publication_receipt": "2026-12-24-integration/publication.json",
+      "verified_report_commit": "7e89f472e39f2461a520657eaca1a90478def58d",
+      "completed_utc": "2026-12-24T02:07:54Z",
+      "steps": {
+        "preflight": {
+          "status": "done",
+          "evidence": "2026-12-24-integration/methods.json"
+        },
+        "static_analysis": {
+          "status": "done",
+          "evidence": "2026-12-24-integration/reading.json"
+        },
+        "independent_review": {
+          "status": "done",
+          "evidence": "2026-12-24-integration/verification.json"
+        },
+        "tests": {
+          "status": "exact-source standard CI reused; fresh standalone references",
+          "evidence": "2026-12-24-integration/evidence.json"
+        },
+        "workflows": {
+          "status": "isolated qualification unavailable",
+          "evidence": "2026-12-24-integration/evidence.json"
+        },
+        "benchmarks": {
+          "status": "not scheduled",
+          "evidence": "2026-12-24-integration/evidence.json"
+        },
+        "research": {
+          "status": "not scheduled",
+          "evidence": "2026-12-24-integration/evidence.json"
+        },
+        "report": {
+          "status": "done",
+          "evidence": "2026-12-24.md",
+          "commit": "7e89f472e39f2461a520657eaca1a90478def58d"
+        },
+        "publication": {
+          "status": "published_verified",
+          "evidence": "2026-12-24-integration/publication.json",
+          "verified_commit": "7e89f472e39f2461a520657eaca1a90478def58d"
+        }
+      },
+      "standard_ci": {
+        "source_sha": "1d06cd49704ccb706a9994dae0589154694de1bc",
+        "run_id": 49475065589,
+        "observed_date": "2026-12-15",
+        "rechecked_date": "2026-12-24",
+        "strict_mypy_files": 37,
+        "passed_per_lane": 1607,
+        "skipped_per_lane": 1,
+        "coverage_combined_pct": 97.06,
+        "floor_failures": 0,
+        "jobs": [
+          152304529298,
+          152304529268
+        ],
+        "standalone_evaluation": {
+          "job": 152304529249,
+          "passed": 411
+        }
+      },
+      "coverage_counts": {
+        "tracked_files": 170,
+        "changed_paths": 0,
+        "new_paths": 0,
+        "removed_paths": 0,
+        "known_unread_lines": 31838,
+        "unread_paths": 103,
+        "unknown_line_counts": 5,
+        "new_semantic_lines": 214,
+        "helper_scope_lines": 1129,
+        "helper_overlap_lines": 637
+      }
     }
   ],
   "current_run": {
-    "date": "2026-12-24",
-    "run_id": "2026-12-24-integration",
+    "date": "2026-12-25",
+    "run_id": "2026-12-25-engineering",
     "source_sha": "1d06cd49704ccb706a9994dae0589154694de1bc",
-    "field": "integration",
+    "field": "engineering",
     "planned_percent": {
-      "exploitation": 50,
-      "exploration": 50
+      "exploitation": 70,
+      "exploration": 30
     },
     "actual_discretionary_unique_lines": {
-      "exploitation": 106,
-      "exploration": 117,
-      "mandatory": 512,
-      "common": 192
+      "exploitation": 166,
+      "exploration": 75,
+      "mandatory": 600,
+      "common": 179
     },
     "new_verified_distinct_roots": {
       "exploitation": 1,
       "exploration": 0
     },
-    "evidence": "2026-12-24-integration/evidence.json",
+    "evidence": "2026-12-25-engineering/evidence.json",
     "selection": {
-      "seed_sha256": "f02c3d16039faf434242a4079d9c984e8cb7f7d5d88c4986aca03bd89c38cce6",
+      "seed_sha256": "cdb5fa473e748ce90610cbf3b7ac8eeac6bc40656fd84a8918f3e7aa2a63422d",
       "eligible": [
-        "data-pipeline/data-preparation/tests/test_yahoo.py",
-        "tests/test_pipeline.py",
-        "tests/test_save_run.py"
+        "GIT_GUIDELINES.md",
+        "PYTHON_GUIDELINES.md",
+        "tests/test_pipeline.py"
       ],
-      "index": 1,
+      "index": 2,
       "draw": "tests/test_pipeline.py",
-      "lens": "Process-loss recovery and publication-state observability; unusually terminated writer, not a caught exception",
-      "neglected_slice": "strategy-evaluation/src/invest_evaluation/quantiles.py:1–41 and coverage-floor command entry and path normalization",
+      "lens": "Installed interpreter provenance and negative RECORD admission",
+      "neglected_slice": "GIT_GUIDELINES.md:24–44,54–65,97–112",
       "peer_exact_range_compatibility": "unavailable"
     },
     "research": "not scheduled",
     "actual_percent": {
-      "exploitation": 47.53363228699551,
-      "exploration": 52.46636771300449
+      "exploitation": 68.87966804979253,
+      "exploration": 31.12033195020747
     },
-    "pooled_eligible_visits": 4,
+    "pooled_eligible_visits": 3,
     "pooled_dates": [
-      "2026-12-03",
-      "2026-12-10",
-      "2026-12-17",
-      "2026-12-24"
+      "2026-12-11",
+      "2026-12-18",
+      "2026-12-25"
     ],
     "pooled_lines": {
-      "exploitation": 311,
-      "exploration": 559
+      "exploitation": 659,
+      "exploration": 315
     },
     "pooled_roots": {
       "exploitation": 2,
-      "exploration": 1
+      "exploration": 0
     },
     "pooled_rates_per_1000_lines": {
-      "exploitation": 6.430868167202572,
-      "exploration": 1.7889087656529516
+      "exploitation": 3.0349013657056148,
+      "exploration": 0.0
     },
     "next_percent": {
-      "exploitation": 60,
-      "exploration": 40
+      "exploitation": 70,
+      "exploration": 30
     },
-    "status": "bounded static review complete; exact product acceptance blocked",
-    "report": "2026-12-24.md",
+    "status": "bounded static delivery review complete; exact installed origins and native acceptance pending",
+    "report": "2026-12-25.md",
     "evidence_advanced": [
-      "GA-2026-12-24-1",
+      "GA-2026-12-25-1",
+      "REVIEW-65",
+      "GA-2026-12-18-1",
       "OPEN-RECORD-TRACKED-LEDGER-001"
     ],
-    "next": "On a qualified POSIX runner, exercise the untouched recorder’s interruption boundary and same-name retry, verify preserving a pre-existing directory and the fresh-destination direct-save control, then resume tracked-ledger, link and staged-correspondence controls. Native bytes remain engineering work.",
-    "started_utc": "2026-12-24T01:57:04.020932+00:00",
-    "prepared_utc": "2026-12-24T02:07:10+00:00",
-    "scheduled_for": "2026-12-24T03:00:00+01:00",
+    "next": "On qualified installed-wheel and source-checkout lanes, prove actual parent/child package origins and assert mutually exclusive RECORD results for clean, untracked and dirty evaluator manifests. Then resume the isolated per-component lock/origin controls and native Windows byte tests.",
+    "started_utc": "2026-12-25T02:02:37.743999+00:00",
+    "prepared_utc": "2026-12-25T02:11:03+00:00",
+    "scheduled_for": "2026-12-25T03:00:00+01:00",
     "source_tree": "d51a60b103dbe0d20eabf25d265854abedef30b7",
-    "output_base": "39b1774618b4b5b7b16ce45fdf4a968d2d2e6589",
+    "output_base": "8e2d72feab9acfd0662ec8811ce594cc7ef94ce2",
     "protocol_commit": "bab6ba12399787496ba1108a9a368e00f8643441",
-    "started_checkpoint_commit": "0193eae74452b0162a365799b7dbaa9cc5359ba8",
+    "started_checkpoint_commit": "3109a738e305b06ec75e6be9747a778bd6e687d0",
     "actual_runner_sha": null,
     "pending_jobs": [],
-    "helper_count": 2,
-    "verifier_b_count": 1,
+    "helper_count": 1,
+    "verifier_b_count": 0,
     "new_product_runs": 0,
     "remote_compute_dispatched": 0,
     "model": null,
     "effort": null,
     "peer_sha": "4f1a834c1ad92d9248b6fab13b3f7374189ee520",
-    "publication_status": "published_verified",
+    "publication_status": "prepared",
     "scope_counts": {
       "tracked_files": 170,
       "changed_paths": 0,
       "new_paths": 0,
       "removed_paths": 0,
-      "known_unread_lines": 31838,
-      "unread_paths": 103,
+      "known_unread_lines": 31710,
+      "unread_paths": 101,
       "unknown_line_counts": 5,
-      "new_semantic_lines": 214,
-      "helper_scope_lines": 1129,
-      "helper_overlap_lines": 637
-    },
-    "publication_receipt": "2026-12-24-integration/publication.json",
-    "verified_report_commit": "7e89f472e39f2461a520657eaca1a90478def58d",
-    "completed_utc": "2026-12-24T02:07:54Z"
+      "new_semantic_lines": 128,
+      "helper_scope_lines": 1607,
+      "helper_overlap_lines": 729
+    }
   },
   "publication_history": [
     {
@@ -25035,69 +25492,12 @@
     }
   ],
   "publication_current_run": {
-    "date": "2026-12-24",
-    "run_id": "2026-12-24-integration",
-    "status": "published_verified",
-    "branch": "gpt/repo-audits",
-    "report_commit": "7e89f472e39f2461a520657eaca1a90478def58d",
-    "report_url": "https://github.com/sasasqt/invest/blob/7e89f472e39f2461a520657eaca1a90478def58d/audits/gpt/2026-12-24.md",
-    "evidence_url": "https://github.com/sasasqt/invest/blob/7e89f472e39f2461a520657eaca1a90478def58d/audits/gpt/2026-12-24-integration/verification.json",
-    "parent": "0193eae74452b0162a365799b7dbaa9cc5359ba8",
-    "tree": "a1ca32786ce40120e8146b81ea3f9127542d08d3",
-    "started_checkpoint_commit": "0193eae74452b0162a365799b7dbaa9cc5359ba8",
-    "verified_utc": "2026-12-24T02:07:54Z",
-    "elapsed_seconds_from_supplied_start": 649,
-    "audited_sha": "1d06cd49704ccb706a9994dae0589154694de1bc",
-    "source_final": "1d06cd49704ccb706a9994dae0589154694de1bc",
-    "changed_paths": [
-      "audits/gpt/2026-12-24-integration/evidence.json",
-      "audits/gpt/2026-12-24-integration/methods.json",
-      "audits/gpt/2026-12-24-integration/reading.json",
-      "audits/gpt/2026-12-24-integration/reservation-model.json",
-      "audits/gpt/2026-12-24-integration/reservation-model.py",
-      "audits/gpt/2026-12-24-integration/reviewer1-initial.md",
-      "audits/gpt/2026-12-24-integration/reviewer2-crossover.md",
-      "audits/gpt/2026-12-24-integration/reviewer2-initial.md",
-      "audits/gpt/2026-12-24-integration/verification.json",
-      "audits/gpt/2026-12-24-integration/verifier-b.md",
-      "audits/gpt/2026-12-24.md",
-      "audits/gpt/checkpoint.json",
-      "audits/gpt/coverage-map.json",
-      "audits/gpt/coverage-map.md",
-      "audits/gpt/coverage.csv",
-      "audits/gpt/cross-check.md",
-      "audits/gpt/exploration.json",
-      "audits/gpt/findings.json",
-      "audits/gpt/findings.md",
-      "audits/gpt/state.json",
-      "audits/gpt/validation.csv"
-    ],
-    "verified_blobs": {
-      "audits/gpt/2026-12-24-integration/evidence.json": "f4a1936e6b9492297c225c0770ab7e50497ec421",
-      "audits/gpt/2026-12-24-integration/methods.json": "3dff2b4fd50e398004e499dddc568c25793d98ae",
-      "audits/gpt/2026-12-24-integration/reading.json": "6ed0bdf2f8bb942915702b071975a80763d85452",
-      "audits/gpt/2026-12-24-integration/reservation-model.json": "7164a6b14c3707f192c8c843b5afac0640124587",
-      "audits/gpt/2026-12-24-integration/reservation-model.py": "52da8f78eae5a1b3164ccb7900a56d4e5b2c14c2",
-      "audits/gpt/2026-12-24-integration/reviewer1-initial.md": "6bd69443bdfc64bae51bd1ed585be424d55bfaaf",
-      "audits/gpt/2026-12-24-integration/reviewer2-crossover.md": "1a2ece376f13ef822ab8a3cf4af6a83617256d3c",
-      "audits/gpt/2026-12-24-integration/reviewer2-initial.md": "d2654ef6980c525c386cc1d87548766acbd97326",
-      "audits/gpt/2026-12-24-integration/verification.json": "fad2c4a746dfd767195a90d985509e0530ffd552",
-      "audits/gpt/2026-12-24-integration/verifier-b.md": "25a968966b9d63e7dc81a93dff474ad5682de4aa",
-      "audits/gpt/2026-12-24.md": "46e2b19f8e5a17b9263d3f132050ca10e4c0812d",
-      "audits/gpt/checkpoint.json": "b105d508937b108580f59103e126c1ca16ef959f",
-      "audits/gpt/coverage-map.json": "f3d832bba2f05aa545ed8e23542763b8b40c5f5c",
-      "audits/gpt/coverage-map.md": "ad345ee50600b647c2832ba65016378029617919",
-      "audits/gpt/coverage.csv": "60ba4bd69dab0b8a90fb5c429c0b0780cd77618b",
-      "audits/gpt/cross-check.md": "51fe9cab9cc9f8a2c485daa7b99119fcb526ce28",
-      "audits/gpt/exploration.json": "b2f1c564c58d5ffc826db0eadc98e79c473f9398",
-      "audits/gpt/findings.json": "45a5892208c5e06e6637e10f035fb3224287d688",
-      "audits/gpt/findings.md": "9237e2b3f8843fa4b378f563c3d79a47a0a7e16e",
-      "audits/gpt/state.json": "b105d508937b108580f59103e126c1ca16ef959f",
-      "audits/gpt/validation.csv": "0cd677ec009b9bf5ff1652f1ca0bf9c0b846ef0e"
-    }
+    "status": "prepared",
+    "report": "2026-12-25.md",
+    "evidence": "2026-12-25-engineering/evidence.json"
   },
   "remaining_work_current_visit": [
-    "On a qualified POSIX runner, exercise the untouched recorder’s interruption boundary and same-name retry, verify preserving a pre-existing directory and the fresh-destination direct-save control, then resume tracked-ledger, link and staged-correspondence controls. Native bytes remain engineering work."
+    "On qualified installed-wheel and source-checkout lanes, prove actual parent/child package origins and assert mutually exclusive RECORD results for clean, untracked and dirty evaluator manifests. Then resume the isolated per-component lock/origin controls and native Windows byte tests."
   ],
   "runtime_validation_history": [
     {
@@ -25141,7 +25541,7 @@
     "source_sha": "1d06cd49704ccb706a9994dae0589154694de1bc",
     "run_id": 49475065589,
     "observed_date": "2026-12-15",
-    "rechecked_date": "2026-12-24",
+    "rechecked_date": "2026-12-25",
     "strict_mypy_files": 37,
     "passed_per_lane": 1607,
     "skipped_per_lane": 1,
@@ -25154,7 +25554,8 @@
     "standalone_evaluation": {
       "job": 152304529249,
       "passed": 411
-    }
+    },
+    "delivery_version_observations": "2026-12-25-engineering/delivery-reference.json"
   },
   "carried_pr_observations": [
     {

@@ -69,3 +69,7 @@ Per-file branch-enabled CI data and floors are available in the linked job. Comb
 #### 24 December 2026 · RECORD interruption and retry
 
 170 tracked files. 214 newly covered unique lines, 31,838 known unread lines across 103 paths, 5 unknown or nonapplicable line counts. 96 paths have a recorded semantic review within 28 days; 63 have no current semantic interval. Peer-compatible union unavailable. [Exact ranges](2026-12-24-integration/reading.json)
+
+#### 25 December 2026 · Installed delivery and RECORD evidence
+
+170 tracked files. 128 newly covered unique lines, 31,710 known unread lines across 101 paths, 5 unknown or nonapplicable line counts. 97 paths have a recorded semantic review within 28 days; 62 have no current semantic interval. Peer-compatible union unavailable. [Exact ranges](2026-12-25-engineering/reading.json)
