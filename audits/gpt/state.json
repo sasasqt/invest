@@ -56,12 +56,14 @@
       "evidence": "2026-12-25-engineering/evidence.json"
     },
     "report": {
-      "status": "prepared",
-      "evidence": "2026-12-25.md"
+      "status": "done",
+      "evidence": "2026-12-25.md",
+      "commit": "6acdc08ac8b13c4679cee587c1ed2f65a80f9878"
     },
     "publication": {
-      "status": "prepared",
-      "evidence": "2026-12-25-engineering/publication.json"
+      "status": "published_verified",
+      "evidence": "2026-12-25-engineering/publication.json",
+      "verified_commit": "6acdc08ac8b13c4679cee587c1ed2f65a80f9878"
     }
   },
   "status": "Bounded static delivery review complete; product runtime and native acceptance pending. Audit incomplete.",
@@ -3979,7 +3981,9 @@
       ],
       "next": "On qualified installed-wheel and source-checkout lanes, prove actual parent/child package origins and assert mutually exclusive RECORD results for clean, untracked and dirty evaluator manifests. Then resume the isolated per-component lock/origin controls and native Windows byte tests.",
       "prepared_utc": "2026-12-25T02:11:03+00:00",
-      "publication_status": "prepared"
+      "publication_status": "published_verified",
+      "publication_commit": "6acdc08ac8b13c4679cee587c1ed2f65a80f9878",
+      "completed_utc": "2026-12-25T02:11:56Z"
     }
   ],
   "latest_current_run_evidence": "2026-12-25-engineering/evidence.json",
@@ -19469,7 +19473,9 @@
           "GA-2026-12-18-1",
           "OPEN-RECORD-TRACKED-LEDGER-001"
         ],
-        "next": "On qualified installed-wheel and source-checkout lanes, prove actual parent/child package origins and assert mutually exclusive RECORD results for clean, untracked and dirty evaluator manifests. Then resume the isolated per-component lock/origin controls and native Windows byte tests."
+        "next": "On qualified installed-wheel and source-checkout lanes, prove actual parent/child package origins and assert mutually exclusive RECORD results for clean, untracked and dirty evaluator manifests. Then resume the isolated per-component lock/origin controls and native Windows byte tests.",
+        "publication_commit": "6acdc08ac8b13c4679cee587c1ed2f65a80f9878",
+        "completed_utc": "2026-12-25T02:11:56Z"
       }
     ],
     "shared_controls": {
@@ -19675,13 +19681,14 @@
     "current_unread_paths": 69
   },
   "prepared_utc": "2026-12-25T02:11:03+00:00",
-  "elapsed_wall_seconds_from_supplied_run_context": 505,
+  "elapsed_wall_seconds_from_supplied_run_context": 558,
   "elapsed_clock_limitation": "Wall-clock difference from scheduled run start; not exclusive model/tool CPU.",
   "delivery_observation": {
     "date": "2026-12-25",
     "source_sha": "1d06cd49704ccb706a9994dae0589154694de1bc",
     "outcome": "main unchanged at pre-publication read",
-    "evidence": "2026-12-25-engineering/evidence.json"
+    "evidence": "2026-12-25-engineering/evidence.json",
+    "main_at_verification": "1d06cd49704ccb706a9994dae0589154694de1bc"
   },
   "prior_run_snapshots": [
     {
@@ -22231,7 +22238,7 @@
     "model": null,
     "effort": null,
     "peer_sha": "4f1a834c1ad92d9248b6fab13b3f7374189ee520",
-    "publication_status": "prepared",
+    "publication_status": "published_verified",
     "scope_counts": {
       "tracked_files": 170,
       "changed_paths": 0,
@@ -22243,7 +22250,10 @@
       "new_semantic_lines": 128,
       "helper_scope_lines": 1607,
       "helper_overlap_lines": 729
-    }
+    },
+    "publication_receipt": "2026-12-25-engineering/publication.json",
+    "verified_report_commit": "6acdc08ac8b13c4679cee587c1ed2f65a80f9878",
+    "completed_utc": "2026-12-25T02:11:56Z"
   },
   "publication_history": [
     {
@@ -25489,12 +25499,131 @@
         "audits/gpt/state.json": "b105d508937b108580f59103e126c1ca16ef959f",
         "audits/gpt/validation.csv": "0cd677ec009b9bf5ff1652f1ca0bf9c0b846ef0e"
       }
+    },
+    {
+      "date": "2026-12-25",
+      "run_id": "2026-12-25-engineering",
+      "status": "published_verified",
+      "branch": "gpt/repo-audits",
+      "report_commit": "6acdc08ac8b13c4679cee587c1ed2f65a80f9878",
+      "report_url": "https://github.com/sasasqt/invest/blob/6acdc08ac8b13c4679cee587c1ed2f65a80f9878/audits/gpt/2026-12-25.md",
+      "evidence_url": "https://github.com/sasasqt/invest/blob/6acdc08ac8b13c4679cee587c1ed2f65a80f9878/audits/gpt/2026-12-25-engineering/verification.json",
+      "parent": "3109a738e305b06ec75e6be9747a778bd6e687d0",
+      "tree": "f177aa7569c2a79aff0dacc08158a10b21abd21d",
+      "started_checkpoint_commit": "3109a738e305b06ec75e6be9747a778bd6e687d0",
+      "verified_utc": "2026-12-25T02:11:56Z",
+      "elapsed_seconds_from_supplied_start": 558,
+      "audited_sha": "1d06cd49704ccb706a9994dae0589154694de1bc",
+      "source_final": "1d06cd49704ccb706a9994dae0589154694de1bc",
+      "changed_paths": [
+        "audits/gpt/2026-12-25-engineering/delivery-reference.json",
+        "audits/gpt/2026-12-25-engineering/delivery-reference.py",
+        "audits/gpt/2026-12-25-engineering/evidence.json",
+        "audits/gpt/2026-12-25-engineering/methods.json",
+        "audits/gpt/2026-12-25-engineering/reading.json",
+        "audits/gpt/2026-12-25-engineering/reviewer1-initial.md",
+        "audits/gpt/2026-12-25-engineering/reviewer2-crossover.md",
+        "audits/gpt/2026-12-25-engineering/reviewer2-initial.md",
+        "audits/gpt/2026-12-25-engineering/reviewer2-ranges.md",
+        "audits/gpt/2026-12-25-engineering/verification.json",
+        "audits/gpt/2026-12-25.md",
+        "audits/gpt/checkpoint.json",
+        "audits/gpt/coverage-map.json",
+        "audits/gpt/coverage-map.md",
+        "audits/gpt/coverage.csv",
+        "audits/gpt/cross-check.md",
+        "audits/gpt/exploration.json",
+        "audits/gpt/findings.json",
+        "audits/gpt/findings.md",
+        "audits/gpt/state.json",
+        "audits/gpt/validation.csv"
+      ],
+      "verified_blobs": {
+        "audits/gpt/2026-12-25-engineering/delivery-reference.json": "06620484bbbdde078174c72cf3ef9dfd94e2ec50",
+        "audits/gpt/2026-12-25-engineering/delivery-reference.py": "1cf57bddc9f5f784fc6d5f11b0a4b64596ae90f6",
+        "audits/gpt/2026-12-25-engineering/evidence.json": "2e726681160673a2202ba48ceae0a7618b0bd0f8",
+        "audits/gpt/2026-12-25-engineering/methods.json": "639d22607b49bd0f0829e30ba05777e267d9175a",
+        "audits/gpt/2026-12-25-engineering/reading.json": "d53e9e41586bd22e7c37b88b546112892b43527e",
+        "audits/gpt/2026-12-25-engineering/reviewer1-initial.md": "40aab869a5fe3154406ca7b946b6017f21371d7f",
+        "audits/gpt/2026-12-25-engineering/reviewer2-crossover.md": "e1e89415d68253f543ec3b60f797eee0c7c812ce",
+        "audits/gpt/2026-12-25-engineering/reviewer2-initial.md": "5156d41dc8cb5089c741c84a94b6de482a747230",
+        "audits/gpt/2026-12-25-engineering/reviewer2-ranges.md": "14d08d90ada01b3c85da15c98313346e5ec61f70",
+        "audits/gpt/2026-12-25-engineering/verification.json": "1708ec53e14eee5ef79ca418b32b90f504abd75e",
+        "audits/gpt/2026-12-25.md": "e4e4dc2470f53a25c09c861550b9796952f78312",
+        "audits/gpt/checkpoint.json": "656bc131eba0dd20ba53c18b5afe44922e88958c",
+        "audits/gpt/coverage-map.json": "479753cc4a1c61031376366ee31b19beb504f54c",
+        "audits/gpt/coverage-map.md": "fb66399e1c360519cc79bc13063c02ffda6f8d3b",
+        "audits/gpt/coverage.csv": "b80009e04286afcc49aa3831c6df1f329ce331ac",
+        "audits/gpt/cross-check.md": "e5d8d2c60291c18ec3d55990a252a27d1f5b5eeb",
+        "audits/gpt/exploration.json": "9e5c2f9e14c24fb7be3ec43485b8120842c165c3",
+        "audits/gpt/findings.json": "ff2da7de3573a8e51e12a00651f88f55c8fee0fa",
+        "audits/gpt/findings.md": "904ad0e125a80997b91c8d0a58f5746a6f8be305",
+        "audits/gpt/state.json": "656bc131eba0dd20ba53c18b5afe44922e88958c",
+        "audits/gpt/validation.csv": "142a7008a8acf2412786896d7817f920dec7c6a6"
+      }
     }
   ],
   "publication_current_run": {
-    "status": "prepared",
-    "report": "2026-12-25.md",
-    "evidence": "2026-12-25-engineering/evidence.json"
+    "date": "2026-12-25",
+    "run_id": "2026-12-25-engineering",
+    "status": "published_verified",
+    "branch": "gpt/repo-audits",
+    "report_commit": "6acdc08ac8b13c4679cee587c1ed2f65a80f9878",
+    "report_url": "https://github.com/sasasqt/invest/blob/6acdc08ac8b13c4679cee587c1ed2f65a80f9878/audits/gpt/2026-12-25.md",
+    "evidence_url": "https://github.com/sasasqt/invest/blob/6acdc08ac8b13c4679cee587c1ed2f65a80f9878/audits/gpt/2026-12-25-engineering/verification.json",
+    "parent": "3109a738e305b06ec75e6be9747a778bd6e687d0",
+    "tree": "f177aa7569c2a79aff0dacc08158a10b21abd21d",
+    "started_checkpoint_commit": "3109a738e305b06ec75e6be9747a778bd6e687d0",
+    "verified_utc": "2026-12-25T02:11:56Z",
+    "elapsed_seconds_from_supplied_start": 558,
+    "audited_sha": "1d06cd49704ccb706a9994dae0589154694de1bc",
+    "source_final": "1d06cd49704ccb706a9994dae0589154694de1bc",
+    "changed_paths": [
+      "audits/gpt/2026-12-25-engineering/delivery-reference.json",
+      "audits/gpt/2026-12-25-engineering/delivery-reference.py",
+      "audits/gpt/2026-12-25-engineering/evidence.json",
+      "audits/gpt/2026-12-25-engineering/methods.json",
+      "audits/gpt/2026-12-25-engineering/reading.json",
+      "audits/gpt/2026-12-25-engineering/reviewer1-initial.md",
+      "audits/gpt/2026-12-25-engineering/reviewer2-crossover.md",
+      "audits/gpt/2026-12-25-engineering/reviewer2-initial.md",
+      "audits/gpt/2026-12-25-engineering/reviewer2-ranges.md",
+      "audits/gpt/2026-12-25-engineering/verification.json",
+      "audits/gpt/2026-12-25.md",
+      "audits/gpt/checkpoint.json",
+      "audits/gpt/coverage-map.json",
+      "audits/gpt/coverage-map.md",
+      "audits/gpt/coverage.csv",
+      "audits/gpt/cross-check.md",
+      "audits/gpt/exploration.json",
+      "audits/gpt/findings.json",
+      "audits/gpt/findings.md",
+      "audits/gpt/state.json",
+      "audits/gpt/validation.csv"
+    ],
+    "verified_blobs": {
+      "audits/gpt/2026-12-25-engineering/delivery-reference.json": "06620484bbbdde078174c72cf3ef9dfd94e2ec50",
+      "audits/gpt/2026-12-25-engineering/delivery-reference.py": "1cf57bddc9f5f784fc6d5f11b0a4b64596ae90f6",
+      "audits/gpt/2026-12-25-engineering/evidence.json": "2e726681160673a2202ba48ceae0a7618b0bd0f8",
+      "audits/gpt/2026-12-25-engineering/methods.json": "639d22607b49bd0f0829e30ba05777e267d9175a",
+      "audits/gpt/2026-12-25-engineering/reading.json": "d53e9e41586bd22e7c37b88b546112892b43527e",
+      "audits/gpt/2026-12-25-engineering/reviewer1-initial.md": "40aab869a5fe3154406ca7b946b6017f21371d7f",
+      "audits/gpt/2026-12-25-engineering/reviewer2-crossover.md": "e1e89415d68253f543ec3b60f797eee0c7c812ce",
+      "audits/gpt/2026-12-25-engineering/reviewer2-initial.md": "5156d41dc8cb5089c741c84a94b6de482a747230",
+      "audits/gpt/2026-12-25-engineering/reviewer2-ranges.md": "14d08d90ada01b3c85da15c98313346e5ec61f70",
+      "audits/gpt/2026-12-25-engineering/verification.json": "1708ec53e14eee5ef79ca418b32b90f504abd75e",
+      "audits/gpt/2026-12-25.md": "e4e4dc2470f53a25c09c861550b9796952f78312",
+      "audits/gpt/checkpoint.json": "656bc131eba0dd20ba53c18b5afe44922e88958c",
+      "audits/gpt/coverage-map.json": "479753cc4a1c61031376366ee31b19beb504f54c",
+      "audits/gpt/coverage-map.md": "fb66399e1c360519cc79bc13063c02ffda6f8d3b",
+      "audits/gpt/coverage.csv": "b80009e04286afcc49aa3831c6df1f329ce331ac",
+      "audits/gpt/cross-check.md": "e5d8d2c60291c18ec3d55990a252a27d1f5b5eeb",
+      "audits/gpt/exploration.json": "9e5c2f9e14c24fb7be3ec43485b8120842c165c3",
+      "audits/gpt/findings.json": "ff2da7de3573a8e51e12a00651f88f55c8fee0fa",
+      "audits/gpt/findings.md": "904ad0e125a80997b91c8d0a58f5746a6f8be305",
+      "audits/gpt/state.json": "656bc131eba0dd20ba53c18b5afe44922e88958c",
+      "audits/gpt/validation.csv": "142a7008a8acf2412786896d7817f920dec7c6a6"
+    }
   },
   "remaining_work_current_visit": [
     "On qualified installed-wheel and source-checkout lanes, prove actual parent/child package origins and assert mutually exclusive RECORD results for clean, untracked and dirty evaluator manifests. Then resume the isolated per-component lock/origin controls and native Windows byte tests."
@@ -25536,7 +25665,7 @@
       ]
     }
   ],
-  "completed_utc": "2026-12-24T02:07:54Z",
+  "completed_utc": "2026-12-25T02:11:56Z",
   "current_standard_ci": {
     "source_sha": "1d06cd49704ccb706a9994dae0589154694de1bc",
     "run_id": 49475065589,
