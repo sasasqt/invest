@@ -30,7 +30,8 @@ jobs:
       - run: uv run python scripts/check_markdown_links.py
 
   wheels:
-    # Build all three wheels and test them as installed, not from the source tree.
+    # Build all three wheels and source archives, check the license in each, and test the
+    # wheels as installed, not from the source tree.
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
