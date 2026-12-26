@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "run_id": "2026-12-25-engineering",
-  "audited_sha": "1d06cd49704ccb706a9994dae0589154694de1bc",
+  "run_id": "2026-12-26-performance",
+  "audited_sha": "9857a9fb7d7b2c2172e67af9125c373f62426757",
   "findings": [
     {
       "id": "GA-2026-10-31-1",
@@ -2248,6 +2248,60 @@
       "source_sha": "1d06cd49704ccb706a9994dae0589154694de1bc",
       "evidence": "2026-12-25-engineering/verification.json",
       "status": "dropped in current scope"
+    },
+    {
+      "id": "GA-2026-12-26-D1",
+      "kind": "new W5 defect",
+      "reviewer_1": "drop",
+      "verifier_a": "drop",
+      "severity": "none",
+      "rationale": "W5 requires relative equality with an equivalent warm-up and minimal figure presence. Same-wrong equality needs dedicated expected-output controls.",
+      "source": [
+        "https://github.com/sasasqt/invest/blob/9857a9fb7d7b2c2172e67af9125c373f62426757/audits/gpt/runner/CONTRACT.md#L139-L152",
+        "https://github.com/sasasqt/invest/blob/9857a9fb7d7b2c2172e67af9125c373f62426757/audits/gpt/runner/runner_workload.py#L547-L623"
+      ],
+      "counterfactual": "A one-sided substantive mismatch admitted by untouched W5 or a contract stating W5 independently enforces the product inventory.",
+      "source_sha": "9857a9fb7d7b2c2172e67af9125c373f62426757",
+      "date": "2026-12-26",
+      "status": "dropped after independent crossover",
+      "evidence": "2026-12-26-performance/verification.json",
+      "confidence": "high within pinned static contract and stated projection"
+    },
+    {
+      "id": "GA-2026-12-26-D2",
+      "kind": "proposed rank pass constraint",
+      "reviewer_1": "drop",
+      "verifier_a": "drop",
+      "severity": "none",
+      "rationale": "Selected rank is frozen in development, independent from confirmation acceptance. Rejected rank-one control passes.",
+      "source": [
+        "https://github.com/sasasqt/invest/blob/9857a9fb7d7b2c2172e67af9125c373f62426757/data-mining-framework/src/invest_mining/search.py#L274-L324",
+        "https://github.com/sasasqt/invest/blob/9857a9fb7d7b2c2172e67af9125c373f62426757/data-mining-framework/src/invest_mining/cli.py#L619-L644"
+      ],
+      "counterfactual": "An authoritative contract requiring export to filter by confirmation pass.",
+      "source_sha": "9857a9fb7d7b2c2172e67af9125c373f62426757",
+      "date": "2026-12-26",
+      "status": "dropped after independent crossover",
+      "evidence": "2026-12-26-performance/verification.json",
+      "confidence": "high within pinned static contract and stated projection"
+    },
+    {
+      "id": "GA-2026-12-26-D3",
+      "kind": "proposed exact first-date constraint",
+      "reviewer_1": "drop",
+      "verifier_a": "drop",
+      "severity": "none",
+      "rationale": "Confirmation start is inclusive lower bound and undefined scores are skipped. The later-score control passes.",
+      "source": [
+        "https://github.com/sasasqt/invest/blob/9857a9fb7d7b2c2172e67af9125c373f62426757/data-mining-framework/src/invest_mining/inference.py#L16-L57",
+        "https://github.com/sasasqt/invest/blob/9857a9fb7d7b2c2172e67af9125c373f62426757/data-pipeline/data-preparation/src/invest_data/schemas.py#L272-L285"
+      ],
+      "counterfactual": "A pinned configuration and contract guaranteeing at least one valid score at the lower date boundary.",
+      "source_sha": "9857a9fb7d7b2c2172e67af9125c373f62426757",
+      "date": "2026-12-26",
+      "status": "dropped after independent crossover",
+      "evidence": "2026-12-26-performance/verification.json",
+      "confidence": "high within pinned static contract and stated projection"
     }
   ],
   "run_history": [
@@ -2626,6 +2680,13 @@
         "GA-2026-12-25-1"
       ],
       "evidence": "2026-12-25-engineering/verification.json"
+    },
+    {
+      "date": "2026-12-26",
+      "run_id": "2026-12-26-performance",
+      "source_sha": "9857a9fb7d7b2c2172e67af9125c373f62426757",
+      "confirmed_ids": [],
+      "evidence": "2026-12-26-performance/verification.json"
     }
   ],
   "carried_cross_checks": [
@@ -2661,23 +2722,24 @@
     }
   ],
   "current_visit": {
-    "date": "2026-12-25",
-    "new_confirmed": [
-      "GA-2026-12-25-1"
-    ],
+    "date": "2026-12-26",
+    "new_confirmed": [],
     "known_advanced": [
-      "REVIEW-65",
-      "GA-2026-12-18-1",
-      "OPEN-RECORD-TRACKED-LEDGER-001"
+      "OPEN-EXPECTED-ARTIFACT-GATE-001"
+    ],
+    "known_retained": [
+      "GA-2026-11-14-1",
+      "GA-2026-11-28-1",
+      "GA-2026-12-05-1"
     ],
     "dropped": [
-      "GA-2026-12-25-D1",
-      "GA-2026-12-25-D2",
-      "GA-2026-12-25-D3"
+      "GA-2026-12-26-D1",
+      "GA-2026-12-26-D2",
+      "GA-2026-12-26-D3"
     ],
-    "evidence": "2026-12-25-engineering/verification.json"
+    "evidence": "2026-12-26-performance/verification.json"
   },
-  "date": "2026-12-25",
+  "date": "2026-12-26",
   "performance_leads": [
     {
       "id": "OPEN-PERF-NET-SIZING-SCALE-001",

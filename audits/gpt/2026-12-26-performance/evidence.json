@@ -1,0 +1,133 @@
+{
+  "run_id": "2026-12-26-performance",
+  "date": "2026-12-26",
+  "source_sha": "9857a9fb7d7b2c2172e67af9125c373f62426757",
+  "source_tree": "409cc845bc06cf34e3ba9cfad6597a0bd334b303",
+  "output_base": "3ecd55979576ef0551a2af516e537247dedc29ad",
+  "started_checkpoint": "a8dd3bf8ced3c66e8e9e303d6fd45ccb057a3cb5",
+  "protocol_commit": "bab6ba12399787496ba1108a9a368e00f8643441",
+  "standard_ci": {
+    "status": "passed original exact-source standard CI",
+    "source_sha": "9857a9fb7d7b2c2172e67af9125c373f62426757",
+    "run_id": 51783730434,
+    "observed_date": "2026-12-26",
+    "strict_mypy_files": 37,
+    "strict_mypy_paths": [
+      "data-pipeline/data-preparation/src",
+      "data-mining-framework/src",
+      "strategy-evaluation/src",
+      "scripts",
+      "type fixtures"
+    ],
+    "passed_per_lane": 1628,
+    "skipped_per_lane": 1,
+    "coverage_combined_pct": 97.06,
+    "branch_collection": true,
+    "default_file_floor": 90,
+    "total_floor": 96,
+    "floor_failures": 0,
+    "jobs": [
+      160088907097,
+      160088906637
+    ],
+    "jobs_passed": 6,
+    "wheels": {
+      "job": 160088906540,
+      "passed": 1197,
+      "skipped": 1,
+      "archives": 6
+    },
+    "link": "https://github.com/sasasqt/invest/actions/runs/51783730434"
+  },
+  "isolation": {
+    "status": "blocked, not run",
+    "actual_runner_sha": null,
+    "workflow": "https://github.com/sasasqt/invest/blob/9857a9fb7d7b2c2172e67af9125c373f62426757/.github/workflows/audit-runtime.yml#L1-L35",
+    "workflow_blob": "535399e4583266314fcf09a93fca6a61dd341d4d",
+    "exact_source_runs": [
+      51783730434
+    ],
+    "workflow_dispatch_runs_observed": 0,
+    "dispatch_route": "unavailable, no jobs dispatched",
+    "known_blocker": "INV-PR32-001",
+    "blocked_revision": "a73149d3cf8df7c133ea436a7787c5d5a2dc88b5",
+    "local_credential_boundary": "not qualified",
+    "installed_lock_origins": "not verified"
+  },
+  "windows": {
+    "open": [
+      "REVIEW-40",
+      "REVIEW-41"
+    ],
+    "owner": "engineering",
+    "pr66": "open, head 448fa537cc156ff7dfb71e5b9996b690a06208e1",
+    "historical_merge": "ff626ba1c1c00c2ab4dbea31287966775dc90d2c",
+    "historical_parent": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6",
+    "job": "https://github.com/sasasqt/invest/actions/runs/45479385159/job/138748119619",
+    "passed": 1269,
+    "skipped": 7,
+    "limits": "Native synthetic replay and invalid-benchmark refusal; successful append and captured-date raw bytes remain unverified. Historical PR preview."
+  },
+  "encoding": {
+    "id": "BF-2026-11-14-5",
+    "source_sha": "9857a9fb7d7b2c2172e67af9125c373f62426757",
+    "date": "2026-12-26",
+    "run": 51783730434,
+    "merge39": "613ed5b20c27b4bb8dbbeeec49ef0e88acf4c1c8",
+    "merge51": "e79f0dcb5b7b9ec7c675e57d806ae4e816521003",
+    "merges_verified_ancestors": true,
+    "flags": [
+      "--data",
+      "--universe",
+      "--fundamentals"
+    ],
+    "fixture": "https://github.com/sasasqt/invest/blob/9857a9fb7d7b2c2172e67af9125c373f62426757/data-mining-framework/tests/test_scale_check.py#L657-L693",
+    "status": "Existing exact-source aggregate CI for all three synthetic non-UTF-8 flags; individual untouched repeats unavailable.",
+    "evidence": "2026-12-26-performance/evidence.json",
+    "link": "https://github.com/sasasqt/invest/actions/runs/51783730434"
+  },
+  "changed_paths": [
+    ".github/workflows/ci.yml",
+    "CI_CD_GUIDELINES.md",
+    "README.md",
+    "TODO.md",
+    "tests/test_check_dist_license.py"
+  ],
+  "source_merges": [
+    82,
+    83
+  ],
+  "peer": {
+    "date": "2026-11-29",
+    "head": "4f1a834c1ad92d9248b6fab13b3f7374189ee520",
+    "exact_range_union": null,
+    "report": "https://github.com/sasasqt/invest/blob/4f1a834c1ad92d9248b6fab13b3f7374189ee520/audits/claude/2026-11-29.md"
+  },
+  "coverage": {
+    "tracked_files": 170,
+    "changed_paths": 5,
+    "new_paths": 0,
+    "removed_paths": 0,
+    "known_unread_lines": 32798,
+    "unread_paths": 103,
+    "unknown_line_counts": 5,
+    "new_semantic_lines": 112,
+    "helper_scope_lines": 1235,
+    "helper_overlap_lines": 739
+  },
+  "missing_history_records_preserved": 7,
+  "weekly": "W51 exists; W52 aggregation on Sunday or first subsequent report.",
+  "plan_minutes": [
+    20,
+    70,
+    30
+  ],
+  "elapsed_wall_seconds_to_preparation": 540,
+  "remote_compute_dispatched": 0,
+  "new_product_runs": 0,
+  "helpers": 1,
+  "benchmark_times": null,
+  "matched_baseline": null,
+  "actual_model": null,
+  "actual_effort": null
+}

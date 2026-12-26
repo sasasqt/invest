@@ -1,0 +1,164 @@
+{
+  "source_sha": "9857a9fb7d7b2c2172e67af9125c373f62426757",
+  "tree": "409cc845bc06cf34e3ba9cfad6597a0bd334b303",
+  "candidate": "OPEN-EXPECTED-ARTIFACT-GATE-001",
+  "kind": "known expected-output acceptance coverage",
+  "reviewer_1": "keep scope, no new defect",
+  "verifier_a": "independently traced blind, then kept after crossover",
+  "verifier_b": null,
+  "identities": {
+    "reviewer_1": "ChatGPT / OpenAI main run",
+    "verifier_a": "fresh perf_dec26",
+    "actual_model": null,
+    "actual_effort": null
+  },
+  "checked_siblings": [
+    "https://github.com/sasasqt/invest/blob/9857a9fb7d7b2c2172e67af9125c373f62426757/audits/gpt/runner/runner_workload.py#L547-L623",
+    "https://github.com/sasasqt/invest/blob/9857a9fb7d7b2c2172e67af9125c373f62426757/data-mining-framework/src/invest_mining/cli.py#L619-L644",
+    "https://github.com/sasasqt/invest/blob/9857a9fb7d7b2c2172e67af9125c373f62426757/data-mining-framework/src/invest_mining/cli.py#L446-L491",
+    "https://github.com/sasasqt/invest/blob/9857a9fb7d7b2c2172e67af9125c373f62426757/strategy-evaluation/src/invest_evaluation/cli.py#L265-L305",
+    "https://github.com/sasasqt/invest/blob/9857a9fb7d7b2c2172e67af9125c373f62426757/strategy-evaluation/tests/test_quantiles.py#L296-L338",
+    "https://github.com/sasasqt/invest/blob/9857a9fb7d7b2c2172e67af9125c373f62426757/audits/gpt/runner/test_guards.py#L3872-L3889"
+  ],
+  "expected": "Independently anchored rank, default horizon one, 27 proposals, experiment and input identity, valid typed output digests and complete inventory.",
+  "actual_scope": "Pinned source and audit-authored projected data; same-source CI fixture and gates observed separately.",
+  "controls": [
+    {
+      "case": "valid_rank_one_rejected_confirmation",
+      "relative_equal": true,
+      "acceptance_failures": []
+    },
+    {
+      "case": "valid_rank_one_later_first_available_score",
+      "relative_equal": true,
+      "acceptance_failures": []
+    },
+    {
+      "case": "equal_wrong_rank",
+      "relative_equal": true,
+      "acceptance_failures": [
+        "rank_one"
+      ]
+    },
+    {
+      "case": "equal_reordered_confirmation",
+      "relative_equal": true,
+      "acceptance_failures": [
+        "ordered_family"
+      ]
+    },
+    {
+      "case": "equal_wrong_experiment",
+      "relative_equal": true,
+      "acceptance_failures": [
+        "experiment"
+      ]
+    },
+    {
+      "case": "equal_stale_eval_signal",
+      "relative_equal": true,
+      "acceptance_failures": [
+        "signals"
+      ]
+    },
+    {
+      "case": "equal_mismatched_universe",
+      "relative_equal": true,
+      "acceptance_failures": [
+        "universe"
+      ]
+    },
+    {
+      "case": "equal_horizon_change",
+      "relative_equal": true,
+      "acceptance_failures": [
+        "horizon"
+      ]
+    },
+    {
+      "case": "equal_training_period_score",
+      "relative_equal": true,
+      "acceptance_failures": [
+        "signal_start"
+      ]
+    },
+    {
+      "case": "one_sided_stale_eval_signal",
+      "relative_equal": false,
+      "acceptance_failures": [
+        "signals"
+      ]
+    },
+    {
+      "case": "coherent_but_globally_wrong_rank",
+      "relative_equal": true,
+      "acceptance_failures": []
+    }
+  ],
+  "repeat": "python3 -I -S twice, output byte-identical; independent conceptual development-rank/default-horizon control",
+  "severity": "existing P2 coverage risk, no observed runtime failure",
+  "confidence": "high for static/predicate scope; genuine fixture correctness unmeasured",
+  "other_cases_preserved": [
+    "GA-2026-11-14-1",
+    "GA-2026-11-28-1",
+    "GA-2026-12-05-1"
+  ],
+  "dropped": [
+    {
+      "id": "GA-2026-12-26-D1",
+      "kind": "new W5 defect",
+      "reviewer_1": "drop",
+      "verifier_a": "drop",
+      "severity": "none",
+      "rationale": "W5 requires relative equality with an equivalent warm-up and minimal figure presence. Same-wrong equality needs dedicated expected-output controls.",
+      "source": [
+        "https://github.com/sasasqt/invest/blob/9857a9fb7d7b2c2172e67af9125c373f62426757/audits/gpt/runner/CONTRACT.md#L139-L152",
+        "https://github.com/sasasqt/invest/blob/9857a9fb7d7b2c2172e67af9125c373f62426757/audits/gpt/runner/runner_workload.py#L547-L623"
+      ],
+      "counterfactual": "A one-sided substantive mismatch admitted by untouched W5 or a contract stating W5 independently enforces the product inventory.",
+      "source_sha": "9857a9fb7d7b2c2172e67af9125c373f62426757",
+      "date": "2026-12-26",
+      "status": "dropped after independent crossover",
+      "evidence": "2026-12-26-performance/verification.json",
+      "confidence": "high within pinned static contract and stated projection"
+    },
+    {
+      "id": "GA-2026-12-26-D2",
+      "kind": "proposed rank pass constraint",
+      "reviewer_1": "drop",
+      "verifier_a": "drop",
+      "severity": "none",
+      "rationale": "Selected rank is frozen in development, independent from confirmation acceptance. Rejected rank-one control passes.",
+      "source": [
+        "https://github.com/sasasqt/invest/blob/9857a9fb7d7b2c2172e67af9125c373f62426757/data-mining-framework/src/invest_mining/search.py#L274-L324",
+        "https://github.com/sasasqt/invest/blob/9857a9fb7d7b2c2172e67af9125c373f62426757/data-mining-framework/src/invest_mining/cli.py#L619-L644"
+      ],
+      "counterfactual": "An authoritative contract requiring export to filter by confirmation pass.",
+      "source_sha": "9857a9fb7d7b2c2172e67af9125c373f62426757",
+      "date": "2026-12-26",
+      "status": "dropped after independent crossover",
+      "evidence": "2026-12-26-performance/verification.json",
+      "confidence": "high within pinned static contract and stated projection"
+    },
+    {
+      "id": "GA-2026-12-26-D3",
+      "kind": "proposed exact first-date constraint",
+      "reviewer_1": "drop",
+      "verifier_a": "drop",
+      "severity": "none",
+      "rationale": "Confirmation start is inclusive lower bound and undefined scores are skipped. The later-score control passes.",
+      "source": [
+        "https://github.com/sasasqt/invest/blob/9857a9fb7d7b2c2172e67af9125c373f62426757/data-mining-framework/src/invest_mining/inference.py#L16-L57",
+        "https://github.com/sasasqt/invest/blob/9857a9fb7d7b2c2172e67af9125c373f62426757/data-pipeline/data-preparation/src/invest_data/schemas.py#L272-L285"
+      ],
+      "counterfactual": "A pinned configuration and contract guaranteeing at least one valid score at the lower date boundary.",
+      "source_sha": "9857a9fb7d7b2c2172e67af9125c373f62426757",
+      "date": "2026-12-26",
+      "status": "dropped after independent crossover",
+      "evidence": "2026-12-26-performance/verification.json",
+      "confidence": "high within pinned static contract and stated projection"
+    }
+  ],
+  "change_condition": "When an exact-source runner qualifies, use synthetic synth-S artifacts to verify the required inventory, typed bundle contents, an independently computed development rank, one-session horizon, factor and experiment lineage, 27-proposal accounting, eight scenario rows and both scenario verdicts. Exercise intentionally equal bad/missing artifacts before collecting a matched timing baseline.",
+  "closing_answer": "Checked frozen development ordering, export selection, signal provenance and both evaluator manifests. Remaining: actual exact-source synth-S artifacts, independent golden outputs, and a matched benchmark baseline."
+}

@@ -73,3 +73,7 @@ Per-file branch-enabled CI data and floors are available in the linked job. Comb
 #### 25 December 2026 · Installed delivery and RECORD evidence
 
 170 tracked files. 128 newly covered unique lines, 31,710 known unread lines across 101 paths, 5 unknown or nonapplicable line counts. 97 paths have a recorded semantic review within 28 days; 62 have no current semantic interval. Peer-compatible union unavailable. [Exact ranges](2026-12-25-engineering/reading.json)
+
+#### 26 December 2026 · Synthetic comparator and factor lineage
+
+170 tracked files. 112 newly covered unique lines, 32,798 known unread lines across 103 paths, 5 unknown or nonapplicable line counts. 94 paths have a recorded semantic review within 28 days; 65 have no current semantic interval. Peer-compatible union unavailable. [Exact ranges](2026-12-26-performance/reading.json)

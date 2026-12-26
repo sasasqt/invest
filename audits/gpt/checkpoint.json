@@ -1,10 +1,10 @@
 {
-  "run_id": "2026-12-25-engineering",
-  "start_date": "2026-12-25",
-  "started_utc": "2026-12-25T02:02:37.743999+00:00",
-  "audited_sha": "1d06cd49704ccb706a9994dae0589154694de1bc",
-  "tree": "d51a60b103dbe0d20eabf25d265854abedef30b7",
-  "profile": "Rotating engineering, interfaces and delivery",
+  "run_id": "2026-12-26-performance",
+  "start_date": "2026-12-26",
+  "started_utc": "2026-12-26T01:56:46.687906+00:00",
+  "audited_sha": "9857a9fb7d7b2c2172e67af9125c373f62426757",
+  "tree": "409cc845bc06cf34e3ba9cfad6597a0bd334b303",
+  "profile": "Rotating software performance, scaling and comparator integrity",
   "setup_budget_seconds": 900,
   "total_budget_seconds": 7200,
   "per_case_timeout_seconds": 60,
@@ -29,58 +29,56 @@
   "steps": {
     "preflight": {
       "status": "done",
-      "evidence": "2026-12-25-engineering/methods.json"
+      "evidence": "2026-12-26-performance/methods.json"
     },
     "static_analysis": {
       "status": "done",
-      "evidence": "2026-12-25-engineering/reading.json"
+      "evidence": "2026-12-26-performance/reading.json"
     },
     "independent_review": {
       "status": "done",
-      "evidence": "2026-12-25-engineering/verification.json"
+      "evidence": "2026-12-26-performance/verification.json"
     },
     "tests": {
-      "status": "exact-source standard CI reused; fresh evidence parsing",
-      "evidence": "2026-12-25-engineering/evidence.json"
+      "status": "original exact-source standard CI inspected",
+      "evidence": "2026-12-26-performance/evidence.json"
     },
     "workflows": {
       "status": "isolated qualification unavailable",
-      "evidence": "2026-12-25-engineering/evidence.json"
+      "evidence": "2026-12-26-performance/evidence.json"
     },
     "benchmarks": {
-      "status": "not scheduled",
-      "evidence": "2026-12-25-engineering/evidence.json"
+      "status": "blocked by qualification and exact-output prerequisites",
+      "evidence": "2026-12-26-performance/evidence.json"
     },
     "research": {
       "status": "not scheduled",
-      "evidence": "2026-12-25-engineering/evidence.json"
+      "evidence": "2026-12-26-performance/evidence.json"
     },
     "report": {
-      "status": "done",
-      "evidence": "2026-12-25.md",
-      "commit": "6acdc08ac8b13c4679cee587c1ed2f65a80f9878"
+      "status": "prepared",
+      "evidence": "2026-12-26.md"
     },
     "publication": {
-      "status": "published_verified",
-      "evidence": "2026-12-25-engineering/publication.json",
-      "verified_commit": "6acdc08ac8b13c4679cee587c1ed2f65a80f9878"
+      "status": "prepared",
+      "evidence": "2026-12-26-performance/publication.json"
     }
   },
-  "status": "Bounded static delivery review complete; product runtime and native acceptance pending. Audit incomplete.",
-  "last_audited_sha": "1d06cd49704ccb706a9994dae0589154694de1bc",
-  "last_audited_date": "2026-12-25",
-  "last_run_id": "2026-12-25-engineering",
+  "status": "Bounded static comparator and projected controls complete; locked runtime and measurement blocked. Audit incomplete.",
+  "last_audited_sha": "9857a9fb7d7b2c2172e67af9125c373f62426757",
+  "last_audited_date": "2026-12-26",
+  "last_run_id": "2026-12-26-performance",
   "coverage_counts": {
     "tracked_files": 170,
-    "changed_paths": 0,
+    "changed_paths": 5,
     "new_paths": 0,
     "removed_paths": 0,
-    "known_unread_lines": 31710,
-    "unread_paths": 101,
+    "known_unread_lines": 32798,
+    "unread_paths": 103,
     "unknown_line_counts": 5,
-    "new_semantic_lines": 128,
-    "helper_scope_lines": 1607,
-    "helper_overlap_lines": 729
+    "new_semantic_lines": 112,
+    "helper_scope_lines": 1235,
+    "helper_overlap_lines": 739
   },
   "last_four_completed_runs": [
     {
@@ -1310,10 +1308,10 @@
     ]
   },
   "safe_resume": {
-    "scope": "engineering",
-    "source_sha": "1d06cd49704ccb706a9994dae0589154694de1bc",
-    "report": "2026-12-25.md",
-    "next": "On qualified installed-wheel and source-checkout lanes, prove actual parent/child package origins and assert mutually exclusive RECORD results for clean, untracked and dirty evaluator manifests. Then resume the isolated per-component lock/origin controls and native Windows byte tests.",
+    "scope": "performance",
+    "source_sha": "9857a9fb7d7b2c2172e67af9125c373f62426757",
+    "report": "2026-12-26.md",
+    "next": "When an exact-source runner qualifies, use synthetic synth-S artifacts to verify the required inventory, typed bundle contents, an independently computed development rank, one-session horizon, factor and experiment lineage, 27-proposal accounting, eight scenario rows and both scenario verdicts. Exercise intentionally equal bad/missing artifacts before collecting a matched timing baseline.",
     "current_runner_sha": null,
     "remaining_job_ids": [],
     "data": "synthetic only",
@@ -1343,6 +1341,13 @@
       "run_id": "2026-12-25-engineering",
       "evidence": "2026-12-25-engineering/verification.json",
       "next": "On qualified installed-wheel and source-checkout lanes, prove actual parent/child package origins and assert mutually exclusive RECORD results for clean, untracked and dirty evaluator manifests. Then resume the isolated per-component lock/origin controls and native Windows byte tests.",
+      "pending_jobs": []
+    },
+    "performance": {
+      "source_sha": "9857a9fb7d7b2c2172e67af9125c373f62426757",
+      "run_id": "2026-12-26-performance",
+      "evidence": "2026-12-26-performance/verification.json",
+      "next": "When an exact-source runner qualifies, use synthetic synth-S artifacts to verify the required inventory, typed bundle contents, an independently computed development rank, one-session horizon, factor and experiment lineage, 27-proposal accounting, eight scenario rows and both scenario verdicts. Exercise intentionally equal bad/missing artifacts before collecting a matched timing baseline.",
       "pending_jobs": []
     }
   },
@@ -1479,14 +1484,14 @@
       "source_sha": "a73149d3cf8df7c133ea436a7787c5d5a2dc88b5",
       "priority": "P2",
       "originating_item": "AUDIT-RUNNER-CSVGZ-001 independent review",
-      "next_check": "Qualify the pinned synth-S runtime and installed lock, record a positive inventory plus typed reads of all four bundles, resolve factor paths from the genuine ledger, verify handoff digest/identity and 27 proposal counts, and compare eight scenario rows separately from two verdict scenarios. Reject deliberately equal missing required files before timing admission, while leaving gate v2 relative comparison intact.",
+      "next_check": "When an exact-source runner qualifies, use synthetic synth-S artifacts to verify the required inventory, typed bundle contents, an independently computed development rank, one-session horizon, factor and experiment lineage, 27-proposal accounting, eight scenario rows and both scenario verdicts. Exercise intentionally equal bad/missing artifacts before collecting a matched timing baseline.",
       "originating_reviewer": "VerifierA",
       "first_queued_utc": "2026-11-02T02:19:56.603239+00:00",
       "last_queued_utc": "2026-11-02T02:19:56.603239+00:00",
       "deferral_reason": "credential-inaccessible locked execution boundary remains unverified",
-      "last_static_checked_date": "2026-12-19",
-      "latest_checked_sha": "1d06cd49704ccb706a9994dae0589154694de1bc",
-      "latest_evidence": "2026-12-19-performance/verification.json",
+      "last_static_checked_date": "2026-12-26",
+      "latest_checked_sha": "9857a9fb7d7b2c2172e67af9125c373f62426757",
+      "latest_evidence": "2026-12-26-performance/verification.json",
       "history": [
         {
           "date": "2026-11-21",
@@ -1512,9 +1517,15 @@
           "source_sha": "1d06cd49704ccb706a9994dae0589154694de1bc",
           "evidence": "2026-12-19-performance/verification.json",
           "status": "producer-anchored static/model checks independently corroborated; typed exact-source acceptance pending"
+        },
+        {
+          "date": "2026-12-26",
+          "source_sha": "9857a9fb7d7b2c2172e67af9125c373f62426757",
+          "evidence": "2026-12-26-performance/verification.json",
+          "status": "independent static cross-stage identity check and projected controls complete; genuine typed outputs, independent rank, and timing pending"
         }
       ],
-      "status": "producer-anchored static/model checks independently corroborated; typed exact-source acceptance pending"
+      "status": "independent static cross-stage identity check and projected controls complete; genuine typed outputs, independent rank, and timing pending"
     },
     {
       "id": "OPEN-MEMBERSHIP-LABELS-001",
@@ -2625,35 +2636,48 @@
     }
   ],
   "latest_runtime_validation": {
-    "date": "2026-12-25",
-    "source_sha": "1d06cd49704ccb706a9994dae0589154694de1bc",
+    "date": "2026-12-26",
+    "source_sha": "9857a9fb7d7b2c2172e67af9125c373f62426757",
     "standard_ci": {
-      "source_sha": "1d06cd49704ccb706a9994dae0589154694de1bc",
-      "run_id": 49475065589,
-      "observed_date": "2026-12-15",
-      "rechecked_date": "2026-12-25",
+      "status": "passed original exact-source standard CI",
+      "source_sha": "9857a9fb7d7b2c2172e67af9125c373f62426757",
+      "run_id": 51783730434,
+      "observed_date": "2026-12-26",
       "strict_mypy_files": 37,
-      "passed_per_lane": 1607,
+      "strict_mypy_paths": [
+        "data-pipeline/data-preparation/src",
+        "data-mining-framework/src",
+        "strategy-evaluation/src",
+        "scripts",
+        "type fixtures"
+      ],
+      "passed_per_lane": 1628,
       "skipped_per_lane": 1,
       "coverage_combined_pct": 97.06,
+      "branch_collection": true,
+      "default_file_floor": 90,
+      "total_floor": 96,
       "floor_failures": 0,
       "jobs": [
-        152304529298,
-        152304529268
+        160088907097,
+        160088906637
       ],
-      "standalone_evaluation": {
-        "job": 152304529249,
-        "passed": 411
+      "jobs_passed": 6,
+      "wheels": {
+        "job": 160088906540,
+        "passed": 1197,
+        "skipped": 1,
+        "archives": 6
       },
-      "delivery_version_observations": "2026-12-25-engineering/delivery-reference.json"
+      "link": "https://github.com/sasasqt/invest/actions/runs/51783730434"
     },
     "isolated_ci": {
       "status": "blocked, not run",
       "actual_runner_sha": null,
-      "workflow": "https://github.com/sasasqt/invest/blob/1d06cd49704ccb706a9994dae0589154694de1bc/.github/workflows/audit-runtime.yml#L1-L35",
+      "workflow": "https://github.com/sasasqt/invest/blob/9857a9fb7d7b2c2172e67af9125c373f62426757/.github/workflows/audit-runtime.yml#L1-L35",
       "workflow_blob": "535399e4583266314fcf09a93fca6a61dd341d4d",
       "exact_source_runs": [
-        49475065589
+        51783730434
       ],
       "workflow_dispatch_runs_observed": 0,
       "dispatch_route": "unavailable, no jobs dispatched",
@@ -3984,11 +4008,81 @@
       "publication_status": "published_verified",
       "publication_commit": "6acdc08ac8b13c4679cee587c1ed2f65a80f9878",
       "completed_utc": "2026-12-25T02:11:56Z"
+    },
+    {
+      "date": "2026-12-26",
+      "run_id": "2026-12-26-performance",
+      "source_sha": "9857a9fb7d7b2c2172e67af9125c373f62426757",
+      "field": "performance",
+      "planned_percent": {
+        "exploitation": 70,
+        "exploration": 30
+      },
+      "actual_discretionary_unique_lines": {
+        "exploitation": 190,
+        "exploration": 72,
+        "mandatory": 775,
+        "common": 184
+      },
+      "new_verified_distinct_roots": {
+        "exploitation": 0,
+        "exploration": 0
+      },
+      "evidence": "2026-12-26-performance/reading.json",
+      "selection": {
+        "seed_sha256": "69c414670143d13c4a7cd208db1a374e90342991396a3aff45333a6160d9e2ed",
+        "eligible": [
+          "data-mining-framework/tests/test_evidence.py",
+          "data-mining-framework/tests/test_scale_check.py",
+          "strategy-evaluation/tests/test_quantiles.py"
+        ],
+        "index": 2,
+        "draw": "strategy-evaluation/tests/test_quantiles.py",
+        "lens": "Default synth-S lineage and comparator identity",
+        "neglected_slice": "strategy-evaluation/tests/test_quantiles.py:296–338,411–439",
+        "peer_exact_range_compatibility": "unavailable"
+      },
+      "research": "not scheduled",
+      "actual_percent": {
+        "exploitation": 72.51908396946565,
+        "exploration": 27.480916030534353
+      },
+      "pooled_eligible_visits": 4,
+      "pooled_dates": [
+        "2026-12-05",
+        "2026-12-12",
+        "2026-12-19",
+        "2026-12-26"
+      ],
+      "pooled_lines": {
+        "exploitation": 947,
+        "exploration": 374
+      },
+      "pooled_roots": {
+        "exploitation": 1,
+        "exploration": 0
+      },
+      "pooled_rates_per_1000_lines": {
+        "exploitation": 1.0559662090813093,
+        "exploration": 0.0
+      },
+      "next_percent": {
+        "exploitation": 70,
+        "exploration": 30
+      },
+      "status": "bounded static and projected comparison complete; exact-runtime acceptance and performance measurement blocked",
+      "report": "2026-12-26.md",
+      "evidence_advanced": [
+        "OPEN-EXPECTED-ARTIFACT-GATE-001"
+      ],
+      "next": "When an exact-source runner qualifies, use synthetic synth-S artifacts to verify the required inventory, typed bundle contents, an independently computed development rank, one-session horizon, factor and experiment lineage, 27-proposal accounting, eight scenario rows and both scenario verdicts. Exercise intentionally equal bad/missing artifacts before collecting a matched timing baseline.",
+      "prepared_utc": "2026-12-26T02:05:47+00:00",
+      "publication_status": "prepared"
     }
   ],
-  "latest_current_run_evidence": "2026-12-25-engineering/evidence.json",
+  "latest_current_run_evidence": "2026-12-26-performance/evidence.json",
   "report_summary_counts": {
-    "verified_new": 1,
+    "verified_new": 0,
     "plausible_new": 0,
     "optional_recommendations_new": 0,
     "helper_count": 1,
@@ -15989,8 +16083,8 @@
       },
       "performance": {
         "weekday": 5,
-        "last_rotation_visit": "2026-12-19",
-        "last_substantive_advance": "2026-12-19",
+        "last_rotation_visit": "2026-12-26",
+        "last_substantive_advance": "2026-12-26",
         "legacy_evidence_commit": "606eae209af0d426aaf83280585e1afaca3b4084",
         "unread_ranges": [
           {
@@ -16049,8 +16143,8 @@
                 265
               ],
               [
-                296,
-                439
+                339,
+                410
               ]
             ]
           }
@@ -16066,9 +16160,11 @@
           "OPEN-PERF-DISCARDED-TAIL-SORT-001"
         ],
         "deferrals": {
-          "runtime_comparable_visits": 5,
+          "runtime_comparable_visits": 6,
           "unchanged_blocker": "local credential boundary and installed-lock provenance unverified; no callable authorized dispatch route",
-          "next_oldest_slice": "After qualifying an exact-source runner, verify comparator acceptance and instrument planner-call counts plus stage wall/CPU/RSS on ordinary and layered synthetic orders; keep matched source/environment and version-specific output invariants. Do not change the solver without measurement and independent equivalence checks."
+          "next_oldest_slice": "After qualifying an exact-source runner, verify comparator acceptance and instrument planner-call counts plus stage wall/CPU/RSS on ordinary and layered synthetic orders; keep matched source/environment and version-specific output invariants. Do not change the solver without measurement and independent equivalence checks.",
+          "last_checked": "2026-12-26",
+          "latest_evidence": "2026-12-26-performance/evidence.json"
         },
         "reading_allocation": [
           70,
@@ -16920,15 +17016,83 @@
               70,
               30
             ]
+          },
+          {
+            "date": "2026-12-26",
+            "run_id": "2026-12-26-performance",
+            "source_sha": "9857a9fb7d7b2c2172e67af9125c373f62426757",
+            "field": "performance",
+            "planned_percent": {
+              "exploitation": 70,
+              "exploration": 30
+            },
+            "actual_discretionary_unique_lines": {
+              "exploitation": 190,
+              "exploration": 72,
+              "mandatory": 775,
+              "common": 184
+            },
+            "new_verified_distinct_roots": {
+              "exploitation": 0,
+              "exploration": 0
+            },
+            "evidence": "2026-12-26-performance/reading.json",
+            "selection": {
+              "seed_sha256": "69c414670143d13c4a7cd208db1a374e90342991396a3aff45333a6160d9e2ed",
+              "eligible": [
+                "data-mining-framework/tests/test_evidence.py",
+                "data-mining-framework/tests/test_scale_check.py",
+                "strategy-evaluation/tests/test_quantiles.py"
+              ],
+              "index": 2,
+              "draw": "strategy-evaluation/tests/test_quantiles.py",
+              "lens": "Default synth-S lineage and comparator identity",
+              "neglected_slice": "strategy-evaluation/tests/test_quantiles.py:296–338,411–439",
+              "peer_exact_range_compatibility": "unavailable"
+            },
+            "research": "not scheduled",
+            "actual_percent": {
+              "exploitation": 72.51908396946565,
+              "exploration": 27.480916030534353
+            },
+            "pooled_eligible_visits": 4,
+            "pooled_dates": [
+              "2026-12-05",
+              "2026-12-12",
+              "2026-12-19",
+              "2026-12-26"
+            ],
+            "pooled_lines": {
+              "exploitation": 947,
+              "exploration": 374
+            },
+            "pooled_roots": {
+              "exploitation": 1,
+              "exploration": 0
+            },
+            "pooled_rates_per_1000_lines": {
+              "exploitation": 1.0559662090813093,
+              "exploration": 0.0
+            },
+            "next_percent": {
+              "exploitation": 70,
+              "exploration": 30
+            },
+            "status": "bounded static and projected comparison complete; exact-runtime acceptance and performance measurement blocked",
+            "report": "2026-12-26.md",
+            "evidence_advanced": [
+              "OPEN-EXPECTED-ARTIFACT-GATE-001"
+            ],
+            "next": "When an exact-source runner qualifies, use synthetic synth-S artifacts to verify the required inventory, typed bundle contents, an independently computed development rank, one-session horizon, factor and experiment lineage, 27-proposal accounting, eight scenario rows and both scenario verdicts. Exercise intentionally equal bad/missing artifacts before collecting a matched timing baseline."
           }
         ],
         "history_note": "Prior whole-audit yields retained as legacy; no per-field history invented.",
-        "source_sha": "1d06cd49704ccb706a9994dae0589154694de1bc",
-        "next_check": "Qualify the pinned synth-S runtime and installed lock, record a positive inventory plus typed reads of all four bundles, resolve factor paths from the genuine ledger, verify handoff digest/identity and 27 proposal counts, and compare eight scenario rows separately from two verdict scenarios. Reject deliberately equal missing required files before timing admission, while leaving gate v2 relative comparison intact.",
-        "last_substantive_run_id": "2026-12-19-performance",
-        "last_source_sha": "1d06cd49704ccb706a9994dae0589154694de1bc",
-        "last_report": "2026-12-19.md",
-        "validation_freshness": "Static and same-SHA standard CI for demonstrated scope. Matched product benchmark/runtime unavailable.",
+        "source_sha": "9857a9fb7d7b2c2172e67af9125c373f62426757",
+        "next_check": "When an exact-source runner qualifies, use synthetic synth-S artifacts to verify the required inventory, typed bundle contents, an independently computed development rank, one-session horizon, factor and experiment lineage, 27-proposal accounting, eight scenario rows and both scenario verdicts. Exercise intentionally equal bad/missing artifacts before collecting a matched timing baseline.",
+        "last_substantive_run_id": "2026-12-26-performance",
+        "last_source_sha": "9857a9fb7d7b2c2172e67af9125c373f62426757",
+        "last_report": "2026-12-26.md",
+        "validation_freshness": "Current independent static trace and new exact-main standard CI. Benchmark, typed acceptance and matched baseline unavailable.",
         "completed_advances": [
           "Comparator JSON permissiveness isolated and producer budget/typed readback controls mapped.",
           "Output-root comparator false equality and false mismatch isolated with independent paired controls.",
@@ -16938,9 +17102,10 @@
             "date": "2026-12-19",
             "evidence": "2026-12-19-performance/evidence.json",
             "summary": "Independent synth-S artifact and proposal/consumer acceptance trace and controls."
-          }
+          },
+          "Traced factor/trial lineage across the synth-S data, mining, signal, portfolio and quantile boundaries. Repeated the projected controls and independently checked an exact default-horizon constraint."
         ],
-        "next_item": "Qualify the pinned synth-S runtime and installed lock, record a positive inventory plus typed reads of all four bundles, resolve factor paths from the genuine ledger, verify handoff digest/identity and 27 proposal counts, and compare eight scenario rows separately from two verdict scenarios. Reject deliberately equal missing required files before timing admission, while leaving gate v2 relative comparison intact."
+        "next_item": "When an exact-source runner qualifies, use synthetic synth-S artifacts to verify the required inventory, typed bundle contents, an independently computed development rank, one-session horizon, factor and experiment lineage, 27-proposal accounting, eight scenario rows and both scenario verdicts. Exercise intentionally equal bad/missing artifacts before collecting a matched timing baseline."
       },
       "research": {
         "weekday": 6,
@@ -17028,11 +17193,11 @@
         "GA-2026-10-31-4"
       ]
     },
-    "source_sha": "1d06cd49704ccb706a9994dae0589154694de1bc",
+    "source_sha": "9857a9fb7d7b2c2172e67af9125c373f62426757",
     "migration_base_commit": "606eae209af0d426aaf83280585e1afaca3b4084",
     "migration_is_audit_execution": false,
-    "unread_lines": 31710,
-    "unread_paths": 101,
+    "unread_lines": 32798,
+    "unread_paths": 103,
     "weekly_summaries": [
       {
         "week_id": "2026-W45",
@@ -17458,15 +17623,16 @@
         "next": "On a qualified POSIX runner, exercise the untouched recorder’s interruption boundary and same-name retry, verify preserving a pre-existing directory and the fresh-destination direct-save control, then resume tracked-ledger, link and staged-correspondence controls. Native bytes remain engineering work."
       },
       "performance_visit": {
-        "date": "2026-12-19",
+        "date": "2026-12-26",
+        "status": "bounded static and projected comparison complete; exact-runtime acceptance and performance measurement blocked",
         "twice_deferred": [
           "OPEN-EXPECTED-ARTIFACT-GATE-001 qualified runtime",
           "OPEN-PERF-JSON-COMPARATOR-001 qualified runtime",
           "matched benchmark"
         ],
-        "oldest_feasible_advanced": "Required default workload artifact map and neglected quantile/eval test scopes",
-        "next": "Qualify the pinned synth-S runtime and installed lock, record a positive inventory plus typed reads of all four bundles, resolve factor paths from the genuine ledger, verify handoff digest/identity and 27 proposal counts, and compare eight scenario rows separately from two verdict scenarios. Reject deliberately equal missing required files before timing admission, while leaving gate v2 relative comparison intact.",
-        "blocked_prerequisite": "Verified runtime boundary and installed origins"
+        "oldest_feasible_advanced": "Comparator expected-output queue and unread quantile validation/artifact source assertions.",
+        "blocked_prerequisite": "Unverified credential-inaccessible locked execution boundary and installed origins.",
+        "next": "When an exact-source runner qualifies, use synthetic synth-S artifacts to verify the required inventory, typed bundle contents, an independently computed development rank, one-session horizon, factor and experiment lineage, 27-proposal accounting, eight scenario rows and both scenario verdicts. Exercise intentionally equal bad/missing artifacts before collecting a matched timing baseline."
       },
       "research_visit": {
         "date": "2026-12-20",
@@ -19476,20 +19642,88 @@
         "next": "On qualified installed-wheel and source-checkout lanes, prove actual parent/child package origins and assert mutually exclusive RECORD results for clean, untracked and dirty evaluator manifests. Then resume the isolated per-component lock/origin controls and native Windows byte tests.",
         "publication_commit": "6acdc08ac8b13c4679cee587c1ed2f65a80f9878",
         "completed_utc": "2026-12-25T02:11:56Z"
+      },
+      {
+        "date": "2026-12-26",
+        "run_id": "2026-12-26-performance",
+        "source_sha": "9857a9fb7d7b2c2172e67af9125c373f62426757",
+        "field": "performance",
+        "planned_percent": {
+          "exploitation": 70,
+          "exploration": 30
+        },
+        "actual_discretionary_unique_lines": {
+          "exploitation": 190,
+          "exploration": 72,
+          "mandatory": 775,
+          "common": 184
+        },
+        "new_verified_distinct_roots": {
+          "exploitation": 0,
+          "exploration": 0
+        },
+        "evidence": "2026-12-26-performance/reading.json",
+        "selection": {
+          "seed_sha256": "69c414670143d13c4a7cd208db1a374e90342991396a3aff45333a6160d9e2ed",
+          "eligible": [
+            "data-mining-framework/tests/test_evidence.py",
+            "data-mining-framework/tests/test_scale_check.py",
+            "strategy-evaluation/tests/test_quantiles.py"
+          ],
+          "index": 2,
+          "draw": "strategy-evaluation/tests/test_quantiles.py",
+          "lens": "Default synth-S lineage and comparator identity",
+          "neglected_slice": "strategy-evaluation/tests/test_quantiles.py:296–338,411–439",
+          "peer_exact_range_compatibility": "unavailable"
+        },
+        "research": "not scheduled",
+        "actual_percent": {
+          "exploitation": 72.51908396946565,
+          "exploration": 27.480916030534353
+        },
+        "pooled_eligible_visits": 4,
+        "pooled_dates": [
+          "2026-12-05",
+          "2026-12-12",
+          "2026-12-19",
+          "2026-12-26"
+        ],
+        "pooled_lines": {
+          "exploitation": 947,
+          "exploration": 374
+        },
+        "pooled_roots": {
+          "exploitation": 1,
+          "exploration": 0
+        },
+        "pooled_rates_per_1000_lines": {
+          "exploitation": 1.0559662090813093,
+          "exploration": 0.0
+        },
+        "next_percent": {
+          "exploitation": 70,
+          "exploration": 30
+        },
+        "status": "bounded static and projected comparison complete; exact-runtime acceptance and performance measurement blocked",
+        "report": "2026-12-26.md",
+        "evidence_advanced": [
+          "OPEN-EXPECTED-ARTIFACT-GATE-001"
+        ],
+        "next": "When an exact-source runner qualifies, use synthetic synth-S artifacts to verify the required inventory, typed bundle contents, an independently computed development rank, one-session horizon, factor and experiment lineage, 27-proposal accounting, eight scenario rows and both scenario verdicts. Exercise intentionally equal bad/missing artifacts before collecting a matched timing baseline."
       }
     ],
     "shared_controls": {
       "encoding": {
-        "date": "2026-11-25",
+        "date": "2026-12-26",
         "id": "BF-2026-11-14-5",
-        "source_sha": "1d06cd49704ccb706a9994dae0589154694de1bc",
-        "status": "Same-SHA CI suite passed the synthetic malformed encoding fixture scope with named refusal before ledger/output creation. Cases only aggregate log evidence.",
+        "source_sha": "9857a9fb7d7b2c2172e67af9125c373f62426757",
+        "status": "Existing exact-source aggregate CI for all three synthetic non-UTF-8 flags; individual untouched repeats unavailable.",
         "merge39": "613ed5b20c27b4bb8dbbeeec49ef0e88acf4c1c8",
         "merge51": "e79f0dcb5b7b9ec7c675e57d806ae4e816521003",
-        "fixture": "https://github.com/sasasqt/invest/blob/1d06cd49704ccb706a9994dae0589154694de1bc/data-mining-framework/tests/test_scale_check.py#L657-L693",
-        "run": 49475065589,
+        "fixture": "https://github.com/sasasqt/invest/blob/9857a9fb7d7b2c2172e67af9125c373f62426757/data-mining-framework/tests/test_scale_check.py#L657-L693",
+        "run": 51783730434,
         "scope": "evaluate --data/--universe/--fundamentals with synthetic malformed UTF8; named refusal and no ledger/out; aggregate logs, no individual case transcript; no local repeats",
-        "last_reused_date": "2026-12-25",
+        "last_reused_date": "2026-12-26",
         "reuse_reason": "Same-source standard CI aggregate reread. Three synthetic cases verified in source. Per-case transcripts unavailable.",
         "history": [
           {
@@ -19518,16 +19752,38 @@
             "last_reused_date": "2026-12-15",
             "reuse_reason": "New exact-main aggregate suite; no per-case transcript.",
             "latest_evidence": "2026-12-12-performance/evidence.json"
+          },
+          {
+            "date": "2026-11-25",
+            "id": "BF-2026-11-14-5",
+            "source_sha": "1d06cd49704ccb706a9994dae0589154694de1bc",
+            "status": "Same-SHA CI suite passed the synthetic malformed encoding fixture scope with named refusal before ledger/output creation. Cases only aggregate log evidence.",
+            "merge39": "613ed5b20c27b4bb8dbbeeec49ef0e88acf4c1c8",
+            "merge51": "e79f0dcb5b7b9ec7c675e57d806ae4e816521003",
+            "fixture": "https://github.com/sasasqt/invest/blob/1d06cd49704ccb706a9994dae0589154694de1bc/data-mining-framework/tests/test_scale_check.py#L657-L693",
+            "run": 49475065589,
+            "scope": "evaluate --data/--universe/--fundamentals with synthetic malformed UTF8; named refusal and no ledger/out; aggregate logs, no individual case transcript; no local repeats",
+            "last_reused_date": "2026-12-25",
+            "reuse_reason": "Same-source standard CI aggregate reread. Three synthetic cases verified in source. Per-case transcripts unavailable.",
+            "latest_evidence": "2026-12-17-integration/evidence.json"
           }
         ],
-        "latest_evidence": "2026-12-17-integration/evidence.json",
+        "latest_evidence": "2026-12-26-performance/evidence.json",
         "latest_mining_acceptance": {
           "source_sha": "1d06cd49704ccb706a9994dae0589154694de1bc",
           "date": "2026-12-22",
           "run": 49475065589,
           "status": "Existing exact-source aggregate CI for all three parameterized flags; individual untouched repeat unavailable",
           "evidence": "2026-12-22-mining/evidence.json"
-        }
+        },
+        "merges_verified_ancestors": true,
+        "flags": [
+          "--data",
+          "--universe",
+          "--fundamentals"
+        ],
+        "evidence": "2026-12-26-performance/evidence.json",
+        "link": "https://github.com/sasasqt/invest/actions/runs/51783730434"
       },
       "windows": {
         "date": "2026-11-25",
@@ -19546,7 +19802,7 @@
         "result": "New PR66 head integrates c6 main and the Windows command includes tests/type_checks. Git for Windows Bash and native CPython synthetic replay and refusal proved only by current pinned fixture assertions plus aggregate logs. Ledger remains byte-identical after the invalid benchmark. Successful append and direct captured date bytes still unasserted. Linux main and PR36 host tests do not cover these.",
         "evidence": "2026-11-25-evaluation/ci-observations.json",
         "limits": "Workflow tests use synthetic snapshot and temporary ledger; refusal asserts bytewise no mutation. Successful append LF/CRLF and direct captured date bytes not asserted. Standard CI is not installed-lock attestation. No new policy decision requested.",
-        "pr66_state_rechecked": "2026-12-25",
+        "pr66_state_rechecked": "2026-12-26",
         "latest_review_ref": "https://github.com/sasasqt/invest/pull/66#issuecomment-7261749977",
         "parents_rechecked_utc": "2026-12-06T02:14:44Z",
         "job_log_reuse": "New exact PR66 merge jobs compared to the prior source.",
@@ -19574,7 +19830,7 @@
             "job_log_reuse": "Reused exact PR merge CI. Synthetic replay and invalid benchmark refusal without ledger mutation evidenced. Successful append ledger LF/CRLF bytes and direct captured date bytes unasserted. Neither check closed on main. PR36 host tests are a separate scope."
           }
         ],
-        "last_reused_date": "2026-12-17",
+        "last_reused_date": "2026-12-26",
         "latest_evidence": "2026-12-12-performance/evidence.json"
       },
       "engineering_2026_12_18": {
@@ -19593,6 +19849,17 @@
         "repeated_synthetic_controls": 7,
         "qualified_benchmarks": 0,
         "encoding_case_transcript": "pending in mining",
+        "native_windows": [
+          "REVIEW-40",
+          "REVIEW-41"
+        ]
+      },
+      "performance_2026_12_26": {
+        "source_sha": "9857a9fb7d7b2c2172e67af9125c373f62426757",
+        "evidence": "2026-12-26-performance/evidence.json",
+        "projected_controls": 11,
+        "qualified_benchmarks": 0,
+        "encoding_case_transcript": "pending in owning field",
         "native_windows": [
           "REVIEW-40",
           "REVIEW-41"
@@ -19680,15 +19947,14 @@
     "current_unread_lines": 17827,
     "current_unread_paths": 69
   },
-  "prepared_utc": "2026-12-25T02:11:03+00:00",
-  "elapsed_wall_seconds_from_supplied_run_context": 558,
+  "prepared_utc": "2026-12-26T02:05:47+00:00",
+  "elapsed_wall_seconds_from_supplied_run_context": 540,
   "elapsed_clock_limitation": "Wall-clock difference from scheduled run start; not exclusive model/tool CPU.",
   "delivery_observation": {
-    "date": "2026-12-25",
-    "source_sha": "1d06cd49704ccb706a9994dae0589154694de1bc",
-    "outcome": "main unchanged at pre-publication read",
-    "evidence": "2026-12-25-engineering/evidence.json",
-    "main_at_verification": "1d06cd49704ccb706a9994dae0589154694de1bc"
+    "date": "2026-12-26",
+    "source_sha": "9857a9fb7d7b2c2172e67af9125c373f62426757",
+    "outcome": "pinned main, report prepared",
+    "evidence": "2026-12-26-performance/evidence.json"
   },
   "prior_run_snapshots": [
     {
@@ -22151,84 +22417,256 @@
         "helper_scope_lines": 1129,
         "helper_overlap_lines": 637
       }
+    },
+    {
+      "date": "2026-12-25",
+      "run_id": "2026-12-25-engineering",
+      "source_sha": "1d06cd49704ccb706a9994dae0589154694de1bc",
+      "field": "engineering",
+      "planned_percent": {
+        "exploitation": 70,
+        "exploration": 30
+      },
+      "actual_discretionary_unique_lines": {
+        "exploitation": 166,
+        "exploration": 75,
+        "mandatory": 600,
+        "common": 179
+      },
+      "new_verified_distinct_roots": {
+        "exploitation": 1,
+        "exploration": 0
+      },
+      "evidence": "2026-12-25-engineering/evidence.json",
+      "selection": {
+        "seed_sha256": "cdb5fa473e748ce90610cbf3b7ac8eeac6bc40656fd84a8918f3e7aa2a63422d",
+        "eligible": [
+          "GIT_GUIDELINES.md",
+          "PYTHON_GUIDELINES.md",
+          "tests/test_pipeline.py"
+        ],
+        "index": 2,
+        "draw": "tests/test_pipeline.py",
+        "lens": "Installed interpreter provenance and negative RECORD admission",
+        "neglected_slice": "GIT_GUIDELINES.md:24–44,54–65,97–112",
+        "peer_exact_range_compatibility": "unavailable"
+      },
+      "research": "not scheduled",
+      "actual_percent": {
+        "exploitation": 68.87966804979253,
+        "exploration": 31.12033195020747
+      },
+      "pooled_eligible_visits": 3,
+      "pooled_dates": [
+        "2026-12-11",
+        "2026-12-18",
+        "2026-12-25"
+      ],
+      "pooled_lines": {
+        "exploitation": 659,
+        "exploration": 315
+      },
+      "pooled_roots": {
+        "exploitation": 2,
+        "exploration": 0
+      },
+      "pooled_rates_per_1000_lines": {
+        "exploitation": 3.0349013657056148,
+        "exploration": 0.0
+      },
+      "next_percent": {
+        "exploitation": 70,
+        "exploration": 30
+      },
+      "status": "bounded static delivery review complete; exact installed origins and native acceptance pending",
+      "report": "2026-12-25.md",
+      "evidence_advanced": [
+        "GA-2026-12-25-1",
+        "REVIEW-65",
+        "GA-2026-12-18-1",
+        "OPEN-RECORD-TRACKED-LEDGER-001"
+      ],
+      "next": "On qualified installed-wheel and source-checkout lanes, prove actual parent/child package origins and assert mutually exclusive RECORD results for clean, untracked and dirty evaluator manifests. Then resume the isolated per-component lock/origin controls and native Windows byte tests.",
+      "started_utc": "2026-12-25T02:02:37.743999+00:00",
+      "prepared_utc": "2026-12-25T02:11:03+00:00",
+      "scheduled_for": "2026-12-25T03:00:00+01:00",
+      "source_tree": "d51a60b103dbe0d20eabf25d265854abedef30b7",
+      "output_base": "8e2d72feab9acfd0662ec8811ce594cc7ef94ce2",
+      "protocol_commit": "bab6ba12399787496ba1108a9a368e00f8643441",
+      "started_checkpoint_commit": "3109a738e305b06ec75e6be9747a778bd6e687d0",
+      "actual_runner_sha": null,
+      "pending_jobs": [],
+      "helper_count": 1,
+      "verifier_b_count": 0,
+      "new_product_runs": 0,
+      "remote_compute_dispatched": 0,
+      "model": null,
+      "effort": null,
+      "peer_sha": "4f1a834c1ad92d9248b6fab13b3f7374189ee520",
+      "publication_status": "published_verified",
+      "scope_counts": {
+        "tracked_files": 170,
+        "changed_paths": 0,
+        "new_paths": 0,
+        "removed_paths": 0,
+        "known_unread_lines": 31710,
+        "unread_paths": 101,
+        "unknown_line_counts": 5,
+        "new_semantic_lines": 128,
+        "helper_scope_lines": 1607,
+        "helper_overlap_lines": 729
+      },
+      "publication_receipt": "2026-12-25-engineering/publication.json",
+      "verified_report_commit": "6acdc08ac8b13c4679cee587c1ed2f65a80f9878",
+      "completed_utc": "2026-12-25T02:11:56Z",
+      "steps": {
+        "preflight": {
+          "status": "done",
+          "evidence": "2026-12-25-engineering/methods.json"
+        },
+        "static_analysis": {
+          "status": "done",
+          "evidence": "2026-12-25-engineering/reading.json"
+        },
+        "independent_review": {
+          "status": "done",
+          "evidence": "2026-12-25-engineering/verification.json"
+        },
+        "tests": {
+          "status": "exact-source standard CI reused; fresh evidence parsing",
+          "evidence": "2026-12-25-engineering/evidence.json"
+        },
+        "workflows": {
+          "status": "isolated qualification unavailable",
+          "evidence": "2026-12-25-engineering/evidence.json"
+        },
+        "benchmarks": {
+          "status": "not scheduled",
+          "evidence": "2026-12-25-engineering/evidence.json"
+        },
+        "research": {
+          "status": "not scheduled",
+          "evidence": "2026-12-25-engineering/evidence.json"
+        },
+        "report": {
+          "status": "done",
+          "evidence": "2026-12-25.md",
+          "commit": "6acdc08ac8b13c4679cee587c1ed2f65a80f9878"
+        },
+        "publication": {
+          "status": "published_verified",
+          "evidence": "2026-12-25-engineering/publication.json",
+          "verified_commit": "6acdc08ac8b13c4679cee587c1ed2f65a80f9878"
+        }
+      },
+      "standard_ci": {
+        "source_sha": "1d06cd49704ccb706a9994dae0589154694de1bc",
+        "run_id": 49475065589,
+        "observed_date": "2026-12-15",
+        "rechecked_date": "2026-12-25",
+        "strict_mypy_files": 37,
+        "passed_per_lane": 1607,
+        "skipped_per_lane": 1,
+        "coverage_combined_pct": 97.06,
+        "floor_failures": 0,
+        "jobs": [
+          152304529298,
+          152304529268
+        ],
+        "standalone_evaluation": {
+          "job": 152304529249,
+          "passed": 411
+        },
+        "delivery_version_observations": "2026-12-25-engineering/delivery-reference.json"
+      },
+      "coverage_counts": {
+        "tracked_files": 170,
+        "changed_paths": 0,
+        "new_paths": 0,
+        "removed_paths": 0,
+        "known_unread_lines": 31710,
+        "unread_paths": 101,
+        "unknown_line_counts": 5,
+        "new_semantic_lines": 128,
+        "helper_scope_lines": 1607,
+        "helper_overlap_lines": 729
+      }
     }
   ],
   "current_run": {
-    "date": "2026-12-25",
-    "run_id": "2026-12-25-engineering",
-    "source_sha": "1d06cd49704ccb706a9994dae0589154694de1bc",
-    "field": "engineering",
+    "date": "2026-12-26",
+    "run_id": "2026-12-26-performance",
+    "source_sha": "9857a9fb7d7b2c2172e67af9125c373f62426757",
+    "field": "performance",
     "planned_percent": {
       "exploitation": 70,
       "exploration": 30
     },
     "actual_discretionary_unique_lines": {
-      "exploitation": 166,
-      "exploration": 75,
-      "mandatory": 600,
-      "common": 179
+      "exploitation": 190,
+      "exploration": 72,
+      "mandatory": 775,
+      "common": 184
     },
     "new_verified_distinct_roots": {
-      "exploitation": 1,
+      "exploitation": 0,
       "exploration": 0
     },
-    "evidence": "2026-12-25-engineering/evidence.json",
+    "evidence": "2026-12-26-performance/evidence.json",
     "selection": {
-      "seed_sha256": "cdb5fa473e748ce90610cbf3b7ac8eeac6bc40656fd84a8918f3e7aa2a63422d",
+      "seed_sha256": "69c414670143d13c4a7cd208db1a374e90342991396a3aff45333a6160d9e2ed",
       "eligible": [
-        "GIT_GUIDELINES.md",
-        "PYTHON_GUIDELINES.md",
-        "tests/test_pipeline.py"
+        "data-mining-framework/tests/test_evidence.py",
+        "data-mining-framework/tests/test_scale_check.py",
+        "strategy-evaluation/tests/test_quantiles.py"
       ],
       "index": 2,
-      "draw": "tests/test_pipeline.py",
-      "lens": "Installed interpreter provenance and negative RECORD admission",
-      "neglected_slice": "GIT_GUIDELINES.md:24–44,54–65,97–112",
+      "draw": "strategy-evaluation/tests/test_quantiles.py",
+      "lens": "Default synth-S lineage and comparator identity",
+      "neglected_slice": "strategy-evaluation/tests/test_quantiles.py:296–338,411–439",
       "peer_exact_range_compatibility": "unavailable"
     },
     "research": "not scheduled",
     "actual_percent": {
-      "exploitation": 68.87966804979253,
-      "exploration": 31.12033195020747
+      "exploitation": 72.51908396946565,
+      "exploration": 27.480916030534353
     },
-    "pooled_eligible_visits": 3,
+    "pooled_eligible_visits": 4,
     "pooled_dates": [
-      "2026-12-11",
-      "2026-12-18",
-      "2026-12-25"
+      "2026-12-05",
+      "2026-12-12",
+      "2026-12-19",
+      "2026-12-26"
     ],
     "pooled_lines": {
-      "exploitation": 659,
-      "exploration": 315
+      "exploitation": 947,
+      "exploration": 374
     },
     "pooled_roots": {
-      "exploitation": 2,
+      "exploitation": 1,
       "exploration": 0
     },
     "pooled_rates_per_1000_lines": {
-      "exploitation": 3.0349013657056148,
+      "exploitation": 1.0559662090813093,
       "exploration": 0.0
     },
     "next_percent": {
       "exploitation": 70,
       "exploration": 30
     },
-    "status": "bounded static delivery review complete; exact installed origins and native acceptance pending",
-    "report": "2026-12-25.md",
+    "status": "bounded static and projected comparison complete; exact-runtime acceptance and performance measurement blocked",
+    "report": "2026-12-26.md",
     "evidence_advanced": [
-      "GA-2026-12-25-1",
-      "REVIEW-65",
-      "GA-2026-12-18-1",
-      "OPEN-RECORD-TRACKED-LEDGER-001"
+      "OPEN-EXPECTED-ARTIFACT-GATE-001"
     ],
-    "next": "On qualified installed-wheel and source-checkout lanes, prove actual parent/child package origins and assert mutually exclusive RECORD results for clean, untracked and dirty evaluator manifests. Then resume the isolated per-component lock/origin controls and native Windows byte tests.",
-    "started_utc": "2026-12-25T02:02:37.743999+00:00",
-    "prepared_utc": "2026-12-25T02:11:03+00:00",
-    "scheduled_for": "2026-12-25T03:00:00+01:00",
-    "source_tree": "d51a60b103dbe0d20eabf25d265854abedef30b7",
-    "output_base": "8e2d72feab9acfd0662ec8811ce594cc7ef94ce2",
+    "next": "When an exact-source runner qualifies, use synthetic synth-S artifacts to verify the required inventory, typed bundle contents, an independently computed development rank, one-session horizon, factor and experiment lineage, 27-proposal accounting, eight scenario rows and both scenario verdicts. Exercise intentionally equal bad/missing artifacts before collecting a matched timing baseline.",
+    "started_utc": "2026-12-26T01:56:46.687906+00:00",
+    "prepared_utc": "2026-12-26T02:05:47+00:00",
+    "scheduled_for": "2026-12-26T03:00:00+01:00",
+    "source_tree": "409cc845bc06cf34e3ba9cfad6597a0bd334b303",
+    "output_base": "3ecd55979576ef0551a2af516e537247dedc29ad",
     "protocol_commit": "bab6ba12399787496ba1108a9a368e00f8643441",
-    "started_checkpoint_commit": "3109a738e305b06ec75e6be9747a778bd6e687d0",
+    "started_checkpoint_commit": "a8dd3bf8ced3c66e8e9e303d6fd45ccb057a3cb5",
     "actual_runner_sha": null,
     "pending_jobs": [],
     "helper_count": 1,
@@ -22238,22 +22676,19 @@
     "model": null,
     "effort": null,
     "peer_sha": "4f1a834c1ad92d9248b6fab13b3f7374189ee520",
-    "publication_status": "published_verified",
+    "publication_status": "prepared",
     "scope_counts": {
       "tracked_files": 170,
-      "changed_paths": 0,
+      "changed_paths": 5,
       "new_paths": 0,
       "removed_paths": 0,
-      "known_unread_lines": 31710,
-      "unread_paths": 101,
+      "known_unread_lines": 32798,
+      "unread_paths": 103,
       "unknown_line_counts": 5,
-      "new_semantic_lines": 128,
-      "helper_scope_lines": 1607,
-      "helper_overlap_lines": 729
-    },
-    "publication_receipt": "2026-12-25-engineering/publication.json",
-    "verified_report_commit": "6acdc08ac8b13c4679cee587c1ed2f65a80f9878",
-    "completed_utc": "2026-12-25T02:11:56Z"
+      "new_semantic_lines": 112,
+      "helper_scope_lines": 1235,
+      "helper_overlap_lines": 739
+    }
   },
   "publication_history": [
     {
@@ -25564,69 +25999,12 @@
     }
   ],
   "publication_current_run": {
-    "date": "2026-12-25",
-    "run_id": "2026-12-25-engineering",
-    "status": "published_verified",
-    "branch": "gpt/repo-audits",
-    "report_commit": "6acdc08ac8b13c4679cee587c1ed2f65a80f9878",
-    "report_url": "https://github.com/sasasqt/invest/blob/6acdc08ac8b13c4679cee587c1ed2f65a80f9878/audits/gpt/2026-12-25.md",
-    "evidence_url": "https://github.com/sasasqt/invest/blob/6acdc08ac8b13c4679cee587c1ed2f65a80f9878/audits/gpt/2026-12-25-engineering/verification.json",
-    "parent": "3109a738e305b06ec75e6be9747a778bd6e687d0",
-    "tree": "f177aa7569c2a79aff0dacc08158a10b21abd21d",
-    "started_checkpoint_commit": "3109a738e305b06ec75e6be9747a778bd6e687d0",
-    "verified_utc": "2026-12-25T02:11:56Z",
-    "elapsed_seconds_from_supplied_start": 558,
-    "audited_sha": "1d06cd49704ccb706a9994dae0589154694de1bc",
-    "source_final": "1d06cd49704ccb706a9994dae0589154694de1bc",
-    "changed_paths": [
-      "audits/gpt/2026-12-25-engineering/delivery-reference.json",
-      "audits/gpt/2026-12-25-engineering/delivery-reference.py",
-      "audits/gpt/2026-12-25-engineering/evidence.json",
-      "audits/gpt/2026-12-25-engineering/methods.json",
-      "audits/gpt/2026-12-25-engineering/reading.json",
-      "audits/gpt/2026-12-25-engineering/reviewer1-initial.md",
-      "audits/gpt/2026-12-25-engineering/reviewer2-crossover.md",
-      "audits/gpt/2026-12-25-engineering/reviewer2-initial.md",
-      "audits/gpt/2026-12-25-engineering/reviewer2-ranges.md",
-      "audits/gpt/2026-12-25-engineering/verification.json",
-      "audits/gpt/2026-12-25.md",
-      "audits/gpt/checkpoint.json",
-      "audits/gpt/coverage-map.json",
-      "audits/gpt/coverage-map.md",
-      "audits/gpt/coverage.csv",
-      "audits/gpt/cross-check.md",
-      "audits/gpt/exploration.json",
-      "audits/gpt/findings.json",
-      "audits/gpt/findings.md",
-      "audits/gpt/state.json",
-      "audits/gpt/validation.csv"
-    ],
-    "verified_blobs": {
-      "audits/gpt/2026-12-25-engineering/delivery-reference.json": "06620484bbbdde078174c72cf3ef9dfd94e2ec50",
-      "audits/gpt/2026-12-25-engineering/delivery-reference.py": "1cf57bddc9f5f784fc6d5f11b0a4b64596ae90f6",
-      "audits/gpt/2026-12-25-engineering/evidence.json": "2e726681160673a2202ba48ceae0a7618b0bd0f8",
-      "audits/gpt/2026-12-25-engineering/methods.json": "639d22607b49bd0f0829e30ba05777e267d9175a",
-      "audits/gpt/2026-12-25-engineering/reading.json": "d53e9e41586bd22e7c37b88b546112892b43527e",
-      "audits/gpt/2026-12-25-engineering/reviewer1-initial.md": "40aab869a5fe3154406ca7b946b6017f21371d7f",
-      "audits/gpt/2026-12-25-engineering/reviewer2-crossover.md": "e1e89415d68253f543ec3b60f797eee0c7c812ce",
-      "audits/gpt/2026-12-25-engineering/reviewer2-initial.md": "5156d41dc8cb5089c741c84a94b6de482a747230",
-      "audits/gpt/2026-12-25-engineering/reviewer2-ranges.md": "14d08d90ada01b3c85da15c98313346e5ec61f70",
-      "audits/gpt/2026-12-25-engineering/verification.json": "1708ec53e14eee5ef79ca418b32b90f504abd75e",
-      "audits/gpt/2026-12-25.md": "e4e4dc2470f53a25c09c861550b9796952f78312",
-      "audits/gpt/checkpoint.json": "656bc131eba0dd20ba53c18b5afe44922e88958c",
-      "audits/gpt/coverage-map.json": "479753cc4a1c61031376366ee31b19beb504f54c",
-      "audits/gpt/coverage-map.md": "fb66399e1c360519cc79bc13063c02ffda6f8d3b",
-      "audits/gpt/coverage.csv": "b80009e04286afcc49aa3831c6df1f329ce331ac",
-      "audits/gpt/cross-check.md": "e5d8d2c60291c18ec3d55990a252a27d1f5b5eeb",
-      "audits/gpt/exploration.json": "9e5c2f9e14c24fb7be3ec43485b8120842c165c3",
-      "audits/gpt/findings.json": "ff2da7de3573a8e51e12a00651f88f55c8fee0fa",
-      "audits/gpt/findings.md": "904ad0e125a80997b91c8d0a58f5746a6f8be305",
-      "audits/gpt/state.json": "656bc131eba0dd20ba53c18b5afe44922e88958c",
-      "audits/gpt/validation.csv": "142a7008a8acf2412786896d7817f920dec7c6a6"
-    }
+    "status": "prepared",
+    "report": "2026-12-26.md",
+    "evidence": "2026-12-26-performance/evidence.json"
   },
   "remaining_work_current_visit": [
-    "On qualified installed-wheel and source-checkout lanes, prove actual parent/child package origins and assert mutually exclusive RECORD results for clean, untracked and dirty evaluator manifests. Then resume the isolated per-component lock/origin controls and native Windows byte tests."
+    "When an exact-source runner qualifies, use synthetic synth-S artifacts to verify the required inventory, typed bundle contents, an independently computed development rank, one-session horizon, factor and experiment lineage, 27-proposal accounting, eight scenario rows and both scenario verdicts. Exercise intentionally equal bad/missing artifacts before collecting a matched timing baseline."
   ],
   "runtime_validation_history": [
     {
@@ -25667,24 +26045,37 @@
   ],
   "completed_utc": "2026-12-25T02:11:56Z",
   "current_standard_ci": {
-    "source_sha": "1d06cd49704ccb706a9994dae0589154694de1bc",
-    "run_id": 49475065589,
-    "observed_date": "2026-12-15",
-    "rechecked_date": "2026-12-25",
+    "status": "passed original exact-source standard CI",
+    "source_sha": "9857a9fb7d7b2c2172e67af9125c373f62426757",
+    "run_id": 51783730434,
+    "observed_date": "2026-12-26",
     "strict_mypy_files": 37,
-    "passed_per_lane": 1607,
+    "strict_mypy_paths": [
+      "data-pipeline/data-preparation/src",
+      "data-mining-framework/src",
+      "strategy-evaluation/src",
+      "scripts",
+      "type fixtures"
+    ],
+    "passed_per_lane": 1628,
     "skipped_per_lane": 1,
     "coverage_combined_pct": 97.06,
+    "branch_collection": true,
+    "default_file_floor": 90,
+    "total_floor": 96,
     "floor_failures": 0,
     "jobs": [
-      152304529298,
-      152304529268
+      160088907097,
+      160088906637
     ],
-    "standalone_evaluation": {
-      "job": 152304529249,
-      "passed": 411
+    "jobs_passed": 6,
+    "wheels": {
+      "job": 160088906540,
+      "passed": 1197,
+      "skipped": 1,
+      "archives": 6
     },
-    "delivery_version_observations": "2026-12-25-engineering/delivery-reference.json"
+    "link": "https://github.com/sasasqt/invest/actions/runs/51783730434"
   },
   "carried_pr_observations": [
     {

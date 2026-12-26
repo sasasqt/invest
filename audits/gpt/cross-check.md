@@ -335,3 +335,9 @@ The peer report’s source predates current main and it is 25 calendar days old.
 | RA-2026-11-29-3 | Agree in prior tool-version scope | Existing hosted and historical isolated uv versions differ. The newly transcribed lock differences concern dependency versions, separately tracked by REVIEW-65. | [Peer report](https://github.com/sasasqt/invest/blob/4f1a834c1ad92d9248b6fab13b3f7374189ee520/audits/claude/2026-11-29.md) · [Evidence](2026-12-25-engineering/evidence.json) | 2026-12-25 | 1d06cd49704ccb706a9994dae0589154694de1bc |
 
 The peer report is 26 calendar days old and based on earlier main. No exact-range coverage union or new disagreement was identified for today’s bounded question.
+
+#### 26 December 2026 · Comparator and factor lineage
+
+| Peer scope | Verdict | Reason |
+|---|---|---|
+| 29 November packaging/runtime-origin observations | Cannot check current isolated runtime origins | The original observations concern an earlier source and command environment. Today’s reviewed workflow and newly inspected exact-source standard CI provide no qualification for actual synth-S origins. No comparable peer coverage denominator or candidate-level disagreement in today’s bounded question. [Peer report](https://github.com/sasasqt/invest/blob/4f1a834c1ad92d9248b6fab13b3f7374189ee520/audits/claude/2026-11-29.md) · [Evidence](2026-12-26-performance/evidence.json) |

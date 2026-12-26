@@ -1,0 +1,77 @@
+{
+  "scope": "synthetic projected objects; neither product nor full semantic gate executed",
+  "cases": [
+    {
+      "case": "valid_rank_one_rejected_confirmation",
+      "relative_equal": true,
+      "acceptance_failures": []
+    },
+    {
+      "case": "valid_rank_one_later_first_available_score",
+      "relative_equal": true,
+      "acceptance_failures": []
+    },
+    {
+      "case": "equal_wrong_rank",
+      "relative_equal": true,
+      "acceptance_failures": [
+        "rank_one"
+      ]
+    },
+    {
+      "case": "equal_reordered_confirmation",
+      "relative_equal": true,
+      "acceptance_failures": [
+        "ordered_family"
+      ]
+    },
+    {
+      "case": "equal_wrong_experiment",
+      "relative_equal": true,
+      "acceptance_failures": [
+        "experiment"
+      ]
+    },
+    {
+      "case": "equal_stale_eval_signal",
+      "relative_equal": true,
+      "acceptance_failures": [
+        "signals"
+      ]
+    },
+    {
+      "case": "equal_mismatched_universe",
+      "relative_equal": true,
+      "acceptance_failures": [
+        "universe"
+      ]
+    },
+    {
+      "case": "equal_horizon_change",
+      "relative_equal": true,
+      "acceptance_failures": [
+        "horizon"
+      ]
+    },
+    {
+      "case": "equal_training_period_score",
+      "relative_equal": true,
+      "acceptance_failures": [
+        "signal_start"
+      ]
+    },
+    {
+      "case": "one_sided_stale_eval_signal",
+      "relative_equal": false,
+      "acceptance_failures": [
+        "signals"
+      ]
+    },
+    {
+      "case": "coherent_but_globally_wrong_rank",
+      "relative_equal": true,
+      "acceptance_failures": []
+    }
+  ],
+  "limits": "Cross-output agreement cannot establish the true development ranking, reproduction of scores, typed payload validity or true digests."
+}

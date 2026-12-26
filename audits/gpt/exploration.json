@@ -1,22 +1,22 @@
 {
-  "run_id": "2026-12-25-engineering",
+  "run_id": "2026-12-26-performance",
   "planned_percent": {
     "exploitation": 70,
     "exploration": 30
   },
   "actual_primary_unique_lines": {
-    "exploitation": 166,
-    "exploration": 75,
-    "mandatory": 600,
-    "common": 179
+    "exploitation": 190,
+    "exploration": 72,
+    "mandatory": 775,
+    "common": 184
   },
   "new_verified_distinct_root_causes": {
-    "exploitation": 1,
+    "exploitation": 0,
     "exploration": 0
   },
-  "evidence_scope": "One confirmed static recovery root; no research or runtime yield counted.",
+  "evidence_scope": "Known comparator queue advanced; no new root, research yield or runtime measurement.",
   "pooled_rates_per_1000_lines": {
-    "exploitation": 3.0349013657056148,
+    "exploitation": 1.0559662090813093,
     "exploration": 0.0
   },
   "runs": 2,
@@ -869,21 +869,21 @@
   ],
   "helper_overlap": 1165,
   "selection": {
-    "seed_sha256": "cdb5fa473e748ce90610cbf3b7ac8eeac6bc40656fd84a8918f3e7aa2a63422d",
+    "seed_sha256": "69c414670143d13c4a7cd208db1a374e90342991396a3aff45333a6160d9e2ed",
     "eligible": [
-      "GIT_GUIDELINES.md",
-      "PYTHON_GUIDELINES.md",
-      "tests/test_pipeline.py"
+      "data-mining-framework/tests/test_evidence.py",
+      "data-mining-framework/tests/test_scale_check.py",
+      "strategy-evaluation/tests/test_quantiles.py"
     ],
     "index": 2,
-    "draw": "tests/test_pipeline.py",
-    "lens": "Installed interpreter provenance and negative RECORD admission",
-    "neglected_slice": "GIT_GUIDELINES.md:24–44,54–65,97–112",
+    "draw": "strategy-evaluation/tests/test_quantiles.py",
+    "lens": "Default synth-S lineage and comparator identity",
+    "neglected_slice": "strategy-evaluation/tests/test_quantiles.py:296–338,411–439",
     "peer_exact_range_compatibility": "unavailable"
   },
   "actual_percent": {
-    "exploitation": 68.87966804979253,
-    "exploration": 31.12033195020747
+    "exploitation": 72.51908396946565,
+    "exploration": 27.480916030534353
   },
   "limitations": "Primary allocations count main unique ranges for the visit. Independent ranges are tracked separately and excluded. Mandatory lines are outside the split.",
   "rotation_v3_visits": [
@@ -10310,9 +10310,71 @@
         "exploitation": 70,
         "exploration": 30
       }
+    },
+    {
+      "date": "2026-12-26",
+      "run_id": "2026-12-26-performance",
+      "source_sha": "9857a9fb7d7b2c2172e67af9125c373f62426757",
+      "field": "performance",
+      "planned_percent": {
+        "exploitation": 70,
+        "exploration": 30
+      },
+      "actual_discretionary_unique_lines": {
+        "exploitation": 190,
+        "exploration": 72,
+        "mandatory": 775,
+        "common": 184
+      },
+      "new_verified_distinct_roots": {
+        "exploitation": 0,
+        "exploration": 0
+      },
+      "evidence": "2026-12-26-performance/reading.json",
+      "selection": {
+        "seed_sha256": "69c414670143d13c4a7cd208db1a374e90342991396a3aff45333a6160d9e2ed",
+        "eligible": [
+          "data-mining-framework/tests/test_evidence.py",
+          "data-mining-framework/tests/test_scale_check.py",
+          "strategy-evaluation/tests/test_quantiles.py"
+        ],
+        "index": 2,
+        "draw": "strategy-evaluation/tests/test_quantiles.py",
+        "lens": "Default synth-S lineage and comparator identity",
+        "neglected_slice": "strategy-evaluation/tests/test_quantiles.py:296–338,411–439",
+        "peer_exact_range_compatibility": "unavailable"
+      },
+      "research": "not scheduled",
+      "actual_percent": {
+        "exploitation": 72.51908396946565,
+        "exploration": 27.480916030534353
+      },
+      "pooled_eligible_visits": 4,
+      "pooled_dates": [
+        "2026-12-05",
+        "2026-12-12",
+        "2026-12-19",
+        "2026-12-26"
+      ],
+      "pooled_lines": {
+        "exploitation": 947,
+        "exploration": 374
+      },
+      "pooled_roots": {
+        "exploitation": 1,
+        "exploration": 0
+      },
+      "pooled_rates_per_1000_lines": {
+        "exploitation": 1.0559662090813093,
+        "exploration": 0.0
+      },
+      "next_percent": {
+        "exploitation": 70,
+        "exploration": 30
+      }
     }
   ],
-  "date": "2026-12-25",
+  "date": "2026-12-26",
   "note": "Research allocations retained separately",
   "latest_research_non_code_visit": {
     "date": "2026-12-13",
