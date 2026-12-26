@@ -56,12 +56,14 @@
       "evidence": "2026-12-26-performance/evidence.json"
     },
     "report": {
-      "status": "prepared",
-      "evidence": "2026-12-26.md"
+      "status": "done",
+      "evidence": "2026-12-26.md",
+      "commit": "d7959708fd9dc820907a617e77743070d8995078"
     },
     "publication": {
-      "status": "prepared",
-      "evidence": "2026-12-26-performance/publication.json"
+      "status": "published_verified",
+      "evidence": "2026-12-26-performance/publication.json",
+      "verified_commit": "d7959708fd9dc820907a617e77743070d8995078"
     }
   },
   "status": "Bounded static comparator and projected controls complete; locked runtime and measurement blocked. Audit incomplete.",
@@ -4077,7 +4079,9 @@
       ],
       "next": "When an exact-source runner qualifies, use synthetic synth-S artifacts to verify the required inventory, typed bundle contents, an independently computed development rank, one-session horizon, factor and experiment lineage, 27-proposal accounting, eight scenario rows and both scenario verdicts. Exercise intentionally equal bad/missing artifacts before collecting a matched timing baseline.",
       "prepared_utc": "2026-12-26T02:05:47+00:00",
-      "publication_status": "prepared"
+      "publication_status": "published_verified",
+      "publication_commit": "d7959708fd9dc820907a617e77743070d8995078",
+      "completed_utc": "2026-12-26T02:06:54Z"
     }
   ],
   "latest_current_run_evidence": "2026-12-26-performance/evidence.json",
@@ -19709,7 +19713,9 @@
         "evidence_advanced": [
           "OPEN-EXPECTED-ARTIFACT-GATE-001"
         ],
-        "next": "When an exact-source runner qualifies, use synthetic synth-S artifacts to verify the required inventory, typed bundle contents, an independently computed development rank, one-session horizon, factor and experiment lineage, 27-proposal accounting, eight scenario rows and both scenario verdicts. Exercise intentionally equal bad/missing artifacts before collecting a matched timing baseline."
+        "next": "When an exact-source runner qualifies, use synthetic synth-S artifacts to verify the required inventory, typed bundle contents, an independently computed development rank, one-session horizon, factor and experiment lineage, 27-proposal accounting, eight scenario rows and both scenario verdicts. Exercise intentionally equal bad/missing artifacts before collecting a matched timing baseline.",
+        "publication_commit": "d7959708fd9dc820907a617e77743070d8995078",
+        "completed_utc": "2026-12-26T02:06:54Z"
       }
     ],
     "shared_controls": {
@@ -19948,13 +19954,14 @@
     "current_unread_paths": 69
   },
   "prepared_utc": "2026-12-26T02:05:47+00:00",
-  "elapsed_wall_seconds_from_supplied_run_context": 540,
+  "elapsed_wall_seconds_from_supplied_run_context": 607,
   "elapsed_clock_limitation": "Wall-clock difference from scheduled run start; not exclusive model/tool CPU.",
   "delivery_observation": {
     "date": "2026-12-26",
     "source_sha": "9857a9fb7d7b2c2172e67af9125c373f62426757",
     "outcome": "pinned main, report prepared",
-    "evidence": "2026-12-26-performance/evidence.json"
+    "evidence": "2026-12-26-performance/evidence.json",
+    "main_at_verification": "9857a9fb7d7b2c2172e67af9125c373f62426757"
   },
   "prior_run_snapshots": [
     {
@@ -22676,7 +22683,7 @@
     "model": null,
     "effort": null,
     "peer_sha": "4f1a834c1ad92d9248b6fab13b3f7374189ee520",
-    "publication_status": "prepared",
+    "publication_status": "published_verified",
     "scope_counts": {
       "tracked_files": 170,
       "changed_paths": 5,
@@ -22688,7 +22695,10 @@
       "new_semantic_lines": 112,
       "helper_scope_lines": 1235,
       "helper_overlap_lines": 739
-    }
+    },
+    "publication_receipt": "2026-12-26-performance/publication.json",
+    "verified_report_commit": "d7959708fd9dc820907a617e77743070d8995078",
+    "completed_utc": "2026-12-26T02:06:54Z"
   },
   "publication_history": [
     {
@@ -25996,12 +26006,127 @@
         "audits/gpt/state.json": "656bc131eba0dd20ba53c18b5afe44922e88958c",
         "audits/gpt/validation.csv": "142a7008a8acf2412786896d7817f920dec7c6a6"
       }
+    },
+    {
+      "date": "2026-12-26",
+      "run_id": "2026-12-26-performance",
+      "status": "published_verified",
+      "branch": "gpt/repo-audits",
+      "report_commit": "d7959708fd9dc820907a617e77743070d8995078",
+      "report_url": "https://github.com/sasasqt/invest/blob/d7959708fd9dc820907a617e77743070d8995078/audits/gpt/2026-12-26.md",
+      "evidence_url": "https://github.com/sasasqt/invest/blob/d7959708fd9dc820907a617e77743070d8995078/audits/gpt/2026-12-26-performance/evidence.json",
+      "parent": "a8dd3bf8ced3c66e8e9e303d6fd45ccb057a3cb5",
+      "tree": "5f94750dbf9726153342f309c74c5a0a6c079030",
+      "started_checkpoint_commit": "a8dd3bf8ced3c66e8e9e303d6fd45ccb057a3cb5",
+      "verified_utc": "2026-12-26T02:06:54Z",
+      "elapsed_seconds_from_supplied_start": 607,
+      "audited_sha": "9857a9fb7d7b2c2172e67af9125c373f62426757",
+      "source_final": "9857a9fb7d7b2c2172e67af9125c373f62426757",
+      "changed_paths": [
+        "audits/gpt/2026-12-26-performance/evidence.json",
+        "audits/gpt/2026-12-26-performance/lineage-reference.json",
+        "audits/gpt/2026-12-26-performance/lineage_reference.py",
+        "audits/gpt/2026-12-26-performance/methods.json",
+        "audits/gpt/2026-12-26-performance/reading.json",
+        "audits/gpt/2026-12-26-performance/reviewer1-initial.md",
+        "audits/gpt/2026-12-26-performance/reviewer2-blind.md",
+        "audits/gpt/2026-12-26-performance/reviewer2-crossover.md",
+        "audits/gpt/2026-12-26-performance/verification.json",
+        "audits/gpt/2026-12-26.md",
+        "audits/gpt/checkpoint.json",
+        "audits/gpt/coverage-map.json",
+        "audits/gpt/coverage-map.md",
+        "audits/gpt/coverage.csv",
+        "audits/gpt/cross-check.md",
+        "audits/gpt/exploration.json",
+        "audits/gpt/findings.json",
+        "audits/gpt/findings.md",
+        "audits/gpt/state.json",
+        "audits/gpt/validation.csv"
+      ],
+      "verified_blobs": {
+        "audits/gpt/2026-12-26-performance/evidence.json": "a22ffe6676a5731d4055196fb3f96dbfa9be8d8b",
+        "audits/gpt/2026-12-26-performance/lineage-reference.json": "d5f7c62ae658ea82380918185590969af85e575d",
+        "audits/gpt/2026-12-26-performance/lineage_reference.py": "ec30b0f5cf380ef03d4d1ae7fb65b90cb141f166",
+        "audits/gpt/2026-12-26-performance/methods.json": "7890ea2e7f64726a30a3f2e9c9a8c94ef6454219",
+        "audits/gpt/2026-12-26-performance/reading.json": "7ece82a7550162d18bc37307455e5da1116b8fa7",
+        "audits/gpt/2026-12-26-performance/reviewer1-initial.md": "c1bb56df1f5ee2a658f4e3d1676000a243b5d537",
+        "audits/gpt/2026-12-26-performance/reviewer2-blind.md": "629856d869d1417699fea091ed34b42092945fb3",
+        "audits/gpt/2026-12-26-performance/reviewer2-crossover.md": "9f677e4ec6f10bd5c077ef48b6c725ce846b004e",
+        "audits/gpt/2026-12-26-performance/verification.json": "847c07d4d46784378794198f9f9be026c9aea4cf",
+        "audits/gpt/2026-12-26.md": "1c1b249641b250309e98b0f35721b9374f2f49d6",
+        "audits/gpt/checkpoint.json": "f19344191a7ed983ddd74da12f403bcbd0fcac01",
+        "audits/gpt/coverage-map.json": "e6ddf189e8f0b3ea6f3db54475f48aec64c7d162",
+        "audits/gpt/coverage-map.md": "dbda23c14cf7c4d6d34b93ba590112cfcbed87e6",
+        "audits/gpt/coverage.csv": "e00dee4232e73c5df2fd0e753f9383a402158437",
+        "audits/gpt/cross-check.md": "e258742e807646f1fe27515c97d1663e5a298503",
+        "audits/gpt/exploration.json": "c9ca2c19d956a11e39bc06b934fb9711ecca0a84",
+        "audits/gpt/findings.json": "ed2d7987f8b0ec7a55b456495ba9b4e6d894f648",
+        "audits/gpt/findings.md": "e1a6c504e21a9c6605a8ca637262b23509e0af87",
+        "audits/gpt/state.json": "f19344191a7ed983ddd74da12f403bcbd0fcac01",
+        "audits/gpt/validation.csv": "aab07a54f7c83aad79838cef3131ee821954c4cc"
+      }
     }
   ],
   "publication_current_run": {
-    "status": "prepared",
-    "report": "2026-12-26.md",
-    "evidence": "2026-12-26-performance/evidence.json"
+    "date": "2026-12-26",
+    "run_id": "2026-12-26-performance",
+    "status": "published_verified",
+    "branch": "gpt/repo-audits",
+    "report_commit": "d7959708fd9dc820907a617e77743070d8995078",
+    "report_url": "https://github.com/sasasqt/invest/blob/d7959708fd9dc820907a617e77743070d8995078/audits/gpt/2026-12-26.md",
+    "evidence_url": "https://github.com/sasasqt/invest/blob/d7959708fd9dc820907a617e77743070d8995078/audits/gpt/2026-12-26-performance/evidence.json",
+    "parent": "a8dd3bf8ced3c66e8e9e303d6fd45ccb057a3cb5",
+    "tree": "5f94750dbf9726153342f309c74c5a0a6c079030",
+    "started_checkpoint_commit": "a8dd3bf8ced3c66e8e9e303d6fd45ccb057a3cb5",
+    "verified_utc": "2026-12-26T02:06:54Z",
+    "elapsed_seconds_from_supplied_start": 607,
+    "audited_sha": "9857a9fb7d7b2c2172e67af9125c373f62426757",
+    "source_final": "9857a9fb7d7b2c2172e67af9125c373f62426757",
+    "changed_paths": [
+      "audits/gpt/2026-12-26-performance/evidence.json",
+      "audits/gpt/2026-12-26-performance/lineage-reference.json",
+      "audits/gpt/2026-12-26-performance/lineage_reference.py",
+      "audits/gpt/2026-12-26-performance/methods.json",
+      "audits/gpt/2026-12-26-performance/reading.json",
+      "audits/gpt/2026-12-26-performance/reviewer1-initial.md",
+      "audits/gpt/2026-12-26-performance/reviewer2-blind.md",
+      "audits/gpt/2026-12-26-performance/reviewer2-crossover.md",
+      "audits/gpt/2026-12-26-performance/verification.json",
+      "audits/gpt/2026-12-26.md",
+      "audits/gpt/checkpoint.json",
+      "audits/gpt/coverage-map.json",
+      "audits/gpt/coverage-map.md",
+      "audits/gpt/coverage.csv",
+      "audits/gpt/cross-check.md",
+      "audits/gpt/exploration.json",
+      "audits/gpt/findings.json",
+      "audits/gpt/findings.md",
+      "audits/gpt/state.json",
+      "audits/gpt/validation.csv"
+    ],
+    "verified_blobs": {
+      "audits/gpt/2026-12-26-performance/evidence.json": "a22ffe6676a5731d4055196fb3f96dbfa9be8d8b",
+      "audits/gpt/2026-12-26-performance/lineage-reference.json": "d5f7c62ae658ea82380918185590969af85e575d",
+      "audits/gpt/2026-12-26-performance/lineage_reference.py": "ec30b0f5cf380ef03d4d1ae7fb65b90cb141f166",
+      "audits/gpt/2026-12-26-performance/methods.json": "7890ea2e7f64726a30a3f2e9c9a8c94ef6454219",
+      "audits/gpt/2026-12-26-performance/reading.json": "7ece82a7550162d18bc37307455e5da1116b8fa7",
+      "audits/gpt/2026-12-26-performance/reviewer1-initial.md": "c1bb56df1f5ee2a658f4e3d1676000a243b5d537",
+      "audits/gpt/2026-12-26-performance/reviewer2-blind.md": "629856d869d1417699fea091ed34b42092945fb3",
+      "audits/gpt/2026-12-26-performance/reviewer2-crossover.md": "9f677e4ec6f10bd5c077ef48b6c725ce846b004e",
+      "audits/gpt/2026-12-26-performance/verification.json": "847c07d4d46784378794198f9f9be026c9aea4cf",
+      "audits/gpt/2026-12-26.md": "1c1b249641b250309e98b0f35721b9374f2f49d6",
+      "audits/gpt/checkpoint.json": "f19344191a7ed983ddd74da12f403bcbd0fcac01",
+      "audits/gpt/coverage-map.json": "e6ddf189e8f0b3ea6f3db54475f48aec64c7d162",
+      "audits/gpt/coverage-map.md": "dbda23c14cf7c4d6d34b93ba590112cfcbed87e6",
+      "audits/gpt/coverage.csv": "e00dee4232e73c5df2fd0e753f9383a402158437",
+      "audits/gpt/cross-check.md": "e258742e807646f1fe27515c97d1663e5a298503",
+      "audits/gpt/exploration.json": "c9ca2c19d956a11e39bc06b934fb9711ecca0a84",
+      "audits/gpt/findings.json": "ed2d7987f8b0ec7a55b456495ba9b4e6d894f648",
+      "audits/gpt/findings.md": "e1a6c504e21a9c6605a8ca637262b23509e0af87",
+      "audits/gpt/state.json": "f19344191a7ed983ddd74da12f403bcbd0fcac01",
+      "audits/gpt/validation.csv": "aab07a54f7c83aad79838cef3131ee821954c4cc"
+    }
   },
   "remaining_work_current_visit": [
     "When an exact-source runner qualifies, use synthetic synth-S artifacts to verify the required inventory, typed bundle contents, an independently computed development rank, one-session horizon, factor and experiment lineage, 27-proposal accounting, eight scenario rows and both scenario verdicts. Exercise intentionally equal bad/missing artifacts before collecting a matched timing baseline."
@@ -26043,7 +26168,7 @@
       ]
     }
   ],
-  "completed_utc": "2026-12-25T02:11:56Z",
+  "completed_utc": "2026-12-26T02:06:54Z",
   "current_standard_ci": {
     "status": "passed original exact-source standard CI",
     "source_sha": "9857a9fb7d7b2c2172e67af9125c373f62426757",
