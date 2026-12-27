@@ -77,3 +77,7 @@ Per-file branch-enabled CI data and floors are available in the linked job. Comb
 #### 26 December 2026 · Synthetic comparator and factor lineage
 
 170 tracked files. 112 newly covered unique lines, 32,798 known unread lines across 103 paths, 5 unknown or nonapplicable line counts. 94 paths have a recorded semantic review within 28 days; 65 have no current semantic interval. Peer-compatible union unavailable. [Exact ranges](2026-12-26-performance/reading.json)
+
+#### 20 December 2026 · Research feasibility
+
+170 unchanged tracked paths. Added 156 cumulative source lines. 32,642 known unread lines across 101 paths, and 5 unknown or nonapplicable line counts. Research and helper coverage are kept separate from discretionary defect yield. [Exact reviewed ranges](2026-12-27-research/reading.json)

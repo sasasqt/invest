@@ -48,3 +48,9 @@ New topic inspected: cost/capacity and contradictory anomaly replication. No ver
 1. On a qualified source, run GA-2026-10-31-3 carried accounting controls first, then warmed rejected-versus-clipped GA-2026-11-15-1 replay and exact paired inputs, equity and no-effect/order controls. Retain the other research prerequisites.
 2. For the new diagnostic check full net matched history before any optional fixed-horizon descriptive work. Preserve full-run exposure and drawdown guardrails. No direct CED/interval transfer or new strategy tuning.
 3. Next eligible draw still includes implementation shortfall and lineage-balanced search. Existing monthly, carry, VIX and covariance queues keep their prior dependencies. [Scouting](scouting-2026-12-20.md)
+
+#### 27 December 2026
+
+1. After qualification, run the oldest GA-2026-10-31-3 synthetic accounting cases first and then the warmed GA-2026-11-15-1 policy comparison. Measure the new fixed-intent control with both pre-cap requests and terminal marks before considering a cost-only report or historical work.
+2. For GA-2026-12-27-1, preserve policy state, final sizing, benchmark basis and priced or unavailable residual reason. No whole-order opportunity estimate from aggregate fees alone.
+3. Lineage-balanced search and liquidity reversal remain eligible. Existing monthly, carry, VIX and covariance queues keep the same prerequisites. [Scouting](scouting-2026-12-27.md)

@@ -1,0 +1,131 @@
+{
+  "id": "GA-2026-12-27-1",
+  "fingerprint": "research:execution:fixed-intent-signed-shortfall-precap-observability",
+  "date": "2026-12-27",
+  "source_sha": "9857a9fb7d7b2c2172e67af9125c373f62426757",
+  "discovery_bucket": "exploration",
+  "related_ids": [
+    "GA-2026-10-31-3",
+    "GA-2026-11-15-1",
+    "IS-2026-10-10-1"
+  ],
+  "primary": [
+    "P25",
+    "P26"
+  ],
+  "status": "specified, not run",
+  "tier": "primary literature, static feasibility and independent hand arithmetic",
+  "hypothesis": "A fixed, pre-cap signed share request and consistent reference/endpoint marks are sufficient for one-attempt attribution. Equal recorded fills can hide different unsigned magnitudes and signs of missed opportunity when intent is absent.",
+  "target_market": "Synthetic daily adjusted equity bars and one scheduled order; no licensed historical dataset selected.",
+  "fixture_scope": "One synthetic instrument plus cash; decision after session t close; attempt at t+1 open with delay 0; mark at attempt-session close before any later decision enters the attribution window. Seed unnecessary for fixed literal cases.",
+  "price_basis": "Common adjusted-share units. Positive shortfall is paper P&L minus simulated actual P&L. Hand controls use a declared benchmark and possibly different simulated fill price. Observe the actual open for the engine-specific arrival benchmark. It is not a decision-close share benchmark.",
+  "contract": "Record stable attempt identity, instrument, decision and attempt dates, target weight, held shares, converged sizing equity, signed pre-cap shares, signed executed shares/raw price and cash charges, reason, reference and endpoint mark with timestamps and basis. Missing open for a weight order can make Q unavailable. Later independent targets cannot be treated as fills of the same order.",
+  "formula": "sum(q_i*(p_i-p0)+cash_charge_i) + (Q-sum(q_i))*(pT-p0); signed buys positive, sells negative; do not add charges embedded in an all-in price. If Q or a necessary valid mark is missing, emit a reasoned unavailable result. A verified zero residual has zero opportunity term without a terminal mark.",
+  "baselines": [
+    "Separate same-fill cash charges",
+    "Full fill at benchmark with zero charges: zero shortfall",
+    "Identical-intent/identical-fill matched null; no-intent case excluded from intended-order denominator"
+  ],
+  "declared_cases": [
+    {
+      "case": "clipped_higher_intent",
+      "Q": 100,
+      "q": 40,
+      "p0": 100,
+      "p": 102,
+      "pT": 110,
+      "charges": 8,
+      "expected": 688,
+      "paper_pnl": 1000,
+      "actual_pnl": 312
+    },
+    {
+      "case": "clipped_lower_intent",
+      "Q": 70,
+      "q": 40,
+      "p0": 100,
+      "p": 102,
+      "pT": 110,
+      "charges": 8,
+      "expected": 388,
+      "paper_pnl": 700,
+      "actual_pnl": 312
+    },
+    {
+      "case": "adverse_mark_sign_control",
+      "Q": 100,
+      "q": 40,
+      "p0": 100,
+      "p": 102,
+      "pT": 90,
+      "charges": 8,
+      "expected": -512
+    },
+    {
+      "case": "known_no_fill",
+      "Q": 100,
+      "q": 0,
+      "p0": 100,
+      "pT": 110,
+      "charges": 0,
+      "expected": 1000,
+      "fill_cost_rate": null
+    },
+    {
+      "case": "missing_required_mark",
+      "Q": 100,
+      "q": 40,
+      "p0": 100,
+      "p": 102,
+      "pT": null,
+      "charges": 8,
+      "expected": null
+    },
+    {
+      "case": "full_fill_benchmark_no_cost",
+      "Q": 40,
+      "q": 40,
+      "p0": 100,
+      "p": 100,
+      "pT": 110,
+      "charges": 0,
+      "expected": 0
+    },
+    {
+      "case": "no_intent",
+      "Q": 0,
+      "q": 0,
+      "charges": 0,
+      "expected": null,
+      "reason": "no intended order"
+    },
+    {
+      "case": "sell_sign_mirror",
+      "Q": -100,
+      "q": -40,
+      "p0": 100,
+      "p": 102,
+      "pT": 110,
+      "charges": 8,
+      "expected": -672
+    },
+    {
+      "case": "fee_inclusive_fill",
+      "Q": 100,
+      "q": 40,
+      "p0": 100,
+      "p_effective": 102.2,
+      "pT": 110,
+      "charges_already_in_price": 8,
+      "expected": 688
+    }
+  ],
+  "boundaries": "No borrow or financing in the one-attempt fixture. Reconcile fee-once cash. Separate no score/no order, outright refusal, cap, stale/missing close, delisting, and insolvency. No cross-order netting or artificial minimum favorable result.",
+  "measure": "Currency reconciliation and report coverage by refusal reason. If normalized, divide by absolute intended notional only when positive and identified. Keep sizing and liquidity controls fixed and tested; amount, turnover and participation are diagnostics.",
+  "stop": "Run exactly the declared cases twice in qualified scratch resources, retain both outcomes, compare per-order and aggregate paper minus actual marked cash/equity with a separate Decimal oracle and assert missing reason and no mutation of baseline outputs. Record all case attempts. Undefined marks and any scope change require their own labels.",
+  "counterargument": "The endpoint is a modeling convention, and no market-impact counterfactual is identified. Weight strategies may replan after shifts in fills and cash, so two separate policy runs compare realized paths, not this fixed order decomposition.",
+  "cheapest_alternative": "Use existing realized-fill fees and partial/rejection counts when the decision does not require missing opportunity cost. Do not treat those outputs as complete implementation shortfall.",
+  "production_change": false,
+  "historical_trials": 0,
+  "declared_attempts": 0
+}

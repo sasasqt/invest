@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "sha": "9857a9fb7d7b2c2172e67af9125c373f62426757",
-  "date": "2026-12-26",
+  "date": "2026-12-27",
   "files": [
     {
       "path": ".github/workflows/audit-runtime.yml",
@@ -34,8 +34,8 @@
       ],
       "status": "reviewed",
       "inventory_sha": "9857a9fb7d7b2c2172e67af9125c373f62426757",
-      "inventory_date": "2026-12-26",
-      "bytes_verified_this_run": false,
+      "inventory_date": "2026-12-27",
+      "bytes_verified_this_run": true,
       "this_run_main_ranges": [],
       "this_run_verifier_ranges": [],
       "unread_ranges": [],
@@ -274,10 +274,10 @@
         "time grid and evidence lineage",
         "settlement comparator returns and evidence propagation"
       ],
-      "evidence": "2026-12-26-performance/reading.json",
+      "evidence": "2026-12-27-research/reading.json",
       "audited_sha": "9857a9fb7d7b2c2172e67af9125c373f62426757",
       "status": "partially_reviewed",
-      "last_review_date": "2026-12-26",
+      "last_review_date": "2026-12-27",
       "exclusion_reason": null,
       "behavioral_check": "Not executed this run; same-SHA historical CI separately linked",
       "peer_review": "Peer file-level claim at4930f9e; no per-file blob identities/exact ranges, not unioned",
@@ -291,7 +291,7 @@
       "this_run_main_ranges": [
         [
           11,
-          44
+          29
         ]
       ],
       "this_run_verifier_ranges": [],
@@ -743,13 +743,27 @@
           ],
           "verifier_a_ranges": [],
           "lens": "Synthetic comparator and factor lineage"
+        },
+        {
+          "date": "2026-12-27",
+          "source_sha": "9857a9fb7d7b2c2172e67af9125c373f62426757",
+          "run_id": "2026-12-27-research",
+          "blob": "93bdbf357bef650b660b97f0f2b51d69dfda24ca",
+          "main_ranges": [
+            [
+              11,
+              29
+            ]
+          ],
+          "verifier_ranges": [],
+          "evidence": "2026-12-27-research/reading.json"
         }
       ],
       "inventory_sha": "9857a9fb7d7b2c2172e67af9125c373f62426757",
-      "inventory_date": "2026-12-26",
+      "inventory_date": "2026-12-27",
       "bytes_verified_this_run": true,
       "behavioral_evidence_freshness": "Exact source standard CI current for demonstrated commands. Isolated runtime unavailable. Other historical behavior retains its original source and must be reassessed for changed consumers.",
-      "static_evidence_freshness": "Current for the inspected settlement-to-verdict paths.",
+      "static_evidence_freshness": "Current for exact reviewed research-interface scope",
       "unread_ranges": [
         [
           1,
@@ -950,7 +964,7 @@
         }
       ],
       "inventory_sha": "9857a9fb7d7b2c2172e67af9125c373f62426757",
-      "inventory_date": "2026-12-26",
+      "inventory_date": "2026-12-27",
       "bytes_verified_this_run": false,
       "behavioral_evidence_freshness": "Exact source standard CI current for demonstrated commands. Isolated runtime unavailable. Other historical behavior retains its original source and must be reassessed for changed consumers.",
       "static_evidence_freshness": "Current only for exact reviewed ranges and stated consumer scope.",
@@ -1007,12 +1021,7 @@
       "peer_review": "Peer file-level claim at4930f9e; no per-file blob identities/exact ranges, not unioned",
       "prior_evidence_reused": false,
       "prior_ranges": [],
-      "this_run_main_ranges": [
-        [
-          9,
-          14
-        ]
-      ],
+      "this_run_main_ranges": [],
       "this_run_verifier_ranges": [],
       "review_history": [
         {
@@ -1180,8 +1189,8 @@
         }
       ],
       "inventory_sha": "9857a9fb7d7b2c2172e67af9125c373f62426757",
-      "inventory_date": "2026-12-26",
-      "bytes_verified_this_run": true,
+      "inventory_date": "2026-12-27",
+      "bytes_verified_this_run": false,
       "behavioral_evidence_freshness": "Exact source standard CI current for demonstrated commands. Isolated runtime unavailable. Other historical behavior retains its original source and must be reassessed for changed consumers.",
       "static_evidence_freshness": "Current only for exact reviewed ranges and stated consumer scope.",
       "unread_ranges": [
@@ -1410,7 +1419,7 @@
         }
       ],
       "inventory_sha": "9857a9fb7d7b2c2172e67af9125c373f62426757",
-      "inventory_date": "2026-12-26",
+      "inventory_date": "2026-12-27",
       "bytes_verified_this_run": false,
       "behavioral_evidence_freshness": "Exact source standard CI current for demonstrated commands. Isolated runtime unavailable. Other historical behavior retains its original source and must be reassessed for changed consumers.",
       "static_evidence_freshness": "Current only for exact reviewed ranges and stated consumer scope.",
@@ -1591,8 +1600,8 @@
         }
       ],
       "inventory_sha": "9857a9fb7d7b2c2172e67af9125c373f62426757",
-      "inventory_date": "2026-12-26",
-      "bytes_verified_this_run": false,
+      "inventory_date": "2026-12-27",
+      "bytes_verified_this_run": true,
       "behavioral_evidence_freshness": "Exact source standard CI current for demonstrated commands. Isolated runtime unavailable. Other historical behavior retains its original source and must be reassessed for changed consumers.",
       "static_evidence_freshness": "new or changed; older blob review retained as historical",
       "unread_ranges": [
@@ -1710,7 +1719,7 @@
       "last_review_date": null,
       "evidence": "2026-12-12-performance/evidence.json",
       "checks": [],
-      "inventory_date": "2026-12-26",
+      "inventory_date": "2026-12-27",
       "audited_sha": null,
       "static_evidence_freshness": "prior changed content historical",
       "this_run_main_ranges": [],
@@ -1891,7 +1900,7 @@
         }
       ],
       "inventory_sha": "9857a9fb7d7b2c2172e67af9125c373f62426757",
-      "inventory_date": "2026-12-26",
+      "inventory_date": "2026-12-27",
       "bytes_verified_this_run": false,
       "behavioral_evidence_freshness": "Exact source standard CI current for demonstrated commands. Isolated runtime unavailable. Other historical behavior retains its original source and must be reassessed for changed consumers.",
       "static_evidence_freshness": "Current only for exact reviewed ranges and stated consumer scope.",
@@ -2077,7 +2086,7 @@
         }
       ],
       "inventory_sha": "9857a9fb7d7b2c2172e67af9125c373f62426757",
-      "inventory_date": "2026-12-26",
+      "inventory_date": "2026-12-27",
       "bytes_verified_this_run": false,
       "behavioral_evidence_freshness": "Exact source standard CI current for demonstrated commands. Isolated runtime unavailable. Other historical behavior retains its original source and must be reassessed for changed consumers.",
       "static_evidence_freshness": "Current only for exact reviewed ranges and stated consumer scope.",
@@ -2579,7 +2588,7 @@
         }
       ],
       "inventory_sha": "9857a9fb7d7b2c2172e67af9125c373f62426757",
-      "inventory_date": "2026-12-26",
+      "inventory_date": "2026-12-27",
       "bytes_verified_this_run": true,
       "behavioral_evidence_freshness": "Exact source standard CI current for demonstrated commands. Isolated runtime unavailable. Other historical behavior retains its original source and must be reassessed for changed consumers.",
       "static_evidence_freshness": "Current for the inspected settlement-to-verdict paths.",
@@ -2937,8 +2946,8 @@
         }
       ],
       "inventory_sha": "9857a9fb7d7b2c2172e67af9125c373f62426757",
-      "inventory_date": "2026-12-26",
-      "bytes_verified_this_run": false,
+      "inventory_date": "2026-12-27",
+      "bytes_verified_this_run": true,
       "behavioral_evidence_freshness": "Exact source standard CI current for demonstrated commands. Isolated runtime unavailable. Other historical behavior retains its original source and must be reassessed for changed consumers.",
       "static_evidence_freshness": "invalidated for prior source content; previous ranges preserved in content history",
       "unread_ranges": [
@@ -3635,7 +3644,7 @@
         }
       ],
       "inventory_sha": "9857a9fb7d7b2c2172e67af9125c373f62426757",
-      "inventory_date": "2026-12-26",
+      "inventory_date": "2026-12-27",
       "bytes_verified_this_run": true,
       "behavioral_evidence_freshness": "Exact source standard CI current for demonstrated commands. Isolated runtime unavailable. Other historical behavior retains its original source and must be reassessed for changed consumers.",
       "static_evidence_freshness": "Current for the inspected settlement-to-verdict paths.",
@@ -3919,14 +3928,9 @@
       ],
       "status": "partially_reviewed",
       "inventory_sha": "9857a9fb7d7b2c2172e67af9125c373f62426757",
-      "inventory_date": "2026-12-26",
-      "bytes_verified_this_run": true,
-      "this_run_main_ranges": [
-        [
-          139,
-          152
-        ]
-      ],
+      "inventory_date": "2026-12-27",
+      "bytes_verified_this_run": false,
+      "this_run_main_ranges": [],
       "this_run_verifier_ranges": [],
       "unread_ranges": [
         [
@@ -4134,7 +4138,7 @@
       ],
       "status": "reviewed",
       "inventory_sha": "9857a9fb7d7b2c2172e67af9125c373f62426757",
-      "inventory_date": "2026-12-26",
+      "inventory_date": "2026-12-27",
       "bytes_verified_this_run": false,
       "this_run_main_ranges": [],
       "this_run_verifier_ranges": [],
@@ -4235,15 +4239,10 @@
       ],
       "status": "partially_reviewed",
       "inventory_sha": "9857a9fb7d7b2c2172e67af9125c373f62426757",
-      "inventory_date": "2026-12-26",
-      "bytes_verified_this_run": true,
+      "inventory_date": "2026-12-27",
+      "bytes_verified_this_run": false,
       "this_run_main_ranges": [],
-      "this_run_verifier_ranges": [
-        [
-          63,
-          81
-        ]
-      ],
+      "this_run_verifier_ranges": [],
       "unread_ranges": [
         [
           1,
@@ -4453,7 +4452,7 @@
       "verifier_a_ranges": [],
       "status": "inventoried",
       "inventory_sha": "9857a9fb7d7b2c2172e67af9125c373f62426757",
-      "inventory_date": "2026-12-26",
+      "inventory_date": "2026-12-27",
       "bytes_verified_this_run": false,
       "this_run_main_ranges": [],
       "this_run_verifier_ranges": [],
@@ -4488,7 +4487,7 @@
       "verifier_a_ranges": [],
       "status": "inventoried",
       "inventory_sha": "9857a9fb7d7b2c2172e67af9125c373f62426757",
-      "inventory_date": "2026-12-26",
+      "inventory_date": "2026-12-27",
       "bytes_verified_this_run": false,
       "this_run_main_ranges": [],
       "this_run_verifier_ranges": [],
@@ -4523,7 +4522,7 @@
       "verifier_a_ranges": [],
       "status": "inventoried",
       "inventory_sha": "9857a9fb7d7b2c2172e67af9125c373f62426757",
-      "inventory_date": "2026-12-26",
+      "inventory_date": "2026-12-27",
       "bytes_verified_this_run": false,
       "this_run_main_ranges": [],
       "this_run_verifier_ranges": [],
@@ -4558,7 +4557,7 @@
       "verifier_a_ranges": [],
       "status": "inventoried",
       "inventory_sha": "9857a9fb7d7b2c2172e67af9125c373f62426757",
-      "inventory_date": "2026-12-26",
+      "inventory_date": "2026-12-27",
       "bytes_verified_this_run": false,
       "this_run_main_ranges": [],
       "this_run_verifier_ranges": [],
@@ -4636,7 +4635,7 @@
       ],
       "status": "partially_reviewed",
       "inventory_sha": "9857a9fb7d7b2c2172e67af9125c373f62426757",
-      "inventory_date": "2026-12-26",
+      "inventory_date": "2026-12-27",
       "bytes_verified_this_run": false,
       "this_run_main_ranges": [],
       "this_run_verifier_ranges": [],
@@ -4757,7 +4756,7 @@
       "verifier_a_ranges": [],
       "status": "inventoried",
       "inventory_sha": "9857a9fb7d7b2c2172e67af9125c373f62426757",
-      "inventory_date": "2026-12-26",
+      "inventory_date": "2026-12-27",
       "bytes_verified_this_run": false,
       "this_run_main_ranges": [],
       "this_run_verifier_ranges": [],
@@ -4823,32 +4822,10 @@
       ],
       "status": "partially_reviewed",
       "inventory_sha": "9857a9fb7d7b2c2172e67af9125c373f62426757",
-      "inventory_date": "2026-12-26",
-      "bytes_verified_this_run": true,
-      "this_run_main_ranges": [
-        [
-          66,
-          143
-        ],
-        [
-          547,
-          623
-        ]
-      ],
-      "this_run_verifier_ranges": [
-        [
-          20,
-          21
-        ],
-        [
-          33,
-          143
-        ],
-        [
-          547,
-          623
-        ]
-      ],
+      "inventory_date": "2026-12-27",
+      "bytes_verified_this_run": false,
+      "this_run_main_ranges": [],
+      "this_run_verifier_ranges": [],
       "unread_ranges": [
         [
           211,
@@ -5173,7 +5150,7 @@
       "verifier_a_ranges": [],
       "status": "inventoried",
       "inventory_sha": "9857a9fb7d7b2c2172e67af9125c373f62426757",
-      "inventory_date": "2026-12-26",
+      "inventory_date": "2026-12-27",
       "bytes_verified_this_run": false,
       "this_run_main_ranges": [],
       "this_run_verifier_ranges": [],
@@ -5287,15 +5264,10 @@
       ],
       "status": "partially_reviewed",
       "inventory_sha": "9857a9fb7d7b2c2172e67af9125c373f62426757",
-      "inventory_date": "2026-12-26",
-      "bytes_verified_this_run": true,
+      "inventory_date": "2026-12-27",
+      "bytes_verified_this_run": false,
       "this_run_main_ranges": [],
-      "this_run_verifier_ranges": [
-        [
-          3872,
-          3889
-        ]
-      ],
+      "this_run_verifier_ranges": [],
       "unread_ranges": [
         [
           1,
@@ -5612,7 +5584,7 @@
       "verifier_a_ranges": [],
       "status": "inventoried",
       "inventory_sha": "9857a9fb7d7b2c2172e67af9125c373f62426757",
-      "inventory_date": "2026-12-26",
+      "inventory_date": "2026-12-27",
       "bytes_verified_this_run": false,
       "this_run_main_ranges": [],
       "this_run_verifier_ranges": [],
@@ -5647,7 +5619,7 @@
       "verifier_a_ranges": [],
       "status": "inventoried",
       "inventory_sha": "9857a9fb7d7b2c2172e67af9125c373f62426757",
-      "inventory_date": "2026-12-26",
+      "inventory_date": "2026-12-27",
       "bytes_verified_this_run": false,
       "this_run_main_ranges": [],
       "this_run_verifier_ranges": [],
@@ -5697,7 +5669,7 @@
       ],
       "status": "reviewed",
       "inventory_sha": "9857a9fb7d7b2c2172e67af9125c373f62426757",
-      "inventory_date": "2026-12-26",
+      "inventory_date": "2026-12-27",
       "bytes_verified_this_run": false,
       "this_run_main_ranges": [],
       "this_run_verifier_ranges": [],
@@ -5781,7 +5753,7 @@
       "verifier_a_ranges": [],
       "status": "inventoried",
       "inventory_sha": "9857a9fb7d7b2c2172e67af9125c373f62426757",
-      "inventory_date": "2026-12-26",
+      "inventory_date": "2026-12-27",
       "bytes_verified_this_run": false,
       "this_run_main_ranges": [],
       "this_run_verifier_ranges": [],
@@ -6030,7 +6002,7 @@
         }
       ],
       "inventory_sha": "9857a9fb7d7b2c2172e67af9125c373f62426757",
-      "inventory_date": "2026-12-26",
+      "inventory_date": "2026-12-27",
       "bytes_verified_this_run": false,
       "behavioral_evidence_freshness": "Exact source standard CI current for demonstrated commands. Isolated runtime unavailable. Other historical behavior retains its original source and must be reassessed for changed consumers.",
       "static_evidence_freshness": "Current for the inspected optional input, confirmation evidence and export scope.",
@@ -6062,7 +6034,7 @@
       "last_review_date": null,
       "evidence": "2026-12-12-performance/evidence.json",
       "checks": [],
-      "inventory_date": "2026-12-26",
+      "inventory_date": "2026-12-27",
       "audited_sha": null,
       "static_evidence_freshness": "prior changed content historical",
       "this_run_main_ranges": [],
@@ -6116,7 +6088,7 @@
         }
       ],
       "inventory_sha": "9857a9fb7d7b2c2172e67af9125c373f62426757",
-      "inventory_date": "2026-12-26",
+      "inventory_date": "2026-12-27",
       "bytes_verified_this_run": false,
       "behavioral_evidence_freshness": "Exact source standard CI current for demonstrated commands. Isolated runtime unavailable. Other historical behavior retains its original source and must be reassessed for changed consumers.",
       "static_evidence_freshness": "historical exact ranges where present; unchanged blob",
@@ -6172,7 +6144,7 @@
         }
       ],
       "inventory_sha": "9857a9fb7d7b2c2172e67af9125c373f62426757",
-      "inventory_date": "2026-12-26",
+      "inventory_date": "2026-12-27",
       "bytes_verified_this_run": false,
       "behavioral_evidence_freshness": "Exact source standard CI current for demonstrated commands. Isolated runtime unavailable. Other historical behavior retains its original source and must be reassessed for changed consumers.",
       "static_evidence_freshness": "historical exact ranges where present; unchanged blob",
@@ -6375,7 +6347,7 @@
         }
       ],
       "inventory_sha": "9857a9fb7d7b2c2172e67af9125c373f62426757",
-      "inventory_date": "2026-12-26",
+      "inventory_date": "2026-12-27",
       "bytes_verified_this_run": false,
       "behavioral_evidence_freshness": "Exact source standard CI current for demonstrated commands. Isolated runtime unavailable. Other historical behavior retains its original source and must be reassessed for changed consumers.",
       "static_evidence_freshness": "Current for the inspected optional input, confirmation evidence and export scope.",
@@ -6567,7 +6539,7 @@
         }
       ],
       "inventory_sha": "9857a9fb7d7b2c2172e67af9125c373f62426757",
-      "inventory_date": "2026-12-26",
+      "inventory_date": "2026-12-27",
       "bytes_verified_this_run": false,
       "behavioral_evidence_freshness": "Exact source standard CI current for demonstrated commands. Isolated runtime unavailable. Other historical behavior retains its original source and must be reassessed for changed consumers.",
       "static_evidence_freshness": "Current only for exact reviewed ranges and stated consumer scope.",
@@ -6660,7 +6632,7 @@
         }
       ],
       "inventory_sha": "9857a9fb7d7b2c2172e67af9125c373f62426757",
-      "inventory_date": "2026-12-26",
+      "inventory_date": "2026-12-27",
       "bytes_verified_this_run": false,
       "behavioral_evidence_freshness": "Exact source standard CI current for demonstrated commands. Isolated runtime unavailable. Other historical behavior retains its original source and must be reassessed for changed consumers.",
       "static_evidence_freshness": "current for the exact range and bounded static invariant",
@@ -6723,7 +6695,7 @@
       "prior_ranges": [],
       "prior_evidence_reused": false,
       "inventory_sha": "9857a9fb7d7b2c2172e67af9125c373f62426757",
-      "inventory_date": "2026-12-26",
+      "inventory_date": "2026-12-27",
       "mode": "100644",
       "this_run_main_ranges": [],
       "this_run_verifier_ranges": [],
@@ -6783,22 +6755,8 @@
           72
         ]
       ],
-      "this_run_main_ranges": [
-        [
-          17,
-          37
-        ]
-      ],
-      "this_run_verifier_ranges": [
-        [
-          29,
-          49
-        ],
-        [
-          58,
-          72
-        ]
-      ],
+      "this_run_main_ranges": [],
+      "this_run_verifier_ranges": [],
       "review_history": [
         {
           "date": "2026-11-02",
@@ -6920,8 +6878,8 @@
         }
       ],
       "inventory_sha": "9857a9fb7d7b2c2172e67af9125c373f62426757",
-      "inventory_date": "2026-12-26",
-      "bytes_verified_this_run": true,
+      "inventory_date": "2026-12-27",
+      "bytes_verified_this_run": false,
       "behavioral_evidence_freshness": "Exact source standard CI current for demonstrated commands. Isolated runtime unavailable. Other historical behavior retains its original source and must be reassessed for changed consumers.",
       "static_evidence_freshness": "Current only for exact reviewed ranges and stated consumer scope.",
       "unread_ranges": [],
@@ -7046,66 +7004,8 @@
       "peer_review": "Peer file-level claim at4930f9e; no per-file blob identities/exact ranges, not unioned",
       "prior_evidence_reused": true,
       "prior_ranges": [],
-      "this_run_main_ranges": [
-        [
-          403,
-          417
-        ],
-        [
-          446,
-          491
-        ],
-        [
-          619,
-          644
-        ],
-        [
-          704,
-          789
-        ],
-        [
-          829,
-          871
-        ],
-        [
-          1012,
-          1016
-        ]
-      ],
-      "this_run_verifier_ranges": [
-        [
-          85,
-          93
-        ],
-        [
-          383,
-          438
-        ],
-        [
-          458,
-          491
-        ],
-        [
-          619,
-          644
-        ],
-        [
-          694,
-          789
-        ],
-        [
-          820,
-          871
-        ],
-        [
-          949,
-          954
-        ],
-        [
-          1014,
-          1014
-        ]
-      ],
+      "this_run_main_ranges": [],
+      "this_run_verifier_ranges": [],
       "review_history": [
         {
           "date": "2026-11-02",
@@ -8438,8 +8338,8 @@
         }
       ],
       "inventory_sha": "9857a9fb7d7b2c2172e67af9125c373f62426757",
-      "inventory_date": "2026-12-26",
-      "bytes_verified_this_run": true,
+      "inventory_date": "2026-12-27",
+      "bytes_verified_this_run": false,
       "behavioral_evidence_freshness": "Exact source standard CI current for demonstrated commands. Isolated runtime unavailable. Other historical behavior retains its original source and must be reassessed for changed consumers.",
       "static_evidence_freshness": "Current for the inspected optional input, confirmation evidence and export scope.",
       "unread_ranges": [],
@@ -8753,7 +8653,7 @@
         }
       ],
       "inventory_sha": "9857a9fb7d7b2c2172e67af9125c373f62426757",
-      "inventory_date": "2026-12-26",
+      "inventory_date": "2026-12-27",
       "bytes_verified_this_run": false,
       "behavioral_evidence_freshness": "Exact source standard CI current for demonstrated commands. Isolated runtime unavailable. Other historical behavior retains its original source and must be reassessed for changed consumers.",
       "static_evidence_freshness": "Current for pinned reviewed ranges only; behavioral scope separate",
@@ -9275,7 +9175,7 @@
         }
       ],
       "inventory_sha": "9857a9fb7d7b2c2172e67af9125c373f62426757",
-      "inventory_date": "2026-12-26",
+      "inventory_date": "2026-12-27",
       "bytes_verified_this_run": false,
       "behavioral_evidence_freshness": "Exact source standard CI current for demonstrated commands. Isolated runtime unavailable. Other historical behavior retains its original source and must be reassessed for changed consumers.",
       "static_evidence_freshness": "Current for the inspected optional input, confirmation evidence and export scope.",
@@ -9421,22 +9321,8 @@
       "peer_review": "Peer file-level claim at4930f9e; no per-file blob identities/exact ranges, not unioned",
       "prior_evidence_reused": true,
       "prior_ranges": [],
-      "this_run_main_ranges": [
-        [
-          49,
-          76
-        ]
-      ],
-      "this_run_verifier_ranges": [
-        [
-          16,
-          34
-        ],
-        [
-          49,
-          77
-        ]
-      ],
+      "this_run_main_ranges": [],
+      "this_run_verifier_ranges": [],
       "review_history": [
         {
           "date": "2026-11-02",
@@ -9677,8 +9563,8 @@
         }
       ],
       "inventory_sha": "9857a9fb7d7b2c2172e67af9125c373f62426757",
-      "inventory_date": "2026-12-26",
-      "bytes_verified_this_run": true,
+      "inventory_date": "2026-12-27",
+      "bytes_verified_this_run": false,
       "behavioral_evidence_freshness": "Exact source standard CI current for demonstrated commands. Isolated runtime unavailable. Other historical behavior retains its original source and must be reassessed for changed consumers.",
       "static_evidence_freshness": "Current for the inspected optional input, confirmation evidence and export scope.",
       "unread_ranges": [],
@@ -9806,26 +9692,8 @@
       "peer_review": "Peer file-level claim at4930f9e; no per-file blob identities/exact ranges, not unioned",
       "prior_evidence_reused": false,
       "prior_ranges": [],
-      "this_run_main_ranges": [
-        [
-          94,
-          118
-        ],
-        [
-          161,
-          191
-        ]
-      ],
-      "this_run_verifier_ranges": [
-        [
-          94,
-          104
-        ],
-        [
-          313,
-          327
-        ]
-      ],
+      "this_run_main_ranges": [],
+      "this_run_verifier_ranges": [],
       "review_history": [
         {
           "date": "2026-11-02",
@@ -10120,8 +9988,8 @@
         }
       ],
       "inventory_sha": "9857a9fb7d7b2c2172e67af9125c373f62426757",
-      "inventory_date": "2026-12-26",
-      "bytes_verified_this_run": true,
+      "inventory_date": "2026-12-27",
+      "bytes_verified_this_run": false,
       "behavioral_evidence_freshness": "Exact source standard CI current for demonstrated commands. Isolated runtime unavailable. Other historical behavior retains its original source and must be reassessed for changed consumers.",
       "static_evidence_freshness": "Current for the inspected optional input, confirmation evidence and export scope.",
       "unread_ranges": [],
@@ -10204,7 +10072,7 @@
       "component": "mining",
       "category": "source/configuration/documentation",
       "line_count": 0,
-      "inventory_date": "2026-12-26",
+      "inventory_date": "2026-12-27",
       "inventory_sha": "9857a9fb7d7b2c2172e67af9125c373f62426757",
       "bytes_verified_this_run": false,
       "line_ranges": [],
@@ -10443,7 +10311,7 @@
         }
       ],
       "inventory_sha": "9857a9fb7d7b2c2172e67af9125c373f62426757",
-      "inventory_date": "2026-12-26",
+      "inventory_date": "2026-12-27",
       "bytes_verified_this_run": false,
       "behavioral_evidence_freshness": "Exact source standard CI current for demonstrated commands. Isolated runtime unavailable. Other historical behavior retains its original source and must be reassessed for changed consumers.",
       "static_evidence_freshness": "Current only for exact reviewed ranges and stated consumer scope.",
@@ -10537,46 +10405,8 @@
       "peer_review": "Peer file-level claim at4930f9e; no per-file blob identities/exact ranges, not unioned",
       "prior_evidence_reused": true,
       "prior_ranges": [],
-      "this_run_main_ranges": [
-        [
-          57,
-          65
-        ],
-        [
-          168,
-          182
-        ],
-        [
-          222,
-          271
-        ],
-        [
-          310,
-          324
-        ],
-        [
-          346,
-          384
-        ]
-      ],
-      "this_run_verifier_ranges": [
-        [
-          46,
-          65
-        ],
-        [
-          89,
-          126
-        ],
-        [
-          163,
-          253
-        ],
-        [
-          274,
-          363
-        ]
-      ],
+      "this_run_main_ranges": [],
+      "this_run_verifier_ranges": [],
       "review_history": [
         {
           "date": "2026-11-02",
@@ -11205,8 +11035,8 @@
         }
       ],
       "inventory_sha": "9857a9fb7d7b2c2172e67af9125c373f62426757",
-      "inventory_date": "2026-12-26",
-      "bytes_verified_this_run": true,
+      "inventory_date": "2026-12-27",
+      "bytes_verified_this_run": false,
       "behavioral_evidence_freshness": "Exact source standard CI current for demonstrated commands. Isolated runtime unavailable. Other historical behavior retains its original source and must be reassessed for changed consumers.",
       "static_evidence_freshness": "Current for the inspected optional input, confirmation evidence and export scope.",
       "unread_ranges": [],
@@ -11338,7 +11168,7 @@
         }
       ],
       "inventory_sha": "9857a9fb7d7b2c2172e67af9125c373f62426757",
-      "inventory_date": "2026-12-26",
+      "inventory_date": "2026-12-27",
       "bytes_verified_this_run": false,
       "behavioral_evidence_freshness": "Exact source standard CI current for demonstrated commands. Isolated runtime unavailable. Other historical behavior retains its original source and must be reassessed for changed consumers.",
       "static_evidence_freshness": "historical exact ranges where present; unchanged blob",
@@ -11490,7 +11320,7 @@
         }
       ],
       "inventory_sha": "9857a9fb7d7b2c2172e67af9125c373f62426757",
-      "inventory_date": "2026-12-26",
+      "inventory_date": "2026-12-27",
       "bytes_verified_this_run": false,
       "behavioral_evidence_freshness": "Exact source standard CI current for demonstrated commands. Isolated runtime unavailable. Other historical behavior retains its original source and must be reassessed for changed consumers.",
       "static_evidence_freshness": "Current for the inspected optional input, confirmation evidence and export scope.",
@@ -11531,7 +11361,7 @@
       "status": "inventoried",
       "last_review_date": null,
       "inventory_sha": "9857a9fb7d7b2c2172e67af9125c373f62426757",
-      "inventory_date": "2026-12-26",
+      "inventory_date": "2026-12-27",
       "mode": "100644",
       "this_run_main_ranges": [],
       "this_run_verifier_ranges": [],
@@ -11721,7 +11551,7 @@
         }
       ],
       "inventory_sha": "9857a9fb7d7b2c2172e67af9125c373f62426757",
-      "inventory_date": "2026-12-26",
+      "inventory_date": "2026-12-27",
       "bytes_verified_this_run": false,
       "behavioral_evidence_freshness": "Exact source standard CI current for demonstrated commands. Isolated runtime unavailable. Other historical behavior retains its original source and must be reassessed for changed consumers.",
       "static_evidence_freshness": "Current for pinned reviewed ranges only; behavioral scope separate",
@@ -11800,20 +11630,7 @@
       "peer_review": "Peer file-level claim at4930f9e; no per-file blob identities/exact ranges, not unioned",
       "prior_evidence_reused": false,
       "prior_ranges": [],
-      "this_run_main_ranges": [
-        [
-          31,
-          70
-        ],
-        [
-          140,
-          154
-        ],
-        [
-          234,
-          264
-        ]
-      ],
+      "this_run_main_ranges": [],
       "this_run_verifier_ranges": [],
       "review_history": [
         {
@@ -12007,8 +11824,8 @@
         }
       ],
       "inventory_sha": "9857a9fb7d7b2c2172e67af9125c373f62426757",
-      "inventory_date": "2026-12-26",
-      "bytes_verified_this_run": true,
+      "inventory_date": "2026-12-27",
+      "bytes_verified_this_run": false,
       "behavioral_evidence_freshness": "Exact source standard CI current for demonstrated commands. Isolated runtime unavailable. Other historical behavior retains its original source and must be reassessed for changed consumers.",
       "static_evidence_freshness": "Current for the inspected optional input, confirmation evidence and export scope.",
       "unread_ranges": [],
@@ -12129,7 +11946,7 @@
         }
       ],
       "inventory_sha": "9857a9fb7d7b2c2172e67af9125c373f62426757",
-      "inventory_date": "2026-12-26",
+      "inventory_date": "2026-12-27",
       "bytes_verified_this_run": false,
       "behavioral_evidence_freshness": "Exact source standard CI current for demonstrated commands. Isolated runtime unavailable. Other historical behavior retains its original source and must be reassessed for changed consumers.",
       "static_evidence_freshness": "historical exact ranges where present; unchanged blob",
@@ -12417,7 +12234,7 @@
         }
       ],
       "inventory_sha": "9857a9fb7d7b2c2172e67af9125c373f62426757",
-      "inventory_date": "2026-12-26",
+      "inventory_date": "2026-12-27",
       "bytes_verified_this_run": false,
       "behavioral_evidence_freshness": "Exact source standard CI current for demonstrated commands. Isolated runtime unavailable. Other historical behavior retains its original source and must be reassessed for changed consumers.",
       "static_evidence_freshness": "Current for the inspected optional input, confirmation evidence and export scope.",
@@ -12524,7 +12341,7 @@
       "inspection_depth": "semantic exact ranges; static contracts and consumers, not full runtime proof",
       "content_identity": "9b801218cd234efcf1b8003739ae772ca9992487",
       "inventory_sha": "9857a9fb7d7b2c2172e67af9125c373f62426757",
-      "inventory_date": "2026-12-26",
+      "inventory_date": "2026-12-27",
       "bytes_verified_this_run": false,
       "line_count": 58,
       "behavioral_evidence_freshness": "Exact source standard CI current for demonstrated commands. Isolated runtime unavailable. Other historical behavior retains its original source and must be reassessed for changed consumers.",
@@ -13014,6 +12831,20 @@
           ],
           "verifier_a_ranges": [],
           "lens": "Synthetic comparator and factor lineage"
+        },
+        {
+          "date": "2026-12-27",
+          "source_sha": "9857a9fb7d7b2c2172e67af9125c373f62426757",
+          "run_id": "2026-12-27-research",
+          "blob": "7402a294974ceb5558703b7c4d39b463add8fe3c",
+          "main_ranges": [
+            [
+              657,
+              693
+            ]
+          ],
+          "verifier_ranges": [],
+          "evidence": "2026-12-27-research/reading.json"
         }
       ],
       "content_history": [],
@@ -13030,9 +12861,9 @@
         "settlement comparator returns and evidence propagation"
       ],
       "status": "partially_reviewed",
-      "last_review_date": "2026-12-26",
+      "last_review_date": "2026-12-27",
       "inventory_sha": "9857a9fb7d7b2c2172e67af9125c373f62426757",
-      "inventory_date": "2026-12-26",
+      "inventory_date": "2026-12-27",
       "mode": "100644",
       "this_run_main_ranges": [
         [
@@ -13062,8 +12893,8 @@
         ]
       ],
       "audited_sha": "9857a9fb7d7b2c2172e67af9125c373f62426757",
-      "evidence": "2026-12-26-performance/reading.json",
-      "static_evidence_freshness": "Current for the inspected settlement-to-verdict paths.",
+      "evidence": "2026-12-27-research/reading.json",
+      "static_evidence_freshness": "Current for exact reviewed research-interface scope",
       "prior_ranges": [
         [
           657,
@@ -13264,7 +13095,7 @@
         }
       ],
       "inventory_sha": "9857a9fb7d7b2c2172e67af9125c373f62426757",
-      "inventory_date": "2026-12-26",
+      "inventory_date": "2026-12-27",
       "bytes_verified_this_run": false,
       "behavioral_evidence_freshness": "Exact source standard CI current for demonstrated commands. Isolated runtime unavailable. Other historical behavior retains its original source and must be reassessed for changed consumers.",
       "static_evidence_freshness": "Current for pinned reviewed ranges only; behavioral scope separate",
@@ -13361,7 +13192,7 @@
         }
       ],
       "inventory_sha": "9857a9fb7d7b2c2172e67af9125c373f62426757",
-      "inventory_date": "2026-12-26",
+      "inventory_date": "2026-12-27",
       "bytes_verified_this_run": false,
       "behavioral_evidence_freshness": "Exact source standard CI current for demonstrated commands. Isolated runtime unavailable. Other historical behavior retains its original source and must be reassessed for changed consumers.",
       "static_evidence_freshness": "historical exact ranges where present; unchanged blob",
@@ -13388,7 +13219,7 @@
       "last_review_date": null,
       "evidence": "2026-12-12-performance/evidence.json",
       "checks": [],
-      "inventory_date": "2026-12-26",
+      "inventory_date": "2026-12-27",
       "audited_sha": null,
       "static_evidence_freshness": "prior changed content historical",
       "this_run_main_ranges": [],
@@ -13523,7 +13354,7 @@
         }
       ],
       "inventory_sha": "9857a9fb7d7b2c2172e67af9125c373f62426757",
-      "inventory_date": "2026-12-26",
+      "inventory_date": "2026-12-27",
       "bytes_verified_this_run": false,
       "behavioral_evidence_freshness": "Exact source standard CI current for demonstrated commands. Isolated runtime unavailable. Other historical behavior retains its original source and must be reassessed for changed consumers.",
       "static_evidence_freshness": "Current only for exact reviewed ranges and stated consumer scope.",
@@ -13719,7 +13550,7 @@
         }
       ],
       "inventory_sha": "9857a9fb7d7b2c2172e67af9125c373f62426757",
-      "inventory_date": "2026-12-26",
+      "inventory_date": "2026-12-27",
       "bytes_verified_this_run": false,
       "behavioral_evidence_freshness": "Exact source standard CI current for demonstrated commands. Isolated runtime unavailable. Other historical behavior retains its original source and must be reassessed for changed consumers.",
       "static_evidence_freshness": "Current only for exact reviewed ranges and stated consumer scope.",
@@ -13828,7 +13659,7 @@
         }
       ],
       "inventory_sha": "9857a9fb7d7b2c2172e67af9125c373f62426757",
-      "inventory_date": "2026-12-26",
+      "inventory_date": "2026-12-27",
       "bytes_verified_this_run": false,
       "behavioral_evidence_freshness": "Exact source standard CI current for demonstrated commands. Isolated runtime unavailable. Other historical behavior retains its original source and must be reassessed for changed consumers.",
       "static_evidence_freshness": "current exact ranges",
@@ -13891,7 +13722,7 @@
       "prior_ranges": [],
       "prior_evidence_reused": false,
       "inventory_sha": "9857a9fb7d7b2c2172e67af9125c373f62426757",
-      "inventory_date": "2026-12-26",
+      "inventory_date": "2026-12-27",
       "mode": "100644",
       "this_run_main_ranges": [],
       "this_run_verifier_ranges": [],
@@ -14562,7 +14393,7 @@
         }
       ],
       "inventory_sha": "9857a9fb7d7b2c2172e67af9125c373f62426757",
-      "inventory_date": "2026-12-26",
+      "inventory_date": "2026-12-27",
       "bytes_verified_this_run": false,
       "behavioral_evidence_freshness": "Exact source standard CI current for demonstrated commands. Isolated runtime unavailable. Other historical behavior retains its original source and must be reassessed for changed consumers.",
       "static_evidence_freshness": "Current for the inspected optional input, confirmation evidence and export scope.",
@@ -14773,7 +14604,7 @@
         }
       ],
       "inventory_sha": "9857a9fb7d7b2c2172e67af9125c373f62426757",
-      "inventory_date": "2026-12-26",
+      "inventory_date": "2026-12-27",
       "bytes_verified_this_run": false,
       "behavioral_evidence_freshness": "Exact source standard CI current for demonstrated commands. Isolated runtime unavailable. Other historical behavior retains its original source and must be reassessed for changed consumers.",
       "static_evidence_freshness": "Current source, named ranges",
@@ -15162,7 +14993,7 @@
         }
       ],
       "inventory_sha": "9857a9fb7d7b2c2172e67af9125c373f62426757",
-      "inventory_date": "2026-12-26",
+      "inventory_date": "2026-12-27",
       "bytes_verified_this_run": false,
       "behavioral_evidence_freshness": "Exact source standard CI current for demonstrated commands. Isolated runtime unavailable. Other historical behavior retains its original source and must be reassessed for changed consumers.",
       "static_evidence_freshness": "Current only for exact reviewed ranges and stated consumer scope.",
@@ -15588,7 +15419,7 @@
         }
       ],
       "inventory_sha": "9857a9fb7d7b2c2172e67af9125c373f62426757",
-      "inventory_date": "2026-12-26",
+      "inventory_date": "2026-12-27",
       "bytes_verified_this_run": false,
       "behavioral_evidence_freshness": "Exact source standard CI current for demonstrated commands. Isolated runtime unavailable. Other historical behavior retains its original source and must be reassessed for changed consumers.",
       "static_evidence_freshness": "Current for the inspected optional input, confirmation evidence and export scope.",
@@ -15644,7 +15475,7 @@
       "component": "data",
       "category": "source/configuration/documentation",
       "line_count": 0,
-      "inventory_date": "2026-12-26",
+      "inventory_date": "2026-12-27",
       "inventory_sha": "9857a9fb7d7b2c2172e67af9125c373f62426757",
       "bytes_verified_this_run": false,
       "line_ranges": [],
@@ -15747,26 +15578,8 @@
       "peer_review": "Peer file-level claim at4930f9e; no per-file blob identities/exact ranges, not unioned",
       "prior_evidence_reused": false,
       "prior_ranges": [],
-      "this_run_main_ranges": [
-        [
-          250,
-          297
-        ],
-        [
-          482,
-          492
-        ]
-      ],
-      "this_run_verifier_ranges": [
-        [
-          247,
-          285
-        ],
-        [
-          454,
-          492
-        ]
-      ],
+      "this_run_main_ranges": [],
+      "this_run_verifier_ranges": [],
       "review_history": [
         {
           "date": "2026-11-02",
@@ -16426,8 +16239,8 @@
         }
       ],
       "inventory_sha": "9857a9fb7d7b2c2172e67af9125c373f62426757",
-      "inventory_date": "2026-12-26",
-      "bytes_verified_this_run": true,
+      "inventory_date": "2026-12-27",
+      "bytes_verified_this_run": false,
       "behavioral_evidence_freshness": "Exact source standard CI current for demonstrated commands. Isolated runtime unavailable. Other historical behavior retains its original source and must be reassessed for changed consumers.",
       "static_evidence_freshness": "Current for the inspected settlement-to-verdict paths.",
       "unread_ranges": [],
@@ -16802,7 +16615,7 @@
         }
       ],
       "inventory_sha": "9857a9fb7d7b2c2172e67af9125c373f62426757",
-      "inventory_date": "2026-12-26",
+      "inventory_date": "2026-12-27",
       "bytes_verified_this_run": false,
       "behavioral_evidence_freshness": "Exact source standard CI current for demonstrated commands. Isolated runtime unavailable. Other historical behavior retains its original source and must be reassessed for changed consumers.",
       "static_evidence_freshness": "Current for the inspected optional input, confirmation evidence and export scope.",
@@ -16952,7 +16765,7 @@
         }
       ],
       "inventory_sha": "9857a9fb7d7b2c2172e67af9125c373f62426757",
-      "inventory_date": "2026-12-26",
+      "inventory_date": "2026-12-27",
       "bytes_verified_this_run": false,
       "behavioral_evidence_freshness": "Exact source standard CI current for demonstrated commands. Isolated runtime unavailable. Other historical behavior retains its original source and must be reassessed for changed consumers.",
       "static_evidence_freshness": "historical exact ranges where present; unchanged blob",
@@ -17108,7 +16921,7 @@
         }
       ],
       "inventory_sha": "9857a9fb7d7b2c2172e67af9125c373f62426757",
-      "inventory_date": "2026-12-26",
+      "inventory_date": "2026-12-27",
       "bytes_verified_this_run": false,
       "behavioral_evidence_freshness": "Exact source standard CI current for demonstrated commands. Isolated runtime unavailable. Other historical behavior retains its original source and must be reassessed for changed consumers.",
       "static_evidence_freshness": "Current only for exact reviewed ranges and stated consumer scope.",
@@ -17504,7 +17317,7 @@
         }
       ],
       "inventory_sha": "9857a9fb7d7b2c2172e67af9125c373f62426757",
-      "inventory_date": "2026-12-26",
+      "inventory_date": "2026-12-27",
       "bytes_verified_this_run": false,
       "behavioral_evidence_freshness": "Exact source standard CI current for demonstrated commands. Isolated runtime unavailable. Other historical behavior retains its original source and must be reassessed for changed consumers.",
       "static_evidence_freshness": "Current for exact typed input, identity and handoff consumers reviewed.",
@@ -17670,7 +17483,7 @@
         }
       ],
       "inventory_sha": "9857a9fb7d7b2c2172e67af9125c373f62426757",
-      "inventory_date": "2026-12-26",
+      "inventory_date": "2026-12-27",
       "bytes_verified_this_run": false,
       "behavioral_evidence_freshness": "Exact source standard CI current for demonstrated commands. Isolated runtime unavailable. Other historical behavior retains its original source and must be reassessed for changed consumers.",
       "static_evidence_freshness": "current for recorded exact ranges and pinned consumer scope",
@@ -17754,7 +17567,7 @@
       "status": "reviewed",
       "last_review_date": "2026-12-14",
       "inventory_sha": "9857a9fb7d7b2c2172e67af9125c373f62426757",
-      "inventory_date": "2026-12-26",
+      "inventory_date": "2026-12-27",
       "mode": "100644",
       "this_run_main_ranges": [],
       "this_run_verifier_ranges": [],
@@ -17832,7 +17645,7 @@
       "status": "partially_reviewed",
       "last_review_date": "2026-12-21",
       "inventory_sha": "9857a9fb7d7b2c2172e67af9125c373f62426757",
-      "inventory_date": "2026-12-26",
+      "inventory_date": "2026-12-27",
       "mode": "100644",
       "this_run_main_ranges": [],
       "this_run_verifier_ranges": [],
@@ -17901,7 +17714,7 @@
       "status": "reviewed",
       "last_review_date": "2026-12-14",
       "inventory_sha": "9857a9fb7d7b2c2172e67af9125c373f62426757",
-      "inventory_date": "2026-12-26",
+      "inventory_date": "2026-12-27",
       "mode": "100644",
       "this_run_main_ranges": [],
       "this_run_verifier_ranges": [],
@@ -17920,7 +17733,7 @@
       "component": "data",
       "category": "test",
       "line_count": 115,
-      "inventory_date": "2026-12-26",
+      "inventory_date": "2026-12-27",
       "inventory_sha": "9857a9fb7d7b2c2172e67af9125c373f62426757",
       "bytes_verified_this_run": false,
       "line_ranges": [
@@ -18190,7 +18003,7 @@
         }
       ],
       "inventory_sha": "9857a9fb7d7b2c2172e67af9125c373f62426757",
-      "inventory_date": "2026-12-26",
+      "inventory_date": "2026-12-27",
       "bytes_verified_this_run": false,
       "behavioral_evidence_freshness": "Exact source standard CI current for demonstrated commands. Isolated runtime unavailable. Other historical behavior retains its original source and must be reassessed for changed consumers.",
       "static_evidence_freshness": "Current for exact typed input, identity and handoff consumers reviewed.",
@@ -18313,7 +18126,7 @@
         }
       ],
       "inventory_sha": "9857a9fb7d7b2c2172e67af9125c373f62426757",
-      "inventory_date": "2026-12-26",
+      "inventory_date": "2026-12-27",
       "bytes_verified_this_run": false,
       "behavioral_evidence_freshness": "Exact source standard CI current for demonstrated commands. Isolated runtime unavailable. Other historical behavior retains its original source and must be reassessed for changed consumers.",
       "static_evidence_freshness": "Current for pinned reviewed ranges only",
@@ -18404,7 +18217,7 @@
         }
       ],
       "inventory_sha": "9857a9fb7d7b2c2172e67af9125c373f62426757",
-      "inventory_date": "2026-12-26",
+      "inventory_date": "2026-12-27",
       "bytes_verified_this_run": false,
       "behavioral_evidence_freshness": "Exact source standard CI current for demonstrated commands. Isolated runtime unavailable. Other historical behavior retains its original source and must be reassessed for changed consumers.",
       "static_evidence_freshness": "historical exact ranges where present; unchanged blob",
@@ -18436,7 +18249,7 @@
       "component": "data",
       "category": "test",
       "line_count": 62,
-      "inventory_date": "2026-12-26",
+      "inventory_date": "2026-12-27",
       "inventory_sha": "9857a9fb7d7b2c2172e67af9125c373f62426757",
       "bytes_verified_this_run": false,
       "line_ranges": [],
@@ -18669,7 +18482,7 @@
         }
       ],
       "inventory_sha": "9857a9fb7d7b2c2172e67af9125c373f62426757",
-      "inventory_date": "2026-12-26",
+      "inventory_date": "2026-12-27",
       "bytes_verified_this_run": false,
       "behavioral_evidence_freshness": "Exact source standard CI current for demonstrated commands. Isolated runtime unavailable. Other historical behavior retains its original source and must be reassessed for changed consumers.",
       "static_evidence_freshness": "Current only for exact reviewed ranges and stated consumer scope.",
@@ -18740,7 +18553,7 @@
       "component": "workspace",
       "category": "source/configuration/documentation",
       "line_count": 293,
-      "inventory_date": "2026-12-26",
+      "inventory_date": "2026-12-27",
       "inventory_sha": "9857a9fb7d7b2c2172e67af9125c373f62426757",
       "bytes_verified_this_run": false,
       "line_ranges": [],
@@ -18902,10 +18715,10 @@
       "lenses": [
         "manifest trust boundary and point-in-time identity"
       ],
-      "evidence": "2026-12-23-evaluation/reading.json",
-      "audited_sha": "1d06cd49704ccb706a9994dae0589154694de1bc",
+      "evidence": "2026-12-27-research/reading.json",
+      "audited_sha": "9857a9fb7d7b2c2172e67af9125c373f62426757",
       "status": "reviewed",
-      "last_review_date": "2026-12-23",
+      "last_review_date": "2026-12-27",
       "exclusion_reason": null,
       "behavioral_check": "No product execution; static trace only; same-SHA GitHub CI reused separately",
       "peer_review": "Peer file-level claim at4930f9e; no per-file blob identities/exact ranges, not unioned",
@@ -18917,7 +18730,16 @@
         ]
       ],
       "this_run_main_ranges": [],
-      "this_run_verifier_ranges": [],
+      "this_run_verifier_ranges": [
+        [
+          23,
+          48
+        ],
+        [
+          63,
+          85
+        ]
+      ],
       "review_history": [
         {
           "date": "2026-11-02",
@@ -19288,13 +19110,31 @@
             ]
           ],
           "evidence": "2026-12-23-evaluation/reading.json"
+        },
+        {
+          "date": "2026-12-27",
+          "source_sha": "9857a9fb7d7b2c2172e67af9125c373f62426757",
+          "run_id": "2026-12-27-research",
+          "blob": "09b2545f2c3a67c48853005acb86bde393923cf6",
+          "main_ranges": [],
+          "verifier_ranges": [
+            [
+              23,
+              48
+            ],
+            [
+              63,
+              85
+            ]
+          ],
+          "evidence": "2026-12-27-research/reading.json"
         }
       ],
       "inventory_sha": "9857a9fb7d7b2c2172e67af9125c373f62426757",
-      "inventory_date": "2026-12-26",
-      "bytes_verified_this_run": false,
+      "inventory_date": "2026-12-27",
+      "bytes_verified_this_run": true,
       "behavioral_evidence_freshness": "Exact source standard CI current for demonstrated commands. Isolated runtime unavailable. Other historical behavior retains its original source and must be reassessed for changed consumers.",
-      "static_evidence_freshness": "Current for the inspected settlement-to-verdict paths.",
+      "static_evidence_freshness": "Current for exact reviewed research-interface scope",
       "unread_ranges": [],
       "mode": "100644",
       "prior_blob_scopes": [
@@ -19333,10 +19173,10 @@
       "inventory_sha": "9857a9fb7d7b2c2172e67af9125c373f62426757",
       "this_run_main_ranges": [],
       "this_run_verifier_ranges": [],
-      "bytes_verified_this_run": false,
+      "bytes_verified_this_run": true,
       "main_ranges": [],
       "verifier_a_ranges": [],
-      "inventory_date": "2026-12-26",
+      "inventory_date": "2026-12-27",
       "prior_evidence_reused": false,
       "prior_ranges": [],
       "checks": [
@@ -19534,7 +19374,7 @@
         }
       ],
       "inventory_sha": "9857a9fb7d7b2c2172e67af9125c373f62426757",
-      "inventory_date": "2026-12-26",
+      "inventory_date": "2026-12-27",
       "bytes_verified_this_run": false,
       "behavioral_evidence_freshness": "Exact source standard CI current for demonstrated commands. Isolated runtime unavailable. Other historical behavior retains its original source and must be reassessed for changed consumers.",
       "static_evidence_freshness": "current for reviewed exact ranges; no behavioral promotion",
@@ -19673,7 +19513,7 @@
         }
       ],
       "inventory_sha": "9857a9fb7d7b2c2172e67af9125c373f62426757",
-      "inventory_date": "2026-12-26",
+      "inventory_date": "2026-12-27",
       "bytes_verified_this_run": false,
       "behavioral_evidence_freshness": "Exact source standard CI current for demonstrated commands. Isolated runtime unavailable. Other historical behavior retains its original source and must be reassessed for changed consumers.",
       "static_evidence_freshness": "invalidated for prior source content; previous ranges preserved in content history",
@@ -19702,11 +19542,7 @@
       "inspection_depth": "exact static semantic source ranges",
       "line_ranges": [
         [
-          3,
-          3
-        ],
-        [
-          16,
+          1,
           46
         ]
       ],
@@ -19718,11 +19554,7 @@
       ],
       "verifier_a_ranges": [
         [
-          3,
-          3
-        ],
-        [
-          18,
+          1,
           46
         ]
       ],
@@ -19745,10 +19577,10 @@
         "RECORD preflight, provenance and recovery",
         "settlement comparator returns and evidence propagation"
       ],
-      "evidence": "2026-12-20-research/reading.json",
-      "audited_sha": "1d06cd49704ccb706a9994dae0589154694de1bc",
-      "status": "partially_reviewed",
-      "last_review_date": "2026-12-20",
+      "evidence": "2026-12-27-research/reading.json",
+      "audited_sha": "9857a9fb7d7b2c2172e67af9125c373f62426757",
+      "status": "reviewed",
+      "last_review_date": "2026-12-27",
       "exclusion_reason": null,
       "behavioral_check": "Not executed this run; same-SHA historical CI separately linked",
       "peer_review": "Peer file-level claim at4930f9e; no per-file blob identities/exact ranges, not unioned",
@@ -19760,7 +19592,12 @@
         ]
       ],
       "this_run_main_ranges": [],
-      "this_run_verifier_ranges": [],
+      "this_run_verifier_ranges": [
+        [
+          1,
+          46
+        ]
+      ],
       "review_history": [
         {
           "date": "2026-11-02",
@@ -19928,23 +19765,28 @@
             ]
           ],
           "evidence": "2026-12-20-research/reading.json"
+        },
+        {
+          "date": "2026-12-27",
+          "source_sha": "9857a9fb7d7b2c2172e67af9125c373f62426757",
+          "run_id": "2026-12-27-research",
+          "blob": "b282ad82773044942ad75c4391ae70c6b7fde09c",
+          "main_ranges": [],
+          "verifier_ranges": [
+            [
+              1,
+              46
+            ]
+          ],
+          "evidence": "2026-12-27-research/reading.json"
         }
       ],
       "inventory_sha": "9857a9fb7d7b2c2172e67af9125c373f62426757",
-      "inventory_date": "2026-12-26",
-      "bytes_verified_this_run": false,
+      "inventory_date": "2026-12-27",
+      "bytes_verified_this_run": true,
       "behavioral_evidence_freshness": "Exact source standard CI current for demonstrated commands. Isolated runtime unavailable. Other historical behavior retains its original source and must be reassessed for changed consumers.",
       "static_evidence_freshness": "Current for exact reviewed research-interface scope",
-      "unread_ranges": [
-        [
-          1,
-          2
-        ],
-        [
-          4,
-          15
-        ]
-      ],
+      "unread_ranges": [],
       "mode": "100644",
       "content_history": [
         {
@@ -20008,7 +19850,7 @@
       "bytes_verified_this_run": false,
       "main_ranges": [],
       "verifier_a_ranges": [],
-      "inventory_date": "2026-12-26",
+      "inventory_date": "2026-12-27",
       "prior_evidence_reused": false,
       "prior_ranges": [],
       "checks": [
@@ -20108,7 +19950,7 @@
           117
         ]
       ],
-      "inventory_date": "2026-12-26",
+      "inventory_date": "2026-12-27",
       "prior_evidence_reused": false,
       "prior_ranges": [],
       "checks": [
@@ -20297,7 +20139,7 @@
           44
         ]
       ],
-      "inventory_date": "2026-12-26",
+      "inventory_date": "2026-12-27",
       "prior_evidence_reused": false,
       "prior_ranges": [],
       "checks": [
@@ -20459,7 +20301,7 @@
       "bytes_verified_this_run": false,
       "main_ranges": [],
       "verifier_a_ranges": [],
-      "inventory_date": "2026-12-26",
+      "inventory_date": "2026-12-27",
       "prior_evidence_reused": false,
       "prior_ranges": [],
       "checks": [
@@ -20511,7 +20353,7 @@
       "bytes_verified_this_run": false,
       "main_ranges": [],
       "verifier_a_ranges": [],
-      "inventory_date": "2026-12-26",
+      "inventory_date": "2026-12-27",
       "prior_evidence_reused": false,
       "prior_ranges": [],
       "checks": [
@@ -20563,7 +20405,7 @@
       "bytes_verified_this_run": false,
       "main_ranges": [],
       "verifier_a_ranges": [],
-      "inventory_date": "2026-12-26",
+      "inventory_date": "2026-12-27",
       "prior_evidence_reused": false,
       "prior_ranges": [],
       "checks": [
@@ -20630,7 +20472,7 @@
       "bytes_verified_this_run": false,
       "main_ranges": [],
       "verifier_a_ranges": [],
-      "inventory_date": "2026-12-26",
+      "inventory_date": "2026-12-27",
       "prior_evidence_reused": true,
       "prior_ranges": [],
       "checks": [
@@ -20710,7 +20552,7 @@
       "last_review_date": null,
       "evidence": "2026-12-12-performance/evidence.json",
       "checks": [],
-      "inventory_date": "2026-12-26",
+      "inventory_date": "2026-12-27",
       "audited_sha": null,
       "static_evidence_freshness": "prior changed content historical",
       "this_run_main_ranges": [],
@@ -20742,7 +20584,7 @@
       "bytes_verified_this_run": false,
       "main_ranges": [],
       "verifier_a_ranges": [],
-      "inventory_date": "2026-12-26",
+      "inventory_date": "2026-12-27",
       "prior_evidence_reused": false,
       "prior_ranges": [],
       "checks": [
@@ -20794,7 +20636,7 @@
       "bytes_verified_this_run": false,
       "main_ranges": [],
       "verifier_a_ranges": [],
-      "inventory_date": "2026-12-26",
+      "inventory_date": "2026-12-27",
       "prior_evidence_reused": false,
       "prior_ranges": [],
       "checks": [
@@ -20875,10 +20717,10 @@
       "inventory_sha": "9857a9fb7d7b2c2172e67af9125c373f62426757",
       "this_run_main_ranges": [],
       "this_run_verifier_ranges": [],
-      "bytes_verified_this_run": false,
+      "bytes_verified_this_run": true,
       "main_ranges": [],
       "verifier_a_ranges": [],
-      "inventory_date": "2026-12-26",
+      "inventory_date": "2026-12-27",
       "prior_evidence_reused": false,
       "prior_ranges": [],
       "checks": [
@@ -21109,7 +20951,7 @@
       "inventory_sha": "9857a9fb7d7b2c2172e67af9125c373f62426757",
       "this_run_main_ranges": [],
       "this_run_verifier_ranges": [],
-      "bytes_verified_this_run": false,
+      "bytes_verified_this_run": true,
       "main_ranges": [
         [
           1,
@@ -21246,7 +21088,7 @@
           201
         ]
       ],
-      "inventory_date": "2026-12-26",
+      "inventory_date": "2026-12-27",
       "prior_evidence_reused": true,
       "prior_ranges": [],
       "checks": [
@@ -21775,7 +21617,7 @@
         }
       ],
       "inventory_sha": "9857a9fb7d7b2c2172e67af9125c373f62426757",
-      "inventory_date": "2026-12-26",
+      "inventory_date": "2026-12-27",
       "bytes_verified_this_run": false,
       "behavioral_evidence_freshness": "Exact source standard CI current for demonstrated commands. Isolated runtime unavailable. Other historical behavior retains its original source and must be reassessed for changed consumers.",
       "static_evidence_freshness": "Current for the exact pinned ranges and demonstrated static scope.",
@@ -21841,7 +21683,7 @@
         }
       ],
       "inventory_sha": "9857a9fb7d7b2c2172e67af9125c373f62426757",
-      "inventory_date": "2026-12-26",
+      "inventory_date": "2026-12-27",
       "bytes_verified_this_run": false,
       "behavioral_evidence_freshness": "Exact source standard CI current for demonstrated commands. Isolated runtime unavailable. Other historical behavior retains its original source and must be reassessed for changed consumers.",
       "static_evidence_freshness": "historical exact ranges where present; unchanged blob",
@@ -21891,10 +21733,10 @@
         "time grid and evidence lineage",
         "settlement comparator returns and evidence propagation"
       ],
-      "evidence": "2026-12-26-performance/reading.json",
+      "evidence": "2026-12-27-research/reading.json",
       "audited_sha": "9857a9fb7d7b2c2172e67af9125c373f62426757",
       "status": "reviewed",
-      "last_review_date": "2026-12-26",
+      "last_review_date": "2026-12-27",
       "exclusion_reason": null,
       "behavioral_check": "Not executed this run; same-SHA historical CI separately linked",
       "peer_review": "Peer file-level claim at4930f9e; no per-file blob identities/exact ranges, not unioned",
@@ -21903,7 +21745,7 @@
       "this_run_main_ranges": [
         [
           39,
-          82
+          81
         ]
       ],
       "this_run_verifier_ranges": [],
@@ -22367,13 +22209,27 @@
           ],
           "verifier_a_ranges": [],
           "lens": "Synthetic comparator and factor lineage"
+        },
+        {
+          "date": "2026-12-27",
+          "source_sha": "9857a9fb7d7b2c2172e67af9125c373f62426757",
+          "run_id": "2026-12-27-research",
+          "blob": "2aaac46bd0a135ce2da7cfef3cf1f9a9ebb2957e",
+          "main_ranges": [
+            [
+              39,
+              81
+            ]
+          ],
+          "verifier_ranges": [],
+          "evidence": "2026-12-27-research/reading.json"
         }
       ],
       "inventory_sha": "9857a9fb7d7b2c2172e67af9125c373f62426757",
-      "inventory_date": "2026-12-26",
+      "inventory_date": "2026-12-27",
       "bytes_verified_this_run": true,
       "behavioral_evidence_freshness": "Exact source standard CI current for demonstrated commands. Isolated runtime unavailable. Other historical behavior retains its original source and must be reassessed for changed consumers.",
-      "static_evidence_freshness": "Current for the inspected settlement-to-verdict paths.",
+      "static_evidence_freshness": "Current for exact reviewed research-interface scope",
       "unread_ranges": [],
       "mode": "100644",
       "prior_blob_scopes": [
@@ -22523,7 +22379,7 @@
         }
       ],
       "inventory_sha": "9857a9fb7d7b2c2172e67af9125c373f62426757",
-      "inventory_date": "2026-12-26",
+      "inventory_date": "2026-12-27",
       "bytes_verified_this_run": false,
       "behavioral_evidence_freshness": "Exact source standard CI current for demonstrated commands. Isolated runtime unavailable. Other historical behavior retains its original source and must be reassessed for changed consumers.",
       "static_evidence_freshness": "historical exact ranges where present; unchanged blob",
@@ -22575,7 +22431,7 @@
         }
       ],
       "inventory_sha": "9857a9fb7d7b2c2172e67af9125c373f62426757",
-      "inventory_date": "2026-12-26",
+      "inventory_date": "2026-12-27",
       "bytes_verified_this_run": false,
       "behavioral_evidence_freshness": "Exact source standard CI current for demonstrated commands. Isolated runtime unavailable. Other historical behavior retains its original source and must be reassessed for changed consumers.",
       "static_evidence_freshness": "historical exact ranges where present; unchanged blob",
@@ -22632,7 +22488,7 @@
         }
       ],
       "inventory_sha": "9857a9fb7d7b2c2172e67af9125c373f62426757",
-      "inventory_date": "2026-12-26",
+      "inventory_date": "2026-12-27",
       "bytes_verified_this_run": false,
       "behavioral_evidence_freshness": "Exact source standard CI current for demonstrated commands. Isolated runtime unavailable. Other historical behavior retains its original source and must be reassessed for changed consumers.",
       "static_evidence_freshness": "historical exact ranges where present; unchanged blob",
@@ -22688,7 +22544,7 @@
         }
       ],
       "inventory_sha": "9857a9fb7d7b2c2172e67af9125c373f62426757",
-      "inventory_date": "2026-12-26",
+      "inventory_date": "2026-12-27",
       "bytes_verified_this_run": false,
       "behavioral_evidence_freshness": "Exact source standard CI current for demonstrated commands. Isolated runtime unavailable. Other historical behavior retains its original source and must be reassessed for changed consumers.",
       "static_evidence_freshness": "historical exact ranges where present; unchanged blob",
@@ -22744,7 +22600,7 @@
         }
       ],
       "inventory_sha": "9857a9fb7d7b2c2172e67af9125c373f62426757",
-      "inventory_date": "2026-12-26",
+      "inventory_date": "2026-12-27",
       "bytes_verified_this_run": false,
       "behavioral_evidence_freshness": "Exact source standard CI current for demonstrated commands. Isolated runtime unavailable. Other historical behavior retains its original source and must be reassessed for changed consumers.",
       "static_evidence_freshness": "historical exact ranges where present; unchanged blob",
@@ -22795,7 +22651,7 @@
         }
       ],
       "inventory_sha": "9857a9fb7d7b2c2172e67af9125c373f62426757",
-      "inventory_date": "2026-12-26",
+      "inventory_date": "2026-12-27",
       "bytes_verified_this_run": false,
       "behavioral_evidence_freshness": "Exact source standard CI current for demonstrated commands. Isolated runtime unavailable. Other historical behavior retains its original source and must be reassessed for changed consumers.",
       "static_evidence_freshness": "historical exact ranges where present; unchanged blob",
@@ -22846,7 +22702,7 @@
         }
       ],
       "inventory_sha": "9857a9fb7d7b2c2172e67af9125c373f62426757",
-      "inventory_date": "2026-12-26",
+      "inventory_date": "2026-12-27",
       "bytes_verified_this_run": false,
       "behavioral_evidence_freshness": "Exact source standard CI current for demonstrated commands. Isolated runtime unavailable. Other historical behavior retains its original source and must be reassessed for changed consumers.",
       "static_evidence_freshness": "historical exact ranges where present; unchanged blob",
@@ -22898,7 +22754,7 @@
         }
       ],
       "inventory_sha": "9857a9fb7d7b2c2172e67af9125c373f62426757",
-      "inventory_date": "2026-12-26",
+      "inventory_date": "2026-12-27",
       "bytes_verified_this_run": false,
       "behavioral_evidence_freshness": "Exact source standard CI current for demonstrated commands. Isolated runtime unavailable. Other historical behavior retains its original source and must be reassessed for changed consumers.",
       "static_evidence_freshness": "historical exact ranges where present; unchanged blob",
@@ -22954,7 +22810,7 @@
         }
       ],
       "inventory_sha": "9857a9fb7d7b2c2172e67af9125c373f62426757",
-      "inventory_date": "2026-12-26",
+      "inventory_date": "2026-12-27",
       "bytes_verified_this_run": false,
       "behavioral_evidence_freshness": "Exact source standard CI current for demonstrated commands. Isolated runtime unavailable. Other historical behavior retains its original source and must be reassessed for changed consumers.",
       "static_evidence_freshness": "historical exact ranges where present; unchanged blob",
@@ -23010,7 +22866,7 @@
         }
       ],
       "inventory_sha": "9857a9fb7d7b2c2172e67af9125c373f62426757",
-      "inventory_date": "2026-12-26",
+      "inventory_date": "2026-12-27",
       "bytes_verified_this_run": false,
       "behavioral_evidence_freshness": "Exact source standard CI current for demonstrated commands. Isolated runtime unavailable. Other historical behavior retains its original source and must be reassessed for changed consumers.",
       "static_evidence_freshness": "historical exact ranges where present; unchanged blob",
@@ -23066,7 +22922,7 @@
         }
       ],
       "inventory_sha": "9857a9fb7d7b2c2172e67af9125c373f62426757",
-      "inventory_date": "2026-12-26",
+      "inventory_date": "2026-12-27",
       "bytes_verified_this_run": false,
       "behavioral_evidence_freshness": "Exact source standard CI current for demonstrated commands. Isolated runtime unavailable. Other historical behavior retains its original source and must be reassessed for changed consumers.",
       "static_evidence_freshness": "historical exact ranges where present; unchanged blob",
@@ -23122,7 +22978,7 @@
         }
       ],
       "inventory_sha": "9857a9fb7d7b2c2172e67af9125c373f62426757",
-      "inventory_date": "2026-12-26",
+      "inventory_date": "2026-12-27",
       "bytes_verified_this_run": false,
       "behavioral_evidence_freshness": "Exact source standard CI current for demonstrated commands. Isolated runtime unavailable. Other historical behavior retains its original source and must be reassessed for changed consumers.",
       "static_evidence_freshness": "historical exact ranges where present; unchanged blob",
@@ -23178,7 +23034,7 @@
         }
       ],
       "inventory_sha": "9857a9fb7d7b2c2172e67af9125c373f62426757",
-      "inventory_date": "2026-12-26",
+      "inventory_date": "2026-12-27",
       "bytes_verified_this_run": false,
       "behavioral_evidence_freshness": "Exact source standard CI current for demonstrated commands. Isolated runtime unavailable. Other historical behavior retains its original source and must be reassessed for changed consumers.",
       "static_evidence_freshness": "historical exact ranges where present; unchanged blob",
@@ -23234,7 +23090,7 @@
         }
       ],
       "inventory_sha": "9857a9fb7d7b2c2172e67af9125c373f62426757",
-      "inventory_date": "2026-12-26",
+      "inventory_date": "2026-12-27",
       "bytes_verified_this_run": false,
       "behavioral_evidence_freshness": "Exact source standard CI current for demonstrated commands. Isolated runtime unavailable. Other historical behavior retains its original source and must be reassessed for changed consumers.",
       "static_evidence_freshness": "historical exact ranges where present; unchanged blob",
@@ -23290,7 +23146,7 @@
         }
       ],
       "inventory_sha": "9857a9fb7d7b2c2172e67af9125c373f62426757",
-      "inventory_date": "2026-12-26",
+      "inventory_date": "2026-12-27",
       "bytes_verified_this_run": false,
       "behavioral_evidence_freshness": "Exact source standard CI current for demonstrated commands. Isolated runtime unavailable. Other historical behavior retains its original source and must be reassessed for changed consumers.",
       "static_evidence_freshness": "historical exact ranges where present; unchanged blob",
@@ -23341,7 +23197,7 @@
         }
       ],
       "inventory_sha": "9857a9fb7d7b2c2172e67af9125c373f62426757",
-      "inventory_date": "2026-12-26",
+      "inventory_date": "2026-12-27",
       "bytes_verified_this_run": false,
       "behavioral_evidence_freshness": "Exact source standard CI current for demonstrated commands. Isolated runtime unavailable. Other historical behavior retains its original source and must be reassessed for changed consumers.",
       "static_evidence_freshness": "historical exact ranges where present; unchanged blob",
@@ -23392,7 +23248,7 @@
         }
       ],
       "inventory_sha": "9857a9fb7d7b2c2172e67af9125c373f62426757",
-      "inventory_date": "2026-12-26",
+      "inventory_date": "2026-12-27",
       "bytes_verified_this_run": false,
       "behavioral_evidence_freshness": "Exact source standard CI current for demonstrated commands. Isolated runtime unavailable. Other historical behavior retains its original source and must be reassessed for changed consumers.",
       "static_evidence_freshness": "historical exact ranges where present; unchanged blob",
@@ -23448,7 +23304,7 @@
         }
       ],
       "inventory_sha": "9857a9fb7d7b2c2172e67af9125c373f62426757",
-      "inventory_date": "2026-12-26",
+      "inventory_date": "2026-12-27",
       "bytes_verified_this_run": false,
       "behavioral_evidence_freshness": "Exact source standard CI current for demonstrated commands. Isolated runtime unavailable. Other historical behavior retains its original source and must be reassessed for changed consumers.",
       "static_evidence_freshness": "historical exact ranges where present; unchanged blob",
@@ -23504,7 +23360,7 @@
         }
       ],
       "inventory_sha": "9857a9fb7d7b2c2172e67af9125c373f62426757",
-      "inventory_date": "2026-12-26",
+      "inventory_date": "2026-12-27",
       "bytes_verified_this_run": false,
       "behavioral_evidence_freshness": "Exact source standard CI current for demonstrated commands. Isolated runtime unavailable. Other historical behavior retains its original source and must be reassessed for changed consumers.",
       "static_evidence_freshness": "historical exact ranges where present; unchanged blob",
@@ -23560,7 +23416,7 @@
         }
       ],
       "inventory_sha": "9857a9fb7d7b2c2172e67af9125c373f62426757",
-      "inventory_date": "2026-12-26",
+      "inventory_date": "2026-12-27",
       "bytes_verified_this_run": false,
       "behavioral_evidence_freshness": "Exact source standard CI current for demonstrated commands. Isolated runtime unavailable. Other historical behavior retains its original source and must be reassessed for changed consumers.",
       "static_evidence_freshness": "historical exact ranges where present; unchanged blob",
@@ -23617,7 +23473,7 @@
         }
       ],
       "inventory_sha": "9857a9fb7d7b2c2172e67af9125c373f62426757",
-      "inventory_date": "2026-12-26",
+      "inventory_date": "2026-12-27",
       "bytes_verified_this_run": false,
       "behavioral_evidence_freshness": "Exact source standard CI current for demonstrated commands. Isolated runtime unavailable. Other historical behavior retains its original source and must be reassessed for changed consumers.",
       "static_evidence_freshness": "historical exact ranges where present; unchanged blob",
@@ -23673,7 +23529,7 @@
         }
       ],
       "inventory_sha": "9857a9fb7d7b2c2172e67af9125c373f62426757",
-      "inventory_date": "2026-12-26",
+      "inventory_date": "2026-12-27",
       "bytes_verified_this_run": false,
       "behavioral_evidence_freshness": "Exact source standard CI current for demonstrated commands. Isolated runtime unavailable. Other historical behavior retains its original source and must be reassessed for changed consumers.",
       "static_evidence_freshness": "historical exact ranges where present; unchanged blob",
@@ -23693,7 +23549,7 @@
       "component": "workspace",
       "category": "source/configuration/documentation",
       "line_count": 178,
-      "inventory_date": "2026-12-26",
+      "inventory_date": "2026-12-27",
       "inventory_sha": "9857a9fb7d7b2c2172e67af9125c373f62426757",
       "bytes_verified_this_run": true,
       "line_ranges": [
@@ -23721,16 +23577,7 @@
           174
         ]
       ],
-      "this_run_main_ranges": [
-        [
-          112,
-          142
-        ],
-        [
-          147,
-          178
-        ]
-      ],
+      "this_run_main_ranges": [],
       "this_run_verifier_ranges": [],
       "static_evidence_freshness": "Current for the inspected settlement-to-verdict paths.",
       "behavioral_evidence_freshness": "Exact source standard CI current for demonstrated commands. Isolated runtime unavailable. Other historical behavior retains its original source and must be reassessed for changed consumers.",
@@ -24179,7 +24026,7 @@
       "path": "scripts/check_dist_license.py",
       "content_identity": "2d2152f22fe2004085a8a49053c0a737f95c55e5",
       "inventory_sha": "9857a9fb7d7b2c2172e67af9125c373f62426757",
-      "inventory_date": "2026-12-26",
+      "inventory_date": "2026-12-27",
       "bytes_verified_this_run": false,
       "this_run_main_ranges": [],
       "this_run_verifier_ranges": [],
@@ -24358,7 +24205,7 @@
         }
       ],
       "inventory_sha": "9857a9fb7d7b2c2172e67af9125c373f62426757",
-      "inventory_date": "2026-12-26",
+      "inventory_date": "2026-12-27",
       "bytes_verified_this_run": false,
       "behavioral_evidence_freshness": "Exact source standard CI current for demonstrated commands. Isolated runtime unavailable. Other historical behavior retains its original source and must be reassessed for changed consumers.",
       "static_evidence_freshness": "Current only for exact reviewed ranges and stated consumer scope.",
@@ -24670,7 +24517,7 @@
         }
       ],
       "inventory_sha": "9857a9fb7d7b2c2172e67af9125c373f62426757",
-      "inventory_date": "2026-12-26",
+      "inventory_date": "2026-12-27",
       "bytes_verified_this_run": false,
       "behavioral_evidence_freshness": "Exact source standard CI current for demonstrated commands. Isolated runtime unavailable. Other historical behavior retains its original source and must be reassessed for changed consumers.",
       "static_evidence_freshness": "Current only for exact reviewed ranges and stated consumer scope.",
@@ -25033,7 +24880,7 @@
         }
       ],
       "inventory_sha": "9857a9fb7d7b2c2172e67af9125c373f62426757",
-      "inventory_date": "2026-12-26",
+      "inventory_date": "2026-12-27",
       "bytes_verified_this_run": false,
       "behavioral_evidence_freshness": "Exact source standard CI current for demonstrated commands. Isolated runtime unavailable. Other historical behavior retains its original source and must be reassessed for changed consumers.",
       "static_evidence_freshness": "Current only for exact reviewed ranges and stated consumer scope.",
@@ -25126,7 +24973,7 @@
         }
       ],
       "inventory_sha": "9857a9fb7d7b2c2172e67af9125c373f62426757",
-      "inventory_date": "2026-12-26",
+      "inventory_date": "2026-12-27",
       "bytes_verified_this_run": false,
       "behavioral_evidence_freshness": "Exact source standard CI current for demonstrated commands. Isolated runtime unavailable. Other historical behavior retains its original source and must be reassessed for changed consumers.",
       "static_evidence_freshness": "current exact ranges",
@@ -25189,18 +25036,8 @@
           37
         ]
       ],
-      "this_run_main_ranges": [
-        [
-          10,
-          37
-        ]
-      ],
-      "this_run_verifier_ranges": [
-        [
-          12,
-          37
-        ]
-      ],
+      "this_run_main_ranges": [],
+      "this_run_verifier_ranges": [],
       "review_history": [
         {
           "date": "2026-11-02",
@@ -25407,8 +25244,8 @@
         }
       ],
       "inventory_sha": "9857a9fb7d7b2c2172e67af9125c373f62426757",
-      "inventory_date": "2026-12-26",
-      "bytes_verified_this_run": true,
+      "inventory_date": "2026-12-27",
+      "bytes_verified_this_run": false,
       "behavioral_evidence_freshness": "Exact source standard CI current for demonstrated commands. Isolated runtime unavailable. Other historical behavior retains its original source and must be reassessed for changed consumers.",
       "static_evidence_freshness": "Current only for exact reviewed ranges and stated consumer scope.",
       "unread_ranges": [],
@@ -25465,7 +25302,7 @@
       "last_review_date": null,
       "evidence": "2026-12-12-performance/evidence.json",
       "checks": [],
-      "inventory_date": "2026-12-26",
+      "inventory_date": "2026-12-27",
       "audited_sha": null,
       "static_evidence_freshness": "prior changed content historical",
       "this_run_main_ranges": [],
@@ -25493,15 +25330,7 @@
         ],
         [
           102,
-          146
-        ],
-        [
-          169,
-          180
-        ],
-        [
-          184,
-          184
+          194
         ]
       ],
       "main_ranges": [
@@ -25541,11 +25370,7 @@
         ],
         [
           102,
-          146
-        ],
-        [
-          169,
-          180
+          194
         ]
       ],
       "reviewer_producer": [
@@ -25567,17 +25392,26 @@
         "cash settlement timing and benchmark consumers",
         "settlement comparator returns and evidence propagation"
       ],
-      "evidence": "2026-12-23-evaluation/reading.json",
-      "audited_sha": "1d06cd49704ccb706a9994dae0589154694de1bc",
+      "evidence": "2026-12-27-research/reading.json",
+      "audited_sha": "9857a9fb7d7b2c2172e67af9125c373f62426757",
       "status": "partially_reviewed",
-      "last_review_date": "2026-12-23",
+      "last_review_date": "2026-12-27",
       "exclusion_reason": null,
       "behavioral_check": "Not executed this run; same-SHA historical CI separately linked",
       "peer_review": "Peer file-level claim at4930f9e; no per-file blob identities/exact ranges, not unioned",
       "prior_evidence_reused": true,
       "prior_ranges": [],
       "this_run_main_ranges": [],
-      "this_run_verifier_ranges": [],
+      "this_run_verifier_ranges": [
+        [
+          7,
+          22
+        ],
+        [
+          140,
+          194
+        ]
+      ],
       "review_history": [
         {
           "date": "2026-11-02",
@@ -25837,6 +25671,24 @@
             ]
           ],
           "evidence": "2026-12-23-evaluation/reading.json"
+        },
+        {
+          "date": "2026-12-27",
+          "source_sha": "9857a9fb7d7b2c2172e67af9125c373f62426757",
+          "run_id": "2026-12-27-research",
+          "blob": "cc02db4c28cdc974fc7e95f7947fddc7a119aeac",
+          "main_ranges": [],
+          "verifier_ranges": [
+            [
+              7,
+              22
+            ],
+            [
+              140,
+              194
+            ]
+          ],
+          "evidence": "2026-12-27-research/reading.json"
         }
       ],
       "content_history": [
@@ -25879,10 +25731,10 @@
         }
       ],
       "inventory_sha": "9857a9fb7d7b2c2172e67af9125c373f62426757",
-      "inventory_date": "2026-12-26",
-      "bytes_verified_this_run": false,
+      "inventory_date": "2026-12-27",
+      "bytes_verified_this_run": true,
       "behavioral_evidence_freshness": "Exact source standard CI current for demonstrated commands. Isolated runtime unavailable. Other historical behavior retains its original source and must be reassessed for changed consumers.",
-      "static_evidence_freshness": "Current for the inspected settlement-to-verdict paths.",
+      "static_evidence_freshness": "Current for exact reviewed research-interface scope",
       "unread_ranges": [
         [
           23,
@@ -25891,18 +25743,6 @@
         [
           80,
           101
-        ],
-        [
-          147,
-          168
-        ],
-        [
-          181,
-          183
-        ],
-        [
-          185,
-          194
         ]
       ],
       "mode": "100644",
@@ -26355,8 +26195,8 @@
         }
       ],
       "inventory_sha": "9857a9fb7d7b2c2172e67af9125c373f62426757",
-      "inventory_date": "2026-12-26",
-      "bytes_verified_this_run": false,
+      "inventory_date": "2026-12-27",
+      "bytes_verified_this_run": true,
       "behavioral_evidence_freshness": "Exact source standard CI current for demonstrated commands. Isolated runtime unavailable. Other historical behavior retains its original source and must be reassessed for changed consumers.",
       "static_evidence_freshness": "Current for the inspected settlement-to-verdict paths.",
       "unread_ranges": [
@@ -26540,7 +26380,7 @@
         }
       ],
       "inventory_sha": "9857a9fb7d7b2c2172e67af9125c373f62426757",
-      "inventory_date": "2026-12-26",
+      "inventory_date": "2026-12-27",
       "bytes_verified_this_run": false,
       "behavioral_evidence_freshness": "Exact source standard CI current for demonstrated commands. Isolated runtime unavailable. Other historical behavior retains its original source and must be reassessed for changed consumers.",
       "static_evidence_freshness": "Current only for exact reviewed ranges and stated consumer scope.",
@@ -26698,7 +26538,7 @@
         }
       ],
       "inventory_sha": "9857a9fb7d7b2c2172e67af9125c373f62426757",
-      "inventory_date": "2026-12-26",
+      "inventory_date": "2026-12-27",
       "bytes_verified_this_run": false,
       "behavioral_evidence_freshness": "Exact source standard CI current for demonstrated commands. Isolated runtime unavailable. Other historical behavior retains its original source and must be reassessed for changed consumers.",
       "static_evidence_freshness": "Current only for exact reviewed ranges and stated consumer scope.",
@@ -26767,7 +26607,7 @@
         }
       ],
       "inventory_sha": "9857a9fb7d7b2c2172e67af9125c373f62426757",
-      "inventory_date": "2026-12-26",
+      "inventory_date": "2026-12-27",
       "bytes_verified_this_run": false,
       "behavioral_evidence_freshness": "Exact source standard CI current for demonstrated commands. Isolated runtime unavailable. Other historical behavior retains its original source and must be reassessed for changed consumers.",
       "static_evidence_freshness": "historical exact ranges where present; unchanged blob",
@@ -26871,10 +26711,10 @@
         "RECORD preflight, provenance and recovery",
         "settlement comparator returns and evidence propagation"
       ],
-      "evidence": "2026-12-26-performance/reading.json",
+      "evidence": "2026-12-27-research/reading.json",
       "audited_sha": "9857a9fb7d7b2c2172e67af9125c373f62426757",
       "status": "reviewed",
-      "last_review_date": "2026-12-26",
+      "last_review_date": "2026-12-27",
       "exclusion_reason": null,
       "behavioral_check": "product runtime unavailable in this audit",
       "peer_review": "Peer file-level claim at4930f9e; no per-file blob identities/exact ranges, not unioned",
@@ -26907,29 +26747,17 @@
       ],
       "this_run_main_ranges": [
         [
-          195,
-          215
+          250,
+          264
         ],
         [
-          265,
-          305
-        ],
-        [
-          340,
-          362
+          286,
+          319
         ]
       ],
       "this_run_verifier_ranges": [
         [
-          195,
-          216
-        ],
-        [
-          254,
-          320
-        ],
-        [
-          323,
+          217,
           375
         ]
       ],
@@ -27761,13 +27589,36 @@
             ]
           ],
           "lens": "Synthetic comparator and factor lineage"
+        },
+        {
+          "date": "2026-12-27",
+          "source_sha": "9857a9fb7d7b2c2172e67af9125c373f62426757",
+          "run_id": "2026-12-27-research",
+          "blob": "fb368d273d0bca62f52ff0ae6bc433764aa40f61",
+          "main_ranges": [
+            [
+              250,
+              264
+            ],
+            [
+              286,
+              319
+            ]
+          ],
+          "verifier_ranges": [
+            [
+              217,
+              375
+            ]
+          ],
+          "evidence": "2026-12-27-research/reading.json"
         }
       ],
       "inventory_sha": "9857a9fb7d7b2c2172e67af9125c373f62426757",
-      "inventory_date": "2026-12-26",
+      "inventory_date": "2026-12-27",
       "bytes_verified_this_run": true,
       "behavioral_evidence_freshness": "Exact source standard CI current for demonstrated commands. Isolated runtime unavailable. Other historical behavior retains its original source and must be reassessed for changed consumers.",
-      "static_evidence_freshness": "Current for the inspected settlement-to-verdict paths.",
+      "static_evidence_freshness": "Current for exact reviewed research-interface scope",
       "unread_ranges": [],
       "remote_test_coverage": {
         "source_sha": "eb64ad8f317fdb81d652a0c2ac1bbcbedd4b63f2",
@@ -28095,7 +27946,7 @@
         }
       ],
       "inventory_sha": "9857a9fb7d7b2c2172e67af9125c373f62426757",
-      "inventory_date": "2026-12-26",
+      "inventory_date": "2026-12-27",
       "bytes_verified_this_run": false,
       "behavioral_evidence_freshness": "Exact source standard CI current for demonstrated commands. Isolated runtime unavailable. Other historical behavior retains its original source and must be reassessed for changed consumers.",
       "static_evidence_freshness": "Current for the inspected settlement-to-verdict paths.",
@@ -28185,7 +28036,7 @@
       "line_ranges": [
         [
           1,
-          846
+          847
         ]
       ],
       "main_ranges": [
@@ -28231,13 +28082,13 @@
         ],
         [
           782,
-          810
+          846
         ]
       ],
       "verifier_a_ranges": [
         [
           1,
-          846
+          847
         ]
       ],
       "reviewer_producer": [
@@ -28260,10 +28111,10 @@
         "cash settlement timing and benchmark consumers",
         "settlement comparator returns and evidence propagation"
       ],
-      "evidence": "2026-12-23-evaluation/reading.json",
-      "audited_sha": "1d06cd49704ccb706a9994dae0589154694de1bc",
-      "status": "partially_reviewed",
-      "last_review_date": "2026-12-23",
+      "evidence": "2026-12-27-research/reading.json",
+      "audited_sha": "9857a9fb7d7b2c2172e67af9125c373f62426757",
+      "status": "reviewed",
+      "last_review_date": "2026-12-27",
       "exclusion_reason": null,
       "behavioral_check": "Not executed this run; same-SHA historical CI separately linked",
       "peer_review": "Peer file-level claim at4930f9e; no per-file blob identities/exact ranges, not unioned",
@@ -28286,8 +28137,54 @@
           589
         ]
       ],
-      "this_run_main_ranges": [],
-      "this_run_verifier_ranges": [],
+      "this_run_main_ranges": [
+        [
+          55,
+          82
+        ],
+        [
+          217,
+          243
+        ],
+        [
+          448,
+          463
+        ],
+        [
+          471,
+          598
+        ],
+        [
+          679,
+          727
+        ],
+        [
+          807,
+          846
+        ]
+      ],
+      "this_run_verifier_ranges": [
+        [
+          1,
+          26
+        ],
+        [
+          46,
+          83
+        ],
+        [
+          193,
+          296
+        ],
+        [
+          307,
+          386
+        ],
+        [
+          406,
+          847
+        ]
+      ],
       "review_history": [
         {
           "date": "2026-11-02",
@@ -28999,6 +28896,61 @@
             ]
           ],
           "evidence": "2026-12-23-evaluation/reading.json"
+        },
+        {
+          "date": "2026-12-27",
+          "source_sha": "9857a9fb7d7b2c2172e67af9125c373f62426757",
+          "run_id": "2026-12-27-research",
+          "blob": "c59fbbc3d8a7fafbf75ad503d90d1209a01d904f",
+          "main_ranges": [
+            [
+              55,
+              82
+            ],
+            [
+              217,
+              243
+            ],
+            [
+              448,
+              463
+            ],
+            [
+              471,
+              598
+            ],
+            [
+              679,
+              727
+            ],
+            [
+              807,
+              846
+            ]
+          ],
+          "verifier_ranges": [
+            [
+              1,
+              26
+            ],
+            [
+              46,
+              83
+            ],
+            [
+              193,
+              296
+            ],
+            [
+              307,
+              386
+            ],
+            [
+              406,
+              847
+            ]
+          ],
+          "evidence": "2026-12-27-research/reading.json"
         }
       ],
       "content_history": [
@@ -29072,16 +29024,11 @@
         }
       ],
       "inventory_sha": "9857a9fb7d7b2c2172e67af9125c373f62426757",
-      "inventory_date": "2026-12-26",
-      "bytes_verified_this_run": false,
+      "inventory_date": "2026-12-27",
+      "bytes_verified_this_run": true,
       "behavioral_evidence_freshness": "Exact source standard CI current for demonstrated commands. Isolated runtime unavailable. Other historical behavior retains its original source and must be reassessed for changed consumers.",
-      "static_evidence_freshness": "Current for the inspected settlement-to-verdict paths.",
-      "unread_ranges": [
-        [
-          847,
-          847
-        ]
-      ],
+      "static_evidence_freshness": "Current for exact reviewed research-interface scope",
+      "unread_ranges": [],
       "remote_test_coverage": {
         "source_sha": "eb64ad8f317fdb81d652a0c2ac1bbcbedd4b63f2",
         "normal_ci": [
@@ -29189,6 +29136,10 @@
       "inspection_depth": "exact static semantic source ranges",
       "line_ranges": [
         [
+          27,
+          55
+        ],
+        [
           66,
           128
         ],
@@ -29241,6 +29192,10 @@
       ],
       "verifier_a_ranges": [
         [
+          27,
+          55
+        ],
+        [
           66,
           128
         ],
@@ -29263,6 +29218,10 @@
         [
           312,
           389
+        ],
+        [
+          396,
+          430
         ],
         [
           501,
@@ -29289,17 +29248,30 @@
         "cash settlement timing and benchmark consumers",
         "settlement comparator returns and evidence propagation"
       ],
-      "evidence": "2026-12-23-evaluation/reading.json",
-      "audited_sha": "1d06cd49704ccb706a9994dae0589154694de1bc",
+      "evidence": "2026-12-27-research/reading.json",
+      "audited_sha": "9857a9fb7d7b2c2172e67af9125c373f62426757",
       "status": "partially_reviewed",
-      "last_review_date": "2026-12-23",
+      "last_review_date": "2026-12-27",
       "exclusion_reason": null,
       "behavioral_check": "Not executed this run; same-SHA historical CI separately linked",
       "peer_review": "Peer file-level claim at4930f9e; no per-file blob identities/exact ranges, not unioned",
       "prior_evidence_reused": true,
       "prior_ranges": [],
       "this_run_main_ranges": [],
-      "this_run_verifier_ranges": [],
+      "this_run_verifier_ranges": [
+        [
+          27,
+          55
+        ],
+        [
+          396,
+          430
+        ],
+        [
+          501,
+          543
+        ]
+      ],
       "review_history": [
         {
           "date": "2026-11-02",
@@ -29585,16 +29557,42 @@
             ]
           ],
           "evidence": "2026-12-23-evaluation/reading.json"
+        },
+        {
+          "date": "2026-12-27",
+          "source_sha": "9857a9fb7d7b2c2172e67af9125c373f62426757",
+          "run_id": "2026-12-27-research",
+          "blob": "1a4c9f95649110218b7c7ebda17f4b38b19f10f2",
+          "main_ranges": [],
+          "verifier_ranges": [
+            [
+              27,
+              55
+            ],
+            [
+              396,
+              430
+            ],
+            [
+              501,
+              543
+            ]
+          ],
+          "evidence": "2026-12-27-research/reading.json"
         }
       ],
       "inventory_sha": "9857a9fb7d7b2c2172e67af9125c373f62426757",
-      "inventory_date": "2026-12-26",
-      "bytes_verified_this_run": false,
+      "inventory_date": "2026-12-27",
+      "bytes_verified_this_run": true,
       "behavioral_evidence_freshness": "Exact source standard CI current for demonstrated commands. Isolated runtime unavailable. Other historical behavior retains its original source and must be reassessed for changed consumers.",
-      "static_evidence_freshness": "Current for the inspected settlement-to-verdict paths.",
+      "static_evidence_freshness": "Current for exact reviewed research-interface scope",
       "unread_ranges": [
         [
           1,
+          26
+        ],
+        [
+          56,
           65
         ],
         [
@@ -29781,7 +29779,7 @@
       "component": "evaluation",
       "category": "source/configuration/documentation",
       "line_count": 0,
-      "inventory_date": "2026-12-26",
+      "inventory_date": "2026-12-27",
       "inventory_sha": "9857a9fb7d7b2c2172e67af9125c373f62426757",
       "bytes_verified_this_run": false,
       "line_ranges": [],
@@ -29857,16 +29855,25 @@
         "inventory",
         "cash settlement timing and benchmark consumers"
       ],
-      "evidence": "2026-12-24-integration/reading.json",
-      "audited_sha": "1d06cd49704ccb706a9994dae0589154694de1bc",
+      "evidence": "2026-12-27-research/reading.json",
+      "audited_sha": "9857a9fb7d7b2c2172e67af9125c373f62426757",
       "status": "reviewed",
-      "last_review_date": "2026-12-24",
+      "last_review_date": "2026-12-27",
       "exclusion_reason": null,
       "behavioral_check": "Not executed this run; same-SHA historical CI separately linked",
       "peer_review": "Peer file-level claim at4930f9e; no per-file blob identities/exact ranges, not unioned",
       "prior_evidence_reused": false,
       "prior_ranges": [],
-      "this_run_main_ranges": [],
+      "this_run_main_ranges": [
+        [
+          129,
+          146
+        ],
+        [
+          272,
+          322
+        ]
+      ],
       "this_run_verifier_ranges": [],
       "review_history": [
         {
@@ -30252,13 +30259,31 @@
             ]
           ],
           "lens": "RECORD interruption and immutable destination retry"
+        },
+        {
+          "date": "2026-12-27",
+          "source_sha": "9857a9fb7d7b2c2172e67af9125c373f62426757",
+          "run_id": "2026-12-27-research",
+          "blob": "ae9c8f21c27525b99f41e8f48b558d1d439a3324",
+          "main_ranges": [
+            [
+              129,
+              146
+            ],
+            [
+              272,
+              322
+            ]
+          ],
+          "verifier_ranges": [],
+          "evidence": "2026-12-27-research/reading.json"
         }
       ],
       "inventory_sha": "9857a9fb7d7b2c2172e67af9125c373f62426757",
-      "inventory_date": "2026-12-26",
-      "bytes_verified_this_run": false,
+      "inventory_date": "2026-12-27",
+      "bytes_verified_this_run": true,
       "behavioral_evidence_freshness": "Exact source standard CI current for demonstrated commands. Isolated runtime unavailable. Other historical behavior retains its original source and must be reassessed for changed consumers.",
-      "static_evidence_freshness": "Current for the inspected settlement-to-verdict paths.",
+      "static_evidence_freshness": "Current for exact reviewed research-interface scope",
       "unread_ranges": [],
       "remote_test_coverage": {
         "source_sha": "eb64ad8f317fdb81d652a0c2ac1bbcbedd4b63f2",
@@ -30382,10 +30407,10 @@
         "cash settlement timing and benchmark consumers",
         "settlement comparator returns and evidence propagation"
       ],
-      "evidence": "2026-12-23-evaluation/reading.json",
-      "audited_sha": "1d06cd49704ccb706a9994dae0589154694de1bc",
+      "evidence": "2026-12-27-research/reading.json",
+      "audited_sha": "9857a9fb7d7b2c2172e67af9125c373f62426757",
       "status": "reviewed",
-      "last_review_date": "2026-12-23",
+      "last_review_date": "2026-12-27",
       "exclusion_reason": null,
       "behavioral_check": "Not executed this run; same-SHA historical CI separately linked",
       "peer_review": "Peer file-level claim at4930f9e; no per-file blob identities/exact ranges, not unioned",
@@ -30408,8 +30433,26 @@
           337
         ]
       ],
-      "this_run_main_ranges": [],
-      "this_run_verifier_ranges": [],
+      "this_run_main_ranges": [
+        [
+          28,
+          62
+        ]
+      ],
+      "this_run_verifier_ranges": [
+        [
+          22,
+          79
+        ],
+        [
+          82,
+          119
+        ],
+        [
+          250,
+          337
+        ]
+      ],
       "review_history": [
         {
           "date": "2026-11-02",
@@ -30901,13 +30944,40 @@
             ]
           ],
           "evidence": "2026-12-23-evaluation/reading.json"
+        },
+        {
+          "date": "2026-12-27",
+          "source_sha": "9857a9fb7d7b2c2172e67af9125c373f62426757",
+          "run_id": "2026-12-27-research",
+          "blob": "0810f8e8c86dbd645e695b0b9c81f34037138d03",
+          "main_ranges": [
+            [
+              28,
+              62
+            ]
+          ],
+          "verifier_ranges": [
+            [
+              22,
+              79
+            ],
+            [
+              82,
+              119
+            ],
+            [
+              250,
+              337
+            ]
+          ],
+          "evidence": "2026-12-27-research/reading.json"
         }
       ],
       "inventory_sha": "9857a9fb7d7b2c2172e67af9125c373f62426757",
-      "inventory_date": "2026-12-26",
-      "bytes_verified_this_run": false,
+      "inventory_date": "2026-12-27",
+      "bytes_verified_this_run": true,
       "behavioral_evidence_freshness": "Exact source standard CI current for demonstrated commands. Isolated runtime unavailable. Other historical behavior retains its original source and must be reassessed for changed consumers.",
-      "static_evidence_freshness": "Current for the inspected settlement-to-verdict paths.",
+      "static_evidence_freshness": "Current for exact reviewed research-interface scope",
       "unread_ranges": [],
       "remote_test_coverage": {
         "source_sha": "eb64ad8f317fdb81d652a0c2ac1bbcbedd4b63f2",
@@ -31137,7 +31207,7 @@
         }
       ],
       "inventory_sha": "9857a9fb7d7b2c2172e67af9125c373f62426757",
-      "inventory_date": "2026-12-26",
+      "inventory_date": "2026-12-27",
       "bytes_verified_this_run": false,
       "behavioral_evidence_freshness": "Exact source standard CI current for demonstrated commands. Isolated runtime unavailable. Other historical behavior retains its original source and must be reassessed for changed consumers.",
       "static_evidence_freshness": "Current for the inspected settlement-to-verdict paths.",
@@ -31411,7 +31481,7 @@
         }
       ],
       "inventory_sha": "9857a9fb7d7b2c2172e67af9125c373f62426757",
-      "inventory_date": "2026-12-26",
+      "inventory_date": "2026-12-27",
       "bytes_verified_this_run": false,
       "behavioral_evidence_freshness": "Exact source standard CI current for demonstrated commands. Isolated runtime unavailable. Other historical behavior retains its original source and must be reassessed for changed consumers.",
       "static_evidence_freshness": "Current only for exact reviewed ranges and stated consumer scope.",
@@ -31636,8 +31706,8 @@
         }
       ],
       "inventory_sha": "9857a9fb7d7b2c2172e67af9125c373f62426757",
-      "inventory_date": "2026-12-26",
-      "bytes_verified_this_run": false,
+      "inventory_date": "2026-12-27",
+      "bytes_verified_this_run": true,
       "behavioral_evidence_freshness": "Exact source standard CI current for demonstrated commands. Isolated runtime unavailable. Other historical behavior retains its original source and must be reassessed for changed consumers.",
       "static_evidence_freshness": "Current for pinned reviewed ranges only",
       "unread_ranges": [],
@@ -31771,26 +31841,8 @@
       "peer_review": "Peer file-level claim at4930f9e; no per-file blob identities/exact ranges, not unioned",
       "prior_evidence_reused": false,
       "prior_ranges": [],
-      "this_run_main_ranges": [
-        [
-          32,
-          41
-        ],
-        [
-          235,
-          248
-        ]
-      ],
-      "this_run_verifier_ranges": [
-        [
-          32,
-          41
-        ],
-        [
-          235,
-          249
-        ]
-      ],
+      "this_run_main_ranges": [],
+      "this_run_verifier_ranges": [],
       "review_history": [
         {
           "date": "2026-11-02",
@@ -32073,8 +32125,8 @@
         }
       ],
       "inventory_sha": "9857a9fb7d7b2c2172e67af9125c373f62426757",
-      "inventory_date": "2026-12-26",
-      "bytes_verified_this_run": true,
+      "inventory_date": "2026-12-27",
+      "bytes_verified_this_run": false,
       "behavioral_evidence_freshness": "Exact source standard CI current for demonstrated commands. Isolated runtime unavailable. Other historical behavior retains its original source and must be reassessed for changed consumers.",
       "static_evidence_freshness": "Current for the inspected settlement-to-verdict paths.",
       "unread_ranges": [
@@ -32260,7 +32312,7 @@
         }
       ],
       "inventory_sha": "9857a9fb7d7b2c2172e67af9125c373f62426757",
-      "inventory_date": "2026-12-26",
+      "inventory_date": "2026-12-27",
       "bytes_verified_this_run": false,
       "behavioral_evidence_freshness": "Exact source standard CI current for demonstrated commands. Isolated runtime unavailable. Other historical behavior retains its original source and must be reassessed for changed consumers.",
       "static_evidence_freshness": "historical exact ranges where present; unchanged blob",
@@ -32399,7 +32451,7 @@
       "status": "reviewed",
       "last_review_date": "2026-12-23",
       "inventory_sha": "9857a9fb7d7b2c2172e67af9125c373f62426757",
-      "inventory_date": "2026-12-26",
+      "inventory_date": "2026-12-27",
       "mode": "100644",
       "this_run_main_ranges": [],
       "this_run_verifier_ranges": [],
@@ -32493,7 +32545,7 @@
         }
       ],
       "inventory_sha": "9857a9fb7d7b2c2172e67af9125c373f62426757",
-      "inventory_date": "2026-12-26",
+      "inventory_date": "2026-12-27",
       "bytes_verified_this_run": false,
       "behavioral_evidence_freshness": "Exact source standard CI current for demonstrated commands. Isolated runtime unavailable. Other historical behavior retains its original source and must be reassessed for changed consumers.",
       "static_evidence_freshness": "historical exact ranges where present; unchanged blob",
@@ -32567,7 +32619,7 @@
       "status": "partially_reviewed",
       "last_review_date": "2026-12-23",
       "inventory_sha": "9857a9fb7d7b2c2172e67af9125c373f62426757",
-      "inventory_date": "2026-12-26",
+      "inventory_date": "2026-12-27",
       "mode": "100644",
       "this_run_main_ranges": [],
       "this_run_verifier_ranges": [],
@@ -32636,7 +32688,7 @@
       "last_review_date": "2026-12-23",
       "evidence": "2026-12-23-evaluation/reading.json",
       "checks": [],
-      "inventory_date": "2026-12-26",
+      "inventory_date": "2026-12-27",
       "audited_sha": "1d06cd49704ccb706a9994dae0589154694de1bc",
       "static_evidence_freshness": "Current for the inspected settlement-to-verdict paths.",
       "this_run_main_ranges": [],
@@ -32689,19 +32741,48 @@
       "inspection_depth": "exact static semantic source ranges",
       "line_ranges": [
         [
+          187,
+          209
+        ],
+        [
           224,
           322
+        ],
+        [
+          324,
+          351
+        ],
+        [
+          972,
+          997
         ],
         [
           1220,
           1294
         ]
       ],
-      "main_ranges": [],
+      "main_ranges": [
+        [
+          325,
+          348
+        ]
+      ],
       "verifier_a_ranges": [
+        [
+          187,
+          209
+        ],
         [
           224,
           322
+        ],
+        [
+          324,
+          351
+        ],
+        [
+          972,
+          997
         ],
         [
           1220,
@@ -32726,17 +32807,35 @@
         "causality/accounting",
         "cash settlement timing and benchmark consumers"
       ],
-      "evidence": "2026-12-23-evaluation/reading.json",
-      "audited_sha": "1d06cd49704ccb706a9994dae0589154694de1bc",
+      "evidence": "2026-12-27-research/reading.json",
+      "audited_sha": "9857a9fb7d7b2c2172e67af9125c373f62426757",
       "status": "partially_reviewed",
-      "last_review_date": "2026-12-23",
+      "last_review_date": "2026-12-27",
       "exclusion_reason": null,
       "behavioral_check": "Not executed this run; same-SHA historical CI separately linked",
       "peer_review": "Peer file-level claim at4930f9e; no per-file blob identities/exact ranges, not unioned",
       "prior_evidence_reused": true,
       "prior_ranges": [],
-      "this_run_main_ranges": [],
-      "this_run_verifier_ranges": [],
+      "this_run_main_ranges": [
+        [
+          325,
+          348
+        ]
+      ],
+      "this_run_verifier_ranges": [
+        [
+          187,
+          209
+        ],
+        [
+          324,
+          351
+        ],
+        [
+          972,
+          997
+        ]
+      ],
       "review_history": [
         {
           "date": "2026-11-02",
@@ -32906,6 +33005,33 @@
             ]
           ],
           "evidence": "2026-12-23-evaluation/reading.json"
+        },
+        {
+          "date": "2026-12-27",
+          "source_sha": "9857a9fb7d7b2c2172e67af9125c373f62426757",
+          "run_id": "2026-12-27-research",
+          "blob": "287cb6c68ae37402420bf875d47c86d79fd7b282",
+          "main_ranges": [
+            [
+              325,
+              348
+            ]
+          ],
+          "verifier_ranges": [
+            [
+              187,
+              209
+            ],
+            [
+              324,
+              351
+            ],
+            [
+              972,
+              997
+            ]
+          ],
+          "evidence": "2026-12-27-research/reading.json"
         }
       ],
       "content_history": [
@@ -32943,17 +33069,29 @@
         }
       ],
       "inventory_sha": "9857a9fb7d7b2c2172e67af9125c373f62426757",
-      "inventory_date": "2026-12-26",
-      "bytes_verified_this_run": false,
+      "inventory_date": "2026-12-27",
+      "bytes_verified_this_run": true,
       "behavioral_evidence_freshness": "Exact source standard CI current for demonstrated commands. Isolated runtime unavailable. Other historical behavior retains its original source and must be reassessed for changed consumers.",
-      "static_evidence_freshness": "Current for the inspected settlement-to-verdict paths.",
+      "static_evidence_freshness": "Current for exact reviewed research-interface scope",
       "unread_ranges": [
         [
           1,
+          186
+        ],
+        [
+          210,
           223
         ],
         [
           323,
+          323
+        ],
+        [
+          352,
+          971
+        ],
+        [
+          998,
           1219
         ]
       ],
@@ -33213,7 +33351,7 @@
         }
       ],
       "inventory_sha": "9857a9fb7d7b2c2172e67af9125c373f62426757",
-      "inventory_date": "2026-12-26",
+      "inventory_date": "2026-12-27",
       "bytes_verified_this_run": false,
       "behavioral_evidence_freshness": "Exact source standard CI current for demonstrated commands. Isolated runtime unavailable. Other historical behavior retains its original source and must be reassessed for changed consumers.",
       "static_evidence_freshness": "Current for the inspected settlement-to-verdict paths.",
@@ -33365,16 +33503,7 @@
       "peer_review": "Peer file-level claim at4930f9e; no per-file blob identities/exact ranges, not unioned",
       "prior_evidence_reused": false,
       "prior_ranges": [],
-      "this_run_main_ranges": [
-        [
-          296,
-          338
-        ],
-        [
-          411,
-          439
-        ]
-      ],
+      "this_run_main_ranges": [],
       "this_run_verifier_ranges": [],
       "review_history": [
         {
@@ -33457,8 +33586,8 @@
         }
       ],
       "inventory_sha": "9857a9fb7d7b2c2172e67af9125c373f62426757",
-      "inventory_date": "2026-12-26",
-      "bytes_verified_this_run": true,
+      "inventory_date": "2026-12-27",
+      "bytes_verified_this_run": false,
       "behavioral_evidence_freshness": "Exact source standard CI current for demonstrated commands. Isolated runtime unavailable. Other historical behavior retains its original source and must be reassessed for changed consumers.",
       "static_evidence_freshness": "Current only for exact reviewed ranges and stated consumer scope.",
       "unread_ranges": [
@@ -33498,7 +33627,7 @@
       "status": "inventoried",
       "last_review_date": null,
       "inventory_sha": "9857a9fb7d7b2c2172e67af9125c373f62426757",
-      "inventory_date": "2026-12-26",
+      "inventory_date": "2026-12-27",
       "mode": "100644",
       "this_run_main_ranges": [],
       "this_run_verifier_ranges": [],
@@ -33918,7 +34047,7 @@
         }
       ],
       "inventory_sha": "9857a9fb7d7b2c2172e67af9125c373f62426757",
-      "inventory_date": "2026-12-26",
+      "inventory_date": "2026-12-27",
       "bytes_verified_this_run": false,
       "behavioral_evidence_freshness": "Exact source standard CI current for demonstrated commands. Isolated runtime unavailable. Other historical behavior retains its original source and must be reassessed for changed consumers.",
       "static_evidence_freshness": "Current for the inspected settlement-to-verdict paths.",
@@ -34037,7 +34166,7 @@
       "last_review_date": "2026-12-16",
       "evidence": "2026-12-16-evaluation/reading.json",
       "checks": [],
-      "inventory_date": "2026-12-26",
+      "inventory_date": "2026-12-27",
       "audited_sha": "1d06cd49704ccb706a9994dae0589154694de1bc",
       "static_evidence_freshness": "Current only for exact reviewed ranges and stated consumer scope.",
       "this_run_main_ranges": [],
@@ -34293,7 +34422,7 @@
         }
       ],
       "inventory_sha": "9857a9fb7d7b2c2172e67af9125c373f62426757",
-      "inventory_date": "2026-12-26",
+      "inventory_date": "2026-12-27",
       "bytes_verified_this_run": false,
       "behavioral_evidence_freshness": "Exact source standard CI current for demonstrated commands. Isolated runtime unavailable. Other historical behavior retains its original source and must be reassessed for changed consumers.",
       "static_evidence_freshness": "Current for the inspected settlement-to-verdict paths.",
@@ -34339,7 +34468,7 @@
       "component": "workspace",
       "category": "test",
       "line_count": 411,
-      "inventory_date": "2026-12-26",
+      "inventory_date": "2026-12-27",
       "inventory_sha": "9857a9fb7d7b2c2172e67af9125c373f62426757",
       "bytes_verified_this_run": false,
       "line_ranges": [],
@@ -34395,8 +34524,8 @@
       "path": "tests/test_check_dist_license.py",
       "content_identity": "4992be2537063916c7ac32f5bc8254fb4d7f6984",
       "inventory_sha": "9857a9fb7d7b2c2172e67af9125c373f62426757",
-      "inventory_date": "2026-12-26",
-      "bytes_verified_this_run": true,
+      "inventory_date": "2026-12-27",
+      "bytes_verified_this_run": false,
       "this_run_main_ranges": [],
       "this_run_verifier_ranges": [],
       "unread_ranges": [
@@ -34554,7 +34683,7 @@
       "last_review_date": "2026-12-18",
       "evidence": "2026-12-18-engineering/reading.json",
       "checks": [],
-      "inventory_date": "2026-12-26",
+      "inventory_date": "2026-12-27",
       "audited_sha": "1d06cd49704ccb706a9994dae0589154694de1bc",
       "static_evidence_freshness": "Current only for exact reviewed ranges and stated consumer scope.",
       "this_run_main_ranges": [],
@@ -34646,7 +34775,7 @@
         }
       ],
       "inventory_sha": "9857a9fb7d7b2c2172e67af9125c373f62426757",
-      "inventory_date": "2026-12-26",
+      "inventory_date": "2026-12-27",
       "bytes_verified_this_run": false,
       "behavioral_evidence_freshness": "Exact source standard CI current for demonstrated commands. Isolated runtime unavailable. Other historical behavior retains its original source and must be reassessed for changed consumers.",
       "static_evidence_freshness": "historical exact ranges where present; unchanged blob",
@@ -34706,26 +34835,8 @@
           654
         ]
       ],
-      "this_run_main_ranges": [
-        [
-          95,
-          132
-        ],
-        [
-          154,
-          175
-        ]
-      ],
-      "this_run_verifier_ranges": [
-        [
-          66,
-          132
-        ],
-        [
-          135,
-          175
-        ]
-      ],
+      "this_run_main_ranges": [],
+      "this_run_verifier_ranges": [],
       "review_history": [
         {
           "date": "2026-11-02",
@@ -35076,8 +35187,8 @@
         }
       ],
       "inventory_sha": "9857a9fb7d7b2c2172e67af9125c373f62426757",
-      "inventory_date": "2026-12-26",
-      "bytes_verified_this_run": true,
+      "inventory_date": "2026-12-27",
+      "bytes_verified_this_run": false,
       "behavioral_evidence_freshness": "Exact source standard CI current for demonstrated commands. Isolated runtime unavailable. Other historical behavior retains its original source and must be reassessed for changed consumers.",
       "static_evidence_freshness": "Current for the inspected settlement-to-verdict paths.",
       "unread_ranges": [],
@@ -35169,7 +35280,7 @@
         }
       ],
       "inventory_sha": "9857a9fb7d7b2c2172e67af9125c373f62426757",
-      "inventory_date": "2026-12-26",
+      "inventory_date": "2026-12-27",
       "bytes_verified_this_run": false,
       "behavioral_evidence_freshness": "Exact source standard CI current for demonstrated commands. Isolated runtime unavailable. Other historical behavior retains its original source and must be reassessed for changed consumers.",
       "static_evidence_freshness": "current for the exact reviewed ranges and traced consumers",
@@ -35447,7 +35558,7 @@
         }
       ],
       "inventory_sha": "9857a9fb7d7b2c2172e67af9125c373f62426757",
-      "inventory_date": "2026-12-26",
+      "inventory_date": "2026-12-27",
       "bytes_verified_this_run": false,
       "behavioral_evidence_freshness": "Exact source standard CI current for demonstrated commands. Isolated runtime unavailable. Other historical behavior retains its original source and must be reassessed for changed consumers.",
       "static_evidence_freshness": "Current for the inspected settlement-to-verdict paths.",
@@ -35484,7 +35595,7 @@
       "prior_ranges": [],
       "prior_evidence_reused": false,
       "inventory_sha": "9857a9fb7d7b2c2172e67af9125c373f62426757",
-      "inventory_date": "2026-12-26",
+      "inventory_date": "2026-12-27",
       "mode": "100644",
       "this_run_main_ranges": [],
       "this_run_verifier_ranges": [],
@@ -35529,7 +35640,7 @@
       "last_review_date": null,
       "evidence": "2026-12-12-performance/evidence.json",
       "checks": [],
-      "inventory_date": "2026-12-26",
+      "inventory_date": "2026-12-27",
       "audited_sha": null,
       "static_evidence_freshness": "prior changed content historical",
       "this_run_main_ranges": [],
@@ -35584,7 +35695,7 @@
         }
       ],
       "inventory_sha": "9857a9fb7d7b2c2172e67af9125c373f62426757",
-      "inventory_date": "2026-12-26",
+      "inventory_date": "2026-12-27",
       "bytes_verified_this_run": false,
       "behavioral_evidence_freshness": "Exact source standard CI current for demonstrated commands. Isolated runtime unavailable. Other historical behavior retains its original source and must be reassessed for changed consumers.",
       "static_evidence_freshness": "historical exact ranges where present; unchanged blob",
@@ -35658,9 +35769,9 @@
       "tests/type_checks/check_closed_sets.py"
     ]
   },
-  "run_id": "2026-12-26-performance",
-  "scope_note": "Pinned source inventory and exact static comparator/lineage ranges. Five changed blob identities reset their current semantic ranges conservatively.",
-  "current_run_new_cumulative_semantic_lines": 112,
+  "run_id": "2026-12-27-research",
+  "scope_note": "Rechecked unchanged tracked identities. Scoped research feasibility and common validation source ranges. No product execution and no discretionary defect-yield denominator.",
+  "current_run_new_cumulative_semantic_lines": 156,
   "external_runner_scope": "Runner is a tracked part of this source revision; November 11 run checked a distinct source and runner checkout.",
   "current_component_summary": {
     "audit_runner": {
@@ -35669,8 +35780,8 @@
       "inventoried": 9
     },
     "workspace": {
-      "partially_reviewed": 11,
-      "reviewed": 16,
+      "partially_reviewed": 10,
+      "reviewed": 17,
       "inventoried": 17,
       "unreviewed": 2,
       "checked_automatically": 1
@@ -35700,22 +35811,27 @@
     },
     "evaluation": {
       "inventoried": 3,
-      "partially_reviewed": 14,
-      "reviewed": 11,
+      "partially_reviewed": 13,
+      "reviewed": 12,
       "checked_automatically": 1
     }
   },
   "current_per_file_ci_coverage_source": "https://github.com/sasasqt/invest/actions/runs/49475065589/job/152304529298",
   "today_counts": {
     "tracked_files": 170,
-    "changed_paths": 5,
+    "changed_paths": 0,
     "new_paths": 0,
     "removed_paths": 0,
-    "known_unread_lines": 32798,
-    "unread_paths": 103,
+    "known_unread_lines": 32642,
+    "unread_paths": 101,
     "unknown_line_counts": 5,
-    "new_semantic_lines": 112,
-    "helper_scope_lines": 1235,
-    "helper_overlap_lines": 739
+    "new_semantic_lines": 156,
+    "helper_scope_lines": 1383,
+    "helper_overlap_lines": 396
+  },
+  "research_feasibility_reading": {
+    "main_scope_lines": 564,
+    "helper_scope_lines": 1383,
+    "overlap": 396
   }
 }

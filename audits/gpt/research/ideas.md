@@ -44,3 +44,7 @@ Zero experiments declared or attempted today; no real data accessed. Existing GA
 #### 20 December 2026
 
 **GA-2026-11-15-1 revision 3** adds a same-marginal joint-order drawdown stress and descriptive paired loss contrast. The policy and its earlier guardrails remain the baseline. P23/P24 inform design only. No prototype or historical data check ran. [Scouting](scouting-2026-12-20.md) · [Definition](../2026-12-20-research/paired-drawdown-specification.json)
+
+#### 27 December 2026
+
+**GA-2026-12-27-1** · Signed fixed-intent implementation shortfall under capped or rejected orders. **Specified, unexecuted.** P25 isolates the signed opportunity term. P26 excludes it from its empirical executed-only estimator. Two equally clipped fills can produce different shortfalls with the same fill record and booked charges. No published or repository trading effect inferred. [Scouting](scouting-2026-12-27.md) · [Definition](../2026-12-27-research/shortfall-specification.json)

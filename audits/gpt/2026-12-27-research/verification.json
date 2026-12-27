@@ -1,0 +1,83 @@
+{
+  "date": "2026-12-27",
+  "run_id": "2026-12-27-research",
+  "source": "9857a9fb7d7b2c2172e67af9125c373f62426757",
+  "helper_count": 1,
+  "verifier_b_count": 0,
+  "records": [
+    {
+      "id": "GA-2026-12-27-1",
+      "source_sha": "9857a9fb7d7b2c2172e67af9125c373f62426757",
+      "tree": "409cc845bc06cf34e3ba9cfad6597a0bd334b303",
+      "kind": "research diagnostic feasibility",
+      "evidence_tier": "primary literature, static feasibility and independent hand arithmetic",
+      "severity": "research only; no verified repository defect",
+      "initial_main": "Keep a fixed-intent attribution specification. Current default reporting loses pre-cap request quantity.",
+      "independent": "Keep the diagnostic; independently derived 58 vs 74 with equal fills and a signed sell control. Mark no-bar Q unavailable where size cannot be defined.",
+      "controls": {
+        "main_values": [
+          688,
+          388,
+          -512,
+          1000,
+          null,
+          0,
+          null,
+          -672,
+          688
+        ],
+        "independent_values": [
+          58,
+          74,
+          80,
+          -54
+        ],
+        "runtime_repeats": 0,
+        "formula_reconciled_by_marked_pnl": true
+      },
+      "checked_siblings": [
+        "https://github.com/sasasqt/invest/blob/9857a9fb7d7b2c2172e67af9125c373f62426757/strategy-evaluation/src/invest_evaluation/engine.py#L217-L243",
+        "https://github.com/sasasqt/invest/blob/9857a9fb7d7b2c2172e67af9125c373f62426757/strategy-evaluation/src/invest_evaluation/engine.py#L448-L529",
+        "https://github.com/sasasqt/invest/blob/9857a9fb7d7b2c2172e67af9125c373f62426757/strategy-evaluation/src/invest_evaluation/engine.py#L537-L598",
+        "https://github.com/sasasqt/invest/blob/9857a9fb7d7b2c2172e67af9125c373f62426757/strategy-evaluation/src/invest_evaluation/engine.py#L685-L727",
+        "https://github.com/sasasqt/invest/blob/9857a9fb7d7b2c2172e67af9125c373f62426757/strategy-evaluation/src/invest_evaluation/engine.py#L811-L846",
+        "https://github.com/sasasqt/invest/blob/9857a9fb7d7b2c2172e67af9125c373f62426757/strategy-evaluation/src/invest_evaluation/cli.py#L254-L265",
+        "https://github.com/sasasqt/invest/blob/9857a9fb7d7b2c2172e67af9125c373f62426757/strategy-evaluation/src/invest_evaluation/reporting.py#L28-L61",
+        "https://github.com/sasasqt/invest/blob/9857a9fb7d7b2c2172e67af9125c373f62426757/strategy-evaluation/tests/test_engine.py#L325-L348",
+        "https://github.com/sasasqt/invest/blob/9857a9fb7d7b2c2172e67af9125c373f62426757/strategy-evaluation/src/invest_evaluation/quantiles.py#L272-L322"
+      ],
+      "related_ids": [
+        "GA-2026-10-31-3",
+        "GA-2026-11-15-1",
+        "IS-2026-10-10-1"
+      ],
+      "duplicates_found": [],
+      "authoritative_sources": [
+        "https://faculty.haas.berkeley.edu/hender/chapter_ELOv5.pdf",
+        "https://www.tandfonline.com/doi/pdf/10.1080/1351847X.2025.2558117"
+      ],
+      "confidence": "High for algebra and saved carrier scope; proposed engine capture and data availability unverified.",
+      "closing": "Checked the planner, its result and the artifact writer. Reviewer 1 additionally checked quantiles after crossover: it publishes membership scores, ranks and daily returns, with no linked intended share quantity. Prioritize a qualified pre-cap request capture; missing-mark/end-of-window behavior; and cutoff attribution across intervening decisions.",
+      "reversal": "A report with independently documented signed order quantity and consistent dated marks, or a separately verified exact replay that derives those quantities, would change observability.",
+      "actual_model": null,
+      "actual_effort": null
+    },
+    {
+      "id": "P26-full-residual-transfer",
+      "kind": "research drop",
+      "decision": "drop direct transfer",
+      "reviewer_1": "Executed-trades sample omits residual term.",
+      "verifier_a": "Agrees. Filled-only statistic needs matched external/reference marks; open against same open is modeled charges.",
+      "counterfactual": "Complete intended and unfilled transactions with valid marks and extraction provenance."
+    },
+    {
+      "id": "shortfall-cost-summary-proxy",
+      "kind": "research drop",
+      "decision": "drop as complete estimator",
+      "reviewer_1": "Equal fill and fees cannot distinguish changed Q.",
+      "verifier_a": "Independent paired control returns 58 vs 74 from the same fill.",
+      "counterfactual": "Verified full intent has zero residual, or Q and mark are independently identified."
+    }
+  ],
+  "no_product_execution": true
+}

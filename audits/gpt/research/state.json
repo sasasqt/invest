@@ -1,11 +1,11 @@
 {
   "schema_version": 1,
-  "run_id": "2026-12-20-research",
-  "search_cutoff": "2026-12-20",
-  "search_range": "14–20 December targeted search plus foundational and contradictory primary sources",
-  "papers_screened": 2,
-  "primary_bibliographies_verified": 2,
-  "qualified_new_explicit_queue_candidates": 0,
+  "run_id": "2026-12-27-research",
+  "search_cutoff": "2026-12-27",
+  "search_range": "21–27 December targeted search plus foundational and contradictory primary sources",
+  "papers_screened": 3,
+  "primary_bibliographies_verified": 3,
+  "qualified_new_explicit_queue_candidates": 1,
   "experiments_run": 0,
   "planned_minutes": 70,
   "actual_exclusive_minutes": null,
@@ -101,6 +101,15 @@
       "item": "GA-2026-11-15-1",
       "evidence": "../2026-12-20-research/verification.json",
       "resolution": "Two independent hand falsifiers and exact report mapping separate dependence-sensitive descriptive drawdown from marginal and single-run inference."
+    },
+    {
+      "id": "ADV-2026-12-27-1",
+      "date": "2026-12-27",
+      "bucket": "exploration",
+      "item": "GA-2026-12-27-1",
+      "evidence": "../2026-12-27-research/verification.json",
+      "question": "Can the saved fill and modeled cost establish fixed-intent shortfall under partial execution?",
+      "resolution": "No. Primary-source decomposition, pinned emitter and independent marked-cash controls distinguish identical fills with distinct missed quantities. No product behavior measured."
     }
   ],
   "rates_advances_per_hour": {
@@ -111,19 +120,8 @@
     "exploitation": 60,
     "exploration": 40
   },
-  "reason": "Exclusive per-category hours remain unknown across the four eligible comparable research visits.",
+  "reason": "Exclusive per-category time unavailable across the four comparable research visits.",
   "last_four_completed_runs": [
-    {
-      "date": "2026-11-29",
-      "run_id": "GA-2026-11-29-research",
-      "source_sha": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6",
-      "search_cutoff": "2026-11-29",
-      "advances": [
-        "ADV-2026-11-29-1"
-      ],
-      "exclusive_minutes": null,
-      "scouting": "bounded specification complete; no experiments"
-    },
     {
       "date": "2026-12-06",
       "run_id": "197ab679-85c0-8322-a8a1-ad63690e562b",
@@ -158,6 +156,17 @@
       ],
       "exclusive_minutes": null,
       "scouting": "bounded literature, pinned static and independent arithmetic complete; qualified experiments pending"
+    },
+    {
+      "date": "2026-12-27",
+      "run_id": "2026-12-27-research",
+      "source_sha": "9857a9fb7d7b2c2172e67af9125c373f62426757",
+      "search_cutoff": "2026-12-27",
+      "advances": [
+        "ADV-2026-12-27-1"
+      ],
+      "exclusive_minutes": null,
+      "scouting": "bounded literature, pinned static mapping and independent hand arithmetic complete; qualified experiment pending"
     }
   ],
   "queued_ids": [
@@ -166,17 +175,18 @@
     "GA-2026-11-15-1",
     "GA-2026-11-22-1",
     "GA-2026-11-29-1",
-    "GA-2026-12-13-1"
+    "GA-2026-12-13-1",
+    "GA-2026-12-27-1"
   ],
   "query_history": "queries.jsonl",
   "source_history": "papers.jsonl",
-  "seed_draw": "79484db0dd2c69bf236c935c429bc0b38633b8c02821b1108c92c6c3a8502d44",
+  "seed_draw": "35aa871066443384e588a813961af21696e548ecb436ab6e99a17e56e3a1d868",
   "preexisting_unpublished_leads": [
     "cohort accounting",
     "lineage balancing",
     "VIX-gated reversal"
   ],
-  "experiments_status": "No run; existing buffer diagnostic revision extended.",
+  "experiments_status": "Declared, zero trials run. Existing research queue retained.",
   "history": [
     {
       "run_id": "GA-2026-10-31T001744Z",
@@ -234,32 +244,46 @@
       "exclusive_minutes": null,
       "scouting": "bounded literature, pinned static and independent arithmetic complete; qualified experiments pending",
       "evidence": "../2026-12-20-research/evidence.json"
+    },
+    {
+      "date": "2026-12-27",
+      "run_id": "2026-12-27-research",
+      "source_sha": "9857a9fb7d7b2c2172e67af9125c373f62426757",
+      "search_cutoff": "2026-12-27",
+      "advances": [
+        "ADV-2026-12-27-1"
+      ],
+      "exclusive_minutes": null,
+      "scouting": "bounded literature, pinned static mapping and independent hand arithmetic complete; qualified experiment pending",
+      "evidence": "../2026-12-27-research/evidence.json"
     }
   ],
   "new_advances": [
     {
-      "id": "ADV-2026-12-20-1",
+      "id": "ADV-2026-12-27-1",
+      "date": "2026-12-27",
       "bucket": "exploration",
-      "item": "GA-2026-11-15-1",
-      "evidence": "../2026-12-20-research/verification.json",
-      "resolution": "Two independent hand falsifiers and exact report mapping separate dependence-sensitive descriptive drawdown from marginal and single-run inference."
+      "item": "GA-2026-12-27-1",
+      "evidence": "../2026-12-27-research/verification.json",
+      "question": "Can the saved fill and modeled cost establish fixed-intent shortfall under partial execution?",
+      "resolution": "No. Primary-source decomposition, pinned emitter and independent marked-cash controls distinguish identical fills with distinct missed quantities. No product behavior measured."
     }
   ],
-  "topic_draw": "serial dependence in strategy drawdowns",
+  "topic_draw": "implementation shortfall",
   "peer_research": "29 November peer report historical; no directly matching idea verified",
   "research_envelope": {
-    "first": "2026-12-20T02:03:06Z",
-    "last": "2026-12-20T02:13:03+00:00",
+    "first": "2026-12-27T01:59:27.486751Z",
+    "last": "2026-12-27T02:08:42+00:00",
     "exclusive_category_seconds": null
   },
   "primary_method_reads": 2,
   "deep_primary_method_reads": 2,
   "daily_id_allocation": {
-    "date": "2026-12-13",
+    "date": "2026-12-27",
     "allocated": [
-      "GA-2026-12-13-1"
+      "GA-2026-12-27-1"
     ],
-    "scope": "shared GA sequence; new research-only specification, dedup against exact own and peer records; no new findings/main recommendation IDs",
+    "scope": "shared GA sequence, research queue only",
     "next_sequence": 2
   }
 }

@@ -341,3 +341,7 @@ The peer report is 26 calendar days old and based on earlier main. No exact-rang
 | Peer scope | Verdict | Reason |
 |---|---|---|
 | 29 November packaging/runtime-origin observations | Cannot check current isolated runtime origins | The original observations concern an earlier source and command environment. Today’s reviewed workflow and newly inspected exact-source standard CI provide no qualification for actual synth-S origins. No comparable peer coverage denominator or candidate-level disagreement in today’s bounded question. [Peer report](https://github.com/sasasqt/invest/blob/4f1a834c1ad92d9248b6fab13b3f7374189ee520/audits/claude/2026-11-29.md) · [Evidence](2026-12-26-performance/evidence.json) |
+
+#### 27 December 2026 · Research cross-check
+
+Peer head `4f1a834c1ad92d9248b6fab13b3f7374189ee520` still points to a 29 November report on `c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6`. The available report, findings, recommendations and cross-check were screened for fixed-intent residual attribution. No counterpart found in the accessible scope. Private peer stores and compatible exact range union are unavailable. [Today's evidence](2026-12-27-research/evidence.json)
