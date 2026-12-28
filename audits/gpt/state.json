@@ -56,12 +56,14 @@
       "evidence": "2026-12-28-data/evidence.json"
     },
     "report": {
-      "status": "prepared",
-      "evidence": "2026-12-28.md"
+      "status": "done",
+      "evidence": "2026-12-28.md",
+      "commit": "20ef29ff9c019869e90446b4e78637b74daa11cf"
     },
     "publication": {
-      "status": "prepared",
-      "evidence": "2026-12-28-data/publication.json"
+      "status": "published_verified",
+      "evidence": "2026-12-28-data/publication.json",
+      "verified_commit": "20ef29ff9c019869e90446b4e78637b74daa11cf"
     }
   },
   "status": "Bounded independent static review and projected controls complete; untouched product acceptance blocked. Audit incomplete.",
@@ -4204,7 +4206,9 @@
       "next": "After qualification, run unchanged-main CSV/SQLite/typed-Parquet reader and both CLI acceptance cases in 2026-12-28-data/acceptance.json. Compare refusal before outputs, matched omitted versus finite-zero controls, and artifact lineage. If the qualification blocker is unchanged, advance the oldest feasible uncovered data boundary, prioritizing the SQLite logical numeric and fundamentals siblings.",
       "research_ids": [],
       "prepared_utc": "2026-12-28T02:11:53+00:00",
-      "publication_status": "prepared"
+      "publication_status": "published_verified",
+      "publication_commit": "20ef29ff9c019869e90446b4e78637b74daa11cf",
+      "completed_utc": "2026-12-28T02:12:48.394Z"
     }
   ],
   "latest_current_run_evidence": "2026-12-28-data/evidence.json",
@@ -19995,7 +19999,9 @@
           "integration"
         ],
         "next": "After qualification, run unchanged-main CSV/SQLite/typed-Parquet reader and both CLI acceptance cases in 2026-12-28-data/acceptance.json. Compare refusal before outputs, matched omitted versus finite-zero controls, and artifact lineage. If the qualification blocker is unchanged, advance the oldest feasible uncovered data boundary, prioritizing the SQLite logical numeric and fundamentals siblings.",
-        "research_ids": []
+        "research_ids": [],
+        "publication_commit": "20ef29ff9c019869e90446b4e78637b74daa11cf",
+        "completed_utc": "2026-12-28T02:12:48.394Z"
       }
     ],
     "shared_controls": {
@@ -20248,13 +20254,14 @@
     "current_unread_paths": 69
   },
   "prepared_utc": "2026-12-28T02:11:53+00:00",
-  "elapsed_wall_seconds_from_supplied_run_context": 631,
+  "elapsed_wall_seconds_from_supplied_run_context": 686,
   "elapsed_clock_limitation": "Wall-clock difference from scheduled run start; not exclusive model/tool CPU.",
   "delivery_observation": {
     "date": "2026-12-28",
     "source_sha": "9857a9fb7d7b2c2172e67af9125c373f62426757",
     "outcome": "pinned main, report prepared",
-    "evidence": "2026-12-28-data/evidence.json"
+    "evidence": "2026-12-28-data/evidence.json",
+    "main_at_verification": "9857a9fb7d7b2c2172e67af9125c373f62426757"
   },
   "prior_run_snapshots": [
     {
@@ -23313,7 +23320,7 @@
     "model": null,
     "effort": null,
     "peer_sha": "4f1a834c1ad92d9248b6fab13b3f7374189ee520",
-    "publication_status": "prepared",
+    "publication_status": "published_verified",
     "scope_counts": {
       "tracked_files": 170,
       "changed_paths": 0,
@@ -23325,7 +23332,10 @@
       "new_semantic_lines": 446,
       "helper_scope_lines": 4288,
       "helper_overlap_lines": 700
-    }
+    },
+    "publication_receipt": "2026-12-28-data/publication.json",
+    "verified_report_commit": "20ef29ff9c019869e90446b4e78637b74daa11cf",
+    "completed_utc": "2026-12-28T02:12:48.394Z"
   },
   "publication_history": [
     {
@@ -26762,12 +26772,135 @@
         "audits/gpt/validation.csv": "6aa861ff3c1ba117fa7d3b3e9ba7f336dd397624",
         "audits/gpt/weekly-2026-W52.md": "50db81b8e789c21c4905dad5decb6d09ddd5545d"
       }
+    },
+    {
+      "date": "2026-12-28",
+      "run_id": "2026-12-28-data",
+      "task_run_id": "a8667be4-97b8-8330-b91f-45d373260cc8",
+      "status": "published_verified",
+      "branch": "gpt/repo-audits",
+      "report_commit": "20ef29ff9c019869e90446b4e78637b74daa11cf",
+      "report_url": "https://github.com/sasasqt/invest/blob/20ef29ff9c019869e90446b4e78637b74daa11cf/audits/gpt/2026-12-28.md",
+      "evidence_url": "https://github.com/sasasqt/invest/blob/20ef29ff9c019869e90446b4e78637b74daa11cf/audits/gpt/2026-12-28-data/evidence.json",
+      "parent": "678132ae86b7421645dd03abca653aec8e9082c0",
+      "tree": "82f92e8069446cbd4cb2b75af565558cbb973f93",
+      "started_checkpoint_commit": "678132ae86b7421645dd03abca653aec8e9082c0",
+      "verified_utc": "2026-12-28T02:12:48.394Z",
+      "elapsed_seconds_from_supplied_start": 686,
+      "audited_sha": "9857a9fb7d7b2c2172e67af9125c373f62426757",
+      "source_final": "9857a9fb7d7b2c2172e67af9125c373f62426757",
+      "changed_paths": [
+        "audits/gpt/2026-12-28-data/acceptance.json",
+        "audits/gpt/2026-12-28-data/evidence.json",
+        "audits/gpt/2026-12-28-data/methods.json",
+        "audits/gpt/2026-12-28-data/null-model.json",
+        "audits/gpt/2026-12-28-data/nullable_score_reference.py",
+        "audits/gpt/2026-12-28-data/reading.json",
+        "audits/gpt/2026-12-28-data/reviewer1-initial.md",
+        "audits/gpt/2026-12-28-data/reviewer2-blind.md",
+        "audits/gpt/2026-12-28-data/reviewer2-crossover.md",
+        "audits/gpt/2026-12-28-data/verification.json",
+        "audits/gpt/2026-12-28.md",
+        "audits/gpt/checkpoint.json",
+        "audits/gpt/coverage-map.json",
+        "audits/gpt/coverage-map.md",
+        "audits/gpt/coverage.csv",
+        "audits/gpt/cross-check.md",
+        "audits/gpt/exploration.json",
+        "audits/gpt/findings.json",
+        "audits/gpt/findings.md",
+        "audits/gpt/state.json",
+        "audits/gpt/validation.csv"
+      ],
+      "verified_blobs": {
+        "audits/gpt/2026-12-28-data/acceptance.json": "88a35a1a4fd3fb2c59fb3c565637960d585b1c76",
+        "audits/gpt/2026-12-28-data/evidence.json": "f1e5059bc0e8e17f844609ac1fa1d47cee0a3005",
+        "audits/gpt/2026-12-28-data/methods.json": "014f424552fa96c65903060777bfa478119834d4",
+        "audits/gpt/2026-12-28-data/null-model.json": "47680a8101e6bbc1276cb2cca95e3c3ebca3ddbe",
+        "audits/gpt/2026-12-28-data/nullable_score_reference.py": "b0a92914fd98b69a76fb39931caddcc576f9c112",
+        "audits/gpt/2026-12-28-data/reading.json": "c5b29098e7611638e4b6e7ace502ea96aedfdc06",
+        "audits/gpt/2026-12-28-data/reviewer1-initial.md": "5368a321256d93ac2afbc3ed85bd146c11ef8c49",
+        "audits/gpt/2026-12-28-data/reviewer2-blind.md": "e85550c61703269cacc6cdf2030379a81a38a477",
+        "audits/gpt/2026-12-28-data/reviewer2-crossover.md": "3945da38d9fa9f5c53d887c4a5a383baa4715066",
+        "audits/gpt/2026-12-28-data/verification.json": "09706bbd95f344740b467d7082c55ec052b1c92d",
+        "audits/gpt/2026-12-28.md": "b7a09d349c392757e3b9865dd48af501a436b7b9",
+        "audits/gpt/checkpoint.json": "9efc0a54343055a5dfd1461900fc1455153b95c5",
+        "audits/gpt/coverage-map.json": "d74090659b146e4524e1760dc070fd7e836db22b",
+        "audits/gpt/coverage-map.md": "9240f0c4dffad1875bc7c7a5535504a5af4dde15",
+        "audits/gpt/coverage.csv": "44e44be5fee8649719b9d0b3eba36d3566904e40",
+        "audits/gpt/cross-check.md": "20856c732d0a5a631fce5927d847af37b9013016",
+        "audits/gpt/exploration.json": "6813142ad09d351170fb8506a054b3f90bb945b7",
+        "audits/gpt/findings.json": "014041f1bc530099cb7e575806e0da81d2556b86",
+        "audits/gpt/findings.md": "5c289ad2711d227fccb5b3d383252b1afffdc1b9",
+        "audits/gpt/state.json": "9efc0a54343055a5dfd1461900fc1455153b95c5",
+        "audits/gpt/validation.csv": "e79d286824edabef3aea08cb695b5efc8e738cda"
+      },
+      "receipt_followup": "Normalize the structured acceptance and verification records to the pinned universe field name end_date."
     }
   ],
   "publication_current_run": {
-    "status": "prepared",
-    "report": "2026-12-28.md",
-    "evidence": "2026-12-28-data/evidence.json"
+    "date": "2026-12-28",
+    "run_id": "2026-12-28-data",
+    "task_run_id": "a8667be4-97b8-8330-b91f-45d373260cc8",
+    "status": "published_verified",
+    "branch": "gpt/repo-audits",
+    "report_commit": "20ef29ff9c019869e90446b4e78637b74daa11cf",
+    "report_url": "https://github.com/sasasqt/invest/blob/20ef29ff9c019869e90446b4e78637b74daa11cf/audits/gpt/2026-12-28.md",
+    "evidence_url": "https://github.com/sasasqt/invest/blob/20ef29ff9c019869e90446b4e78637b74daa11cf/audits/gpt/2026-12-28-data/evidence.json",
+    "parent": "678132ae86b7421645dd03abca653aec8e9082c0",
+    "tree": "82f92e8069446cbd4cb2b75af565558cbb973f93",
+    "started_checkpoint_commit": "678132ae86b7421645dd03abca653aec8e9082c0",
+    "verified_utc": "2026-12-28T02:12:48.394Z",
+    "elapsed_seconds_from_supplied_start": 686,
+    "audited_sha": "9857a9fb7d7b2c2172e67af9125c373f62426757",
+    "source_final": "9857a9fb7d7b2c2172e67af9125c373f62426757",
+    "changed_paths": [
+      "audits/gpt/2026-12-28-data/acceptance.json",
+      "audits/gpt/2026-12-28-data/evidence.json",
+      "audits/gpt/2026-12-28-data/methods.json",
+      "audits/gpt/2026-12-28-data/null-model.json",
+      "audits/gpt/2026-12-28-data/nullable_score_reference.py",
+      "audits/gpt/2026-12-28-data/reading.json",
+      "audits/gpt/2026-12-28-data/reviewer1-initial.md",
+      "audits/gpt/2026-12-28-data/reviewer2-blind.md",
+      "audits/gpt/2026-12-28-data/reviewer2-crossover.md",
+      "audits/gpt/2026-12-28-data/verification.json",
+      "audits/gpt/2026-12-28.md",
+      "audits/gpt/checkpoint.json",
+      "audits/gpt/coverage-map.json",
+      "audits/gpt/coverage-map.md",
+      "audits/gpt/coverage.csv",
+      "audits/gpt/cross-check.md",
+      "audits/gpt/exploration.json",
+      "audits/gpt/findings.json",
+      "audits/gpt/findings.md",
+      "audits/gpt/state.json",
+      "audits/gpt/validation.csv"
+    ],
+    "verified_blobs": {
+      "audits/gpt/2026-12-28-data/acceptance.json": "88a35a1a4fd3fb2c59fb3c565637960d585b1c76",
+      "audits/gpt/2026-12-28-data/evidence.json": "f1e5059bc0e8e17f844609ac1fa1d47cee0a3005",
+      "audits/gpt/2026-12-28-data/methods.json": "014f424552fa96c65903060777bfa478119834d4",
+      "audits/gpt/2026-12-28-data/null-model.json": "47680a8101e6bbc1276cb2cca95e3c3ebca3ddbe",
+      "audits/gpt/2026-12-28-data/nullable_score_reference.py": "b0a92914fd98b69a76fb39931caddcc576f9c112",
+      "audits/gpt/2026-12-28-data/reading.json": "c5b29098e7611638e4b6e7ace502ea96aedfdc06",
+      "audits/gpt/2026-12-28-data/reviewer1-initial.md": "5368a321256d93ac2afbc3ed85bd146c11ef8c49",
+      "audits/gpt/2026-12-28-data/reviewer2-blind.md": "e85550c61703269cacc6cdf2030379a81a38a477",
+      "audits/gpt/2026-12-28-data/reviewer2-crossover.md": "3945da38d9fa9f5c53d887c4a5a383baa4715066",
+      "audits/gpt/2026-12-28-data/verification.json": "09706bbd95f344740b467d7082c55ec052b1c92d",
+      "audits/gpt/2026-12-28.md": "b7a09d349c392757e3b9865dd48af501a436b7b9",
+      "audits/gpt/checkpoint.json": "9efc0a54343055a5dfd1461900fc1455153b95c5",
+      "audits/gpt/coverage-map.json": "d74090659b146e4524e1760dc070fd7e836db22b",
+      "audits/gpt/coverage-map.md": "9240f0c4dffad1875bc7c7a5535504a5af4dde15",
+      "audits/gpt/coverage.csv": "44e44be5fee8649719b9d0b3eba36d3566904e40",
+      "audits/gpt/cross-check.md": "20856c732d0a5a631fce5927d847af37b9013016",
+      "audits/gpt/exploration.json": "6813142ad09d351170fb8506a054b3f90bb945b7",
+      "audits/gpt/findings.json": "014041f1bc530099cb7e575806e0da81d2556b86",
+      "audits/gpt/findings.md": "5c289ad2711d227fccb5b3d383252b1afffdc1b9",
+      "audits/gpt/state.json": "9efc0a54343055a5dfd1461900fc1455153b95c5",
+      "audits/gpt/validation.csv": "e79d286824edabef3aea08cb695b5efc8e738cda"
+    },
+    "receipt_followup": "Normalize the structured acceptance and verification records to the pinned universe field name end_date."
   },
   "remaining_work_current_visit": [
     "After qualification, run unchanged-main CSV/SQLite/typed-Parquet reader and both CLI acceptance cases in 2026-12-28-data/acceptance.json. Compare refusal before outputs, matched omitted versus finite-zero controls, and artifact lineage. If the qualification blocker is unchanged, advance the oldest feasible uncovered data boundary, prioritizing the SQLite logical numeric and fundamentals siblings."
@@ -26863,7 +26996,7 @@
       "new_product_runs": 0
     }
   ],
-  "completed_utc": "2026-12-27T02:09:36Z",
+  "completed_utc": "2026-12-28T02:12:48.394Z",
   "current_standard_ci": {
     "status": "passed original exact-source standard CI",
     "source_sha": "9857a9fb7d7b2c2172e67af9125c373f62426757",

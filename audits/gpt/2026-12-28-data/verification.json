@@ -352,7 +352,7 @@
       "kind": "overbroad correction",
       "disposition": "dropped",
       "reviewer_1": "Rejecting every nullable declaration/dropping every null row would change valid universe and key/date behavior.",
-      "reviewer_2": "Preserve nullable effective_to and distinguish null payloads from broader declarations populated with finite values.",
+      "reviewer_2": "Preserve nullable end_date and distinguish null payloads from broader declarations populated with finite values.",
       "severity": "Regression risk if applied globally",
       "confidence": "high for pinned contract",
       "counterfactual": "An authoritative revised contract and migration with verified compatibility could support a scoped declared-schema tightening.",
