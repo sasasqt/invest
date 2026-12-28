@@ -84,7 +84,7 @@ flowchart TD
 | No blocking issues found | The completed review supports technical readiness within its stated validation limits. |
 | Review incomplete | Material evidence is missing or the relevant revisions moved before validation finished. |
 
-**Publication.** The routine maintains one detailed top-level Conversation comment per PR, with stable finding IDs, dated history, commit-linked locations, and acceptance checks. Every eligible completed clean review adds a brief new timeline notice, including an unchanged review that reuses earlier validation. The first clean notice may also serve as the initial summary. A new qualifying notice adds one published comment. A notice that only refreshes unchanged evidence adds zero substantive rounds. Before posting, the routine rechecks open status, revisions, and caps, deduplicates by PR, head, target, and run, then verifies the comment on GitHub. If revisions move and the routine cannot finish, any incomplete review names exactly what was examined. The daily summary records reviewed, capped, deferred, and blocked PRs. The routine may write only its own PR Conversation comments. Maintainers own approvals and merges.
+**Publication.** The routine maintains one detailed top-level Conversation comment per PR, with stable finding IDs, dated history, commit-linked locations, and acceptance checks. Every eligible completed clean review adds a brief new timeline notice, including an unchanged review that reuses earlier validation. The first clean notice may also serve as the initial summary. A new qualifying notice adds one published comment. A notice that only refreshes unchanged evidence adds zero substantive rounds. Before posting, the routine rechecks open status, revisions, and caps, deduplicates by PR, head, target, and run, then verifies the comment on GitHub. If revisions move and the routine cannot finish, any incomplete review names exactly what was examined. The daily summary records reviewed, capped, deferred, and blocked PRs. The routine may write only its own PR Conversation comments. Maintainers own approvals and merges; the one exception is the bug fix's gated merge during its trial ([merge gate](CLAUDE_WORKFLOW.md#merge-gate)).
 
 [Repository review guidelines](../GIT_GUIDELINES.md#when-reviewing) · [Example detailed review](https://github.com/sasasqt/invest/pull/41#issuecomment-6726530636) · [Example clean timeline notice](https://github.com/sasasqt/invest/pull/41#issuecomment-6777953452)
 
@@ -113,7 +113,7 @@ flowchart TD
     A["Bug hunt and docs audit findings"] --> B["Daily bug fix selects work"]
     B --> C["Fix PRs"]
     C --> D["GitHub CI and ChatGPT PR review"]
-    D --> E["Maintainer decision and merge"]
+    D --> E["Maintainer decision and merge,<br/>or the bug fix's gated merge during its trial"]
     E --> F["New main revision"]
     F --> G["Next rotating audit pins main"]
     H["Peer repo audit evidence"] --> G
@@ -126,11 +126,11 @@ GitHub Actions runs on PRs and pushes to `main`. The six jobs cover two Python v
 | --- | --- |
 | Bug hunt | Reports defects in `main` on weekdays, according to the [repository README](../README.md). The [open bug mirror](audits/open-bugs.md) lists known items. The repository's author guidelines route new medium/high findings into `TODO.md` through a subsequent PR. |
 | Weekly docs audit | Reports stale or inconsistent material; [open and plausible rows](audits/docs-audit.md) identify source, area, and resolution status. The bug-fix routine can act on repository rows. |
-| Daily bug fix | Proposes changes through PRs and records decisions in its [status](audits/bug-fix.md) and [decisions](audits/bug-fix-decisions.md) mirrors. The mirrors PR refreshes the repository copies. |
+| Daily bug fix | Proposes changes through PRs and records decisions in its [status](audits/bug-fix.md) and [decisions](audits/bug-fix-decisions.md) mirrors. The mirrors PR, or the docs-only PR that carries the mirrors when no mirrors PR is open, refreshes the repository copies. |
 | Weekly Claude repository audit | Publishes to `claude/repo-audits`; its [mirror](audits/claude/README.md) summarizes findings, coverage, and recommendations. The rotating audit can independently check relevant peer evidence. |
 | Idea scout | Records research and engineering proposals. The [ideas mirror](audits/ideas.md) lists proposals marked for adoption that are absent from `TODO.md` and `ROADMAP.md`. |
 
-The [mirror index](audits/README.md) identifies each authoritative source. Files under `docs/audits/` are generated snapshots refreshed by a merged mirrors PR. Check the source date and the current code or PR before relying on a snapshot's status.
+The [mirror index](audits/README.md) identifies each authoritative source. Files under `docs/audits/` are generated snapshots, refreshed when the mirrors PR, or the docs-only PR that carries them, merges. Check the source date and the current code or PR before relying on a snapshot's status.
 
 ## Job alerts
 

@@ -2,7 +2,7 @@
 
 # Audit mirrors (generated)
 
-Read-only copies of the routines' open items, so they can be read next to the code. The ledgers stay where their routines write them, in the project library; only a merge of the bug fix's mirrors pull request updates these copies. Adding, closing or renumbering an item here changes nothing: change the source instead.
+Read-only copies of the routines' open items, so they can be read next to the code. The ledgers stay where their routines write them, in the project library; in practice these copies change only when the user merges the bug fix's mirrors pull request, or its docs-only pull request that carries them when no mirrors pull request is open. Adding, closing or renumbering an item here changes nothing: change the source instead.
 
 - `docs-audit.md`: the open and plausible rows of the weekly docs audit's ledger `review/docs-audit/findings.md`, newest first.
 - `bug-fix.md`: the daily bug fix's open pull requests, the decisions waiting on the user (from its newest run report) and the REVIEW items its pull requests added this week.
