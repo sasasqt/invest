@@ -1,10 +1,10 @@
 {
-  "run_id": "2026-12-27-research",
-  "start_date": "2026-12-27",
-  "started_utc": "2026-12-27T01:59:27.486751Z",
+  "run_id": "2026-12-28-data",
+  "start_date": "2026-12-28",
+  "started_utc": "2026-12-28T02:01:21.589739+00:00",
   "audited_sha": "9857a9fb7d7b2c2172e67af9125c373f62426757",
   "tree": "409cc845bc06cf34e3ba9cfad6597a0bd334b303",
-  "profile": "Rotating research scouting",
+  "profile": "Rotating data integrity and point-in-time correctness",
   "setup_budget_seconds": 900,
   "total_budget_seconds": 7200,
   "per_case_timeout_seconds": 60,
@@ -29,58 +29,56 @@
   "steps": {
     "preflight": {
       "status": "done",
-      "evidence": "2026-12-27-research/methods.json"
+      "evidence": "2026-12-28-data/methods.json"
     },
     "static_analysis": {
       "status": "done",
-      "evidence": "2026-12-27-research/reading.json"
+      "evidence": "2026-12-28-data/reading.json"
     },
     "independent_review": {
       "status": "done",
-      "evidence": "2026-12-27-research/verification.json"
+      "evidence": "2026-12-28-data/verification.json"
     },
     "tests": {
-      "status": "read existing exact-SHA CI only",
-      "evidence": "2026-12-27-research/evidence.json"
+      "status": "reused original exact-source standard CI",
+      "evidence": "2026-12-28-data/evidence.json"
     },
     "workflows": {
       "status": "isolated qualification unavailable",
-      "evidence": "2026-12-27-research/evidence.json"
+      "evidence": "2026-12-28-data/evidence.json"
     },
     "benchmarks": {
       "status": "not scheduled",
-      "evidence": "2026-12-27-research/evidence.json"
+      "evidence": "2026-12-28-data/evidence.json"
     },
     "research": {
-      "status": "bounded scouting complete; experiment not run",
-      "evidence": "research/scouting-2026-12-27.md"
+      "status": "not scheduled",
+      "evidence": "2026-12-28-data/evidence.json"
     },
     "report": {
-      "status": "done",
-      "evidence": "2026-12-27.md",
-      "commit": "5d2b56ce0a514451781ecd5d3dc643215c4a8300"
+      "status": "prepared",
+      "evidence": "2026-12-28.md"
     },
     "publication": {
-      "status": "published_verified",
-      "evidence": "2026-12-27-research/publication.json",
-      "verified_commit": "5d2b56ce0a514451781ecd5d3dc643215c4a8300"
+      "status": "prepared",
+      "evidence": "2026-12-28-data/publication.json"
     }
   },
-  "status": "Bounded scouting complete. Qualified synthetic and investment validation pending. Audit incomplete.",
+  "status": "Bounded independent static review and projected controls complete; untouched product acceptance blocked. Audit incomplete.",
   "last_audited_sha": "9857a9fb7d7b2c2172e67af9125c373f62426757",
-  "last_audited_date": "2026-12-27",
-  "last_run_id": "2026-12-27-research",
+  "last_audited_date": "2026-12-28",
+  "last_run_id": "2026-12-28-data",
   "coverage_counts": {
     "tracked_files": 170,
     "changed_paths": 0,
     "new_paths": 0,
     "removed_paths": 0,
-    "known_unread_lines": 32642,
-    "unread_paths": 101,
+    "known_unread_lines": 32196,
+    "unread_paths": 100,
     "unknown_line_counts": 5,
-    "new_semantic_lines": 156,
-    "helper_scope_lines": 1383,
-    "helper_overlap_lines": 396
+    "new_semantic_lines": 446,
+    "helper_scope_lines": 4288,
+    "helper_overlap_lines": 700
   },
   "last_four_completed_runs": [
     {
@@ -1310,13 +1308,19 @@
     ]
   },
   "safe_resume": {
-    "scope": "research",
+    "scope": "data",
     "source_sha": "9857a9fb7d7b2c2172e67af9125c373f62426757",
-    "report": "2026-12-27.md",
-    "next": "After qualification, run the oldest GA-2026-10-31-3 synthetic accounting cases first and then the warmed GA-2026-11-15-1 policy comparison. Measure the new fixed-intent control with both pre-cap requests and terminal marks before considering a cost-only report or historical work.",
+    "report": "2026-12-28.md",
+    "next": "After qualification, run unchanged-main CSV/SQLite/typed-Parquet reader and both CLI acceptance cases in 2026-12-28-data/acceptance.json. Compare refusal before outputs, matched omitted versus finite-zero controls, and artifact lineage. If the qualification blocker is unchanged, advance the oldest feasible uncovered data boundary, prioritizing the SQLite logical numeric and fundamentals siblings.",
     "current_runner_sha": null,
     "remaining_job_ids": [],
-    "data": "synthetic only",
+    "data": {
+      "source_sha": "9857a9fb7d7b2c2172e67af9125c373f62426757",
+      "run_id": "2026-12-28-data",
+      "evidence": "2026-12-28-data/verification.json",
+      "next": "After qualification, run unchanged-main CSV/SQLite/typed-Parquet reader and both CLI acceptance cases in 2026-12-28-data/acceptance.json. Compare refusal before outputs, matched omitted versus finite-zero controls, and artifact lineage. If the qualification blocker is unchanged, advance the oldest feasible uncovered data boundary, prioritizing the SQLite logical numeric and fundamentals siblings.",
+      "pending_jobs": []
+    },
     "mining": {
       "source_sha": "1d06cd49704ccb706a9994dae0589154694de1bc",
       "run_id": "2026-12-22-mining",
@@ -2224,17 +2228,26 @@
       "priority": "P3",
       "originating_item": "GA-2026-12-07-1",
       "first_queued_utc": "2026-12-07T02:13:30Z",
-      "last_queued_utc": "2026-12-07T02:13:30Z",
-      "status": "independently corroborated sibling scope of GA-2026-12-07-1; runtime pending",
-      "next_check": "Trace externally nullable scores through evaluation masking and diagnostics; determine whether the same typed payload defect affects portfolio outputs.",
-      "deferral_reason": "outside selected consumer boundary",
+      "last_queued_utc": "2026-12-28T02:11:53+00:00",
+      "status": "independently traced in both CLI consumers; qualified product matrix pending",
+      "next_check": "After qualification, run unchanged-main CSV/SQLite/typed-Parquet reader and both CLI acceptance cases in 2026-12-28-data/acceptance.json. Compare refusal before outputs, matched omitted versus finite-zero controls, and artifact lineage. If the qualification blocker is unchanged, advance the oldest feasible uncovered data boundary, prioritizing the SQLite logical numeric and fundamentals siblings.",
+      "deferral_reason": "No authorized dispatch capability found. Local publishing-credential isolation and installed-lock origins unproven. No exact current-source isolated job, run artifact, or filesystem/network/process/child probes available.",
       "evidence": "2026-12-07-data/evidence-common.json",
       "latest_scope_check": {
-        "date": "2026-12-14",
-        "source_sha": "0753558f9d44fe24db73518d8e2138267da9ebce",
-        "status": "current-source independently corroborated sibling of GA-2026-12-07-1; synthetic decision model only, actual CLI runtime pending",
-        "evidence": "2026-12-14-data/verification.json"
-      }
+        "date": "2026-12-28",
+        "source_sha": "9857a9fb7d7b2c2172e67af9125c373f62426757",
+        "status": "Bounded independent static review and projected controls complete; untouched product acceptance blocked",
+        "evidence": "2026-12-28-data/verification.json",
+        "acceptance": "2026-12-28-data/acceptance.json"
+      },
+      "history": [
+        {
+          "date": "2026-12-14",
+          "source_sha": "0753558f9d44fe24db73518d8e2138267da9ebce",
+          "status": "current-source independently corroborated sibling of GA-2026-12-07-1; synthetic decision model only, actual CLI runtime pending",
+          "evidence": "2026-12-14-data/verification.json"
+        }
+      ]
     },
     {
       "id": "OPEN-DATA-SQLITE-LOGICAL-NUMERIC-001",
@@ -2645,7 +2658,7 @@
     }
   ],
   "latest_runtime_validation": {
-    "date": "2026-12-27",
+    "date": "2026-12-28",
     "source_sha": "9857a9fb7d7b2c2172e67af9125c373f62426757",
     "standard_ci": {
       "status": "passed original exact-source standard CI",
@@ -2679,21 +2692,23 @@
         "archives": 6
       },
       "link": "https://github.com/sasasqt/invest/actions/runs/51783730434",
-      "rechecked_date": "2026-12-27",
-      "scope": "Original 25 December jobs rechecked and exact-SHA prior logs reused. No new test runs."
+      "rechecked_date": "2026-12-28",
+      "scope": "Original 25 December exact-source logs reused within demonstrated scope; six job statuses rechecked on 28 December. No new tests."
     },
     "isolated_ci": {
-      "status": "unavailable, not run",
-      "workflow": "https://github.com/sasasqt/invest/blob/9857a9fb7d7b2c2172e67af9125c373f62426757/.github/workflows/audit-runtime.yml#L1-L35",
-      "exact_source_dispatch_runs": 0,
-      "local_credential_isolation": "unverified",
-      "installed_locked_origins": "unverified",
+      "status": "not run; no qualifying result found and route unavailable for a fresh dispatch",
+      "source_sha": "9857a9fb7d7b2c2172e67af9125c373f62426757",
+      "reviewed_workflow_source_sha": "9857a9fb7d7b2c2172e67af9125c373f62426757",
+      "workflow": "https://github.com/sasasqt/invest/blob/9857a9fb7d7b2c2172e67af9125c373f62426757/.github/workflows/audit-runtime.yml",
       "actual_runner_sha": null,
-      "runtime_dispatch_route": "unavailable",
-      "blocked_runner": "a73149d3cf8df7c133ea436a7787c5d5a2dc88b5",
-      "finding": "INV-PR32-001"
+      "blocked_historical_runner": "a73149d3cf8df7c133ea436a7787c5d5a2dc88b5",
+      "blocker": "INV-PR32-001",
+      "pending_jobs": [],
+      "new_dispatches": 0,
+      "product_commands": 0,
+      "gap": "No authorized dispatch capability found. Local publishing-credential isolation and installed-lock origins unproven. No exact current-source isolated job, run artifact, or filesystem/network/process/child probes available."
     },
-    "local": "Credential isolation and installed-lock checks unavailable",
+    "local": "No qualifying credential isolation and installed-lock checks; only audit-authored control executed",
     "new_product_runs": 0
   },
   "run_history": [
@@ -4112,14 +4127,91 @@
       "publication_status": "published_verified",
       "publication_commit": "5d2b56ce0a514451781ecd5d3dc643215c4a8300",
       "completed_utc": "2026-12-27T02:09:36Z"
+    },
+    {
+      "date": "2026-12-28",
+      "run_id": "2026-12-28-data",
+      "source_sha": "9857a9fb7d7b2c2172e67af9125c373f62426757",
+      "field": "data",
+      "planned_percent": {
+        "exploitation": 60,
+        "exploration": 40
+      },
+      "actual_discretionary_unique_lines": {
+        "exploitation": 178,
+        "exploration": 106,
+        "mandatory": 556,
+        "common": 158
+      },
+      "new_verified_distinct_roots": {
+        "exploitation": 0,
+        "exploration": 0
+      },
+      "evidence": "2026-12-28-data/reading.json",
+      "selection": {
+        "seed_sha256": "949581c6a7eb23bf7439c52588dc57b43bc395cd52f06c13fb814ba93863cbc1",
+        "eligible": [
+          "data-pipeline/data-preparation/tests/test_bundle.py",
+          "data-pipeline/data-preparation/tests/test_coverage_schemas.py",
+          "data-pipeline/data-preparation/tests/test_point_in_time.py"
+        ],
+        "index": 2,
+        "draw": "data-pipeline/data-preparation/tests/test_point_in_time.py",
+        "lens": "External null scores through evaluation and canonical PIT null controls",
+        "neglected_slice": "data-pipeline/data-preparation/tests/test_point_in_time.py:34–139",
+        "peer_exact_range_compatibility": "unavailable"
+      },
+      "research": "not scheduled",
+      "actual_percent": {
+        "exploitation": 62.67605633802817,
+        "exploration": 37.32394366197183
+      },
+      "pooled_eligible_visits": 4,
+      "pooled_dates": [
+        "2026-12-07",
+        "2026-12-14",
+        "2026-12-21",
+        "2026-12-28"
+      ],
+      "pooled_lines": {
+        "exploitation": 786,
+        "exploration": 1139
+      },
+      "pooled_roots": {
+        "exploitation": 2,
+        "exploration": 0
+      },
+      "pooled_rates_per_1000_lines": {
+        "exploitation": 2.544529262086514,
+        "exploration": 0.0
+      },
+      "next_percent": {
+        "exploitation": 70,
+        "exploration": 30
+      },
+      "report": "2026-12-28.md",
+      "status": "Bounded independent static review and projected controls complete; untouched product acceptance blocked",
+      "confirmed_new": [],
+      "evidence_advanced": [
+        "ADV-2026-12-28-1",
+        "OPEN-DATA-NULL-SIGNAL-SCORE-001"
+      ],
+      "interface_owners": [
+        "data",
+        "evaluation",
+        "integration"
+      ],
+      "next": "After qualification, run unchanged-main CSV/SQLite/typed-Parquet reader and both CLI acceptance cases in 2026-12-28-data/acceptance.json. Compare refusal before outputs, matched omitted versus finite-zero controls, and artifact lineage. If the qualification blocker is unchanged, advance the oldest feasible uncovered data boundary, prioritizing the SQLite logical numeric and fundamentals siblings.",
+      "research_ids": [],
+      "prepared_utc": "2026-12-28T02:11:53+00:00",
+      "publication_status": "prepared"
     }
   ],
-  "latest_current_run_evidence": "2026-12-27-research/evidence.json",
+  "latest_current_run_evidence": "2026-12-28-data/evidence.json",
   "report_summary_counts": {
     "verified_new": 0,
     "plausible_new": 0,
     "optional_recommendations_new": 0,
-    "research_only_new": 1,
     "helper_count": 1,
     "verifier_b_count": 0,
     "new_product_runs": 0,
@@ -4139,8 +4231,8 @@
     "fields": {
       "data": {
         "weekday": 0,
-        "last_rotation_visit": "2026-12-21",
-        "last_substantive_advance": "2026-12-21",
+        "last_rotation_visit": "2026-12-28",
+        "last_substantive_advance": "2026-12-28",
         "legacy_evidence_commit": "606eae209af0d426aaf83280585e1afaca3b4084",
         "unread_ranges": [
           {
@@ -4183,7 +4275,7 @@
             "unread_ranges": [
               [
                 1,
-                47
+                35
               ],
               [
                 460,
@@ -4273,10 +4365,6 @@
             "blob": "184c4f2ca4c848f0d614da168f77b34125208aa4",
             "unread_ranges": [
               [
-                93,
-                101
-              ],
-              [
                 228,
                 367
               ],
@@ -4294,7 +4382,7 @@
               ],
               [
                 620,
-                661
+                642
               ],
               [
                 679,
@@ -4328,7 +4416,7 @@
             "unread_ranges": [
               [
                 1,
-                34
+                27
               ]
             ]
           },
@@ -4339,7 +4427,7 @@
             "unread_ranges": [
               [
                 1,
-                22
+                16
               ]
             ]
           },
@@ -4399,11 +4487,19 @@
               "Whole-market gap vs single-instrument benchmark gap"
             ],
             "status": "pending"
+          },
+          "typed-null-score-product-controls": {
+            "date": "2026-12-28",
+            "consecutive_comparable_visits": 2,
+            "scope": "Same runtime prerequisite recorded on December 21 and 28",
+            "reason": "No authorized dispatch capability found. Local publishing-credential isolation and installed-lock origins unproven. No exact current-source isolated job, run artifact, or filesystem/network/process/child probes available.",
+            "next_check": "After qualification, run unchanged-main CSV/SQLite/typed-Parquet reader and both CLI acceptance cases in 2026-12-28-data/acceptance.json. Compare refusal before outputs, matched omitted versus finite-zero controls, and artifact lineage. If the qualification blocker is unchanged, advance the oldest feasible uncovered data boundary, prioritizing the SQLite logical numeric and fundamentals siblings.",
+            "status": "blocked"
           }
         },
         "reading_allocation": [
-          60,
-          40
+          70,
+          30
         ],
         "field_yield_history": [
           {
@@ -6395,10 +6491,72 @@
               "exploration": 40
             },
             "evidence": "2026-12-21-data/reading.json"
+          },
+          {
+            "date": "2026-12-28",
+            "run_id": "2026-12-28-data",
+            "source_sha": "9857a9fb7d7b2c2172e67af9125c373f62426757",
+            "field": "data",
+            "planned_percent": {
+              "exploitation": 60,
+              "exploration": 40
+            },
+            "actual_discretionary_unique_lines": {
+              "exploitation": 178,
+              "exploration": 106,
+              "mandatory": 556,
+              "common": 158
+            },
+            "new_verified_distinct_roots": {
+              "exploitation": 0,
+              "exploration": 0
+            },
+            "evidence": "2026-12-28-data/reading.json",
+            "selection": {
+              "seed_sha256": "949581c6a7eb23bf7439c52588dc57b43bc395cd52f06c13fb814ba93863cbc1",
+              "eligible": [
+                "data-pipeline/data-preparation/tests/test_bundle.py",
+                "data-pipeline/data-preparation/tests/test_coverage_schemas.py",
+                "data-pipeline/data-preparation/tests/test_point_in_time.py"
+              ],
+              "index": 2,
+              "draw": "data-pipeline/data-preparation/tests/test_point_in_time.py",
+              "lens": "External null scores through evaluation and canonical PIT null controls",
+              "neglected_slice": "data-pipeline/data-preparation/tests/test_point_in_time.py:34–139",
+              "peer_exact_range_compatibility": "unavailable"
+            },
+            "research": "not scheduled",
+            "actual_percent": {
+              "exploitation": 62.67605633802817,
+              "exploration": 37.32394366197183
+            },
+            "pooled_eligible_visits": 4,
+            "pooled_dates": [
+              "2026-12-07",
+              "2026-12-14",
+              "2026-12-21",
+              "2026-12-28"
+            ],
+            "pooled_lines": {
+              "exploitation": 786,
+              "exploration": 1139
+            },
+            "pooled_roots": {
+              "exploitation": 2,
+              "exploration": 0
+            },
+            "pooled_rates_per_1000_lines": {
+              "exploitation": 2.544529262086514,
+              "exploration": 0.0
+            },
+            "next_percent": {
+              "exploitation": 70,
+              "exploration": 30
+            }
           }
         ],
         "history_note": "Prior whole-audit yields retained as legacy; no per-field history invented.",
-        "last_source_sha": "1d06cd49704ccb706a9994dae0589154694de1bc",
+        "last_source_sha": "9857a9fb7d7b2c2172e67af9125c373f62426757",
         "completed_advances": [
           "Independent static trace of known K14 / REVIEW-16 through generic reader, financial reader and feature consumer; C1 dropped with separately derived reference controls.",
           "Resolved OPEN-FUNDAMENTALS-AVAILABLE-AT-001 as not a repository defect after full current-consumer trace and fresh independent review; closed four unread data ranges (759 cumulative lines).",
@@ -6406,13 +6564,14 @@
           "Independently corroborated REVIEW-59 source-to-bundle-to-label/evaluation cadence path, with a whole-market date-gap benchmark control. Ruled out dates alone as aggregation proof. No new runtime or defect ID.",
           "Extended REVIEW-59 acceptance to both typed PIT producers and readers, two consuming CLI chains and full-calendar versus benchmark-only omissions, with orthogonal synthetic controls.",
           "Confirmed numeric SQLite storage-class contract gap with independent primitive controls; broadened existing GA-2026-12-07-1 to typed signal ingress and actual eligibility/wait/zero-target paths. Preserved metadata and synthetic prefix distinctions.",
-          "Scoped REVIEW-43 optional bundle identity and evidence export. Added independent universe eligibility and absent/hashless/asymmetric controls without new root credit."
+          "Scoped REVIEW-43 optional bundle identity and evidence export. Added independent universe eligibility and absent/hashless/asymmetric controls without new root credit.",
+          "Updated the known null-score sibling through transport, evaluation and diagnostics, admitted controls and early guard boundary."
         ],
-        "validation_freshness": "Current independent static trace and standalone state-table controls. Untouched product acceptance remains pending.",
-        "next_item": "On a qualified current-source runner, resume native numeric vs numeric BLOB SQLite, null versus absent score/revision across typed readers and the consumer CLI, and legacy cross-format cases. Keep REVIEW-43 producer/evidence acceptance under mining.",
-        "last_substantive_run_id": "2026-12-21-data",
-        "last_report": "2026-12-21.md",
-        "source_sha": "1d06cd49704ccb706a9994dae0589154694de1bc"
+        "validation_freshness": "Current independent pinned trace and repeated standalone projections. Exact-source standard CI reused. Untouched output matrix pending.",
+        "next_item": "After qualification, run unchanged-main CSV/SQLite/typed-Parquet reader and both CLI acceptance cases in 2026-12-28-data/acceptance.json. Compare refusal before outputs, matched omitted versus finite-zero controls, and artifact lineage. If the qualification blocker is unchanged, advance the oldest feasible uncovered data boundary, prioritizing the SQLite logical numeric and fundamentals siblings.",
+        "last_substantive_run_id": "2026-12-28-data",
+        "last_report": "2026-12-28.md",
+        "source_sha": "9857a9fb7d7b2c2172e67af9125c373f62426757"
       },
       "mining": {
         "weekday": 1,
@@ -17164,8 +17323,8 @@
     "source_sha": "9857a9fb7d7b2c2172e67af9125c373f62426757",
     "migration_base_commit": "606eae209af0d426aaf83280585e1afaca3b4084",
     "migration_is_audit_execution": false,
-    "unread_lines": 32642,
-    "unread_paths": 101,
+    "unread_lines": 32196,
+    "unread_paths": 100,
     "weekly_summaries": [
       {
         "week_id": "2026-W45",
@@ -17674,16 +17833,16 @@
         "blocked_items_retained": true
       },
       "data_visit": {
-        "date": "2026-12-21",
-        "status": "static review and standalone model complete; product acceptance blocked",
-        "oldest_feasible_advanced": "OPEN-DATA-METADATA-IDENTITY-001 consumer gate and typed hashless validation, including neglected bundle tests",
+        "date": "2026-12-28",
+        "status": "Bounded independent static review and projected controls complete; untouched product acceptance blocked",
+        "oldest_feasible_advanced": "Known typed signal null boundary and PIT test ranges 34–139",
         "twice_deferred": [
           "OPEN-FUNDAMENTALS-CROSS-FORMAT-CONTROLS-001",
           "REVIEW-59 runtime",
           "typed null and SQLite numeric BLOB product acceptance"
         ],
-        "next": "On a qualified current-source runner, resume native numeric vs numeric BLOB SQLite, null versus absent score/revision across typed readers and the consumer CLI, and legacy cross-format cases. Keep REVIEW-43 producer/evidence acceptance under mining.",
-        "blocked_prerequisite": "credential isolation and installed-lock provenance"
+        "blocked_prerequisite": "No authorized dispatch capability found. Local publishing-credential isolation and installed-lock origins unproven. No exact current-source isolated job, run artifact, or filesystem/network/process/child probes available.",
+        "next": "After qualification, run unchanged-main CSV/SQLite/typed-Parquet reader and both CLI acceptance cases in 2026-12-28-data/acceptance.json. Compare refusal before outputs, matched omitted versus finite-zero controls, and artifact lineage. If the qualification blocker is unchanged, advance the oldest feasible uncovered data boundary, prioritizing the SQLite logical numeric and fundamentals siblings."
       },
       "engineering_visit": {
         "date": "2026-12-25",
@@ -19761,6 +19920,82 @@
         "next": "After qualification, run the oldest GA-2026-10-31-3 synthetic accounting cases first and then the warmed GA-2026-11-15-1 policy comparison. Measure the new fixed-intent control with both pre-cap requests and terminal marks before considering a cost-only report or historical work.",
         "publication_commit": "5d2b56ce0a514451781ecd5d3dc643215c4a8300",
         "completed_utc": "2026-12-27T02:09:36Z"
+      },
+      {
+        "date": "2026-12-28",
+        "run_id": "2026-12-28-data",
+        "source_sha": "9857a9fb7d7b2c2172e67af9125c373f62426757",
+        "field": "data",
+        "planned_percent": {
+          "exploitation": 60,
+          "exploration": 40
+        },
+        "actual_discretionary_unique_lines": {
+          "exploitation": 178,
+          "exploration": 106,
+          "mandatory": 556,
+          "common": 158
+        },
+        "new_verified_distinct_roots": {
+          "exploitation": 0,
+          "exploration": 0
+        },
+        "evidence": "2026-12-28-data/reading.json",
+        "selection": {
+          "seed_sha256": "949581c6a7eb23bf7439c52588dc57b43bc395cd52f06c13fb814ba93863cbc1",
+          "eligible": [
+            "data-pipeline/data-preparation/tests/test_bundle.py",
+            "data-pipeline/data-preparation/tests/test_coverage_schemas.py",
+            "data-pipeline/data-preparation/tests/test_point_in_time.py"
+          ],
+          "index": 2,
+          "draw": "data-pipeline/data-preparation/tests/test_point_in_time.py",
+          "lens": "External null scores through evaluation and canonical PIT null controls",
+          "neglected_slice": "data-pipeline/data-preparation/tests/test_point_in_time.py:34–139",
+          "peer_exact_range_compatibility": "unavailable"
+        },
+        "research": "not scheduled",
+        "actual_percent": {
+          "exploitation": 62.67605633802817,
+          "exploration": 37.32394366197183
+        },
+        "pooled_eligible_visits": 4,
+        "pooled_dates": [
+          "2026-12-07",
+          "2026-12-14",
+          "2026-12-21",
+          "2026-12-28"
+        ],
+        "pooled_lines": {
+          "exploitation": 786,
+          "exploration": 1139
+        },
+        "pooled_roots": {
+          "exploitation": 2,
+          "exploration": 0
+        },
+        "pooled_rates_per_1000_lines": {
+          "exploitation": 2.544529262086514,
+          "exploration": 0.0
+        },
+        "next_percent": {
+          "exploitation": 70,
+          "exploration": 30
+        },
+        "report": "2026-12-28.md",
+        "status": "Bounded independent static review and projected controls complete; untouched product acceptance blocked",
+        "confirmed_new": [],
+        "evidence_advanced": [
+          "ADV-2026-12-28-1",
+          "OPEN-DATA-NULL-SIGNAL-SCORE-001"
+        ],
+        "interface_owners": [
+          "data",
+          "evaluation",
+          "integration"
+        ],
+        "next": "After qualification, run unchanged-main CSV/SQLite/typed-Parquet reader and both CLI acceptance cases in 2026-12-28-data/acceptance.json. Compare refusal before outputs, matched omitted versus finite-zero controls, and artifact lineage. If the qualification blocker is unchanged, advance the oldest feasible uncovered data boundary, prioritizing the SQLite logical numeric and fundamentals siblings.",
+        "research_ids": []
       }
     ],
     "shared_controls": {
@@ -19774,8 +20009,8 @@
         "fixture": "https://github.com/sasasqt/invest/blob/9857a9fb7d7b2c2172e67af9125c373f62426757/data-mining-framework/tests/test_scale_check.py#L657-L693",
         "run": 51783730434,
         "scope": "evaluate --data/--universe/--fundamentals with synthetic malformed UTF8; named refusal and no ledger/out; aggregate logs, no individual case transcript; no local repeats",
-        "last_reused_date": "2026-12-27",
-        "reuse_reason": "Same-source standard CI aggregate reread. Three synthetic cases verified in source. Per-case transcripts unavailable.",
+        "last_reused_date": "2026-12-28",
+        "reuse_reason": "Verified both merge commits are ancestors and reread the three separate exact-source parameter cases and aggregate CI scope.",
         "history": [
           {
             "date": "2026-11-19",
@@ -19819,7 +20054,7 @@
             "latest_evidence": "2026-12-17-integration/evidence.json"
           }
         ],
-        "latest_evidence": "2026-12-26-performance/evidence.json",
+        "latest_evidence": "2026-12-28-data/evidence.json",
         "latest_mining_acceptance": {
           "source_sha": "1d06cd49704ccb706a9994dae0589154694de1bc",
           "date": "2026-12-22",
@@ -19853,7 +20088,7 @@
         "result": "New PR66 head integrates c6 main and the Windows command includes tests/type_checks. Git for Windows Bash and native CPython synthetic replay and refusal proved only by current pinned fixture assertions plus aggregate logs. Ledger remains byte-identical after the invalid benchmark. Successful append and direct captured date bytes still unasserted. Linux main and PR36 host tests do not cover these.",
         "evidence": "2026-11-25-evaluation/ci-observations.json",
         "limits": "Workflow tests use synthetic snapshot and temporary ledger; refusal asserts bytewise no mutation. Successful append LF/CRLF and direct captured date bytes not asserted. Standard CI is not installed-lock attestation. No new policy decision requested.",
-        "pr66_state_rechecked": "2026-12-27",
+        "pr66_state_rechecked": "2026-12-28",
         "latest_review_ref": "https://github.com/sasasqt/invest/pull/66#issuecomment-7261749977",
         "parents_rechecked_utc": "2026-12-06T02:14:44Z",
         "job_log_reuse": "New exact PR66 merge jobs compared to the prior source.",
@@ -19881,7 +20116,7 @@
             "job_log_reuse": "Reused exact PR merge CI. Synthetic replay and invalid benchmark refusal without ledger mutation evidenced. Successful append ledger LF/CRLF bytes and direct captured date bytes unasserted. Neither check closed on main. PR36 host tests are a separate scope."
           }
         ],
-        "last_reused_date": "2026-12-27",
+        "last_reused_date": "2026-12-28",
         "latest_evidence": "2026-12-12-performance/evidence.json"
       },
       "engineering_2026_12_18": {
@@ -20012,15 +20247,14 @@
     "current_unread_lines": 17827,
     "current_unread_paths": 69
   },
-  "prepared_utc": "2026-12-27T02:08:42+00:00",
-  "elapsed_wall_seconds_from_supplied_run_context": 608,
+  "prepared_utc": "2026-12-28T02:11:53+00:00",
+  "elapsed_wall_seconds_from_supplied_run_context": 631,
   "elapsed_clock_limitation": "Wall-clock difference from scheduled run start; not exclusive model/tool CPU.",
   "delivery_observation": {
-    "date": "2026-12-27",
+    "date": "2026-12-28",
     "source_sha": "9857a9fb7d7b2c2172e67af9125c373f62426757",
-    "outcome": "Pinned main; report prepared",
-    "evidence": "2026-12-27-research/evidence.json",
-    "main_at_verification": "9857a9fb7d7b2c2172e67af9125c373f62426757"
+    "outcome": "pinned main, report prepared",
+    "evidence": "2026-12-28-data/evidence.json"
   },
   "prior_run_snapshots": [
     {
@@ -22842,35 +23076,233 @@
         "helper_scope_lines": 1235,
         "helper_overlap_lines": 739
       }
+    },
+    {
+      "date": "2026-12-27",
+      "field": "research",
+      "run_id": "2026-12-27-research",
+      "source_sha": "9857a9fb7d7b2c2172e67af9125c373f62426757",
+      "report": "2026-12-27.md",
+      "evidence": "2026-12-27-research/evidence.json",
+      "status": "bounded scouting complete; synthetic experiment blocked by runtime qualification",
+      "confirmed_new": [],
+      "evidence_advanced": [
+        "ADV-2026-12-27-1"
+      ],
+      "research_ids": [
+        "GA-2026-12-27-1"
+      ],
+      "interface_owners": [
+        "evaluation",
+        "integration"
+      ],
+      "next": "After qualification, run the oldest GA-2026-10-31-3 synthetic accounting cases first and then the warmed GA-2026-11-15-1 policy comparison. Measure the new fixed-intent control with both pre-cap requests and terminal marks before considering a cost-only report or historical work.",
+      "scheduled_for": "2026-12-27T03:00:00+01:00",
+      "started_utc": "2026-12-27T01:59:27.486751Z",
+      "prepared_utc": "2026-12-27T02:08:42+00:00",
+      "source_tree": "409cc845bc06cf34e3ba9cfad6597a0bd334b303",
+      "output_base": "cca55defc23fe0f077a8fe0e1974a638e732ad4c",
+      "protocol_commit": "bab6ba12399787496ba1108a9a368e00f8643441",
+      "started_checkpoint_commit": "6ad063bf8553ee3ce5f14e28277c737576583ff0",
+      "actual_runner_sha": null,
+      "reviewed_runner_source_sha": "9857a9fb7d7b2c2172e67af9125c373f62426757",
+      "pending_jobs": [],
+      "helper_count": 1,
+      "verifier_b_count": 0,
+      "new_product_runs": 0,
+      "remote_compute_dispatched": 0,
+      "new_benchmark_samples": 0,
+      "model": null,
+      "effort": null,
+      "peer_sha": "4f1a834c1ad92d9248b6fab13b3f7374189ee520",
+      "publication_status": "published_verified",
+      "scope_counts": {
+        "tracked_files": 170,
+        "changed_paths": 0,
+        "new_paths": 0,
+        "removed_paths": 0,
+        "known_unread_lines": 32642,
+        "unread_paths": 101,
+        "unknown_line_counts": 5,
+        "new_semantic_lines": 156,
+        "helper_scope_lines": 1383,
+        "helper_overlap_lines": 396
+      },
+      "publication_receipt": "2026-12-27-research/publication.json",
+      "verified_report_commit": "5d2b56ce0a514451781ecd5d3dc643215c4a8300",
+      "completed_utc": "2026-12-27T02:09:36Z",
+      "steps": {
+        "preflight": {
+          "status": "done",
+          "evidence": "2026-12-27-research/methods.json"
+        },
+        "static_analysis": {
+          "status": "done",
+          "evidence": "2026-12-27-research/reading.json"
+        },
+        "independent_review": {
+          "status": "done",
+          "evidence": "2026-12-27-research/verification.json"
+        },
+        "tests": {
+          "status": "read existing exact-SHA CI only",
+          "evidence": "2026-12-27-research/evidence.json"
+        },
+        "workflows": {
+          "status": "isolated qualification unavailable",
+          "evidence": "2026-12-27-research/evidence.json"
+        },
+        "benchmarks": {
+          "status": "not scheduled",
+          "evidence": "2026-12-27-research/evidence.json"
+        },
+        "research": {
+          "status": "bounded scouting complete; experiment not run",
+          "evidence": "research/scouting-2026-12-27.md"
+        },
+        "report": {
+          "status": "done",
+          "evidence": "2026-12-27.md",
+          "commit": "5d2b56ce0a514451781ecd5d3dc643215c4a8300"
+        },
+        "publication": {
+          "status": "published_verified",
+          "evidence": "2026-12-27-research/publication.json",
+          "verified_commit": "5d2b56ce0a514451781ecd5d3dc643215c4a8300"
+        }
+      },
+      "standard_ci": {
+        "status": "passed original exact-source standard CI",
+        "source_sha": "9857a9fb7d7b2c2172e67af9125c373f62426757",
+        "run_id": 51783730434,
+        "observed_date": "2026-12-26",
+        "strict_mypy_files": 37,
+        "strict_mypy_paths": [
+          "data-pipeline/data-preparation/src",
+          "data-mining-framework/src",
+          "strategy-evaluation/src",
+          "scripts",
+          "type fixtures"
+        ],
+        "passed_per_lane": 1628,
+        "skipped_per_lane": 1,
+        "coverage_combined_pct": 97.06,
+        "branch_collection": true,
+        "default_file_floor": 90,
+        "total_floor": 96,
+        "floor_failures": 0,
+        "jobs": [
+          160088907097,
+          160088906637
+        ],
+        "jobs_passed": 6,
+        "wheels": {
+          "job": 160088906540,
+          "passed": 1197,
+          "skipped": 1,
+          "archives": 6
+        },
+        "link": "https://github.com/sasasqt/invest/actions/runs/51783730434",
+        "rechecked_date": "2026-12-27",
+        "scope": "Original 25 December jobs rechecked and exact-SHA prior logs reused. No new test runs."
+      },
+      "coverage_counts": {
+        "tracked_files": 170,
+        "changed_paths": 0,
+        "new_paths": 0,
+        "removed_paths": 0,
+        "known_unread_lines": 32642,
+        "unread_paths": 101,
+        "unknown_line_counts": 5,
+        "new_semantic_lines": 156,
+        "helper_scope_lines": 1383,
+        "helper_overlap_lines": 396
+      }
     }
   ],
   "current_run": {
-    "date": "2026-12-27",
-    "field": "research",
-    "run_id": "2026-12-27-research",
+    "date": "2026-12-28",
+    "run_id": "2026-12-28-data",
     "source_sha": "9857a9fb7d7b2c2172e67af9125c373f62426757",
-    "report": "2026-12-27.md",
-    "evidence": "2026-12-27-research/evidence.json",
-    "status": "bounded scouting complete; synthetic experiment blocked by runtime qualification",
+    "field": "data",
+    "planned_percent": {
+      "exploitation": 60,
+      "exploration": 40
+    },
+    "actual_discretionary_unique_lines": {
+      "exploitation": 178,
+      "exploration": 106,
+      "mandatory": 556,
+      "common": 158
+    },
+    "new_verified_distinct_roots": {
+      "exploitation": 0,
+      "exploration": 0
+    },
+    "evidence": "2026-12-28-data/evidence.json",
+    "selection": {
+      "seed_sha256": "949581c6a7eb23bf7439c52588dc57b43bc395cd52f06c13fb814ba93863cbc1",
+      "eligible": [
+        "data-pipeline/data-preparation/tests/test_bundle.py",
+        "data-pipeline/data-preparation/tests/test_coverage_schemas.py",
+        "data-pipeline/data-preparation/tests/test_point_in_time.py"
+      ],
+      "index": 2,
+      "draw": "data-pipeline/data-preparation/tests/test_point_in_time.py",
+      "lens": "External null scores through evaluation and canonical PIT null controls",
+      "neglected_slice": "data-pipeline/data-preparation/tests/test_point_in_time.py:34–139",
+      "peer_exact_range_compatibility": "unavailable"
+    },
+    "research": "not scheduled",
+    "actual_percent": {
+      "exploitation": 62.67605633802817,
+      "exploration": 37.32394366197183
+    },
+    "pooled_eligible_visits": 4,
+    "pooled_dates": [
+      "2026-12-07",
+      "2026-12-14",
+      "2026-12-21",
+      "2026-12-28"
+    ],
+    "pooled_lines": {
+      "exploitation": 786,
+      "exploration": 1139
+    },
+    "pooled_roots": {
+      "exploitation": 2,
+      "exploration": 0
+    },
+    "pooled_rates_per_1000_lines": {
+      "exploitation": 2.544529262086514,
+      "exploration": 0.0
+    },
+    "next_percent": {
+      "exploitation": 70,
+      "exploration": 30
+    },
+    "report": "2026-12-28.md",
+    "status": "Bounded independent static review and projected controls complete; untouched product acceptance blocked",
     "confirmed_new": [],
     "evidence_advanced": [
-      "ADV-2026-12-27-1"
-    ],
-    "research_ids": [
-      "GA-2026-12-27-1"
+      "ADV-2026-12-28-1",
+      "OPEN-DATA-NULL-SIGNAL-SCORE-001"
     ],
     "interface_owners": [
+      "data",
       "evaluation",
       "integration"
     ],
-    "next": "After qualification, run the oldest GA-2026-10-31-3 synthetic accounting cases first and then the warmed GA-2026-11-15-1 policy comparison. Measure the new fixed-intent control with both pre-cap requests and terminal marks before considering a cost-only report or historical work.",
-    "scheduled_for": "2026-12-27T03:00:00+01:00",
-    "started_utc": "2026-12-27T01:59:27.486751Z",
-    "prepared_utc": "2026-12-27T02:08:42+00:00",
+    "next": "After qualification, run unchanged-main CSV/SQLite/typed-Parquet reader and both CLI acceptance cases in 2026-12-28-data/acceptance.json. Compare refusal before outputs, matched omitted versus finite-zero controls, and artifact lineage. If the qualification blocker is unchanged, advance the oldest feasible uncovered data boundary, prioritizing the SQLite logical numeric and fundamentals siblings.",
+    "research_ids": [],
+    "task_run_id": "a8667be4-97b8-8330-b91f-45d373260cc8",
+    "started_utc": "2026-12-28T02:01:21.589739+00:00",
+    "prepared_utc": "2026-12-28T02:11:53+00:00",
+    "scheduled_for": "2026-12-28T03:00:00+01:00",
     "source_tree": "409cc845bc06cf34e3ba9cfad6597a0bd334b303",
-    "output_base": "cca55defc23fe0f077a8fe0e1974a638e732ad4c",
+    "output_base": "b8b3a1afb901b41d39a79342b0b4539523200f00",
     "protocol_commit": "bab6ba12399787496ba1108a9a368e00f8643441",
-    "started_checkpoint_commit": "6ad063bf8553ee3ce5f14e28277c737576583ff0",
+    "started_checkpoint_commit": "678132ae86b7421645dd03abca653aec8e9082c0",
     "actual_runner_sha": null,
     "reviewed_runner_source_sha": "9857a9fb7d7b2c2172e67af9125c373f62426757",
     "pending_jobs": [],
@@ -22878,26 +23310,22 @@
     "verifier_b_count": 0,
     "new_product_runs": 0,
     "remote_compute_dispatched": 0,
-    "new_benchmark_samples": 0,
     "model": null,
     "effort": null,
     "peer_sha": "4f1a834c1ad92d9248b6fab13b3f7374189ee520",
-    "publication_status": "published_verified",
+    "publication_status": "prepared",
     "scope_counts": {
       "tracked_files": 170,
       "changed_paths": 0,
       "new_paths": 0,
       "removed_paths": 0,
-      "known_unread_lines": 32642,
-      "unread_paths": 101,
+      "known_unread_lines": 32196,
+      "unread_paths": 100,
       "unknown_line_counts": 5,
-      "new_semantic_lines": 156,
-      "helper_scope_lines": 1383,
-      "helper_overlap_lines": 396
-    },
-    "publication_receipt": "2026-12-27-research/publication.json",
-    "verified_report_commit": "5d2b56ce0a514451781ecd5d3dc643215c4a8300",
-    "completed_utc": "2026-12-27T02:09:36Z"
+      "new_semantic_lines": 446,
+      "helper_scope_lines": 4288,
+      "helper_overlap_lines": 700
+    }
   },
   "publication_history": [
     {
@@ -26337,76 +26765,12 @@
     }
   ],
   "publication_current_run": {
-    "date": "2026-12-27",
-    "run_id": "2026-12-27-research",
-    "status": "published_verified",
-    "branch": "gpt/repo-audits",
-    "report_commit": "5d2b56ce0a514451781ecd5d3dc643215c4a8300",
-    "report_url": "https://github.com/sasasqt/invest/blob/5d2b56ce0a514451781ecd5d3dc643215c4a8300/audits/gpt/2026-12-27.md",
-    "weekly_url": "https://github.com/sasasqt/invest/blob/5d2b56ce0a514451781ecd5d3dc643215c4a8300/audits/gpt/weekly-2026-W52.md",
-    "evidence_url": "https://github.com/sasasqt/invest/blob/5d2b56ce0a514451781ecd5d3dc643215c4a8300/audits/gpt/2026-12-27-research/evidence.json",
-    "parent": "6ad063bf8553ee3ce5f14e28277c737576583ff0",
-    "tree": "4e773f293643af74ec0b743da24bb3cbae767497",
-    "started_checkpoint_commit": "6ad063bf8553ee3ce5f14e28277c737576583ff0",
-    "verified_utc": "2026-12-27T02:09:36Z",
-    "elapsed_seconds_from_supplied_start": 608,
-    "audited_sha": "9857a9fb7d7b2c2172e67af9125c373f62426757",
-    "source_final": "9857a9fb7d7b2c2172e67af9125c373f62426757",
-    "changed_paths": [
-      "audits/gpt/2026-12-27-research/evidence.json",
-      "audits/gpt/2026-12-27-research/methods.json",
-      "audits/gpt/2026-12-27-research/reading.json",
-      "audits/gpt/2026-12-27-research/reviewer1-initial.md",
-      "audits/gpt/2026-12-27-research/reviewer2-crossover.md",
-      "audits/gpt/2026-12-27-research/reviewer2-initial.md",
-      "audits/gpt/2026-12-27-research/shortfall-specification.json",
-      "audits/gpt/2026-12-27-research/verification.json",
-      "audits/gpt/2026-12-27.md",
-      "audits/gpt/checkpoint.json",
-      "audits/gpt/coverage-map.json",
-      "audits/gpt/coverage-map.md",
-      "audits/gpt/coverage.csv",
-      "audits/gpt/cross-check.md",
-      "audits/gpt/research/backlog.md",
-      "audits/gpt/research/experiments.jsonl",
-      "audits/gpt/research/ideas.md",
-      "audits/gpt/research/papers.jsonl",
-      "audits/gpt/research/queries.jsonl",
-      "audits/gpt/research/scouting-2026-12-27.md",
-      "audits/gpt/research/state.json",
-      "audits/gpt/state.json",
-      "audits/gpt/validation.csv",
-      "audits/gpt/weekly-2026-W52.md"
-    ],
-    "verified_blobs": {
-      "audits/gpt/2026-12-27-research/evidence.json": "ce916345fc99d38f2e2ff8ab1db1982359bf1b1d",
-      "audits/gpt/2026-12-27-research/methods.json": "f064021871022f7d88a2029b892a1464488d1d50",
-      "audits/gpt/2026-12-27-research/reading.json": "6ed8b0724074cd981327c7ce375b6d9b297d60c5",
-      "audits/gpt/2026-12-27-research/reviewer1-initial.md": "9082c7b464a8f66baa2395bab183d59b80e5c9ac",
-      "audits/gpt/2026-12-27-research/reviewer2-crossover.md": "d615cfc83d9e06f24e008f2c825ce8a7b65b4374",
-      "audits/gpt/2026-12-27-research/reviewer2-initial.md": "0ed9dc75d4d89cdff3b572de2d4e6520682d3d43",
-      "audits/gpt/2026-12-27-research/shortfall-specification.json": "70edf7172dd8d6ee9d248f00336832fabe0ddd9d",
-      "audits/gpt/2026-12-27-research/verification.json": "a2172df9e249a9204da809fa957b728bcaf75a52",
-      "audits/gpt/2026-12-27.md": "4523d97fb7f89aa1186af13d84da6731f8b09fba",
-      "audits/gpt/checkpoint.json": "7f4d0b12918e903332bfe9003ddac7610738781b",
-      "audits/gpt/coverage-map.json": "41ac97edd3341dc17b8e8ebab3e35767a39ad3d0",
-      "audits/gpt/coverage-map.md": "f190aa70b64f7c537621fb843f475e15ba2fe904",
-      "audits/gpt/coverage.csv": "497a5467de1e7d3da58037372953a927050f3492",
-      "audits/gpt/cross-check.md": "7c5cc27b2519ca09f4d1698fd2f476da35215b19",
-      "audits/gpt/research/backlog.md": "f6c44766eb8332658eee8acc24411c3d24d50daf",
-      "audits/gpt/research/experiments.jsonl": "182187af02caeac7f4a4c93115c3071c89071f18",
-      "audits/gpt/research/ideas.md": "ebf1384b77e091f62d8a602dbe96b7a9923fa759",
-      "audits/gpt/research/papers.jsonl": "2fe5f0b9d04047afe6233f272cedd3cf3ecb2d19",
-      "audits/gpt/research/queries.jsonl": "474f413f72609c517c899958d1e95d03d118da0e",
-      "audits/gpt/research/scouting-2026-12-27.md": "90ff02079b1c90a61cddea8313b15b3780183575",
-      "audits/gpt/research/state.json": "345927d68333e2e99c94afe2bc1a72e68fcbd588",
-      "audits/gpt/state.json": "7f4d0b12918e903332bfe9003ddac7610738781b",
-      "audits/gpt/validation.csv": "6aa861ff3c1ba117fa7d3b3e9ba7f336dd397624",
-      "audits/gpt/weekly-2026-W52.md": "50db81b8e789c21c4905dad5decb6d09ddd5545d"
-    }
+    "status": "prepared",
+    "report": "2026-12-28.md",
+    "evidence": "2026-12-28-data/evidence.json"
   },
   "remaining_work_current_visit": [
-    "After qualification, run the oldest GA-2026-10-31-3 synthetic accounting cases first and then the warmed GA-2026-11-15-1 policy comparison. Measure the new fixed-intent control with both pre-cap requests and terminal marks before considering a cost-only report or historical work."
+    "After qualification, run unchanged-main CSV/SQLite/typed-Parquet reader and both CLI acceptance cases in 2026-12-28-data/acceptance.json. Compare refusal before outputs, matched omitted versus finite-zero controls, and artifact lineage. If the qualification blocker is unchanged, advance the oldest feasible uncovered data boundary, prioritizing the SQLite logical numeric and fundamentals siblings."
   ],
   "runtime_validation_history": [
     {
@@ -26443,6 +26807,60 @@
         138654545799,
         138654546084
       ]
+    },
+    {
+      "date": "2026-12-28",
+      "source_sha": "9857a9fb7d7b2c2172e67af9125c373f62426757",
+      "standard_ci": {
+        "status": "passed original exact-source standard CI",
+        "source_sha": "9857a9fb7d7b2c2172e67af9125c373f62426757",
+        "run_id": 51783730434,
+        "observed_date": "2026-12-26",
+        "strict_mypy_files": 37,
+        "strict_mypy_paths": [
+          "data-pipeline/data-preparation/src",
+          "data-mining-framework/src",
+          "strategy-evaluation/src",
+          "scripts",
+          "type fixtures"
+        ],
+        "passed_per_lane": 1628,
+        "skipped_per_lane": 1,
+        "coverage_combined_pct": 97.06,
+        "branch_collection": true,
+        "default_file_floor": 90,
+        "total_floor": 96,
+        "floor_failures": 0,
+        "jobs": [
+          160088907097,
+          160088906637
+        ],
+        "jobs_passed": 6,
+        "wheels": {
+          "job": 160088906540,
+          "passed": 1197,
+          "skipped": 1,
+          "archives": 6
+        },
+        "link": "https://github.com/sasasqt/invest/actions/runs/51783730434",
+        "rechecked_date": "2026-12-28",
+        "scope": "Original 25 December exact-source logs reused within demonstrated scope; six job statuses rechecked on 28 December. No new tests."
+      },
+      "isolated_ci": {
+        "status": "not run; no qualifying result found and route unavailable for a fresh dispatch",
+        "source_sha": "9857a9fb7d7b2c2172e67af9125c373f62426757",
+        "reviewed_workflow_source_sha": "9857a9fb7d7b2c2172e67af9125c373f62426757",
+        "workflow": "https://github.com/sasasqt/invest/blob/9857a9fb7d7b2c2172e67af9125c373f62426757/.github/workflows/audit-runtime.yml",
+        "actual_runner_sha": null,
+        "blocked_historical_runner": "a73149d3cf8df7c133ea436a7787c5d5a2dc88b5",
+        "blocker": "INV-PR32-001",
+        "pending_jobs": [],
+        "new_dispatches": 0,
+        "product_commands": 0,
+        "gap": "No authorized dispatch capability found. Local publishing-credential isolation and installed-lock origins unproven. No exact current-source isolated job, run artifact, or filesystem/network/process/child probes available."
+      },
+      "local": "No qualifying credential isolation and installed-lock checks; only audit-authored control executed",
+      "new_product_runs": 0
     }
   ],
   "completed_utc": "2026-12-27T02:09:36Z",
@@ -26478,8 +26896,8 @@
       "archives": 6
     },
     "link": "https://github.com/sasasqt/invest/actions/runs/51783730434",
-    "rechecked_date": "2026-12-27",
-    "scope": "Original 25 December jobs rechecked and exact-SHA prior logs reused. No new test runs."
+    "rechecked_date": "2026-12-28",
+    "scope": "Original 25 December exact-source logs reused within demonstrated scope; six job statuses rechecked on 28 December. No new tests."
   },
   "carried_pr_observations": [
     {

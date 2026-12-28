@@ -1,22 +1,22 @@
 {
-  "run_id": "2026-12-26-performance",
+  "run_id": "2026-12-28-data",
   "planned_percent": {
-    "exploitation": 70,
-    "exploration": 30
+    "exploitation": 60,
+    "exploration": 40
   },
   "actual_primary_unique_lines": {
-    "exploitation": 190,
-    "exploration": 72,
-    "mandatory": 775,
-    "common": 184
+    "exploitation": 178,
+    "exploration": 106,
+    "mandatory": 556,
+    "common": 158
   },
   "new_verified_distinct_root_causes": {
     "exploitation": 0,
     "exploration": 0
   },
-  "evidence_scope": "Known comparator queue advanced; no new root, research yield or runtime measurement.",
+  "evidence_scope": "Known typed-nullability root advanced; no new root, research yield or runtime measurement.",
   "pooled_rates_per_1000_lines": {
-    "exploitation": 1.0559662090813093,
+    "exploitation": 2.544529262086514,
     "exploration": 0.0
   },
   "runs": 2,
@@ -869,21 +869,21 @@
   ],
   "helper_overlap": 1165,
   "selection": {
-    "seed_sha256": "69c414670143d13c4a7cd208db1a374e90342991396a3aff45333a6160d9e2ed",
+    "seed_sha256": "949581c6a7eb23bf7439c52588dc57b43bc395cd52f06c13fb814ba93863cbc1",
     "eligible": [
-      "data-mining-framework/tests/test_evidence.py",
-      "data-mining-framework/tests/test_scale_check.py",
-      "strategy-evaluation/tests/test_quantiles.py"
+      "data-pipeline/data-preparation/tests/test_bundle.py",
+      "data-pipeline/data-preparation/tests/test_coverage_schemas.py",
+      "data-pipeline/data-preparation/tests/test_point_in_time.py"
     ],
     "index": 2,
-    "draw": "strategy-evaluation/tests/test_quantiles.py",
-    "lens": "Default synth-S lineage and comparator identity",
-    "neglected_slice": "strategy-evaluation/tests/test_quantiles.py:296–338,411–439",
+    "draw": "data-pipeline/data-preparation/tests/test_point_in_time.py",
+    "lens": "External null scores through evaluation and canonical PIT null controls",
+    "neglected_slice": "data-pipeline/data-preparation/tests/test_point_in_time.py:34–139",
     "peer_exact_range_compatibility": "unavailable"
   },
   "actual_percent": {
-    "exploitation": 72.51908396946565,
-    "exploration": 27.480916030534353
+    "exploitation": 62.67605633802817,
+    "exploration": 37.32394366197183
   },
   "limitations": "Primary allocations count main unique ranges for the visit. Independent ranges are tracked separately and excluded. Mandatory lines are outside the split.",
   "rotation_v3_visits": [
@@ -10372,9 +10372,71 @@
         "exploitation": 70,
         "exploration": 30
       }
+    },
+    {
+      "date": "2026-12-28",
+      "run_id": "2026-12-28-data",
+      "source_sha": "9857a9fb7d7b2c2172e67af9125c373f62426757",
+      "field": "data",
+      "planned_percent": {
+        "exploitation": 60,
+        "exploration": 40
+      },
+      "actual_discretionary_unique_lines": {
+        "exploitation": 178,
+        "exploration": 106,
+        "mandatory": 556,
+        "common": 158
+      },
+      "new_verified_distinct_roots": {
+        "exploitation": 0,
+        "exploration": 0
+      },
+      "evidence": "2026-12-28-data/reading.json",
+      "selection": {
+        "seed_sha256": "949581c6a7eb23bf7439c52588dc57b43bc395cd52f06c13fb814ba93863cbc1",
+        "eligible": [
+          "data-pipeline/data-preparation/tests/test_bundle.py",
+          "data-pipeline/data-preparation/tests/test_coverage_schemas.py",
+          "data-pipeline/data-preparation/tests/test_point_in_time.py"
+        ],
+        "index": 2,
+        "draw": "data-pipeline/data-preparation/tests/test_point_in_time.py",
+        "lens": "External null scores through evaluation and canonical PIT null controls",
+        "neglected_slice": "data-pipeline/data-preparation/tests/test_point_in_time.py:34–139",
+        "peer_exact_range_compatibility": "unavailable"
+      },
+      "research": "not scheduled",
+      "actual_percent": {
+        "exploitation": 62.67605633802817,
+        "exploration": 37.32394366197183
+      },
+      "pooled_eligible_visits": 4,
+      "pooled_dates": [
+        "2026-12-07",
+        "2026-12-14",
+        "2026-12-21",
+        "2026-12-28"
+      ],
+      "pooled_lines": {
+        "exploitation": 786,
+        "exploration": 1139
+      },
+      "pooled_roots": {
+        "exploitation": 2,
+        "exploration": 0
+      },
+      "pooled_rates_per_1000_lines": {
+        "exploitation": 2.544529262086514,
+        "exploration": 0.0
+      },
+      "next_percent": {
+        "exploitation": 70,
+        "exploration": 30
+      }
     }
   ],
-  "date": "2026-12-26",
+  "date": "2026-12-28",
   "note": "Research allocations retained separately",
   "latest_research_non_code_visit": {
     "date": "2026-12-13",

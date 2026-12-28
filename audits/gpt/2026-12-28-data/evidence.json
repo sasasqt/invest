@@ -1,0 +1,223 @@
+{
+  "run_id": "2026-12-28-data",
+  "task_run_id": "a8667be4-97b8-8330-b91f-45d373260cc8",
+  "date": "2026-12-28",
+  "scheduled_for": "2026-12-28T03:00:00+01:00",
+  "source_sha": "9857a9fb7d7b2c2172e67af9125c373f62426757",
+  "source_tree": "409cc845bc06cf34e3ba9cfad6597a0bd334b303",
+  "output_base": "b8b3a1afb901b41d39a79342b0b4539523200f00",
+  "started_checkpoint": "678132ae86b7421645dd03abca653aec8e9082c0",
+  "protocol_commit": "bab6ba12399787496ba1108a9a368e00f8643441",
+  "standard_ci": {
+    "status": "passed original exact-source standard CI",
+    "source_sha": "9857a9fb7d7b2c2172e67af9125c373f62426757",
+    "run_id": 51783730434,
+    "observed_date": "2026-12-26",
+    "strict_mypy_files": 37,
+    "strict_mypy_paths": [
+      "data-pipeline/data-preparation/src",
+      "data-mining-framework/src",
+      "strategy-evaluation/src",
+      "scripts",
+      "type fixtures"
+    ],
+    "passed_per_lane": 1628,
+    "skipped_per_lane": 1,
+    "coverage_combined_pct": 97.06,
+    "branch_collection": true,
+    "default_file_floor": 90,
+    "total_floor": 96,
+    "floor_failures": 0,
+    "jobs": [
+      160088907097,
+      160088906637
+    ],
+    "jobs_passed": 6,
+    "wheels": {
+      "job": 160088906540,
+      "passed": 1197,
+      "skipped": 1,
+      "archives": 6
+    },
+    "link": "https://github.com/sasasqt/invest/actions/runs/51783730434",
+    "rechecked_date": "2026-12-28",
+    "scope": "Original 25 December exact-source logs reused within demonstrated scope; six job statuses rechecked on 28 December. No new tests."
+  },
+  "isolation": {
+    "status": "not run; no qualifying result found and route unavailable for a fresh dispatch",
+    "source_sha": "9857a9fb7d7b2c2172e67af9125c373f62426757",
+    "reviewed_workflow_source_sha": "9857a9fb7d7b2c2172e67af9125c373f62426757",
+    "workflow": "https://github.com/sasasqt/invest/blob/9857a9fb7d7b2c2172e67af9125c373f62426757/.github/workflows/audit-runtime.yml",
+    "actual_runner_sha": null,
+    "blocked_historical_runner": "a73149d3cf8df7c133ea436a7787c5d5a2dc88b5",
+    "blocker": "INV-PR32-001",
+    "pending_jobs": [],
+    "new_dispatches": 0,
+    "product_commands": 0,
+    "gap": "No authorized dispatch capability found. Local publishing-credential isolation and installed-lock origins unproven. No exact current-source isolated job, run artifact, or filesystem/network/process/child probes available."
+  },
+  "windows": {
+    "date": "2026-11-25",
+    "owner_field": "engineering",
+    "ids": [
+      "REVIEW-40",
+      "REVIEW-41"
+    ],
+    "status": "Both native Windows product jobs pass the new preview. REVIEW-40 successful append and REVIEW-41 direct capture bytes remain open.",
+    "current_main_status": "PR66 still open and dirty at 448fa537. Historical native preview only. REVIEW-40/41 open.",
+    "pr66_head": "448fa537cc156ff7dfb71e5b9996b690a06208e1",
+    "merge_sha": "ff626ba1c1c00c2ab4dbea31287966775dc90d2c",
+    "main_parent": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6",
+    "run": 45479385159,
+    "job": 138748119619,
+    "result": "New PR66 head integrates c6 main and the Windows command includes tests/type_checks. Git for Windows Bash and native CPython synthetic replay and refusal proved only by current pinned fixture assertions plus aggregate logs. Ledger remains byte-identical after the invalid benchmark. Successful append and direct captured date bytes still unasserted. Linux main and PR36 host tests do not cover these.",
+    "evidence": "2026-11-25-evaluation/ci-observations.json",
+    "limits": "Workflow tests use synthetic snapshot and temporary ledger; refusal asserts bytewise no mutation. Successful append LF/CRLF and direct captured date bytes not asserted. Standard CI is not installed-lock attestation. No new policy decision requested.",
+    "pr66_state_rechecked": "2026-12-28",
+    "latest_review_ref": "https://github.com/sasasqt/invest/pull/66#issuecomment-7261749977",
+    "parents_rechecked_utc": "2026-12-06T02:14:44Z",
+    "job_log_reuse": "New exact PR66 merge jobs compared to the prior source.",
+    "history": [
+      {
+        "date": "2026-11-21",
+        "owner_field": "engineering",
+        "ids": [
+          "REVIEW-40",
+          "REVIEW-41"
+        ],
+        "status": "REVIEW-40 ledger LF/CRLF remains open; REVIEW-41 not reproduced in demonstrated PR66 native Git Bash/Python workflow, direct date bytes/other shells pending",
+        "current_main_status": "main remains eb64; PR66 unmerged, not current-main validation",
+        "pr66_head": "513470e00dc4a58a7bb65aa3e0a1809dff04149e",
+        "merge_sha": "013791c31ff147ad776a303618618091cc0bc822",
+        "main_parent": "eb64ad8f317fdb81d652a0c2ac1bbcbedd4b63f2",
+        "run": 44802209769,
+        "job": 136516962817,
+        "result": "Python3.11.9 Windows product CI1269passed7skipped; logged native Git Bash, strict mypy command; matching merge parents checked. Python3.13 job success observed, detailed log not reread.",
+        "evidence": "2026-11-21-performance/ci-observations.json",
+        "limits": "Workflow tests use synthetic snapshot and temporary ledger; refusal asserts bytewise no mutation. Successful append LF/CRLF and direct captured date bytes not asserted. Standard CI is not installed-lock attestation. No new policy decision requested.",
+        "pr66_state_rechecked": "2026-11-24",
+        "latest_review_ref": "https://github.com/sasasqt/invest/pull/66#issuecomment-7112622696",
+        "parents_rechecked_utc": "2026-11-24T02:08:57Z",
+        "job_log_reuse": "Reused exact PR merge CI. Synthetic replay and invalid benchmark refusal without ledger mutation evidenced. Successful append ledger LF/CRLF bytes and direct captured date bytes unasserted. Neither check closed on main. PR36 host tests are a separate scope."
+      }
+    ],
+    "last_reused_date": "2026-12-28",
+    "latest_evidence": "2026-12-12-performance/evidence.json"
+  },
+  "encoding": {
+    "date": "2026-12-26",
+    "id": "BF-2026-11-14-5",
+    "source_sha": "9857a9fb7d7b2c2172e67af9125c373f62426757",
+    "status": "Existing exact-source aggregate CI for all three synthetic non-UTF-8 flags; individual untouched repeats unavailable.",
+    "merge39": "613ed5b20c27b4bb8dbbeeec49ef0e88acf4c1c8",
+    "merge51": "e79f0dcb5b7b9ec7c675e57d806ae4e816521003",
+    "fixture": "https://github.com/sasasqt/invest/blob/9857a9fb7d7b2c2172e67af9125c373f62426757/data-mining-framework/tests/test_scale_check.py#L657-L693",
+    "run": 51783730434,
+    "scope": "evaluate --data/--universe/--fundamentals with synthetic malformed UTF8; named refusal and no ledger/out; aggregate logs, no individual case transcript; no local repeats",
+    "last_reused_date": "2026-12-28",
+    "reuse_reason": "Verified both merge commits are ancestors and reread the three separate exact-source parameter cases and aggregate CI scope.",
+    "history": [
+      {
+        "date": "2026-11-19",
+        "id": "BF-2026-11-14-5",
+        "source_sha": "eb64ad8f317fdb81d652a0c2ac1bbcbedd4b63f2",
+        "status": "verified bounded acceptance through existing exact-main normal CI and source assertions",
+        "merge39": "613ed5b20c27b4bb8dbbeeec49ef0e88acf4c1c8",
+        "merge51": "e79f0dcb5b7b9ec7c675e57d806ae4e816521003",
+        "fixture": "https://github.com/sasasqt/invest/blob/eb64ad8f317fdb81d652a0c2ac1bbcbedd4b63f2/data-mining-framework/tests/test_scale_check.py#L657-L693",
+        "run": 44246922942,
+        "scope": "evaluate --data/--universe/--fundamentals with synthetic malformed UTF8; named refusal and no ledger/out; aggregate logs, no individual case transcript; no local repeats",
+        "last_reused_date": "2026-11-24",
+        "reuse_reason": "Reused exact-main aggregate standard CI and reread all three synthetic assertions. A flag-specific non-UTF-8 error precedes out/ledger creation for --data, --universe, and --fundamentals. Individual case logs and independent reruns unavailable."
+      },
+      {
+        "date": "2026-11-25",
+        "id": "BF-2026-11-14-5",
+        "source_sha": "0753558f9d44fe24db73518d8e2138267da9ebce",
+        "status": "Same-SHA CI suite passed the synthetic malformed encoding fixture scope with named refusal before ledger/output creation. Cases only aggregate log evidence.",
+        "merge39": "613ed5b20c27b4bb8dbbeeec49ef0e88acf4c1c8",
+        "merge51": "e79f0dcb5b7b9ec7c675e57d806ae4e816521003",
+        "fixture": "https://github.com/sasasqt/invest/blob/0753558f9d44fe24db73518d8e2138267da9ebce/data-mining-framework/tests/test_scale_check.py#L657-L693",
+        "run": 48856461233,
+        "scope": "evaluate --data/--universe/--fundamentals with synthetic malformed UTF8; named refusal and no ledger/out; aggregate logs, no individual case transcript; no local repeats",
+        "last_reused_date": "2026-12-15",
+        "reuse_reason": "New exact-main aggregate suite; no per-case transcript.",
+        "latest_evidence": "2026-12-12-performance/evidence.json"
+      },
+      {
+        "date": "2026-11-25",
+        "id": "BF-2026-11-14-5",
+        "source_sha": "1d06cd49704ccb706a9994dae0589154694de1bc",
+        "status": "Same-SHA CI suite passed the synthetic malformed encoding fixture scope with named refusal before ledger/output creation. Cases only aggregate log evidence.",
+        "merge39": "613ed5b20c27b4bb8dbbeeec49ef0e88acf4c1c8",
+        "merge51": "e79f0dcb5b7b9ec7c675e57d806ae4e816521003",
+        "fixture": "https://github.com/sasasqt/invest/blob/1d06cd49704ccb706a9994dae0589154694de1bc/data-mining-framework/tests/test_scale_check.py#L657-L693",
+        "run": 49475065589,
+        "scope": "evaluate --data/--universe/--fundamentals with synthetic malformed UTF8; named refusal and no ledger/out; aggregate logs, no individual case transcript; no local repeats",
+        "last_reused_date": "2026-12-25",
+        "reuse_reason": "Same-source standard CI aggregate reread. Three synthetic cases verified in source. Per-case transcripts unavailable.",
+        "latest_evidence": "2026-12-17-integration/evidence.json"
+      }
+    ],
+    "latest_evidence": "2026-12-28-data/evidence.json",
+    "latest_mining_acceptance": {
+      "source_sha": "1d06cd49704ccb706a9994dae0589154694de1bc",
+      "date": "2026-12-22",
+      "run": 49475065589,
+      "status": "Existing exact-source aggregate CI for all three parameterized flags; individual untouched repeat unavailable",
+      "evidence": "2026-12-22-mining/evidence.json"
+    },
+    "merges_verified_ancestors": true,
+    "flags": [
+      "--data",
+      "--universe",
+      "--fundamentals"
+    ],
+    "evidence": "2026-12-26-performance/evidence.json",
+    "link": "https://github.com/sasasqt/invest/actions/runs/51783730434"
+  },
+  "source_changed_since_previous_day": [],
+  "changed_since_previous_field_visit": [
+    ".github/workflows/ci.yml",
+    "CI_CD_GUIDELINES.md",
+    "README.md",
+    "TODO.md",
+    "tests/test_check_dist_license.py"
+  ],
+  "previous_field_source": "1d06cd49704ccb706a9994dae0589154694de1bc",
+  "bounded_scope_paths_changed": false,
+  "peer": {
+    "date": "2026-11-29",
+    "head": "4f1a834c1ad92d9248b6fab13b3f7374189ee520",
+    "exact_range_union": null,
+    "age_days": 29,
+    "disposition": "historical, no same-scope candidate verified"
+  },
+  "coverage": {
+    "tracked_files": 170,
+    "changed_paths": 0,
+    "new_paths": 0,
+    "removed_paths": 0,
+    "known_unread_lines": 32196,
+    "unread_paths": 100,
+    "unknown_line_counts": 5,
+    "new_semantic_lines": 446,
+    "helper_scope_lines": 4288,
+    "helper_overlap_lines": 700
+  },
+  "missing_history_records_preserved": 7,
+  "pending_second_review": 0,
+  "weekly": "W52 already published. W53 due on Sunday or first subsequent report.",
+  "plan_minutes": [
+    20,
+    70,
+    30
+  ],
+  "elapsed_wall_seconds_to_preparation": 631,
+  "remote_compute_dispatched": 0,
+  "new_product_runs": 0,
+  "helpers": 1,
+  "actual_model": null,
+  "actual_effort": null,
+  "credentials_used_to_execute_product": false
+}

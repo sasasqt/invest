@@ -202,3 +202,7 @@ On POSIX the saver makes an empty final directory visible before moving in a com
 #### 26 December 2026 · Comparator and factor lineage
 
 **OPEN-EXPECTED-ARTIFACT-GATE-001 remains open.** Both reviewers traced ordered factor selection and the 27-proposal count through signal export and evaluation. Seven equal-but-inconsistent projections passed warm-up equality and failed the lineage checks. A coherent wrong rank still passed both projections. Genuine outputs and an independent exact-fixture reference remain pending. The existing gzip, JSON and output-root findings retain their scopes. [Verification](2026-12-26-performance/verification.json) · [W5 contract](https://github.com/sasasqt/invest/blob/9857a9fb7d7b2c2172e67af9125c373f62426757/audits/gpt/runner/CONTRACT.md#L139-L152)
+
+#### 28 December 2026 · Typed signal null scope
+
+**OPEN-DATA-NULL-SIGNAL-SCORE-001**, sibling of **GA-2026-12-07-1**. The mismatch between the typed writer and reader is confirmed from source. On valid admitted keys, null and omitted rows agree after alignment. Earlier market-key and search-date checks can distinguish a present null, and input digest provenance differs. Finite zero is a distinct scored control. No new root or verified portfolio regression. [Verification](2026-12-28-data/verification.json) · [Untouched-product acceptance](2026-12-28-data/acceptance.json).

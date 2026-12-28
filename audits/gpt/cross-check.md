@@ -345,3 +345,7 @@ The peer report is 26 calendar days old and based on earlier main. No exact-rang
 #### 27 December 2026 · Research cross-check
 
 Peer head `4f1a834c1ad92d9248b6fab13b3f7374189ee520` still points to a 29 November report on `c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6`. The available report, findings, recommendations and cross-check were screened for fixed-intent residual attribution. No counterpart found in the accessible scope. Private peer stores and compatible exact range union are unavailable. [Today's evidence](2026-12-27-research/evidence.json)
+
+#### 28 December 2026 · Data ingress and evaluation
+
+Fresh blind helper and crossover agreed on the pinned contract mismatch, admitted-input equivalence, and earlier validation boundaries. No Verifier B needed. The 29 November peer material is historical at a different source. No matched peer assertion or compatible exact-range union was established for this conditional trace. [Candidate record](2026-12-28-data/verification.json) · [Independent initial notes](2026-12-28-data/reviewer2-blind.md) · [Crossover](2026-12-28-data/reviewer2-crossover.md).

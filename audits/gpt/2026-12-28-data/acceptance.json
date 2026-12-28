@@ -1,0 +1,61 @@
+{
+  "source_sha": "9857a9fb7d7b2c2172e67af9125c373f62426757",
+  "candidate": "OPEN-DATA-NULL-SIGNAL-SCORE-001",
+  "root": "GA-2026-12-07-1",
+  "status": "queued; no untouched product acceptance performed",
+  "qualification": "No authorized dispatch capability found. Local publishing-credential isolation and installed-lock origins unproven. No exact current-source isolated job, run artifact, or filesystem/network/process/child probes available.",
+  "data": "Synthetic only, no committed research/confirmation ledger writes",
+  "base_and_control": "Untouched audited source and proposed correction separately. Repeat each material case twice under the same qualifying environment.",
+  "transports": [
+    "CSV canonical escaped backslash-N null token",
+    "SQLite SQL NULL",
+    "Parquet Arrow float64 field with a physical null"
+  ],
+  "readers": [
+    "read_signals",
+    "invest-eval run --signals",
+    "invest-eval quantiles --signals"
+  ],
+  "cases": [
+    {
+      "name": "present valid-key null versus absence",
+      "current_expected": "Generic nullable declaration accepts physical null; admitted pair has equivalent consumer panel with fixed inputs and separately correct provenance.",
+      "correction_expected": "Typed signals reader refuses a populated null before CLI artifacts, while omitted row remains valid."
+    },
+    {
+      "name": "finite zero on due date",
+      "expected": "Eligible zero is a score. It may create a decision or zero targets where an all-missing due date waits and does not create an order."
+    },
+    {
+      "name": "all null versus empty under current reader",
+      "expected": "Both yield refusal in a default and a valid explicit multi-session window, with expected reason appropriate to the path."
+    },
+    {
+      "name": "nonnullable declared manifest and physical null",
+      "expected": "Generic layer refuses physical null."
+    },
+    {
+      "name": "missing or duplicate key, unknown instrument or non-session",
+      "expected": "Key or market-axis checks refuse before aligned-panel equivalence. Preserve these guards if normalizing a score input."
+    },
+    {
+      "name": "present null before optional search confirmation start",
+      "expected": "Date guard still refuses before pivot; omission removes that row. Keep date guard for other rows."
+    },
+    {
+      "name": "declared nullable but all populated finite",
+      "expected": "Record compatibility separately; no inference from the physical-null case."
+    },
+    {
+      "name": "stored raw NaN, empty numeric CSV field and malformed record",
+      "expected": "Stay distinct from physical null and reject in generic parsing."
+    },
+    {
+      "name": "valid open-ended PIT universe",
+      "expected": "Nullable effective_to remains supported. A date inside the known interval remains a member."
+    }
+  ],
+  "compare": "For admitted paired fixtures, compare dates, fills, holdings, daily accounting, warnings, stats and verdict status, quantile counts and membership. Compare file inventories and entire decompressed CSV.GZ rows. Review substantive ledger fields where applicable without mutating tracked ledger. Allow expected manifest input digests to differ and validate each against its actual bundle.",
+  "hand_reference": "2026-12-28-data/null-model.json",
+  "independent_reference": "2026-12-28-data/reviewer2-blind.md"
+}

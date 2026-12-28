@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "run_id": "2026-12-26-performance",
+  "run_id": "2026-12-28-data",
   "audited_sha": "9857a9fb7d7b2c2172e67af9125c373f62426757",
   "findings": [
     {
@@ -1236,13 +1236,29 @@
             "https://github.com/sasasqt/invest/blob/0753558f9d44fe24db73518d8e2138267da9ebce/data-pipeline/data-preparation/src/invest_data/schemas.py#L454-L492",
             "https://github.com/sasasqt/invest/blob/0753558f9d44fe24db73518d8e2138267da9ebce/strategy-evaluation/src/invest_evaluation/engine.py#L676-L728"
           ]
+        },
+        {
+          "date": "2026-12-28",
+          "source_sha": "9857a9fb7d7b2c2172e67af9125c373f62426757",
+          "status": "Known signals sibling scope advanced with both product consumers, independent cross-check and projected controls. Parent fundamental impact unchanged.",
+          "evidence": "2026-12-28-data/verification.json",
+          "acceptance": "2026-12-28-data/acceptance.json",
+          "locations": [
+            "https://github.com/sasasqt/invest/blob/9857a9fb7d7b2c2172e67af9125c373f62426757/data-pipeline/data-preparation/src/invest_data/schemas.py#L454-L492",
+            "https://github.com/sasasqt/invest/blob/9857a9fb7d7b2c2172e67af9125c373f62426757/data-pipeline/data-preparation/src/invest_data/bundle.py#L513-L534",
+            "https://github.com/sasasqt/invest/blob/9857a9fb7d7b2c2172e67af9125c373f62426757/data-pipeline/data-preparation/src/invest_data/schemas.py#L272-L291",
+            "https://github.com/sasasqt/invest/blob/9857a9fb7d7b2c2172e67af9125c373f62426757/strategy-evaluation/src/invest_evaluation/engine.py#L273-L320",
+            "https://github.com/sasasqt/invest/blob/9857a9fb7d7b2c2172e67af9125c373f62426757/strategy-evaluation/src/invest_evaluation/engine.py#L675-L743",
+            "https://github.com/sasasqt/invest/blob/9857a9fb7d7b2c2172e67af9125c373f62426757/strategy-evaluation/src/invest_evaluation/quantiles.py#L272-L320"
+          ]
         }
       ],
-      "latest_checked_sha": "0753558f9d44fe24db73518d8e2138267da9ebce",
-      "latest_checked_date": "2026-12-14",
+      "latest_checked_sha": "9857a9fb7d7b2c2172e67af9125c373f62426757",
+      "latest_checked_date": "2026-12-28",
       "aliases": [
         "OPEN-DATA-NULL-SIGNAL-SCORE-001"
-      ]
+      ],
+      "latest_sibling_evidence": "2026-12-28-data/verification.json"
     },
     {
       "id": "GA-2026-12-08-1",
@@ -2302,6 +2318,34 @@
       "status": "dropped after independent crossover",
       "evidence": "2026-12-26-performance/verification.json",
       "confidence": "high within pinned static contract and stated projection"
+    },
+    {
+      "id": "GA-2026-12-28-D1",
+      "kind": "downstream bug candidate",
+      "disposition": "dropped for the accepted valid-key comparison",
+      "reviewer_1": "Aligned price/calendar axes and eligibility are identical in the null-versus-omission pair.",
+      "reviewer_2": "Independent actual-default 51-name manual control found the same waits, weights, quantile membership and schedule.",
+      "severity": "No demonstrated portfolio consequence for accepted inputs",
+      "confidence": "high for pinned trace",
+      "counterfactual": "With identical accepted inputs and metadata, show a changed aligned finite score, decision, dated fill, ranking, or diagnostic solely from an added null.",
+      "missing": "Exact-product runs across transports and a full output comparison remain pending.",
+      "date": "2026-12-28",
+      "source_sha": "9857a9fb7d7b2c2172e67af9125c373f62426757",
+      "evidence": "2026-12-28-data/verification.json"
+    },
+    {
+      "id": "GA-2026-12-28-D2",
+      "kind": "overbroad correction",
+      "disposition": "dropped",
+      "reviewer_1": "Rejecting every nullable declaration/dropping every null row would change valid universe and key/date behavior.",
+      "reviewer_2": "Preserve nullable effective_to and distinguish null payloads from broader declarations populated with finite values.",
+      "severity": "Regression risk if applied globally",
+      "confidence": "high for pinned contract",
+      "counterfactual": "An authoritative revised contract and migration with verified compatibility could support a scoped declared-schema tightening.",
+      "missing": "Finite rows with broader nullable declarations remain a compatibility decision.",
+      "date": "2026-12-28",
+      "source_sha": "9857a9fb7d7b2c2172e67af9125c373f62426757",
+      "evidence": "2026-12-28-data/verification.json"
     }
   ],
   "run_history": [
@@ -2687,6 +2731,21 @@
       "source_sha": "9857a9fb7d7b2c2172e67af9125c373f62426757",
       "confirmed_ids": [],
       "evidence": "2026-12-26-performance/verification.json"
+    },
+    {
+      "date": "2026-12-28",
+      "new_confirmed": [],
+      "known_advanced": [
+        "GA-2026-12-07-1",
+        "OPEN-DATA-NULL-SIGNAL-SCORE-001"
+      ],
+      "dropped": [
+        "GA-2026-12-28-D1",
+        "GA-2026-12-28-D2"
+      ],
+      "evidence": "2026-12-28-data/verification.json",
+      "run_id": "2026-12-28-data",
+      "source_sha": "9857a9fb7d7b2c2172e67af9125c373f62426757"
     }
   ],
   "carried_cross_checks": [
@@ -2722,24 +2781,19 @@
     }
   ],
   "current_visit": {
-    "date": "2026-12-26",
+    "date": "2026-12-28",
     "new_confirmed": [],
     "known_advanced": [
-      "OPEN-EXPECTED-ARTIFACT-GATE-001"
-    ],
-    "known_retained": [
-      "GA-2026-11-14-1",
-      "GA-2026-11-28-1",
-      "GA-2026-12-05-1"
+      "GA-2026-12-07-1",
+      "OPEN-DATA-NULL-SIGNAL-SCORE-001"
     ],
     "dropped": [
-      "GA-2026-12-26-D1",
-      "GA-2026-12-26-D2",
-      "GA-2026-12-26-D3"
+      "GA-2026-12-28-D1",
+      "GA-2026-12-28-D2"
     ],
-    "evidence": "2026-12-26-performance/verification.json"
+    "evidence": "2026-12-28-data/verification.json"
   },
-  "date": "2026-12-26",
+  "date": "2026-12-28",
   "performance_leads": [
     {
       "id": "OPEN-PERF-NET-SIZING-SCALE-001",

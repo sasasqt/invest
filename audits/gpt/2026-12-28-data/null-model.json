@@ -1,0 +1,281 @@
+{
+  "scope": "hand-specified projection and expected decision\u2013next-open pairs, not fills; no bundle representation or product path executed",
+  "assumption": "six sessions, warmed eligible bars, rebalance every two, delay zero, no separate settlement",
+  "cases": [
+    {
+      "case": "no row on due session",
+      "input": [
+        [
+          0,
+          "A",
+          2.0
+        ],
+        [
+          3,
+          "B",
+          3.0
+        ]
+      ],
+      "finite_projection": [
+        [
+          0,
+          "A",
+          2.0
+        ],
+        [
+          3,
+          "B",
+          3.0
+        ]
+      ],
+      "expected_due_and_next_open": [
+        [
+          0,
+          1
+        ],
+        [
+          3,
+          4
+        ]
+      ]
+    },
+    {
+      "case": "valid keyed null on due session",
+      "input": [
+        [
+          0,
+          "A",
+          2.0
+        ],
+        [
+          3,
+          "B",
+          3.0
+        ],
+        [
+          2,
+          "A",
+          null
+        ]
+      ],
+      "finite_projection": [
+        [
+          0,
+          "A",
+          2.0
+        ],
+        [
+          3,
+          "B",
+          3.0
+        ]
+      ],
+      "expected_due_and_next_open": [
+        [
+          0,
+          1
+        ],
+        [
+          3,
+          4
+        ]
+      ]
+    },
+    {
+      "case": "finite zero on due session",
+      "input": [
+        [
+          0,
+          "A",
+          2.0
+        ],
+        [
+          3,
+          "B",
+          3.0
+        ],
+        [
+          2,
+          "B",
+          0.0
+        ]
+      ],
+      "finite_projection": [
+        [
+          0,
+          "A",
+          2.0
+        ],
+        [
+          3,
+          "B",
+          3.0
+        ],
+        [
+          2,
+          "B",
+          0.0
+        ]
+      ],
+      "expected_due_and_next_open": [
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "case": "same finite zero plus nullable name",
+      "input": [
+        [
+          0,
+          "A",
+          2.0
+        ],
+        [
+          3,
+          "B",
+          3.0
+        ],
+        [
+          2,
+          "B",
+          0.0
+        ],
+        [
+          2,
+          "A",
+          null
+        ]
+      ],
+      "finite_projection": [
+        [
+          0,
+          "A",
+          2.0
+        ],
+        [
+          3,
+          "B",
+          3.0
+        ],
+        [
+          2,
+          "B",
+          0.0
+        ]
+      ],
+      "expected_due_and_next_open": [
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "case": "unknown name carrying only null",
+      "input": [
+        [
+          0,
+          "A",
+          2.0
+        ],
+        [
+          3,
+          "B",
+          3.0
+        ],
+        [
+          2,
+          "Z",
+          null
+        ]
+      ],
+      "finite_projection": "unknown key",
+      "expected_due_and_next_open": null
+    },
+    {
+      "case": "off-calendar row carrying only null",
+      "input": [
+        [
+          0,
+          "A",
+          2.0
+        ],
+        [
+          3,
+          "B",
+          3.0
+        ],
+        [
+          6,
+          "A",
+          null
+        ]
+      ],
+      "finite_projection": "unknown key",
+      "expected_due_and_next_open": null
+    },
+    {
+      "case": "duplicate valid key carrying null",
+      "input": [
+        [
+          0,
+          "A",
+          2.0
+        ],
+        [
+          3,
+          "B",
+          3.0
+        ],
+        [
+          0,
+          "A",
+          null
+        ]
+      ],
+      "finite_projection": "duplicate key",
+      "expected_due_and_next_open": null
+    },
+    {
+      "case": "no finite score in whole window",
+      "input": [
+        [
+          2,
+          "A",
+          null
+        ]
+      ],
+      "finite_projection": [],
+      "expected_due_and_next_open": null
+    },
+    {
+      "case": "no rows in window",
+      "input": [],
+      "finite_projection": [],
+      "expected_due_and_next_open": null
+    }
+  ],
+  "search_date_control": {
+    "null_row_date": 1,
+    "confirmation_start": 2,
+    "retained_finite_rows": [
+      [
+        3,
+        "B",
+        3.0
+      ]
+    ],
+    "expected": "present row refused before pivot; absent row has no early date"
+  },
+  "identity_control": "Keep separately valid bundle provenance and content digest; equality of score panels does not imply equality of input artifacts."
+}
