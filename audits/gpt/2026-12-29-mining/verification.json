@@ -1,0 +1,147 @@
+{
+  "source_sha": "649f1820fbf97cdfc98632ea06022b988300f5df",
+  "source_tree": "876b8d2e72d910ec9e3b195f8d769e5986e6b4fc",
+  "root": "BF-2026-11-03-2",
+  "alias": "REVIEW-36",
+  "queue_id": "OPEN-MINING-ZERO-PAIR-001",
+  "kind": "carried holdout-use accounting defect and downstream evidence scope",
+  "reviewer_1": "keep known, add consumer trace and five-case reference",
+  "reviewer_2": "keep known after blind independent derivation and crossover",
+  "verifier_b": null,
+  "identities": {
+    "reviewer_1": "ChatGPT / OpenAI",
+    "reviewer_2": "fresh mining_dec29 with inherited configuration",
+    "configured_model": "gpt-6.1-terra",
+    "configured_effort": "xhigh",
+    "actual_model": null,
+    "actual_effort": null
+  },
+  "notes": [
+    "2026-12-29-mining/reviewer1-initial.md",
+    "2026-12-29-mining/reviewer2-blind.md",
+    "2026-12-29-mining/reviewer2-crossover.md"
+  ],
+  "expected": "Approved structural preflight prevents this known pairless record while preserving the original ledger guard.",
+  "observed": "Pinned trace shows one-factor append after labels pass, conversion of insufficient_data to inconclusive, and reservation released by used-window accounting. No actual product execution.",
+  "constant_control": "Enough structural pairs do not guarantee defined rank IC. Keep state reuse policy separate.",
+  "controls": {
+    "pairless": {
+      "sessions": 67,
+      "pattern": "all_nonpositive",
+      "complete_label_days": 65,
+      "complete_pair_days": 0,
+      "rank_ic_days": 0,
+      "pair_histogram": {
+        "0": 65
+      },
+      "exact_rank_ic_histogram": {}
+    },
+    "four_pairs": {
+      "sessions": 67,
+      "pattern": "one_nonpositive",
+      "complete_label_days": 65,
+      "complete_pair_days": 0,
+      "rank_ic_days": 0,
+      "pair_histogram": {
+        "4": 65
+      },
+      "exact_rank_ic_histogram": {}
+    },
+    "paired": {
+      "sessions": 67,
+      "pattern": "positive",
+      "complete_label_days": 65,
+      "complete_pair_days": 65,
+      "rank_ic_days": 65,
+      "pair_histogram": {
+        "5": 65
+      },
+      "exact_rank_ic_histogram": {
+        "-1/2": 26,
+        "0": 26,
+        "1": 13
+      }
+    },
+    "constant": {
+      "sessions": 67,
+      "pattern": "constant",
+      "complete_label_days": 65,
+      "complete_pair_days": 65,
+      "rank_ic_days": 0,
+      "pair_histogram": {
+        "5": 65
+      },
+      "exact_rank_ic_histogram": {}
+    },
+    "too_few_label_days": {
+      "sessions": 61,
+      "pattern": "positive",
+      "complete_label_days": 59,
+      "complete_pair_days": 59,
+      "rank_ic_days": 59,
+      "pair_histogram": {
+        "5": 59
+      },
+      "exact_rank_ic_histogram": {
+        "-1/2": 24,
+        "0": 23,
+        "1": 12
+      }
+    }
+  },
+  "repeat": "Two identical Python stdlib projection outputs. Independent reviewer used a different 60-versus-59-label threshold calculation.",
+  "severity": "Low carried priority. One selected run can consume a synthetic holdout even when no usable pair exists. No new root or verified investment consequence.",
+  "confidence": "High for pinned control flow and rational arithmetic, end-to-end effects unmeasured.",
+  "policy": "https://github.com/sasasqt/invest/blob/649f1820fbf97cdfc98632ea06022b988300f5df/docs/audits/bug-fix-decisions.md#L26-L36",
+  "checked_siblings": [
+    "https://github.com/sasasqt/invest/blob/649f1820fbf97cdfc98632ea06022b988300f5df/data-mining-framework/src/invest_mining/cli.py#L549-L590",
+    "https://github.com/sasasqt/invest/blob/649f1820fbf97cdfc98632ea06022b988300f5df/data-mining-framework/src/invest_mining/cli.py#L181-L200",
+    "https://github.com/sasasqt/invest/blob/649f1820fbf97cdfc98632ea06022b988300f5df/data-mining-framework/src/invest_mining/ledger.py#L194-L226",
+    "https://github.com/sasasqt/invest/blob/649f1820fbf97cdfc98632ea06022b988300f5df/data-mining-framework/src/invest_mining/search.py#L305-L383",
+    "https://github.com/sasasqt/invest/blob/649f1820fbf97cdfc98632ea06022b988300f5df/strategy-evaluation/src/invest_evaluation/reporting.py#L208-L236",
+    "https://github.com/sasasqt/invest/blob/649f1820fbf97cdfc98632ea06022b988300f5df/data-mining-framework/src/invest_mining/cli.py#L767-L789",
+    "https://github.com/sasasqt/invest/blob/649f1820fbf97cdfc98632ea06022b988300f5df/data-mining-framework/src/invest_mining/inference.py#L49-L76",
+    "https://github.com/sasasqt/invest/blob/649f1820fbf97cdfc98632ea06022b988300f5df/strategy-evaluation/src/invest_evaluation/validation.py#L235-L249",
+    "https://github.com/sasasqt/invest/blob/649f1820fbf97cdfc98632ea06022b988300f5df/strategy-evaluation/src/invest_evaluation/cli.py#L335-L361"
+  ],
+  "unchecked_siblings": [
+    "Untouched exact-source synthetic commands and outputs",
+    "Additional Windows port and custody controls",
+    "External downstream metadata interpretations"
+  ],
+  "duplicate_ids": [
+    "BF-2026-11-03-2",
+    "REVIEW-36",
+    "OPEN-MINING-ZERO-PAIR-001"
+  ],
+  "adjacent_known": "BH-2026-10-26-1 empty family; REVIEW-35 interval policy retained separately",
+  "missing_evidence": "No matching qualified isolated job found and no authorized dispatch capability exposed. Local credential isolation and installed dependency versions/origins cannot be established.",
+  "deciding_check": "2026-12-29-mining/acceptance.json",
+  "final_label": "independently corroborated static known finding; product acceptance pending",
+  "dropped": [
+    {
+      "id": "GA-2026-12-29-D1",
+      "kind": "false consumer promotion",
+      "disposition": "dropped",
+      "main": "Use classification is not the test outcome. Schema and repo consumers preserve inconclusive and observed date count.",
+      "independent": "A fixed export can carry earlier scores, but the report shows factor status/outcome and count separately from portfolio status.",
+      "severity": "No demonstrated promotion",
+      "confidence": "high for source",
+      "counterfactual": "The same evidence in a valid report becomes confirmation_passed or changes portfolio verdict logic independently of its returns and config.",
+      "missing": "Exact current-source artifacts and downstream external consumers not verified."
+    },
+    {
+      "id": "GA-2026-12-29-D2",
+      "kind": "overbroad inference eligibility conclusion",
+      "disposition": "dropped",
+      "main": "Five present pairs per date can have constant ranks; an undefined statistic does not establish that the holdout was untouched.",
+      "independent": "Constant scored control separates structural pairing from a usable rank IC; avoid extending the accepted missing-pair decision to all inconclusive statistical cases.",
+      "severity": "Could affect holdout reuse if applied broadly",
+      "confidence": "high for arithmetic/control",
+      "counterfactual": "With paired scores and labels, show an independent guarantee of rank variation and valid statistical dispersion for every admitted dataset.",
+      "missing": "Final policy and product execution for genuinely paired but statistically undefined attempts remain outside REVIEW-36."
+    }
+  ],
+  "change_condition": "A qualified product run shows no experiment append and preserved reservation for pairless inputs with sufficient labels, with valid-pair and existing-refusal controls.",
+  "closing_answer": "Checked label preflight, confirmation table, used windows, export validation, and evaluator report and quantile metadata. The unrun qualified artifacts and the private original repro are the key missing evidence. Independent closing answer captured in the crossover notes."
+}

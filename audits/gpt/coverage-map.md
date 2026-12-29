@@ -85,3 +85,7 @@ Per-file branch-enabled CI data and floors are available in the linked job. Comb
 #### 28 December 2026 · Nullable signal ingress and consumer semantics
 
 170 tracked files. 446 newly covered unique lines, 32,196 known unread lines across 100 paths, 5 unknown or nonapplicable line counts. 95 paths have a recorded semantic review within 28 days; 64 have no current semantic interval. Peer-compatible union unavailable. [Exact ranges](2026-12-28-data/reading.json)
+
+#### 29 December 2026 · Pairless fixed confirmation
+
+170 tracked files. 199 line identities added to coverage, including changed instruction excerpts. 32,046 known unread lines across 100 paths. 5 unknown or nonapplicable line counts. [Exact ranges](2026-12-29-mining/reading.json)

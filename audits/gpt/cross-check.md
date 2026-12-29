@@ -349,3 +349,7 @@ Peer head `4f1a834c1ad92d9248b6fab13b3f7374189ee520` still points to a 29 Novemb
 #### 28 December 2026 · Data ingress and evaluation
 
 Fresh blind helper and crossover agreed on the pinned contract mismatch, admitted-input equivalence, and earlier validation boundaries. No Verifier B needed. The 29 November peer material is historical at a different source. No matched peer assertion or compatible exact-range union was established for this conditional trace. [Candidate record](2026-12-28-data/verification.json) · [Independent initial notes](2026-12-28-data/reviewer2-blind.md) · [Crossover](2026-12-28-data/reviewer2-crossover.md).
+
+#### 29 December 2026 · Confirmation record and evidence
+
+Fresh independent trace and crossover agreed with the carried bug-hunt row **BF-2026-11-03-2** in the [pinned mirror](https://github.com/sasasqt/invest/blob/649f1820fbf97cdfc98632ea06022b988300f5df/docs/audits/open-bugs.md#L78). The 29 November peer materials remain historical. No equivalent current end-to-end execution or compatible exact-range union was available. [Verification](2026-12-29-mining/verification.json) · [Independent pass](2026-12-29-mining/reviewer2-blind.md) · [Crossover](2026-12-29-mining/reviewer2-crossover.md)

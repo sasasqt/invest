@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "run_id": "2026-12-28-data",
-  "audited_sha": "9857a9fb7d7b2c2172e67af9125c373f62426757",
+  "run_id": "2026-12-29-mining",
+  "audited_sha": "649f1820fbf97cdfc98632ea06022b988300f5df",
   "findings": [
     {
       "id": "GA-2026-10-31-1",
@@ -1743,9 +1743,19 @@
           "source_sha": "0753558f9d44fe24db73518d8e2138267da9ebce",
           "status": "known/open nonempty zero-pair case; behavior policy answered; actual acceptance pending",
           "evidence": "2026-12-15-mining/verification.json"
+        },
+        {
+          "date": "2026-12-29",
+          "source_sha": "649f1820fbf97cdfc98632ea06022b988300f5df",
+          "status": "Known case independently refreshed, exporter and reporting scope advanced. Untouched product matrix pending.",
+          "evidence": "2026-12-29-mining/verification.json",
+          "acceptance": "2026-12-29-mining/acceptance.json",
+          "policy_link": "https://github.com/sasasqt/invest/blob/649f1820fbf97cdfc98632ea06022b988300f5df/docs/audits/bug-fix-decisions.md#L26-L36",
+          "pr63": "8821858acf55940ed502669de21abf7009fe4e86",
+          "disposition": "Known open. Option selected. No fix shown in the pinned PR63 CSV patch or current source."
         }
       ],
-      "latest_check": "2026-12-15"
+      "latest_check": "2026-12-29"
     },
     {
       "peer_id": "BF-2026-11-03-1",
@@ -2346,6 +2356,34 @@
       "date": "2026-12-28",
       "source_sha": "9857a9fb7d7b2c2172e67af9125c373f62426757",
       "evidence": "2026-12-28-data/verification.json"
+    },
+    {
+      "id": "GA-2026-12-29-D1",
+      "kind": "false consumer promotion",
+      "disposition": "dropped",
+      "main": "Use classification is not the test outcome. Schema and repo consumers preserve inconclusive and observed date count.",
+      "independent": "A fixed export can carry earlier scores, but the report shows factor status/outcome and count separately from portfolio status.",
+      "severity": "No demonstrated promotion",
+      "confidence": "high for source",
+      "counterfactual": "The same evidence in a valid report becomes confirmation_passed or changes portfolio verdict logic independently of its returns and config.",
+      "missing": "Exact current-source artifacts and downstream external consumers not verified.",
+      "date": "2026-12-29",
+      "source_sha": "649f1820fbf97cdfc98632ea06022b988300f5df",
+      "evidence": "2026-12-29-mining/verification.json"
+    },
+    {
+      "id": "GA-2026-12-29-D2",
+      "kind": "overbroad inference eligibility conclusion",
+      "disposition": "dropped",
+      "main": "Five present pairs per date can have constant ranks; an undefined statistic does not establish that the holdout was untouched.",
+      "independent": "Constant scored control separates structural pairing from a usable rank IC; avoid extending the accepted missing-pair decision to all inconclusive statistical cases.",
+      "severity": "Could affect holdout reuse if applied broadly",
+      "confidence": "high for arithmetic/control",
+      "counterfactual": "With paired scores and labels, show an independent guarantee of rank variation and valid statistical dispersion for every admitted dataset.",
+      "missing": "Final policy and product execution for genuinely paired but statistically undefined attempts remain outside REVIEW-36.",
+      "date": "2026-12-29",
+      "source_sha": "649f1820fbf97cdfc98632ea06022b988300f5df",
+      "evidence": "2026-12-29-mining/verification.json"
     }
   ],
   "run_history": [
@@ -2746,6 +2784,22 @@
       "evidence": "2026-12-28-data/verification.json",
       "run_id": "2026-12-28-data",
       "source_sha": "9857a9fb7d7b2c2172e67af9125c373f62426757"
+    },
+    {
+      "date": "2026-12-29",
+      "run_id": "2026-12-29-mining",
+      "source_sha": "649f1820fbf97cdfc98632ea06022b988300f5df",
+      "field": "mining",
+      "new_confirmed": [],
+      "known_advanced": [
+        "BF-2026-11-03-2",
+        "OPEN-MINING-ZERO-PAIR-001"
+      ],
+      "dropped": [
+        "GA-2026-12-29-D1",
+        "GA-2026-12-29-D2"
+      ],
+      "evidence": "2026-12-29-mining/verification.json"
     }
   ],
   "carried_cross_checks": [
@@ -2781,19 +2835,22 @@
     }
   ],
   "current_visit": {
-    "date": "2026-12-28",
+    "date": "2026-12-29",
+    "run_id": "2026-12-29-mining",
+    "source_sha": "649f1820fbf97cdfc98632ea06022b988300f5df",
+    "field": "mining",
     "new_confirmed": [],
     "known_advanced": [
-      "GA-2026-12-07-1",
-      "OPEN-DATA-NULL-SIGNAL-SCORE-001"
+      "BF-2026-11-03-2",
+      "OPEN-MINING-ZERO-PAIR-001"
     ],
     "dropped": [
-      "GA-2026-12-28-D1",
-      "GA-2026-12-28-D2"
+      "GA-2026-12-29-D1",
+      "GA-2026-12-29-D2"
     ],
-    "evidence": "2026-12-28-data/verification.json"
+    "evidence": "2026-12-29-mining/verification.json"
   },
-  "date": "2026-12-28",
+  "date": "2026-12-29",
   "performance_leads": [
     {
       "id": "OPEN-PERF-NET-SIZING-SCALE-001",

@@ -1,0 +1,89 @@
+{
+  "scope": "exact synthetic h=1 label endpoints and rank-pair counts; no repository code, ledger, CLI or HAC calculation",
+  "cases": {
+    "pairless": {
+      "sessions": 67,
+      "pattern": "all_nonpositive",
+      "complete_label_days": 65,
+      "complete_pair_days": 0,
+      "rank_ic_days": 0,
+      "pair_histogram": {
+        "0": 65
+      },
+      "exact_rank_ic_histogram": {}
+    },
+    "four_pairs": {
+      "sessions": 67,
+      "pattern": "one_nonpositive",
+      "complete_label_days": 65,
+      "complete_pair_days": 0,
+      "rank_ic_days": 0,
+      "pair_histogram": {
+        "4": 65
+      },
+      "exact_rank_ic_histogram": {}
+    },
+    "paired": {
+      "sessions": 67,
+      "pattern": "positive",
+      "complete_label_days": 65,
+      "complete_pair_days": 65,
+      "rank_ic_days": 65,
+      "pair_histogram": {
+        "5": 65
+      },
+      "exact_rank_ic_histogram": {
+        "-1/2": 26,
+        "0": 26,
+        "1": 13
+      }
+    },
+    "constant": {
+      "sessions": 67,
+      "pattern": "constant",
+      "complete_label_days": 65,
+      "complete_pair_days": 65,
+      "rank_ic_days": 0,
+      "pair_histogram": {
+        "5": 65
+      },
+      "exact_rank_ic_histogram": {}
+    },
+    "too_few_label_days": {
+      "sessions": 61,
+      "pattern": "positive",
+      "complete_label_days": 59,
+      "complete_pair_days": 59,
+      "rank_ic_days": 59,
+      "pair_histogram": {
+        "5": 59
+      },
+      "exact_rank_ic_histogram": {
+        "-1/2": 24,
+        "0": 23,
+        "1": 12
+      }
+    }
+  },
+  "source_projected_effects": {
+    "pairless_initial_fresh_confirm": {
+      "append_family_size": 1,
+      "raw_test_status": "insufficient_data",
+      "test_outcome": "inconclusive",
+      "confirmation_use": "confirmatory",
+      "n_dates": 0,
+      "p_holm_placeholder": 1
+    },
+    "pairless_after_record": {
+      "ledger_check_refuses_inside_reservation": false,
+      "same_window_reconfirmation_use": "exploratory",
+      "strict_reconfirmation_refuses": true
+    },
+    "empty_family_search": {
+      "confirmation_window_counted_by_used_windows": false,
+      "exact_repeat_id_may_still_be_exploratory": true
+    },
+    "labels_refusal": "preflight stops before output preparation and append",
+    "factor_and_portfolio": "for evidence attached to a valid exported scored input, factor remains inconclusive; portfolio is evaluated separately"
+  }
+}

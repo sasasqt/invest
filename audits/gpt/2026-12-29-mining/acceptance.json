@@ -1,0 +1,67 @@
+{
+  "source_sha": "649f1820fbf97cdfc98632ea06022b988300f5df",
+  "root": "BF-2026-11-03-2",
+  "aliases": [
+    "REVIEW-36",
+    "OPEN-MINING-ZERO-PAIR-001"
+  ],
+  "status": "pending qualified product execution",
+  "preconditions": [
+    "Credential-inaccessible isolated runner with locked package versions and origins",
+    "Synthetic bundles only",
+    "Frozen literal formula, scratch output and ledger per case, no production/confirmation ledger writes",
+    "Validate exact source/runner/job/artifacts, filesystem/network/process/child probes, clean scratch, and repeat original and controls independently"
+  ],
+  "policy": "https://github.com/sasasqt/invest/blob/649f1820fbf97cdfc98632ea06022b988300f5df/docs/audits/bug-fix-decisions.md#L26-L36",
+  "controls": [
+    {
+      "id": "P0",
+      "input": "67 synthetic holdout sessions, five names, horizon 1; complete finite open labels on 65 dates; all log(intraday_return) inputs nonpositive",
+      "expected_current": "Label preflight passes. Confirmatory use, insufficient_data with n_dates=0, inconclusive outcome, one-factor experiment recorded, ledger check passes over previously reserved synthetic window.",
+      "expected_after_fix": "Approved fixed-confirm count refuses before any experiment/output record. Reservation remains guarded. No success claim or ledger mutation."
+    },
+    {
+      "id": "P4",
+      "input": "Same prices and label span with four usable scores out of five on every date",
+      "expected": "Distinguish four pairs from zero. Both fail the five-name threshold on every date; validate approved prerecord behavior."
+    },
+    {
+      "id": "PV",
+      "input": "Same opens with five varying score ranks per label date and varying daily rank IC",
+      "expected": "Valid nonconstant control reaches the test and appends exactly one experiment. Test p-value and classification against independent arithmetic where feasible."
+    },
+    {
+      "id": "PC",
+      "input": "Same opens and complete score cells with an exact constant scale-free formula",
+      "expected": "Pair-count minimum is satisfied. Daily rank IC is undefined. Audit treatment separately from the approved absent-pair scope. Keep any observation policy intact."
+    },
+    {
+      "id": "PL",
+      "input": "61 sessions at horizon 1, all otherwise complete",
+      "expected": "Only 59 labelled dates, so existing preflight refuses before output preparation and append."
+    },
+    {
+      "id": "PE",
+      "input": "Independent empty-development-family search and legacy nonempty/missing-family control entries",
+      "expected": "Empty family retains unused reservation. Duplicate ID classification is a separate rule. Do not reinterpret legacy rows."
+    },
+    {
+      "id": "PS",
+      "input": "Nonempty family selected on synthetic development data with too few usable pairs on the held-out window",
+      "expected": "Under the approved search split, freeze and count before holdout IC/HAC computation and the experiment record. Compare family identity and trial counts against the valid control. Preserve the empty-family sibling."
+    },
+    {
+      "id": "PR",
+      "input": "Repeat a recorded experiment and try a different identity on the same synthetic interval",
+      "expected": "Strict reconfirmation refuses with unchanged ledger. Unrestricted retry is exploratory. A new reservation overlapping used data is refused."
+    },
+    {
+      "id": "PX",
+      "input": "Synthetic positive pre-window scores, pairless held-out scores, matching export inputs and valid evidence",
+      "expected": "Valid fixed-source scored export can retain earlier decisions and inconclusive evidence. Compare status/outcome/use, n_dates, optional hashes and horizon. Compare explicit --start at the holdout as an empty-scored case separately."
+    }
+  ],
+  "evidence_compare": "Capture return codes and comparable messages, inventory for every case, ledger bytes for refusal, and substantive fields on success. Compare config.json, confirmation.csv, validated signal manifest, both evaluator routes, and both verdict sections plus report text. Compare decompressed .csv.gz rows and file additions/removals when present. Match fixed inputs and preserve intentional provenance differences.",
+  "recorded_runtime_repeats": 0,
+  "reference": "2026-12-29-mining/pairless-reference.json"
+}

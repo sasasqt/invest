@@ -206,3 +206,7 @@ On POSIX the saver makes an empty final directory visible before moving in a com
 #### 28 December 2026 · Typed signal null scope
 
 **OPEN-DATA-NULL-SIGNAL-SCORE-001**, sibling of **GA-2026-12-07-1**. The mismatch between the typed writer and reader is confirmed from source. On valid admitted keys, null and omitted rows agree after alignment. Earlier market-key and search-date checks can distinguish a present null, and input digest provenance differs. Finite zero is a distinct scored control. No new root or verified portfolio regression. [Verification](2026-12-28-data/verification.json) · [Untouched-product acceptance](2026-12-28-data/acceptance.json).
+
+#### 29 December 2026 · Pairless fixed confirmation
+
+**REVIEW-36 / BF-2026-11-03-2 · Low · Open.** A fixed formula with 65 sufficiently labelled dates and no usable pairs can pass the label preflight. The source appends a one-factor attempt with a statically traced inconclusive outcome. The ledger counts the holdout as used. Export and evaluator reporting preserve the warning signs of the inconclusive outcome. Current evidence extends the existing root and does not establish a new defect or a runtime reproduction. [Pinned policy](https://github.com/sasasqt/invest/blob/649f1820fbf97cdfc98632ea06022b988300f5df/docs/audits/bug-fix-decisions.md#L26-L36) · [Verification](2026-12-29-mining/verification.json) · [Queued matrix](2026-12-29-mining/acceptance.json)
