@@ -12,10 +12,12 @@ from typing import Any
 
 import pandas as pd
 
+from invest_data.bundle import StorageFormat
 from invest_data.cleaning import clean_bars
 from invest_data.schemas import (
     ADJUSTED_PRICES,
     PRICE_ADJUSTMENTS,
+    PriceAdjustment,
     publish_fundamentals,
     publish_market_bars,
     publish_universe,
@@ -98,7 +100,7 @@ def _yahoo(args: argparse.Namespace) -> int:
     )
 
 
-def _check_convertible(adjustment: str) -> None:
+def _check_convertible(adjustment: PriceAdjustment) -> None:
     if adjustment not in ("unadjusted", "split_adjusted"):
         raise SystemExit("--adjusted-close converts unadjusted or split_adjusted prices")
 
@@ -113,7 +115,7 @@ def _publish(
     dataset_id: str,
     metadata: dict[str, Any],
     provenance: dict[str, Any],
-    fmt: str,
+    fmt: StorageFormat,
     adjusted_close: str | None = None,
 ) -> int:
     """Clean and publish; ``adjusted_close`` converts raw or split-adjusted prices.
