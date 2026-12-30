@@ -89,3 +89,7 @@ Per-file branch-enabled CI data and floors are available in the linked job. Comb
 #### 29 December 2026 · Pairless fixed confirmation
 
 170 tracked files. 199 line identities added to coverage, including changed instruction excerpts. 32,046 known unread lines across 100 paths. 5 unknown or nonapplicable line counts. [Exact ranges](2026-12-29-mining/reading.json)
+
+#### 30 December 2026 · Raw-return HAC statistics
+
+170 tracked files, 352 newly read line identities, 31,694 known unread lines across 96 paths, and 5 unknown or nonapplicable line counts. 97 paths have GPT semantic reading in the last 28 days; comparable peer union unknown. [Exact ranges](2026-12-30-evaluation/reading.json)

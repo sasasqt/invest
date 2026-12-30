@@ -210,3 +210,7 @@ On POSIX the saver makes an empty final directory visible before moving in a com
 #### 29 December 2026 · Pairless fixed confirmation
 
 **REVIEW-36 / BF-2026-11-03-2 · Low · Open.** A fixed formula with 65 sufficiently labelled dates and no usable pairs can pass the label preflight. The source appends a one-factor attempt with a statically traced inconclusive outcome. The ledger counts the holdout as used. Export and evaluator reporting preserve the warning signs of the inconclusive outcome. Current evidence extends the existing root and does not establish a new defect or a runtime reproduction. [Pinned policy](https://github.com/sasasqt/invest/blob/649f1820fbf97cdfc98632ea06022b988300f5df/docs/audits/bug-fix-decisions.md#L26-L36) · [Verification](2026-12-29-mining/verification.json) · [Queued matrix](2026-12-29-mining/acceptance.json)
+
+#### 30 December 2026 · Raw-return HAC export
+
+**GA-2026-12-01-1 · Low/P3 · Open.** The evaluation sibling projects `p_two_sided: 0.0` to `statistics.json` at ±9 where independent reference arithmetic gives 2.257e−19. This extends the existing root to evaluation artifacts. The checked portfolio and factor verdicts do not depend on this field. The pinned product has not been executed for this case. [Verification](2026-12-30-evaluation/verification.json)

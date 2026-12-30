@@ -1,0 +1,83 @@
+{
+  "source_sha": "649f1820fbf97cdfc98632ea06022b988300f5df",
+  "source_tree": "876b8d2e72d910ec9e3b195f8d769e5986e6b4fc",
+  "root": "GA-2026-12-01-1",
+  "advance": "ADV-2026-12-30-1",
+  "queue": "OPEN-EVALUATION-HAC-TAIL-001",
+  "evidence_scope": "Independently corroborated source and standalone arithmetic; no product execution",
+  "severity": "low",
+  "priority": "P3",
+  "links": {
+    "formula": "https://github.com/sasasqt/invest/blob/649f1820fbf97cdfc98632ea06022b988300f5df/strategy-evaluation/src/invest_evaluation/stats.py#L46-L68",
+    "statistics": "https://github.com/sasasqt/invest/blob/649f1820fbf97cdfc98632ea06022b988300f5df/strategy-evaluation/src/invest_evaluation/stats.py#L221-L255",
+    "cli": "https://github.com/sasasqt/invest/blob/649f1820fbf97cdfc98632ea06022b988300f5df/strategy-evaluation/src/invest_evaluation/cli.py#L263-L285",
+    "json": "https://github.com/sasasqt/invest/blob/649f1820fbf97cdfc98632ea06022b988300f5df/strategy-evaluation/src/invest_evaluation/reporting.py#L55-L79",
+    "markdown": "https://github.com/sasasqt/invest/blob/649f1820fbf97cdfc98632ea06022b988300f5df/strategy-evaluation/src/invest_evaluation/reporting.py#L320-L337",
+    "portfolio": "https://github.com/sasasqt/invest/blob/649f1820fbf97cdfc98632ea06022b988300f5df/strategy-evaluation/src/invest_evaluation/validation.py#L128-L171",
+    "factor": "https://github.com/sasasqt/invest/blob/649f1820fbf97cdfc98632ea06022b988300f5df/strategy-evaluation/src/invest_evaluation/validation.py#L32-L41",
+    "mining": "https://github.com/sasasqt/invest/blob/649f1820fbf97cdfc98632ea06022b988300f5df/data-mining-framework/src/invest_mining/diagnostics.py#L106-L124",
+    "quantiles": "https://github.com/sasasqt/invest/blob/649f1820fbf97cdfc98632ea06022b988300f5df/strategy-evaluation/src/invest_evaluation/quantiles.py#L223-L241",
+    "contract": "https://github.com/sasasqt/invest/blob/649f1820fbf97cdfc98632ea06022b988300f5df/strategy-evaluation/README.md#L85",
+    "tests": "https://github.com/sasasqt/invest/blob/649f1820fbf97cdfc98632ea06022b988300f5df/strategy-evaluation/tests/test_stats_and_cli.py#L63-L67",
+    "constant": "https://github.com/sasasqt/invest/blob/649f1820fbf97cdfc98632ea06022b988300f5df/docs/audits/open-bugs.md#L117"
+  },
+  "main_reference": "tail-reference.json",
+  "repeat": "two identical standalone outputs",
+  "reviewer1": "reviewer1-initial.md",
+  "reviewer2": {
+    "initial": "reviewer2-blind.md",
+    "crossover": "reviewer2-crossover.md",
+    "reference": "independent_reference.py"
+  },
+  "dispositions": [
+    {
+      "id": "GA-2026-12-01-1",
+      "status": "confirmed source and numerical mechanism; product runtime unverified",
+      "keep": "finite nonzero probability collapses to zero and static writer saves it",
+      "confidence": "high in demonstrated scope",
+      "change": "Untouched runner mismatch in t/SE or a supported numerically stable source would trigger re-evaluation",
+      "acceptance": "2026-12-30-evaluation/acceptance.json"
+    },
+    {
+      "id": "EVAL-HAC-VERDICT-DIRECT",
+      "status": "dropped",
+      "reason": "Neither portfolio configuration nor factor status consumes evaluator HAC p; validate only independently fixed verdict inputs",
+      "counterfactual": "Pinned verdict code or a supported comparator consumes evaluator hac_mean_return.p_two_sided"
+    },
+    {
+      "id": "EVAL-HAC-MARKDOWN",
+      "status": "dropped",
+      "reason": "Default Markdown promises bootstrap Sharpe and DSR. The raw mean test is in saved statistics JSON; reader discoverability is separate",
+      "counterfactual": "Authoritative contract specifically requires raw HAC in this Markdown view"
+    },
+    {
+      "id": "EVAL-HAC-NONFINITE-INGRESS",
+      "status": "dropped from active workflow queue; conditional source observation preserved",
+      "reason": "Direct nonfinite input projects ok with null fields, but a supported missing-input contract or ordinary execution path was not demonstrated",
+      "reviewer1": "Initially retain plausible for possible consumer impact",
+      "reviewer2": "Drop pending a supported route",
+      "deciding_check": "Single static ingress and contract trace from run_backtest and the CLI into strategy_statistics; documented gap belongs to benchmark input",
+      "deciding_result": "No supported caller known to pass missing strategy returns. Source does not establish that all extreme allowed arithmetic stays finite.",
+      "record": "verifier-b.md",
+      "counterfactual": "Explicit API acceptance of missing/nonfinite data or pinned supported CLI reaches such an input"
+    },
+    {
+      "id": "EVAL-BOOTSTRAP-MEAN-STATUS",
+      "status": "dropped for this scope; monitor if a consumer is identified",
+      "reason": "Existing test deliberately preserves the valid interval and the Sharpe-specific reason. Checked Markdown, verdict and quantiles choose Sharpe only",
+      "counterfactual": "Supported raw interval consumer wrongly hides it because it gates the whole object"
+    }
+  ],
+  "root_duplicates": [
+    "GA-2026-12-01-1"
+  ],
+  "separate_related": [
+    "BH-2026-11-18-2",
+    "GA-2026-11-24-1",
+    "BH-2026-11-23-3"
+  ],
+  "helper_count": 2,
+  "verifier_b_count": 1,
+  "actual_model": null,
+  "actual_effort": null
+}

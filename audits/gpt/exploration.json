@@ -1,29 +1,29 @@
 {
-  "run_id": "2026-12-29-mining",
+  "run_id": "2026-12-30-evaluation",
   "planned_percent": {
     "exploitation": 70,
     "exploration": 30
   },
   "actual_primary_unique_lines": {
-    "exploitation": 167,
-    "exploration": 70,
-    "mandatory": 1044,
-    "common": 229
+    "exploitation": 180,
+    "exploration": 75,
+    "mandatory": 993,
+    "common": 302
   },
   "new_verified_distinct_root_causes": {
     "exploitation": 0,
     "exploration": 0
   },
-  "evidence_scope": "Four comparable mining visits. Known root and downstream evidence advance do not add discovery credit.",
+  "evidence_scope": "Four comparable evaluation visits. The existing HAC root adds evidence and no discovery credit.",
   "pooled_rates_per_1000_lines": {
-    "exploitation": 0.7662835249042146,
+    "exploitation": 0.0,
     "exploration": 0.0
   },
   "runs": 2,
   "completed_full_audits": 0,
   "next_planned_percent": {
-    "exploitation": 70,
-    "exploration": 30
+    "exploitation": 60,
+    "exploration": 40
   },
   "last_four_completed_runs": [
     {
@@ -869,22 +869,31 @@
   ],
   "helper_overlap": 1165,
   "selection": {
-    "seed_sha256": "e650e36ee7d7d036d5240e5a1ec835a866955e871f598a2b88ac5c8e33e46564",
+    "seed_sha256": "fbfcb435c0af1cf3b9e6b3ea057d72f0137a0d58da70808c8b1059173c434951",
     "eligible": [
-      "data-mining-framework/tests/test_cli.py",
-      "data-mining-framework/tests/test_evidence.py",
-      "data-mining-framework/tests/test_ledger.py",
-      "data-mining-framework/tests/test_scale_check.py"
+      "strategy-evaluation/METRICS.md",
+      "strategy-evaluation/tests/test_coverage_reporting.py",
+      "strategy-evaluation/tests/test_metrics.py",
+      "strategy-evaluation/tests/test_stats_and_cli.py"
     ],
-    "index": 0,
-    "draw": "data-mining-framework/tests/test_cli.py",
-    "neglected_slice": "data-mining-framework/tests/test_cli.py:118–155,196–227",
-    "peer_exact_range_compatibility": "unavailable",
-    "lens": "CLI evidence selection and empty/underfilled control expectations"
+    "draw": "strategy-evaluation/tests/test_coverage_reporting.py",
+    "checked_ranges": [
+      [
+        12,
+        30
+      ],
+      [
+        127,
+        160
+      ]
+    ],
+    "lens": "Numerical tail resolution, raw-versus-excess isolation, and saved uncertainty status propagation",
+    "oldest_feasible_material_queue": "OPEN-EVALUATION-HAC-TAIL-001 from 2026-12-01; older coupled product check still blocked",
+    "peer_exact_range_compatibility": "unavailable"
   },
   "actual_percent": {
-    "exploitation": 70.46413502109705,
-    "exploration": 29.535864978902953
+    "exploitation": 70.58823529411765,
+    "exploration": 29.41176470588235
   },
   "limitations": "Primary allocations count main unique ranges for the visit. Independent ranges are tracked separately and excluded. Mandatory lines are outside the split.",
   "rotation_v3_visits": [
@@ -10498,9 +10507,81 @@
         "exploitation": 70,
         "exploration": 30
       }
+    },
+    {
+      "date": "2026-12-30",
+      "run_id": "2026-12-30-evaluation",
+      "source_sha": "649f1820fbf97cdfc98632ea06022b988300f5df",
+      "field": "evaluation",
+      "planned_percent": {
+        "exploitation": 70,
+        "exploration": 30
+      },
+      "actual_discretionary_unique_lines": {
+        "exploitation": 180,
+        "exploration": 75,
+        "mandatory": 993,
+        "common": 302
+      },
+      "new_verified_distinct_roots": {
+        "exploitation": 0,
+        "exploration": 0
+      },
+      "evidence": "2026-12-30-evaluation/reading.json",
+      "selection": {
+        "seed_sha256": "fbfcb435c0af1cf3b9e6b3ea057d72f0137a0d58da70808c8b1059173c434951",
+        "eligible": [
+          "strategy-evaluation/METRICS.md",
+          "strategy-evaluation/tests/test_coverage_reporting.py",
+          "strategy-evaluation/tests/test_metrics.py",
+          "strategy-evaluation/tests/test_stats_and_cli.py"
+        ],
+        "draw": "strategy-evaluation/tests/test_coverage_reporting.py",
+        "checked_ranges": [
+          [
+            12,
+            30
+          ],
+          [
+            127,
+            160
+          ]
+        ],
+        "lens": "Numerical tail resolution, raw-versus-excess isolation, and saved uncertainty status propagation",
+        "oldest_feasible_material_queue": "OPEN-EVALUATION-HAC-TAIL-001 from 2026-12-01; older coupled product check still blocked",
+        "peer_exact_range_compatibility": "unavailable"
+      },
+      "research": "not scheduled",
+      "actual_percent": {
+        "exploitation": 70.58823529411765,
+        "exploration": 29.41176470588235
+      },
+      "pooled_eligible_visits": 4,
+      "pooled_dates": [
+        "2026-12-09",
+        "2026-12-16",
+        "2026-12-23",
+        "2026-12-30"
+      ],
+      "pooled_lines": {
+        "exploitation": 919,
+        "exploration": 439
+      },
+      "pooled_roots": {
+        "exploitation": 0,
+        "exploration": 0
+      },
+      "pooled_rates_per_1000_lines": {
+        "exploitation": 0.0,
+        "exploration": 0.0
+      },
+      "next_percent": {
+        "exploitation": 60,
+        "exploration": 40
+      }
     }
   ],
-  "date": "2026-12-29",
+  "date": "2026-12-30",
   "note": "Research allocations retained separately",
   "latest_research_non_code_visit": {
     "date": "2026-12-13",

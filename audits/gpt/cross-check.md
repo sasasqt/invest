@@ -353,3 +353,9 @@ Fresh blind helper and crossover agreed on the pinned contract mismatch, admitte
 #### 29 December 2026 · Confirmation record and evidence
 
 Fresh independent trace and crossover agreed with the carried bug-hunt row **BF-2026-11-03-2** in the [pinned mirror](https://github.com/sasasqt/invest/blob/649f1820fbf97cdfc98632ea06022b988300f5df/docs/audits/open-bugs.md#L78). The 29 November peer materials remain historical. No equivalent current end-to-end execution or compatible exact-range union was available. [Verification](2026-12-29-mining/verification.json) · [Independent pass](2026-12-29-mining/reviewer2-blind.md) · [Crossover](2026-12-29-mining/reviewer2-crossover.md)
+
+#### 30 December 2026 · Evaluation
+
+| Claude ID | Verdict | Concrete reason and evidence | Check path | Date | Main SHA |
+|---|---|---|---|---|---|
+| Existing peer HAC-gap cross-check | Historical only | The peer's older check addresses missing dates and empirical size, not the finite tail cancellation mechanism or current artifact. No directly matching peer runtime result or new same-question disagreement was present. [Peer report](https://github.com/sasasqt/invest/blob/4f1a834c1ad92d9248b6fab13b3f7374189ee520/audits/claude/2026-11-29.md) | [Local verification](2026-12-30-evaluation/verification.json) | 2026-12-30 | `649f1820fbf97cdfc98632ea06022b988300f5df` |

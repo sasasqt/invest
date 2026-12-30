@@ -1,0 +1,555 @@
+{
+  "date": "2026-12-30",
+  "run_id": "2026-12-30-evaluation",
+  "source_sha": "649f1820fbf97cdfc98632ea06022b988300f5df",
+  "source_tree": "876b8d2e72d910ec9e3b195f8d769e5986e6b4fc",
+  "output_base": "0d95f615b5cce450879492b8af1f29bf19b94c9a",
+  "started_checkpoint": "bd37d666fe7ac6b9357e963e0fa20962ff2aa00c",
+  "protocol": "bab6ba12399787496ba1108a9a368e00f8643441",
+  "scope": "finite ordered raw returns to two-sided HAC p-value, saved statistic and default decision boundaries",
+  "stage": "static and independent arithmetic complete; untouched product execution pending",
+  "standard_ci": {
+    "run": 52232812229,
+    "head_sha": "649f1820fbf97cdfc98632ea06022b988300f5df",
+    "url": "https://github.com/sasasqt/invest/actions/runs/52232812229",
+    "conclusion": "success",
+    "run_attempt": 1,
+    "started_at": "2026-12-28T05:35:59Z",
+    "finished_at": "2026-12-28T05:44:17Z",
+    "jobs": [
+      {
+        "id": 161524277950,
+        "name": "wheels",
+        "conclusion": "success",
+        "checks": [
+          [
+            "Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+            "success"
+          ],
+          [
+            "Post Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+            "success"
+          ]
+        ]
+      },
+      {
+        "id": 161524278307,
+        "name": "independent-install (strategy-evaluation)",
+        "conclusion": "success",
+        "checks": [
+          [
+            "Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+            "success"
+          ],
+          [
+            "Post Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+            "success"
+          ]
+        ]
+      },
+      {
+        "id": 161524278371,
+        "name": "checks (3.13)",
+        "conclusion": "success",
+        "checks": [
+          [
+            "Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+            "success"
+          ],
+          [
+            "Run uv run mypy data-pipeline/data-preparation/src data-mining-framework/src strategy-evaluation/src scripts tests/type_checks",
+            "success"
+          ],
+          [
+            "Run uv run pytest --cov=invest_data --cov=invest_mining --cov=invest_evaluation --cov-branch --cov-report=term-missing",
+            "success"
+          ],
+          [
+            "Run uv run python scripts/check_coverage_floors.py coverage.json",
+            "success"
+          ],
+          [
+            "Run uv run python scripts/check_markdown_links.py",
+            "success"
+          ],
+          [
+            "Post Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+            "success"
+          ]
+        ]
+      },
+      {
+        "id": 161524278466,
+        "name": "independent-install (data-pipeline/data-preparation)",
+        "conclusion": "success",
+        "checks": [
+          [
+            "Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+            "success"
+          ],
+          [
+            "Post Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+            "success"
+          ]
+        ]
+      },
+      {
+        "id": 161524278480,
+        "name": "checks (3.11)",
+        "conclusion": "success",
+        "checks": [
+          [
+            "Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+            "success"
+          ],
+          [
+            "Run uv run mypy data-pipeline/data-preparation/src data-mining-framework/src strategy-evaluation/src scripts tests/type_checks",
+            "success"
+          ],
+          [
+            "Run uv run pytest --cov=invest_data --cov=invest_mining --cov=invest_evaluation --cov-branch --cov-report=term-missing",
+            "success"
+          ],
+          [
+            "Run uv run python scripts/check_coverage_floors.py coverage.json",
+            "success"
+          ],
+          [
+            "Run uv run python scripts/check_markdown_links.py",
+            "success"
+          ],
+          [
+            "Post Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+            "success"
+          ]
+        ]
+      },
+      {
+        "id": 161524278484,
+        "name": "independent-install (data-mining-framework)",
+        "conclusion": "success",
+        "checks": [
+          [
+            "Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+            "success"
+          ],
+          [
+            "Post Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+            "success"
+          ]
+        ]
+      }
+    ],
+    "logs_reuse": {
+      "from_report": "2026-12-29.md",
+      "linux311": 161524278480,
+      "linux313": 161524278371
+    },
+    "coverage": {
+      "branch_collection": true,
+      "combined_percent": 97.06,
+      "configured_total_floor": 96,
+      "default_file_floor": 90,
+      "floor_breaches": 0
+    },
+    "mypy_strict": {
+      "files": 37,
+      "paths": [
+        "data-pipeline/data-preparation/src",
+        "data-mining-framework/src",
+        "strategy-evaluation/src",
+        "scripts",
+        "tests/type_checks"
+      ]
+    },
+    "pytest": {
+      "passed_per_lane": 1628,
+      "skipped_per_lane": 1
+    }
+  },
+  "isolation": {
+    "workflow_blob": "535399e4583266314fcf09a93fca6a61dd341d4d",
+    "workflow_source": "649f1820fbf97cdfc98632ea06022b988300f5df",
+    "exact_source_dispatch_runs": 0,
+    "repository_dispatch_runs": 0,
+    "actual_runner_sha": null,
+    "local_execution": "blocked: publishing credential separation and installed runtime versions/origins not established",
+    "gates": {
+      "filesystem": "unverified",
+      "network": "unverified",
+      "process": "unverified",
+      "child": "unverified",
+      "build_lock": "unverified",
+      "installed_runtime_lock": "unverified"
+    },
+    "historical_blocked_runner": "a73149d3cf8df7c133ea436a7787c5d5a2dc88b5",
+    "blocker": "INV-PR32-001",
+    "available_authorized_dispatch": false,
+    "product_commands": 0,
+    "remote_jobs_launched": 0,
+    "pending_jobs": [],
+    "workflow": "https://github.com/sasasqt/invest/blob/649f1820fbf97cdfc98632ea06022b988300f5df/.github/workflows/audit-runtime.yml",
+    "queries": {
+      "workflow_id": 402587480,
+      "state": "active",
+      "exact_head_runs": [
+        52232812229
+      ],
+      "exact_head_run_workflow": "standard CI",
+      "repository_workflow_dispatch_runs": 0,
+      "workflow_specific_list": "endpoint unsupported by connector"
+    }
+  },
+  "lock": {
+    "wall_time_seconds": 0.121662091,
+    "exit_code": 0,
+    "original_token_count": 35,
+    "output": "Using CPython 3.12.16 interpreter at: /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python\nResolved 35 packages in 15ms\n",
+    "command": "uv lock --check --offline --no-build --no-python-downloads --no-cache --python <explicit CPython 3.12.16 executable>",
+    "scope": "five verified metadata files only; no project build, installs or imports"
+  },
+  "shared_controls": {
+    "encoding": {
+      "id": "BF-2026-11-14-5",
+      "source_sha": "649f1820fbf97cdfc98632ea06022b988300f5df",
+      "merges": {
+        "39": {
+          "commit": "613ed5b20c27b4bb8dbbeeec49ef0e88acf4c1c8",
+          "behind": 0,
+          "ahead": 26
+        },
+        "51": {
+          "commit": "e79f0dcb5b7b9ec7c675e57d806ae4e816521003",
+          "behind": 0,
+          "ahead": 21
+        }
+      },
+      "owner_field": "mining",
+      "inputs": [
+        "--data",
+        "--universe",
+        "--fundamentals"
+      ],
+      "case_status": "exact-source aggregate CI for the three synthetic flag parameters; individual traces and untouched repeats pending",
+      "fixture": "https://github.com/sasasqt/invest/blob/649f1820fbf97cdfc98632ea06022b988300f5df/data-mining-framework/tests/test_scale_check.py#L657-L693",
+      "ci": "https://github.com/sasasqt/invest/actions/runs/52232812229",
+      "expectation": "Option/path-specific non-UTF-8 refusal before out or ledger creation"
+    },
+    "windows": {
+      "date": "2026-11-25",
+      "owner_field": "engineering",
+      "ids": [
+        "REVIEW-40",
+        "REVIEW-41"
+      ],
+      "status": "Both native Windows product jobs pass the new preview. REVIEW-40 successful append and REVIEW-41 direct capture bytes remain open.",
+      "current_main_status": "PR66 still open and dirty at 448fa537. Historical native preview only. REVIEW-40/41 open.",
+      "pr66_head": "448fa537cc156ff7dfb71e5b9996b690a06208e1",
+      "merge_sha": "ff626ba1c1c00c2ab4dbea31287966775dc90d2c",
+      "main_parent": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6",
+      "run": 45479385159,
+      "job": 138748119619,
+      "result": "New PR66 head integrates c6 main and the Windows command includes tests/type_checks. Git for Windows Bash and native CPython synthetic replay and refusal proved only by current pinned fixture assertions plus aggregate logs. Ledger remains byte-identical after the invalid benchmark. Successful append and direct captured date bytes still unasserted. Linux main and PR36 host tests do not cover these.",
+      "evidence": "2026-11-25-evaluation/ci-observations.json",
+      "limits": "Workflow tests use synthetic snapshot and temporary ledger; refusal asserts bytewise no mutation. Successful append LF/CRLF and direct captured date bytes not asserted. Standard CI is not installed-lock attestation. No new policy decision requested.",
+      "pr66_state_rechecked": "2026-12-30",
+      "latest_review_ref": "https://github.com/sasasqt/invest/pull/66#issuecomment-7261749977",
+      "parents_rechecked_utc": "2026-12-06T02:14:44Z",
+      "job_log_reuse": "New exact PR66 merge jobs compared to the prior source.",
+      "history": [
+        {
+          "date": "2026-11-21",
+          "owner_field": "engineering",
+          "ids": [
+            "REVIEW-40",
+            "REVIEW-41"
+          ],
+          "status": "REVIEW-40 ledger LF/CRLF remains open; REVIEW-41 not reproduced in demonstrated PR66 native Git Bash/Python workflow, direct date bytes/other shells pending",
+          "current_main_status": "main remains eb64; PR66 unmerged, not current-main validation",
+          "pr66_head": "513470e00dc4a58a7bb65aa3e0a1809dff04149e",
+          "merge_sha": "013791c31ff147ad776a303618618091cc0bc822",
+          "main_parent": "eb64ad8f317fdb81d652a0c2ac1bbcbedd4b63f2",
+          "run": 44802209769,
+          "job": 136516962817,
+          "result": "Python3.11.9 Windows product CI1269passed7skipped; logged native Git Bash, strict mypy command; matching merge parents checked. Python3.13 job success observed, detailed log not reread.",
+          "evidence": "2026-11-21-performance/ci-observations.json",
+          "limits": "Workflow tests use synthetic snapshot and temporary ledger; refusal asserts bytewise no mutation. Successful append LF/CRLF and direct captured date bytes not asserted. Standard CI is not installed-lock attestation. No new policy decision requested.",
+          "pr66_state_rechecked": "2026-11-24",
+          "latest_review_ref": "https://github.com/sasasqt/invest/pull/66#issuecomment-7112622696",
+          "parents_rechecked_utc": "2026-11-24T02:08:57Z",
+          "job_log_reuse": "Reused exact PR merge CI. Synthetic replay and invalid benchmark refusal without ledger mutation evidenced. Successful append ledger LF/CRLF bytes and direct captured date bytes unasserted. Neither check closed on main. PR36 host tests are a separate scope."
+        }
+      ],
+      "last_reused_date": "2026-12-30",
+      "latest_evidence": "2026-12-12-performance/evidence.json"
+    }
+  },
+  "peer": {
+    "commit": "4f1a834c1ad92d9248b6fab13b3f7374189ee520",
+    "latest_report": "2026-11-29.md",
+    "audited_sha": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6",
+    "age_days": 31,
+    "verdict": "historical, no same-scope runtime corroboration",
+    "report": "https://github.com/sasasqt/invest/blob/4f1a834c1ad92d9248b6fab13b3f7374189ee520/audits/claude/2026-11-29.md"
+  },
+  "continuity": {
+    "prior_evaluation_sha": "1d06cd49704ccb706a9994dae0589154694de1bc",
+    "changed_since_prior_evaluation": [
+      ".github/workflows/ci.yml",
+      "CI_CD_GUIDELINES.md",
+      "GIT_GUIDELINES.md",
+      "README.md",
+      "TODO.md",
+      "docs/CLAUDE_WORKFLOW.md",
+      "tests/test_check_dist_license.py"
+    ],
+    "december_missing_reviewed_dates": []
+  },
+  "missing_history_records_preserved": [
+    {
+      "date": "2026-11-01",
+      "status": "no final report observed in accessible gpt tree",
+      "execution": "unknown/not observed",
+      "note": "Pre-activation legacy day; no allowance-exhaustion or interruption inference, no catch-up field added."
+    },
+    {
+      "date": "2026-11-07",
+      "status": "no final report observed",
+      "execution": "unknown/not observed"
+    },
+    {
+      "date": "2026-11-08",
+      "status": "no final report observed",
+      "execution": "unknown/not observed"
+    },
+    {
+      "date": "2026-11-13",
+      "status": "no final report or started record observed in the audit branch",
+      "execution": "unknown/not observed"
+    },
+    {
+      "date": "2026-11-20",
+      "status": "no final report or started record observed in latest audit output tree",
+      "execution": "unknown/not observed",
+      "note": "No exhaustion/interruption inference; Friday field not added to Saturday."
+    },
+    {
+      "date": "2026-11-26",
+      "status": "started record present; final publication not observed",
+      "execution": "detached static and independent notes recovered; terminal outcome and publication absent",
+      "checkpoint": "2026-11-26-integration/started.json",
+      "same_source_sha": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6",
+      "recovered_lead": "Evaluator manifest and config correspondence. Separately traced in December; no backdating or completed-visit credit."
+    },
+    {
+      "date": "2026-11-27",
+      "status": "No started or final report observed",
+      "execution": "unknown/not observed"
+    }
+  ],
+  "field_ages_days": {
+    "data": 2,
+    "mining": 1,
+    "evaluation": 0,
+    "integration": 6,
+    "engineering": 5,
+    "performance": 4,
+    "research": 3
+  },
+  "current_prs": [
+    {
+      "number": 85,
+      "base": "649f1820fbf97cdfc98632ea06022b988300f5df",
+      "head": "98e04fae2283091c05a336c0cea01ba0e26ceed9",
+      "title": "Add TODO items for five untracked bug-hunt findings",
+      "draft": false
+    },
+    {
+      "number": 84,
+      "base": "649f1820fbf97cdfc98632ea06022b988300f5df",
+      "head": "3a3bd280680d038f275c312ea5b13d72a3e7261d",
+      "title": "Describe the bug fix's gated merge trial and add its config (option A)",
+      "draft": false
+    },
+    {
+      "number": 73,
+      "base": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6",
+      "head": "4af78e13970018fcdf99bb4e92ce194c76c74933",
+      "title": "Fix mining expressions: mask only cross-sectional operands with the universe (RA-2026-11-01-2, REVIEW-28)",
+      "draft": false
+    },
+    {
+      "number": 69,
+      "base": "eb64ad8f317fdb81d652a0c2ac1bbcbedd4b63f2",
+      "head": "d3af2f9dadc43c38a6c9318f1019941ca82a92a7",
+      "title": "Propose where Bayesian, inference and Markov methods fit (docs only, for review)",
+      "draft": true
+    },
+    {
+      "number": 68,
+      "base": "448fa537cc156ff7dfb71e5b9996b690a06208e1",
+      "head": "b519b9dc4f07060aa3acd25ab3df0496046e92a2",
+      "title": "Run only the link check for pull requests that change only Markdown",
+      "draft": false
+    },
+    {
+      "number": 66,
+      "base": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6",
+      "head": "448fa537cc156ff7dfb71e5b9996b690a06208e1",
+      "title": "Run the tests on Windows in CI; make Yahoo snapshot downloads work on Windows (BUILD-03)",
+      "draft": false
+    },
+    {
+      "number": 63,
+      "base": "eb64ad8f317fdb81d652a0c2ac1bbcbedd4b63f2",
+      "head": "8821858acf55940ed502669de21abf7009fe4e86",
+      "title": "Fix data bundles: keep carriage returns in quoted CSV fields (BH-2026-10-23-1, REVIEW-26)",
+      "draft": false
+    },
+    {
+      "number": 61,
+      "base": "eb64ad8f317fdb81d652a0c2ac1bbcbedd4b63f2",
+      "head": "a547a793ec90aea87692d549671909d627ea8fbf",
+      "title": "Checkpoint review REVIEW-10: report, findings REVIEW-57 to REVIEW-65, plan reconciliation, proposed guideline changes",
+      "draft": false
+    }
+  ],
+  "last_settlement_reply": {
+    "id": 6927869422,
+    "date": "2026-11-16",
+    "scope": "README clarification agreed, deferred"
+  },
+  "coverage": {
+    "tracked_files": 170,
+    "changed_paths": 0,
+    "new_paths": 0,
+    "removed_paths": 0,
+    "known_unread_lines": 31694,
+    "unread_paths": 96,
+    "unknown_line_counts": 5,
+    "new_semantic_lines": 352,
+    "helper_scope_lines": 2689,
+    "helper_overlap_lines": 1050,
+    "deciding_verifier_scope_lines": 846,
+    "semantic_paths_28d": 97
+  },
+  "allocations": {
+    "date": "2026-12-30",
+    "run_id": "2026-12-30-evaluation",
+    "source_sha": "649f1820fbf97cdfc98632ea06022b988300f5df",
+    "field": "evaluation",
+    "planned_percent": {
+      "exploitation": 70,
+      "exploration": 30
+    },
+    "actual_discretionary_unique_lines": {
+      "exploitation": 180,
+      "exploration": 75,
+      "mandatory": 993,
+      "common": 302
+    },
+    "new_verified_distinct_roots": {
+      "exploitation": 0,
+      "exploration": 0
+    },
+    "evidence": "2026-12-30-evaluation/reading.json",
+    "selection": {
+      "seed_sha256": "fbfcb435c0af1cf3b9e6b3ea057d72f0137a0d58da70808c8b1059173c434951",
+      "eligible": [
+        "strategy-evaluation/METRICS.md",
+        "strategy-evaluation/tests/test_coverage_reporting.py",
+        "strategy-evaluation/tests/test_metrics.py",
+        "strategy-evaluation/tests/test_stats_and_cli.py"
+      ],
+      "draw": "strategy-evaluation/tests/test_coverage_reporting.py",
+      "checked_ranges": [
+        [
+          12,
+          30
+        ],
+        [
+          127,
+          160
+        ]
+      ],
+      "lens": "Numerical tail resolution, raw-versus-excess isolation, and saved uncertainty status propagation",
+      "oldest_feasible_material_queue": "OPEN-EVALUATION-HAC-TAIL-001 from 2026-12-01; older coupled product check still blocked",
+      "peer_exact_range_compatibility": "unavailable"
+    },
+    "research": "not scheduled",
+    "actual_percent": {
+      "exploitation": 70.58823529411765,
+      "exploration": 29.41176470588235
+    },
+    "pooled_eligible_visits": 4,
+    "pooled_dates": [
+      "2026-12-09",
+      "2026-12-16",
+      "2026-12-23",
+      "2026-12-30"
+    ],
+    "pooled_lines": {
+      "exploitation": 919,
+      "exploration": 439
+    },
+    "pooled_roots": {
+      "exploitation": 0,
+      "exploration": 0
+    },
+    "pooled_rates_per_1000_lines": {
+      "exploitation": 0.0,
+      "exploration": 0.0
+    },
+    "next_percent": {
+      "exploitation": 60,
+      "exploration": 40
+    },
+    "report": "2026-12-30.md",
+    "status": "partial: bounded static and independent controls complete; qualified product acceptance blocked",
+    "confirmed_new": [],
+    "evidence_advanced": [
+      "ADV-2026-12-30-1"
+    ],
+    "interface_owners": [
+      "evaluation",
+      "integration",
+      "mining"
+    ],
+    "next": "Give the first qualified slot to the higher-priority settlement price-basis and coupled benchmark/verdict probes, then run the untouched current-source HAC API and statistics.json controls. If isolation remains unchanged, advance the oldest feasible uncovered evaluation place without rerunning the blocker.",
+    "research_ids": []
+  },
+  "publication_before_work": {
+    "commit": "bd37d666fe7ac6b9357e963e0fa20962ff2aa00c",
+    "parent": "0d95f615b5cce450879492b8af1f29bf19b94c9a",
+    "tree": "f417865a72713874cc3b095e6e837433d6b58b35",
+    "changed_paths": [
+      "audits/gpt/2026-12-30-evaluation/started.json"
+    ],
+    "verified_blobs": {
+      "audits/gpt/2026-12-30-evaluation/started.json": "885cb490b723ae413b7ba0c6120ad87f8c950988"
+    },
+    "verified_utc": "2026-12-30T02:02:52.292Z"
+  },
+  "latest_checkpoints": {
+    "prior": "2026-12-29-mining",
+    "open_places": 53,
+    "pending_second_review": 0
+  },
+  "helper_count": 2,
+  "verifier_b_count": 1,
+  "helper_actual_effort": null,
+  "remote_compute_dispatched": 0,
+  "new_product_runs": 0,
+  "elapsed_seconds_to_preparation": 960,
+  "plan_minutes": {
+    "wall_minutes": 120,
+    "setup": 20,
+    "field": 70,
+    "review_report": 30
+  },
+  "weekly": "W52 already published. W53 due on the Sunday report or first subsequent report.",
+  "configured_model": "gpt-6.1-terra",
+  "configured_effort": "xhigh",
+  "actual_model": null,
+  "actual_effort": null
+}
