@@ -2,6 +2,8 @@
 name = "invest-workspace"
 version = "0.1.0"
 description = "Workspace root for the invest research framework (not a package)."
+license = "AGPL-3.0-or-later"
+license-files = ["LICENSE"]
 requires-python = ">=3.11"
 dependencies = ["invest-data", "invest-mining", "invest-evaluation"]
 
@@ -36,10 +38,17 @@ known-first-party = ["invest_data", "invest_mining", "invest_evaluation"]
 
 [tool.mypy]
 # Strict mode (PYTHON_GUIDELINES.md, "Use the type system"); it includes
-# check_untyped_defs and warn_unused_ignores.
+# check_untyped_defs and warn_unused_ignores. warn_unreachable, redundant-expr and
+# possibly-undefined are the further checks of TODO QUALITY-04.
 python_version = "3.11"
 strict = true
-enable_error_code = ["ignore-without-code", "truthy-bool"]
+warn_unreachable = true
+enable_error_code = [
+    "ignore-without-code",
+    "truthy-bool",
+    "redundant-expr",
+    "possibly-undefined",
+]
 
 [[tool.mypy.overrides]]
 # pandas and pyarrow ship no py.typed marker and pandas-stubs is not installed (QUALITY-04).
@@ -79,19 +88,19 @@ default = 90
 "invest_evaluation/__init__.py" = 100
 "invest_evaluation/cli.py" = 99
 "invest_evaluation/config.py" = 96
-"invest_evaluation/engine.py" = 94
+"invest_evaluation/engine.py" = 96
 "invest_evaluation/metrics.py" = 98
 "invest_evaluation/quantiles.py" = 97
-"invest_evaluation/reporting.py" = 97
+"invest_evaluation/reporting.py" = 100
 "invest_evaluation/robustness.py" = 100
-"invest_evaluation/stats.py" = 92
+"invest_evaluation/stats.py" = 94
 "invest_evaluation/strategies.py" = 94
 "invest_evaluation/validation.py" = 100
 "invest_mining/__init__.py" = 100
 "invest_mining/artifact.py" = 100
 "invest_mining/cli.py" = 97
 "invest_mining/diagnostics.py" = 100
-"invest_mining/expressions.py" = 93
+"invest_mining/expressions.py" = 96
 "invest_mining/inference.py" = 100
 "invest_mining/ledger.py" = 99
 "invest_mining/reporting.py" = 100
