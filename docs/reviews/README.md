@@ -13,4 +13,4 @@ One report per [checkpoint review](../../RAPID_DEVELOPMENT.md#11-step-back-betwe
 
 ## Reports
 
-- [2026-11-18-m3.md](2026-11-18-m3.md): the first checkpoint, before STATS-01, covering the whole history to `eb64ad8`.
+- [2026-11-18-m3.md](2026-11-18-m3.md): the first checkpoint, before STATS-01, covering the 50 commits from `d750df0` to `eb64ad8` and the tree at `eb64ad8`.

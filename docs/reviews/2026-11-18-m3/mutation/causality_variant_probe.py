@@ -1,5 +1,8 @@
-"""R3 probe: the release-gate causality test of test_engine.py:209 with a decision on
-every session (rebalance_every=1) and the decisions compared too. Same data and shocks."""
+"""R3 probe: the release-gate causality test of test_engine.py:209, also with a decision on
+every session (rebalance_every=1). Same data and shocks. Like that test it compares equity up
+to and including the cut and nothing else: a change that moves a decision without moving
+equity by the cut passes. `causality_decisions_probe.py` compares the decisions.
+(Docstring corrected on 2026-12-31, INV-PR61-DOC-02: it said the decisions were compared too.)"""
 
 from dataclasses import replace
 

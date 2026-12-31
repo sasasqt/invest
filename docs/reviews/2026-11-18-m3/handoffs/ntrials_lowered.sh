@@ -1,20 +1,30 @@
 #!/usr/bin/env bash
 # R2-1 evidence: invest-eval run accepts --n-trials below the signals' recorded n_trials
 # when the signals carry no factor_evidence (search factor exported with --factor).
-set -u
-R=${OUT:?set OUT to a scratch folder}
-B=${INVEST:?set INVEST to an invest checkout at eb64ad8}/.venv/bin
-CFG=${INVEST:?set INVEST to an invest checkout at eb64ad8}/strategy-evaluation/examples/quantile_long_short.json
-cd "$R"
-rm -rf r1/out; mkdir -p r1/out
-$B/invest-mine export --data syn/market --universe syn/universe \
-  --factor syn/search/factors/f_f4031d273d5d.json --out r1/out/signals > /dev/null
-$B/invest-eval run --data syn/market --signals r1/out/signals --universe syn/universe \
-  --config "$CFG" --out r1/out/eval_default > /dev/null
-$B/invest-eval run --data syn/market --signals r1/out/signals --universe syn/universe \
-  --config "$CFG" --n-trials 1 --out r1/out/eval_n1 > /dev/null
-echo "exit of --n-trials 1 run: $?  (expected: refusal, README.md:149)"
-python3 - "$R/r1/out" <<'PY'
+# Changed on 2026-12-31 (INV-PR61-002): OUT and INVEST are resolved to absolute folders
+# before anything is deleted, every path hangs off them, and a failed step stops the run.
+# The commands and what they print are those of 2026-11-18.
+set -euo pipefail
+: "${OUT:?set OUT to a scratch folder}" "${INVEST:?set INVEST to an invest checkout at eb64ad8}"
+R=$(CDPATH='' cd -- "$OUT" && pwd -P)
+INVEST=$(CDPATH='' cd -- "$INVEST" && pwd -P)
+B=$INVEST/.venv/bin
+CFG=$INVEST/strategy-evaluation/examples/quantile_long_short.json
+D=$R/syn
+W=$R/r1/out
+for need in "$D/market" "$D/universe" "$D/search/factors/f_f4031d273d5d.json" "$CFG" "$B/invest-eval"; do
+  [[ -e "$need" ]] || { echo "missing $need: run the \$OUT/syn setup in the evidence index first" >&2; exit 1; }
+done
+rm -rf -- "$W"; mkdir -p -- "$W"
+"$B/invest-mine" export --data "$D/market" --universe "$D/universe" \
+  --factor "$D/search/factors/f_f4031d273d5d.json" --out "$W/signals" > /dev/null
+"$B/invest-eval" run --data "$D/market" --signals "$W/signals" --universe "$D/universe" \
+  --config "$CFG" --out "$W/eval_default" > /dev/null
+code=0
+"$B/invest-eval" run --data "$D/market" --signals "$W/signals" --universe "$D/universe" \
+  --config "$CFG" --n-trials 1 --out "$W/eval_n1" > /dev/null || code=$?
+echo "exit of --n-trials 1 run: $code  (expected: refusal, README.md:149)"
+"$B/python" - "$W" <<'PY'
 import json, sys
 root = sys.argv[1]
 print("signals metadata n_trials:", json.load(open(f"{root}/signals/manifest.json"))["metadata"]["n_trials"])

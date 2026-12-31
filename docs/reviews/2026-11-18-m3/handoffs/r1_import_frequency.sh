@@ -2,8 +2,13 @@
 # import-csv declares frequency "1d" and calendar as given without looking at the dates:
 # weekly bars (every 5th synthetic session) and bars dated on Saturdays publish as "1d"/"XNYS".
 set -euo pipefail
-R=${OUT:?set OUT to a scratch folder}
-B=${INVEST:?set INVEST to an invest checkout at eb64ad8}/.venv/bin
+: "${OUT:?set OUT to a scratch folder}" "${INVEST:?set INVEST to an invest checkout at eb64ad8}"
+# Changed on 2026-12-31 (INV-PR61-002): both folders are resolved to absolute paths before the cd
+# below, and the setup is checked before anything is deleted.
+R=$(CDPATH='' cd -- "$OUT" && pwd -P)
+INVEST=$(CDPATH='' cd -- "$INVEST" && pwd -P)
+B=$INVEST/.venv/bin
+[[ -e "$R/work/syn7" && -e "$B/invest-eval" ]] || { echo "missing $R/work/syn7: run the \$OUT/work setup first" >&2; exit 1; }
 W=$R/work/import_freq; rm -rf "$W"; mkdir -p "$W"
 $B/python - "$R/work/syn7" "$W" <<'PY'
 import sys

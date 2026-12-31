@@ -1,15 +1,18 @@
 #!/usr/bin/env bash
 # (1) invest-eval never compares the signals' market with --data: signals exported on
-#     synthetic-7 run on synthetic-8 (other id, other prices) with exit 0, no warning, and the
+#     synthetic-7 run on synthetic-8 (other id, other prices) with exit 0, no warning about the
+#     market (the one warning is about a missing closing price), and the
 #     factor's confirmation_passed beside the portfolio verdict; the eval manifest records the
 #     signals' metadata but not their market id, so the record cannot show it either.
 # (2) the documented synthetic workflow mines/confirms at horizon 1 (search default) and
 #     evaluates with rebalance_every 5; nothing compares horizon_days with the holding period.
 set -euo pipefail
 R=${OUT:?set OUT to a scratch folder}
-W=$R/work   # syn7, uni7, syn8, uni8, search7, sig7 made by the setup commands in NOTES.md
+W=$R/work   # syn7, uni7, syn8, uni8, search7, sig7 made by the $OUT/work setup in the evidence index
 B=${INVEST:?set INVEST to an invest checkout at eb64ad8}/.venv/bin
 CFG=${INVEST:?set INVEST to an invest checkout at eb64ad8}/strategy-evaluation/examples/quantile_long_short.json
+# Changed on 2026-12-31 (INV-PR61-002): the setup is checked before anything is deleted.
+[[ -e "$W/sig7" && -e "$W/syn8" && -e "$W/uni8" && -e "$CFG" ]] || { echo "missing $W: run the \$OUT/work setup first" >&2; exit 1; }
 rm -rf "$W/x_eval_on8"
 $B/invest-eval run --data "$W/syn8" --universe "$W/uni8" --signals "$W/sig7" --config "$CFG" --out "$W/x_eval_on8" > "$W/x_eval_on8.stdout" 2> "$W/x_eval_on8.stderr"; echo "exit=$?"
 cat "$W/x_eval_on8.stdout"; echo "stderr bytes: $(wc -c < "$W/x_eval_on8.stderr")"

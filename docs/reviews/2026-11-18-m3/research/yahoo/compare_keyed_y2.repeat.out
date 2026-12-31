@@ -1,0 +1,21 @@
+same sig1: 176807 rows matched on decision_date+instrument, 1 columns
+same sig2: 175352 rows matched on decision_date+instrument, 1 columns
+same sig3: 176322 rows matched on decision_date+instrument, 1 columns
+same sig4: 175449 rows matched on decision_date+instrument, 1 columns
+same sig5: 177292 rows matched on decision_date+instrument, 1 columns
+same sig6: 175449 rows matched on decision_date+instrument, 1 columns
+same diag7/daily_ic.csv: 1881 rows matched on date, 2 columns
+same diag7/quantile_returns.csv: 1881 rows matched on date, 10 columns
+same diag8/daily_ic.csv: 1881 rows matched on date, 2 columns
+same diag8/quantile_returns.csv: 1881 rows matched on date, 10 columns
+same eval/tables/daily.csv: 1882 rows matched on date, 22 columns
+same eval/tables/trades.csv: 11488 rows matched on date+instrument, 8 columns
+same eval/tables/episodes.csv: 5770 rows matched on instrument+side+entry_date, 5 columns
+same quant/tables/daily_returns.csv.gz: 1882 rows matched on date, 19 columns
+same quant/tables/memberships.csv.gz: 35125 rows matched on decision_date+instrument, 4 columns
+trades.csv: price and shares checked for one factor per instrument, not equality
+not compared (whole-sample summaries): eval metrics, statistics, verdict and report;
+  diagnostics metrics, quantile_summary and tail_returns; quantiles portfolios.csv,
+  quantiles.json and report; episodes still open or closed after the cut
+cut 2017-06-30, rtol 1e-09, atol 1e-12:
+  0 of 15 tables differ, 1120342 rows compared

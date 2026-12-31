@@ -2,7 +2,7 @@
 set -euo pipefail
 DATA="$1"; OUT="$2"
 B=${INVEST:?set INVEST to an invest checkout at eb64ad8}/.venv/bin
-CFG=${EVAL_CONFIG:?set EVAL_CONFIG to the historical workflow's eval config}
+CFG=${EVAL_CONFIG:?set EVAL_CONFIG to the eval-config.json that scripts/historical_workflow.sh wrote}
 mkdir -p "$OUT"
 i=0
 while IFS= read -r expr; do

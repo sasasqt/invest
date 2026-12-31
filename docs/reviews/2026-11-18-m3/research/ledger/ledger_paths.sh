@@ -6,6 +6,8 @@ R=${OUT:?set OUT to a scratch folder}
 B=${INVEST:?set INVEST to an invest checkout at eb64ad8}/.venv/bin
 D=$R/syn
 W=$R/ledger/work
+# Changed on 2026-12-31 (INV-PR61-002): the setup is checked before anything is deleted.
+[[ -e "$D/market" && -e "$D/universe" && -e "$B/invest-mine" ]] || { echo "missing $D: run the \$OUT/syn setup first" >&2; exit 1; }
 rm -rf "$W"; mkdir -p "$W"
 L=$W/ledger.jsonl
 run() { echo "--- $*"; "$@" > "$W/last.out" 2>&1; echo "exit $?"; tail -3 "$W/last.out"; }

@@ -1,0 +1,21 @@
+DIFF sig1: 31 keys only in base, 0 only in other; score: 29 differ, first at (Timestamp('2021-06-16 00:00:00'), 'SYN000')
+DIFF sig2: 31 keys only in base, 0 only in other; score: 27 differ, first at (Timestamp('2021-06-16 00:00:00'), 'SYN000')
+DIFF sig3: 31 keys only in base, 0 only in other; score: 29 differ, first at (Timestamp('2021-06-16 00:00:00'), 'SYN000')
+DIFF sig4: 31 keys only in base, 0 only in other; score: 29 differ, first at (Timestamp('2021-06-16 00:00:00'), 'SYN000')
+DIFF sig5: 31 keys only in base, 0 only in other; score: 29 differ, first at (Timestamp('2021-06-16 00:00:00'), 'SYN000')
+DIFF sig6: 31 keys only in base, 0 only in other
+DIFF sig7: 31 keys only in base, 0 only in other; score: 29 differ, first at (Timestamp('2021-06-16 00:00:00'), 'SYN000')
+DIFF diag8/daily_ic.csv: ic: 1 differ, first at 2021-06-08 00:00:00; n: 1 differ, first at 2021-06-08 00:00:00
+DIFF diag8/quantile_returns.csv: q1: 1 differ, first at 2021-06-08 00:00:00; q2: 1 differ, first at 2021-06-08 00:00:00; q3: 1 differ, first at 2021-06-08 00:00:00; q4: 1 differ, first at 2021-06-08 00:00:00; q5: 1 differ, first at 2021-06-08 00:00:00; q6: 1 differ, first at 2021-06-08 00:00:00; q7: 1 differ, first at 2021-06-08 00:00:00; q8: 1 differ, first at 2021-06-08 00:00:00; q9: 1 differ, first at 2021-06-08 00:00:00; q10: 1 differ, first at 2021-06-08 00:00:00
+DIFF diag9/daily_ic.csv: ic: 1 differ, first at 2021-06-08 00:00:00; n: 1 differ, first at 2021-06-08 00:00:00
+DIFF diag9/quantile_returns.csv: q1: 1 differ, first at 2021-06-08 00:00:00; q2: 1 differ, first at 2021-06-08 00:00:00; q3: 1 differ, first at 2021-06-08 00:00:00; q4: 1 differ, first at 2021-06-08 00:00:00; q5: 1 differ, first at 2021-06-08 00:00:00; q6: 1 differ, first at 2021-06-08 00:00:00; q7: 1 differ, first at 2021-06-08 00:00:00; q8: 1 differ, first at 2021-06-08 00:00:00; q9: 1 differ, first at 2021-06-08 00:00:00; q10: 1 differ, first at 2021-06-08 00:00:00
+DIFF eval/tables/daily.csv: equity: 1 differ, first at 2021-06-16 00:00:00; cash: 1 differ, first at 2021-06-16 00:00:00; long_value: 1 differ, first at 2021-06-16 00:00:00; short_value: 1 differ, first at 2021-06-16 00:00:00; borrow_cost: 1 differ, first at 2021-06-16 00:00:00; cum_costs: 1 differ, first at 2021-06-16 00:00:00; equity_before_costs: 1 differ, first at 2021-06-16 00:00:00; gross_exposure: 1 differ, first at 2021-06-16 00:00:00; net_exposure: 1 differ, first at 2021-06-16 00:00:00; return: 1 differ, first at 2021-06-16 00:00:00; gross_return: 1 differ, first at 2021-06-16 00:00:00; benchmark_return: 1 differ, first at 2021-06-16 00:00:00
+same eval/tables/trades.csv: 1290 rows matched on date+instrument, 10 columns
+same eval/tables/episodes.csv: 657 rows matched on instrument+side+entry_date, 5 columns
+DIFF quant/tables/daily_returns.csv.gz: q1: 1 differ, first at 2021-06-16 00:00:00; q2: 1 differ, first at 2021-06-16 00:00:00; q3: 1 differ, first at 2021-06-16 00:00:00; q4: 1 differ, first at 2021-06-16 00:00:00; q5: 1 differ, first at 2021-06-16 00:00:00; q6: 1 differ, first at 2021-06-16 00:00:00; q7: 1 differ, first at 2021-06-16 00:00:00; q8: 1 differ, first at 2021-06-16 00:00:00; q9: 1 differ, first at 2021-06-16 00:00:00; q10: 1 differ, first at 2021-06-16 00:00:00; top_0.1: 1 differ, first at 2021-06-16 00:00:00; bottom_0.1: 1 differ, first at 2021-06-16 00:00:00; top_minus_bottom_0.1: 1 differ, first at 2021-06-16 00:00:00
+DIFF quant/tables/memberships.csv.gz: 31 keys only in base, 0 only in other; score: 29 differ, first at (Timestamp('2021-06-16 00:00:00'), 'SYN000'); pct: 29 differ, first at (Timestamp('2021-06-16 00:00:00'), 'SYN000'); pct_from_top: 29 differ, first at (Timestamp('2021-06-16 00:00:00'), 'SYN000'); bucket: 26 differ, first at (Timestamp('2021-06-16 00:00:00'), 'SYN000')
+not compared (whole-sample summaries): eval metrics, statistics, verdict and report;
+  diagnostics metrics, quantile_summary and tail_returns; quantiles portfolios.csv,
+  quantiles.json and report; episodes still open or closed after the cut
+cut 2021-06-16, rtol 0, atol 0:
+  14 of 16 tables differ, 144933 rows compared

@@ -1,0 +1,10 @@
+without_ledger: confirmation_use=unrecorded status=confirmation_passed test_outcome=confirmation_passed
+first_with_ledger: confirmation_use=confirmatory status=confirmation_passed test_outcome=confirmation_passed
+second_with_ledger: confirmation_use=exploratory status=exploratory test_outcome=confirmation_passed
+first_after_a_recorded_evaluate: confirmation_use=exploratory status=exploratory test_outcome=confirmation_passed
+evaluate over the reserved window with --ledger, reservation unused: exit 1
+evaluate over the reserved window with --ledger, reservation used by a confirmation: exit 0
+evaluate over the reserved window without --ledger: exit 0
+confirm without --ledger (a required option): exit 2
+export over the reserved window (no --ledger option): exit 0
+invest-eval run over the reserved window (no --ledger option): exit 0

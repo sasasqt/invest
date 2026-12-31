@@ -5,7 +5,6 @@ never look at it, unlike signals (publish_signals/read_signals refuse any availa
 than decision_date_close). A bundle that declares another convention is read with the
 contract's one, silently."""
 
-import shutil
 import sys
 from pathlib import Path
 
@@ -21,8 +20,10 @@ from invest_data.schemas import (
 )
 
 out = Path(sys.argv[1])
-shutil.rmtree(out, ignore_errors=True)
-out.mkdir(parents=True)
+# Changed on 2026-12-31 (INV-PR61-002): the folder was deleted first, whatever it held.
+if out.exists() and (not out.is_dir() or any(out.iterdir())):
+    sys.exit(f"{out} exists and is not an empty folder; name a new one")
+out.mkdir(parents=True, exist_ok=True)
 dates = pd.bdate_range("2024-01-01", periods=6)
 uni = pd.DataFrame(
     {"universe": ["U"], "instrument": ["A"], "start_date": [dates[0]], "end_date": [dates[3]]}
