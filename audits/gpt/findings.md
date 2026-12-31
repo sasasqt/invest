@@ -214,3 +214,7 @@ On POSIX the saver makes an empty final directory visible before moving in a com
 #### 30 December 2026 · Raw-return HAC export
 
 **GA-2026-12-01-1 · Low/P3 · Open.** The evaluation sibling projects `p_two_sided: 0.0` to `statistics.json` at ±9 where independent reference arithmetic gives 2.257e−19. This extends the existing root to evaluation artifacts. The checked portfolio and factor verdicts do not depend on this field. The pinned product has not been executed for this case. [Verification](2026-12-30-evaluation/verification.json)
+
+#### 31 December 2026 · Archive replay
+
+**BH-2026-11-03-3 · Low/P3 · Open.** The original date and benchmark omission remains. The generated recipe also omits the effective evaluation configuration and a disposable ledger override, and a direct save without a snapshot still promises a missing manifest. This is a static contract finding. A change to published historical results remains unverified. [Original finding](https://github.com/sasasqt/invest/blob/649f1820fbf97cdfc98632ea06022b988300f5df/docs/audits/open-bugs.md#L72) · [Verification](2026-12-31-integration/verification.json)

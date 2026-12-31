@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "run_id": "2026-12-29-mining",
+  "run_id": "2026-12-31-integration",
   "audited_sha": "649f1820fbf97cdfc98632ea06022b988300f5df",
   "findings": [
     {
@@ -1855,6 +1855,26 @@
         }
       ],
       "latest_check": "2026-12-22"
+    },
+    {
+      "id": "BH-2026-11-03-3",
+      "source": "https://github.com/sasasqt/invest/blob/649f1820fbf97cdfc98632ea06022b988300f5df/docs/audits/open-bugs.md#L72",
+      "title": "Generated archive replay omits effective historical workflow inputs",
+      "owner": "integration",
+      "severity": "Low/P3",
+      "history": [
+        {
+          "date": "2026-12-31",
+          "scope": "integration",
+          "source_sha": "649f1820fbf97cdfc98632ea06022b988300f5df",
+          "evidence": "2026-12-31-integration/verification.json",
+          "id": "BH-2026-11-03-3",
+          "status": "open; static recipe/input and optional snapshot discrepancies independently corroborated",
+          "runtime": "untouched product acceptance pending",
+          "archived_default": "historical metadata control only",
+          "credit": "existing root"
+        }
+      ]
     }
   ],
   "dropped_candidates": [
@@ -2815,6 +2835,16 @@
         "GA-2026-12-29-D2"
       ],
       "evidence": "2026-12-29-mining/verification.json"
+    },
+    {
+      "date": "2026-12-31",
+      "run_id": "2026-12-31-integration",
+      "source_sha": "649f1820fbf97cdfc98632ea06022b988300f5df",
+      "confirmed_new": [],
+      "evidence_advanced": [
+        "BH-2026-11-03-3"
+      ],
+      "evidence": "2026-12-31-integration/verification.json"
     }
   ],
   "carried_cross_checks": [
@@ -2850,22 +2880,28 @@
     }
   ],
   "current_visit": {
-    "date": "2026-12-29",
-    "run_id": "2026-12-29-mining",
+    "date": "2026-12-31",
     "source_sha": "649f1820fbf97cdfc98632ea06022b988300f5df",
-    "field": "mining",
-    "new_confirmed": [],
-    "known_advanced": [
-      "BF-2026-11-03-2",
-      "OPEN-MINING-ZERO-PAIR-001"
+    "confirmed_new": [],
+    "known_evidence_advances": [
+      {
+        "date": "2026-12-31",
+        "scope": "integration",
+        "source_sha": "649f1820fbf97cdfc98632ea06022b988300f5df",
+        "evidence": "2026-12-31-integration/verification.json",
+        "id": "BH-2026-11-03-3",
+        "status": "open; static recipe/input and optional snapshot discrepancies independently corroborated",
+        "runtime": "untouched product acceptance pending",
+        "archived_default": "historical metadata control only",
+        "credit": "existing root"
+      }
     ],
     "dropped": [
-      "GA-2026-12-29-D1",
-      "GA-2026-12-29-D2"
-    ],
-    "evidence": "2026-12-29-mining/verification.json"
+      "ledger always mutates",
+      "historical default archive demonstrates mismatch"
+    ]
   },
-  "date": "2026-12-29",
+  "date": "2026-12-31",
   "performance_leads": [
     {
       "id": "OPEN-PERF-NET-SIZING-SCALE-001",

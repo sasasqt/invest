@@ -1,0 +1,182 @@
+{
+  "scope": "source-projected input identities, synthetic labels only; no product execution",
+  "cases": [
+    {
+      "case": "default_control",
+      "intended": {
+        "selected_sessions": [
+          "2024-01-02",
+          "2024-01-03",
+          "2024-01-04",
+          "2024-01-05"
+        ],
+        "market_symbols": [
+          "ALT",
+          "OTHER"
+        ],
+        "benchmark_symbol": "SPY",
+        "rebalance_every": 5
+      },
+      "bare_recipe": {
+        "selected_sessions": [
+          "2024-01-02",
+          "2024-01-03",
+          "2024-01-04",
+          "2024-01-05"
+        ],
+        "market_symbols": [
+          "ALT",
+          "OTHER"
+        ],
+        "benchmark_symbol": "SPY",
+        "rebalance_every": 5
+      },
+      "differing_fields": [],
+      "explicit_override_control_matches": true
+    },
+    {
+      "case": "subset_only",
+      "intended": {
+        "selected_sessions": [
+          "2024-01-03",
+          "2024-01-04"
+        ],
+        "market_symbols": [
+          "ALT",
+          "OTHER"
+        ],
+        "benchmark_symbol": "SPY",
+        "rebalance_every": 5
+      },
+      "bare_recipe": {
+        "selected_sessions": [
+          "2024-01-02",
+          "2024-01-03",
+          "2024-01-04",
+          "2024-01-05"
+        ],
+        "market_symbols": [
+          "ALT",
+          "OTHER"
+        ],
+        "benchmark_symbol": "SPY",
+        "rebalance_every": 5
+      },
+      "differing_fields": [
+        "selected_sessions"
+      ],
+      "explicit_override_control_matches": true
+    },
+    {
+      "case": "benchmark_only",
+      "intended": {
+        "selected_sessions": [
+          "2024-01-02",
+          "2024-01-03",
+          "2024-01-04",
+          "2024-01-05"
+        ],
+        "market_symbols": [
+          "OTHER",
+          "SPY"
+        ],
+        "benchmark_symbol": "ALT",
+        "rebalance_every": 5
+      },
+      "bare_recipe": {
+        "selected_sessions": [
+          "2024-01-02",
+          "2024-01-03",
+          "2024-01-04",
+          "2024-01-05"
+        ],
+        "market_symbols": [
+          "ALT",
+          "OTHER"
+        ],
+        "benchmark_symbol": "SPY",
+        "rebalance_every": 5
+      },
+      "differing_fields": [
+        "market_symbols",
+        "benchmark_symbol"
+      ],
+      "explicit_override_control_matches": true
+    },
+    {
+      "case": "config_only",
+      "intended": {
+        "selected_sessions": [
+          "2024-01-02",
+          "2024-01-03",
+          "2024-01-04",
+          "2024-01-05"
+        ],
+        "market_symbols": [
+          "ALT",
+          "OTHER"
+        ],
+        "benchmark_symbol": "SPY",
+        "rebalance_every": 2
+      },
+      "bare_recipe": {
+        "selected_sessions": [
+          "2024-01-02",
+          "2024-01-03",
+          "2024-01-04",
+          "2024-01-05"
+        ],
+        "market_symbols": [
+          "ALT",
+          "OTHER"
+        ],
+        "benchmark_symbol": "SPY",
+        "rebalance_every": 5
+      },
+      "differing_fields": [
+        "rebalance_every"
+      ],
+      "explicit_override_control_matches": true
+    },
+    {
+      "case": "combined",
+      "intended": {
+        "selected_sessions": [
+          "2024-01-03",
+          "2024-01-04"
+        ],
+        "market_symbols": [
+          "OTHER",
+          "SPY"
+        ],
+        "benchmark_symbol": "ALT",
+        "rebalance_every": 2
+      },
+      "bare_recipe": {
+        "selected_sessions": [
+          "2024-01-02",
+          "2024-01-03",
+          "2024-01-04",
+          "2024-01-05"
+        ],
+        "market_symbols": [
+          "ALT",
+          "OTHER"
+        ],
+        "benchmark_symbol": "SPY",
+        "rebalance_every": 5
+      },
+      "differing_fields": [
+        "selected_sessions",
+        "market_symbols",
+        "benchmark_symbol",
+        "rebalance_every"
+      ],
+      "explicit_override_control_matches": true
+    }
+  ],
+  "snapshot_not_supplied_control": {
+    "record_has_snapshot_manifest": false,
+    "readme_still_refers_to_snapshot_manifest": true
+  }
+}

@@ -1,0 +1,66 @@
+{
+  "source_sha": "649f1820fbf97cdfc98632ea06022b988300f5df",
+  "date": "2026-12-31",
+  "field": "integration",
+  "review": {
+    "reviewer1": "reviewer1-initial.md",
+    "reviewer2_first_pass": "reviewer2-initial.md",
+    "reviewer2_independent_reconciliation": "reviewer2-crossover.md",
+    "scope": "Fresh independent source inspection frozen before candidate exchange, followed by verification of retained and dropped candidates",
+    "reviewer2_first_pass_frozen_utc": "2026-12-31T02:00:41Z",
+    "reviewer2_crossover_frozen_utc": "2026-12-31T02:05:07Z",
+    "elapsed_between_freezes_seconds": 266.85,
+    "full_helper_runtime_and_effort": null,
+    "substantive_disagreement": false,
+    "deciding_verifier": null
+  },
+  "candidates": [
+    {
+      "id": "BH-2026-11-03-3",
+      "kind": "known archive replay contract defect",
+      "sources": [
+        "https://github.com/sasasqt/invest/blob/649f1820fbf97cdfc98632ea06022b988300f5df/docs/audits/open-bugs.md#L72",
+        "https://github.com/sasasqt/invest/blob/649f1820fbf97cdfc98632ea06022b988300f5df/scripts/save_run.py#L155-L199",
+        "https://github.com/sasasqt/invest/blob/649f1820fbf97cdfc98632ea06022b988300f5df/scripts/historical_workflow.sh#L75-L92",
+        "https://github.com/sasasqt/invest/blob/649f1820fbf97cdfc98632ea06022b988300f5df/scripts/historical_workflow.sh#L175-L233"
+      ],
+      "initial": "Keep existing root. Archive's exact-replay promise is contradicted by defaults on otherwise eligible overrides. Extend evidence to config, optional snapshot and ledger context.",
+      "independent": "Keep same root, including absent-snapshot branch. Canonical Low fits demonstrated misleading recipe; numerical or investment consequences not observed. Review was confined to the selected archive metadata and relevant ledgers.",
+      "severity": "Low",
+      "priority": "P3",
+      "confidence": "high for deterministic source-level input mismatch and absent manifest reference",
+      "expected": "The instructions select the original resolved dates, benchmark/member scope and effective evaluation settings, distinguish replay from archive extraction and expose required ledger and snapshot context.",
+      "actual": "A literal SNAPSHOT-only invocation resolves omitted dates to the saved request and uses SPY, the example config and the default ledger. The original chosen benchmark affects market exclusion as well as comparison. The config consumer receives the resolved file with min_price set to zero. A standalone metadata-only archive refers to an absent manifest. With RECORD, the wrapper supplies the snapshot.",
+      "controls": {
+        "command": "python -I -S replay_reference.py twice; cmp; independent helper ran it again",
+        "artifact": "reference.json",
+        "result": "Identical output. Full-range/default projection agrees. Individual and combined overrides differ in the represented settings.",
+        "scope": "Symbolic projection encodes source choices. Explicit-override consistency uses identical construction. No-snapshot booleans are source-checked assertions represented by literals. No product behavior implied by either."
+      },
+      "sibling_checks": {
+        "checked": ["README.md root override documentation", "tests/test_pipeline.py synthetic subset and temporary-ledger cases", "tests/test_save_run.py no-snapshot and decompression cases", "scripts/check_markdown_links.py selects tracked Markdown and skips code", "existing bug-hunt, fix and peer records"],
+        "separate_known_ids": ["BH-2026-10-12-4 unrelated supplied snapshot correspondence", "BH-2026-11-09-1 membership under deliberate benchmark override", "GA-2026-12-17-1 compressed links", "GA-2026-12-24-1 abrupt interruption"],
+        "unchecked": ["run the generated command on untouched exact source with fitted synthetic fixtures", "inspect a newly generated archive for end-to-end semantic and compressed output parity", "replay at both saved and audited revision after original permitted raw bytes are accessible"]
+      },
+      "verdict": "verified current static recipe defect; independently corroborated; existing root; exact product acceptance pending",
+      "what_would_change": "A qualified synthetic round-trip should reconstruct original effective settings from the archive and authorized payload, or give explicit absent-input guidance. Complete inventory, substantive ledger, report and decompressed-byte checks must be verified independently.",
+      "acceptance": "acceptance.json",
+      "closing_answer": "Read selected bounds from the market provenance, benchmark instrument from the evaluation manifest, and effective settings from eval/config.json. Ledger state and original snapshot payloads remain external requirements. Verified the saver and historical wrapper. Priorities are one combined untouched replay, archive semantic and ledger comparisons, and historical replay only with authorized payload."
+    },
+    {
+      "kind": "default-archive historical mismatch hypothesis",
+      "initial": "Drop claim of an observed historical mismatch.",
+      "independent": "Drop. The 7 October metadata agrees on selected/requested dates, SPY and the checked rebalance period. Stored historical min_price and the older source revision limit that control.",
+      "verdict": "dropped as unobserved, archived metadata check historical",
+      "evidence": "historical-metadata.json",
+      "counterfactual": "Allowed metadata at the recorded revision conflicts on an effective input, or authorized replay changes a substantive field after using verified matching inputs."
+    },
+    {
+      "kind": "unconditional ledger mutation hypothesis",
+      "initial": "Drop blanket claim and keep the path/state dependency.",
+      "independent": "Drop unconditional claim. The reservation check may refuse and a covering prior inspection can avoid append. An eligible uncovered window may append to the ledger. A tracked append can affect provenance. The source supplies no reason to infer changed diagnostics statistics solely from the ledger path.",
+      "verdict": "dropped as a blanket claim; conditional source effects kept",
+      "counterfactual": "Run the untouched pinned workflow using separately controlled covered, uncovered and invalid-benchmark ledgers. Reconcile subprocess result, bytes and substantive fields."
+    }
+  ]
+}

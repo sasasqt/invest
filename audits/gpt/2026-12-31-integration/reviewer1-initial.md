@@ -1,0 +1,9 @@
+# Reviewer 1 candidate freeze
+
+Source 649f1820fbf97cdfc98632ea06022b988300f5df. Static product read only. No repository imports, tests, workflows, or reserved inputs.
+
+- Keep BH-2026-11-03-3 as a current, independently checkable recipe contract mismatch. scripts/save_run.py:155–199 prints SNAPSHOT-only, while scripts/historical_workflow.sh:37–48,75–91,175–205 selects dates, benchmark and configuration from explicit overrides or defaults. yahoo.py:331–407 separates full saved request from selected interval. Preserve identity, and extend scope to CONFIG for matching evaluation and LEDGER for a non-mutating recovery invocation. Classify state-dependent mutation and changed report values as unexecuted runtime consequences. A metadata-recoverable config is distinct from a self-contained actionable recipe.
+- Keep the conditional snapshot packaging versus unconditional manifest statement (save_run.py:172–176, 218–249 and 269–275, test_save_run.py:31–56). Reconcile under existing recipe lineage rather than duplicating root counts. Do not equate this with BH-2026-10-12-4, correspondence when a different snapshot is supplied.
+- Drop a claim that the historical 7 October default archive demonstrates an actual mismatch. Its permitted manifest metadata agree on full saved request, SPY and default rebalance period. A verified contradictory source datum, or a qualified product replay with differing substantive fields, would change that disposition.
+- Drop a new blanket claim about ledger mutation. Existing temporary-ledger product test and inspection predicate make side effects conditional. Need qualified replay with controlled ledger states to conclude whether a targeted recovery changes a ledger.
+- Current check models input projection symbolically twice with unchanged bytes. Positive control preserves full request/default benchmark/default config. Separate gates preserve REVIEW-40/41 and 24 December abrupt RECORD interruption.

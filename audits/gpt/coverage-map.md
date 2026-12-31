@@ -93,3 +93,7 @@ Per-file branch-enabled CI data and floors are available in the linked job. Comb
 #### 30 December 2026 · Raw-return HAC statistics
 
 170 tracked files, 352 newly read line identities, 31,694 known unread lines across 96 paths, and 5 unknown or nonapplicable line counts. 97 paths have GPT semantic reading in the last 28 days; comparable peer union unknown. [Exact ranges](2026-12-30-evaluation/reading.json)
+
+#### 31 December 2026 · Archive replay recipe
+
+170 tracked files, 250 newly read line identities, 31,444 known unread lines across 96 paths and 5 unknown or nonapplicable line counts. 99 paths received GPT semantic review in the last 28 days. Comparable peer union is unavailable. [Exact ranges](2026-12-31-integration/reading.json)
