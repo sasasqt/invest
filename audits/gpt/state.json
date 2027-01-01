@@ -56,12 +56,14 @@
       "evidence": "2027-01-01-engineering/evidence.json"
     },
     "report": {
-      "status": "prepared",
-      "evidence": "2027-01-01.md"
+      "status": "done",
+      "evidence": "2027-01-01.md",
+      "commit": "f9f3bf5f65e3c4f9f588ada674476acca9892835"
     },
     "publication": {
-      "status": "prepared",
-      "evidence": "2027-01-01-engineering/publication.json"
+      "status": "published_verified",
+      "evidence": "2027-01-01-engineering/publication.json",
+      "verified_commit": "f9f3bf5f65e3c4f9f588ada674476acca9892835"
     }
   },
   "status": "Daily scope partial. Audit incomplete.",
@@ -4987,7 +4989,7 @@
       "model": null,
       "effort": null,
       "peer_sha": "4f1a834c1ad92d9248b6fab13b3f7374189ee520",
-      "publication_status": "prepared",
+      "publication_status": "published_verified",
       "scope_counts": {
         "tracked_files": 170,
         "changed_paths": 0,
@@ -5001,7 +5003,9 @@
         "helper_overlap_lines": 525,
         "deciding_verifier_scope_lines": 0,
         "semantic_paths_28d": 100
-      }
+      },
+      "publication_commit": "f9f3bf5f65e3c4f9f588ada674476acca9892835",
+      "completed_utc": "2027-01-01T02:15:09.957Z"
     }
   ],
   "latest_current_run_evidence": "2027-01-01-engineering/evidence.json",
@@ -22350,7 +22354,9 @@
           "mining",
           "evaluation"
         ],
-        "research_ids": []
+        "research_ids": [],
+        "publication_commit": "f9f3bf5f65e3c4f9f588ada674476acca9892835",
+        "completed_utc": "2027-01-01T02:15:09.957Z"
       }
     ],
     "shared_controls": {
@@ -22667,13 +22673,14 @@
     "current_unread_paths": 69
   },
   "prepared_utc": "2027-01-01T02:14:34+00:00",
-  "elapsed_wall_seconds_from_supplied_run_context": 735.584168,
+  "elapsed_wall_seconds_from_supplied_run_context": 771,
   "elapsed_clock_limitation": "Wall-clock difference from scheduled run start; not exclusive model/tool CPU.",
   "delivery_observation": {
     "date": "2027-01-01",
     "source_sha": "649f1820fbf97cdfc98632ea06022b988300f5df",
-    "outcome": "pinned main, report prepared",
-    "evidence": "2027-01-01-engineering/evidence.json"
+    "outcome": "Published and verified immutable report; state reconciled to its verified record",
+    "evidence": "2027-01-01-engineering/evidence.json",
+    "main_at_verification": "649f1820fbf97cdfc98632ea06022b988300f5df"
   },
   "prior_run_snapshots": [
     {
@@ -26287,7 +26294,7 @@
     "model": null,
     "effort": null,
     "peer_sha": "4f1a834c1ad92d9248b6fab13b3f7374189ee520",
-    "publication_status": "prepared",
+    "publication_status": "published_verified",
     "scope_counts": {
       "tracked_files": 170,
       "changed_paths": 0,
@@ -26301,7 +26308,10 @@
       "helper_overlap_lines": 525,
       "deciding_verifier_scope_lines": 0,
       "semantic_paths_28d": 100
-    }
+    },
+    "publication_receipt": "2027-01-01-engineering/publication.json",
+    "verified_report_commit": "f9f3bf5f65e3c4f9f588ada674476acca9892835",
+    "completed_utc": "2027-01-01T02:15:09.957Z"
   },
   "publication_history": [
     {
@@ -29998,12 +30008,139 @@
         "audits/gpt/validation.csv": "20598383b2ddca114b0ca4f5631ad304ae3a5bff"
       },
       "protection": "exact scope verified before and after the guarded non-force ref update; remote report and evidence git blobs matched during readback"
+    },
+    {
+      "date": "2027-01-01",
+      "run_id": "2027-01-01-engineering",
+      "task_run_id": "3b80b358-1690-8321-9c6f-d0077d3408f5",
+      "status": "published_verified",
+      "branch": "gpt/repo-audits",
+      "report_commit": "f9f3bf5f65e3c4f9f588ada674476acca9892835",
+      "report_url": "https://github.com/sasasqt/invest/blob/f9f3bf5f65e3c4f9f588ada674476acca9892835/audits/gpt/2027-01-01.md",
+      "evidence_url": "https://github.com/sasasqt/invest/blob/f9f3bf5f65e3c4f9f588ada674476acca9892835/audits/gpt/2027-01-01-engineering/evidence.json",
+      "parent": "b7cc19834f4121b9a7e414da46a24a2cd1e1019a",
+      "tree": "ff59ed2e74d0be57d0d7f7772680f3de0e3dd695",
+      "started_checkpoint_commit": "b7cc19834f4121b9a7e414da46a24a2cd1e1019a",
+      "verified_utc": "2027-01-01T02:15:09.957Z",
+      "elapsed_seconds_from_supplied_start": 771,
+      "audited_sha": "649f1820fbf97cdfc98632ea06022b988300f5df",
+      "source_final": "649f1820fbf97cdfc98632ea06022b988300f5df",
+      "changed_paths": [
+        "audits/gpt/2027-01-01-engineering/acceptance.json",
+        "audits/gpt/2027-01-01-engineering/evidence.json",
+        "audits/gpt/2027-01-01-engineering/ledger_reference.py",
+        "audits/gpt/2027-01-01-engineering/methods.json",
+        "audits/gpt/2027-01-01-engineering/reading.json",
+        "audits/gpt/2027-01-01-engineering/reference.json",
+        "audits/gpt/2027-01-01-engineering/reviewer1-initial.md",
+        "audits/gpt/2027-01-01-engineering/reviewer2-crossover.md",
+        "audits/gpt/2027-01-01-engineering/reviewer2-initial.md",
+        "audits/gpt/2027-01-01-engineering/started.json",
+        "audits/gpt/2027-01-01-engineering/verification.json",
+        "audits/gpt/2027-01-01.md",
+        "audits/gpt/checkpoint.json",
+        "audits/gpt/coverage-map.json",
+        "audits/gpt/coverage-map.md",
+        "audits/gpt/coverage.csv",
+        "audits/gpt/cross-check.md",
+        "audits/gpt/exploration.json",
+        "audits/gpt/findings.json",
+        "audits/gpt/findings.md",
+        "audits/gpt/state.json",
+        "audits/gpt/validation.csv"
+      ],
+      "verified_blobs": {
+        "audits/gpt/2027-01-01-engineering/acceptance.json": "ece66033c5961e03aff33a1671e55dec9c3dc2aa",
+        "audits/gpt/2027-01-01-engineering/evidence.json": "a7abb50fd60c447fe99819577d128ed19e561772",
+        "audits/gpt/2027-01-01-engineering/ledger_reference.py": "40a74de3ae3332c69b1845c1de29c5147860c75a",
+        "audits/gpt/2027-01-01-engineering/methods.json": "69402a3d9e5daa86bd5515afba9f71b809bc5755",
+        "audits/gpt/2027-01-01-engineering/reading.json": "a92edf00977a5e25c2a3b99727ab16a24e2c354d",
+        "audits/gpt/2027-01-01-engineering/reference.json": "d889b0ee82674e0e0b7dfa01f7d3a8872ca7af30",
+        "audits/gpt/2027-01-01-engineering/reviewer1-initial.md": "96d358695c942490b7f279cdde705cf48e5714be",
+        "audits/gpt/2027-01-01-engineering/reviewer2-crossover.md": "47145834e5743c7c5fed35839768b0f6c909ecb7",
+        "audits/gpt/2027-01-01-engineering/reviewer2-initial.md": "35a1a6cd2e94873cc58bf93ea189711192821c0a",
+        "audits/gpt/2027-01-01-engineering/started.json": "c759d37fbe235c9ebdd7bef25f8de097b76231ef",
+        "audits/gpt/2027-01-01-engineering/verification.json": "77343076dba0d8de6a84d1ec2e6175fda4b1ff38",
+        "audits/gpt/2027-01-01.md": "45de8354825a6094b5afdb737631b10fff9f85df",
+        "audits/gpt/checkpoint.json": "500dffa229af1bd162bb2b08a72d5ca4e6880c63",
+        "audits/gpt/coverage-map.json": "c040fc98172b2e9484bfe1cf150742d2292f2e74",
+        "audits/gpt/coverage-map.md": "e573546e7b48a06e42adab727d2ecb370433a2af",
+        "audits/gpt/coverage.csv": "51679e62d8bdab77040550ae21b6d8bda9695598",
+        "audits/gpt/cross-check.md": "b4c4fae0a29e09e411a5e0778b7acd1ded14f1a0",
+        "audits/gpt/exploration.json": "c982feedacecda7c7116ca324c1e3f8ff283df16",
+        "audits/gpt/findings.json": "26564c10db9d9f42a42565ad1277f3acf5836877",
+        "audits/gpt/findings.md": "d9a1bd5e6b3c4ff6b51e702ce9dcd26c35227611",
+        "audits/gpt/state.json": "500dffa229af1bd162bb2b08a72d5ca4e6880c63",
+        "audits/gpt/validation.csv": "952b278de3c9642bebdcccb8715058db8693f1c3"
+      },
+      "protection": "Exact remote tree diff verified before and after the guarded non-force ref update. Report and evidence Git blob identities matched on readback. The original source SHA is retained and the write-ahead checkpoint's source_tree is corrected to the canonical Git tree."
     }
   ],
   "publication_current_run": {
-    "status": "prepared",
-    "report": "2027-01-01.md",
-    "evidence": "2027-01-01-engineering/evidence.json"
+    "date": "2027-01-01",
+    "run_id": "2027-01-01-engineering",
+    "task_run_id": "3b80b358-1690-8321-9c6f-d0077d3408f5",
+    "status": "published_verified",
+    "branch": "gpt/repo-audits",
+    "report_commit": "f9f3bf5f65e3c4f9f588ada674476acca9892835",
+    "report_url": "https://github.com/sasasqt/invest/blob/f9f3bf5f65e3c4f9f588ada674476acca9892835/audits/gpt/2027-01-01.md",
+    "evidence_url": "https://github.com/sasasqt/invest/blob/f9f3bf5f65e3c4f9f588ada674476acca9892835/audits/gpt/2027-01-01-engineering/evidence.json",
+    "parent": "b7cc19834f4121b9a7e414da46a24a2cd1e1019a",
+    "tree": "ff59ed2e74d0be57d0d7f7772680f3de0e3dd695",
+    "started_checkpoint_commit": "b7cc19834f4121b9a7e414da46a24a2cd1e1019a",
+    "verified_utc": "2027-01-01T02:15:09.957Z",
+    "elapsed_seconds_from_supplied_start": 771,
+    "audited_sha": "649f1820fbf97cdfc98632ea06022b988300f5df",
+    "source_final": "649f1820fbf97cdfc98632ea06022b988300f5df",
+    "changed_paths": [
+      "audits/gpt/2027-01-01-engineering/acceptance.json",
+      "audits/gpt/2027-01-01-engineering/evidence.json",
+      "audits/gpt/2027-01-01-engineering/ledger_reference.py",
+      "audits/gpt/2027-01-01-engineering/methods.json",
+      "audits/gpt/2027-01-01-engineering/reading.json",
+      "audits/gpt/2027-01-01-engineering/reference.json",
+      "audits/gpt/2027-01-01-engineering/reviewer1-initial.md",
+      "audits/gpt/2027-01-01-engineering/reviewer2-crossover.md",
+      "audits/gpt/2027-01-01-engineering/reviewer2-initial.md",
+      "audits/gpt/2027-01-01-engineering/started.json",
+      "audits/gpt/2027-01-01-engineering/verification.json",
+      "audits/gpt/2027-01-01.md",
+      "audits/gpt/checkpoint.json",
+      "audits/gpt/coverage-map.json",
+      "audits/gpt/coverage-map.md",
+      "audits/gpt/coverage.csv",
+      "audits/gpt/cross-check.md",
+      "audits/gpt/exploration.json",
+      "audits/gpt/findings.json",
+      "audits/gpt/findings.md",
+      "audits/gpt/state.json",
+      "audits/gpt/validation.csv"
+    ],
+    "verified_blobs": {
+      "audits/gpt/2027-01-01-engineering/acceptance.json": "ece66033c5961e03aff33a1671e55dec9c3dc2aa",
+      "audits/gpt/2027-01-01-engineering/evidence.json": "a7abb50fd60c447fe99819577d128ed19e561772",
+      "audits/gpt/2027-01-01-engineering/ledger_reference.py": "40a74de3ae3332c69b1845c1de29c5147860c75a",
+      "audits/gpt/2027-01-01-engineering/methods.json": "69402a3d9e5daa86bd5515afba9f71b809bc5755",
+      "audits/gpt/2027-01-01-engineering/reading.json": "a92edf00977a5e25c2a3b99727ab16a24e2c354d",
+      "audits/gpt/2027-01-01-engineering/reference.json": "d889b0ee82674e0e0b7dfa01f7d3a8872ca7af30",
+      "audits/gpt/2027-01-01-engineering/reviewer1-initial.md": "96d358695c942490b7f279cdde705cf48e5714be",
+      "audits/gpt/2027-01-01-engineering/reviewer2-crossover.md": "47145834e5743c7c5fed35839768b0f6c909ecb7",
+      "audits/gpt/2027-01-01-engineering/reviewer2-initial.md": "35a1a6cd2e94873cc58bf93ea189711192821c0a",
+      "audits/gpt/2027-01-01-engineering/started.json": "c759d37fbe235c9ebdd7bef25f8de097b76231ef",
+      "audits/gpt/2027-01-01-engineering/verification.json": "77343076dba0d8de6a84d1ec2e6175fda4b1ff38",
+      "audits/gpt/2027-01-01.md": "45de8354825a6094b5afdb737631b10fff9f85df",
+      "audits/gpt/checkpoint.json": "500dffa229af1bd162bb2b08a72d5ca4e6880c63",
+      "audits/gpt/coverage-map.json": "c040fc98172b2e9484bfe1cf150742d2292f2e74",
+      "audits/gpt/coverage-map.md": "e573546e7b48a06e42adab727d2ecb370433a2af",
+      "audits/gpt/coverage.csv": "51679e62d8bdab77040550ae21b6d8bda9695598",
+      "audits/gpt/cross-check.md": "b4c4fae0a29e09e411a5e0778b7acd1ded14f1a0",
+      "audits/gpt/exploration.json": "c982feedacecda7c7116ca324c1e3f8ff283df16",
+      "audits/gpt/findings.json": "26564c10db9d9f42a42565ad1277f3acf5836877",
+      "audits/gpt/findings.md": "d9a1bd5e6b3c4ff6b51e702ce9dcd26c35227611",
+      "audits/gpt/state.json": "500dffa229af1bd162bb2b08a72d5ca4e6880c63",
+      "audits/gpt/validation.csv": "952b278de3c9642bebdcccb8715058db8693f1c3"
+    },
+    "protection": "Exact remote tree diff verified before and after the guarded non-force ref update. Report and evidence Git blob identities matched on readback. The original source SHA is retained and the write-ahead checkpoint's source_tree is corrected to the canonical Git tree."
   },
   "remaining_work_current_visit": [
     "Use the next qualified native Windows opportunity for an exact ledger prefix and suffix check, with valid synthetic replay and byte-equal refusal on an invalid benchmark. Record captured date stdout bytes and the received argument code points."
@@ -31059,7 +31196,7 @@
       "new_product_runs": 0
     }
   ],
-  "completed_utc": "2026-12-31T02:08:09.638Z",
+  "completed_utc": "2027-01-01T02:15:09.957Z",
   "current_standard_ci": {
     "run": 52232812229,
     "head_sha": "649f1820fbf97cdfc98632ea06022b988300f5df",
