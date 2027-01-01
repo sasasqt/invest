@@ -19,8 +19,9 @@ trades then record other prices and shares by design. Instead of equality it che
 instrument's prices moved by one constant factor and its shares by the inverse; where a trade
 has no price, its shares must be equal.
 
-Exit code 1 when anything differs, or when a table has no row to compare or no signals or
-diagnostics were found. Check the number of tables too: a run whose exports failed has fewer.
+Exit code 1 when anything differs, when a table has no row to compare (a cut so early that no
+label is complete by then, since 2027-01-01, INV-PR61-003), or when no signals or diagnostics
+were found. Check the number of tables too: a run whose exports failed has fewer.
 """
 
 from __future__ import annotations
@@ -59,11 +60,12 @@ def _csv(path: Path, dates: list[str]) -> pd.DataFrame:
     return pd.read_csv(path, parse_dates=dates, float_precision="round_trip")
 
 
-def _label_cut(base: pd.DataFrame, diag: Path, cut: pd.Timestamp) -> pd.Timestamp:
-    """The last decision date whose label [t+1, t+1+h] ends at or before the cut."""
+def _label_cut(base: pd.DataFrame, diag: Path, cut: pd.Timestamp) -> pd.Timestamp | None:
+    """The last decision date whose label [t+1, t+1+h] ends by the cut; None if there is none."""
     horizon = int(json.loads((diag / "config.json").read_text(encoding="utf-8"))["horizon"])
     sessions = base["date"].sort_values().reset_index(drop=True)
-    return pd.Timestamp(sessions.iloc[int((sessions <= cut).sum()) - 2 - horizon])
+    complete = int((sessions <= cut).sum()) - 1 - horizon
+    return pd.Timestamp(sessions.iloc[complete - 1]) if complete > 0 else None
 
 
 def tables(a: Path, b: Path, cut: pd.Timestamp) -> Iterator[Table]:
@@ -80,7 +82,8 @@ def tables(a: Path, b: Path, cut: pd.Timestamp) -> Iterator[Table]:
         for name in ("daily_ic.csv", "quantile_returns.csv"):
             x, y = (_csv(root / diag / "tables" / name, ["date"]) for root in (a, b))
             last = _label_cut(x, a / diag, cut)
-            yield Table(f"{diag}/{name}", ("date",), x[x["date"] <= last], y[y["date"] <= last])
+            known = [f.iloc[:0] if last is None else f[f["date"] <= last] for f in (x, y)]
+            yield Table(f"{diag}/{name}", ("date",), *known)
     dated: list[tuple[str, tuple[str, ...], str, list[str]]] = [
         ("eval/tables/daily.csv", ("date",), "date", ["date"]),
         ("eval/tables/trades.csv", ("date", "instrument"), "date", ["date", "decision_date"]),
@@ -176,7 +179,7 @@ def main() -> int:
         names.append(table.name)
         if problems or not rows:
             failed += 1
-            print(f"DIFF {table.name}: {'; '.join(problems) or 'no rows compared'}")
+            print(f"DIFF {table.name}: {'; '.join(problems) or 'no comparable row up to the cut'}")
         else:
             on = "+".join(table.key)
             print(f"same {table.name}: {rows} rows matched on {on}, {columns} columns")

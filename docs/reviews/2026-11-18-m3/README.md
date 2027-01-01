@@ -2,7 +2,7 @@
 
 The scripts and outputs behind the numbers in the [checkpoint report](../2026-11-18-m3.md), pinned to `main` at `eb64ad8` (tag `checkpoint-m3-1`). Most were written and first run by the three reviewer sessions (R1 hand-offs, R2 statistics, R3 test health). The checkpoint session reran the ones marked *repeated* on a clean checkout of `eb64ad8`; *repeated 2026-12-31* means the rerun of that day, which gave the saved output again unless a row says otherwise. Everything else is reviewer-reported. All runs used synthetic data or the saved 2026-10-07 Yahoo snapshot, and nothing touched the reserved 2025+ window or the tracked ledger.
 
-**Before running anything**, set these variables. The command blocks below were run as written, each from an empty `$OUT`, on 2026-12-31.
+**Before running anything**, set these variables. The command blocks below were run as written from an empty `$OUT` on 2027-01-01.
 
 ```sh
 export INVEST=<checkout of eb64ad8, after `uv sync --frozen`>   # absolute path
@@ -10,15 +10,17 @@ export OUT=<empty scratch folder>                               # absolute path
 E=<this folder>  B=$INVEST/.venv/bin  PY=$INVEST/.venv/bin/python
 ```
 
-The scripts delete and rewrite their own subfolders of `$OUT`, so never point it at a folder with other files. Outputs named `*.reviewer.out` or kept under `out/` are the reviewer's. Outputs named `*.repeat*` or kept under `out/repeat/` are the checkpoint session's.
+No script deletes or overwrites a file. Each one writes to new folders or files under `$OUT`, or to the ones its arguments name, and stops before it runs anything when they exist. To run a script again, use a new `$OUT`. Outputs named `*.reviewer.out` or kept under `out/` are the reviewer's. Outputs named `*.repeat*` or kept under `out/repeat/` are the checkpoint session's.
 
 **Changes to the scripts since they ran:**
 
 - When they were committed, absolute paths became environment variables, and ruff formatted and linted the files (a file-level `noqa` covers long lines). In `run_cli_y.sh` that edit left an unmatched quote, so the committed copy did not run until 2026-12-31.
-- On 2026-12-31, after the ChatGPT review of #61, the scripts that delete were made safe for a wrong folder. `ntrials_lowered.sh`, `r1_import_frequency.sh`, `r1_signals_market_and_horizon.sh` and `ledger_paths.sh` check that `$OUT` holds the setup before they delete anything, and `r1_declared_timing_metadata.py` refuses a folder that holds files. Their outputs did not change.
+- On 2026-12-31, after the ChatGPT review of #61, `ntrials_lowered.sh`, `r1_import_frequency.sh`, `r1_signals_market_and_horizon.sh` and `ledger_paths.sh` began to check that `$OUT` holds the setup, and `r1_declared_timing_metadata.py` to refuse a folder that holds files.
 - The same day added `compare_keyed.py`, `ledger_labels.sh`, `r1_matching_market_control.sh`, `causality_decisions_probe.py`, `run_decisions_probe.py`, `scan_history.py` and `checks/`.
+- On 2027-01-01, after the next ChatGPT review, every script that deleted its earlier output stopped doing so, and `run_cli.sh`, `run_cli_y.sh`, `make_weekly.py`, `eval_weekly.py` and `run_mutants*.py` stopped writing over it. `run_cli.sh` and `run_cli_y.sh` also stop when one of their background commands fails. The three comparers refuse a cut so early that no label is complete by then. `r1_matching_market_control.sh` gained a run that changes only the market, and `scan_history.py` lists more files. `replay_snapshot.sh` is new.
+- Apart from the control and the history scan, whose saved outputs were replaced, every changed script was run again on 2027-01-01 and gave its saved output again (the ledger script apart from a timestamp). Of the `run_mutants*.py`, only M9 and M18 were run again, with the same outcomes.
 
-[checks/test_evidence_scripts.py](checks/test_evidence_scripts.py) tests the scripts themselves: every shell script parses; every script that deletes stops before it does so when the scratch folder is wrong or not set up; and the comparison by key reports a missing row, an unmatched key and a changed value in every table it reads. CI does not collect this folder. Run it from a checkout of this repository with `uv run pytest docs/reviews/2026-11-18-m3/checks` (about a minute).
+[checks/test_evidence_scripts.py](checks/test_evidence_scripts.py) tests the scripts themselves, with stand-ins for the command-line tools. Every shell script parses, leaves earlier output untouched, and runs nothing when the scratch folder is wrong or not set up. The comparison by key reports a missing row, an unmatched key and a changed value in every table it reads, and compares only labels complete by the cut. The Yahoo replay runs nothing without the saved snapshot. The history scan lists a raw snapshot file that a later commit removed. CI does not collect this folder. Run it from a checkout of this repository with `uv run pytest docs/reviews/2026-11-18-m3/checks` (about a minute).
 
 Not committed: the Yahoo snapshot and any output that prints its rows (vendor terms), and the bug-hunt findings ledger behind the escapes log, which by the project's rule stays outside the repository; its open rows are mirrored in [docs/audits/open-bugs.md](../../audits/open-bugs.md).
 
@@ -27,7 +29,7 @@ Not committed: the Yahoo snapshot and any output that prints its rows (vendor te
 | Script | What it does | Seed, replications | Result |
 |---|---|---|---|
 | `null_hac_ma.py [reps] [seed]` | Feeds MA(h−1) IC series with mean 0 (what `h`-day overlapping labels give a persistent factor) to `newey_west_mean_test` with `newey_west_lags(n, h)`, the call `search.confirm` makes, and counts one-sided 5% rejections for n ∈ {60, 250, 750} and h ∈ {1, 5, 10, 20}. Also prints the share of the true long-run variance Bartlett weights at lag `h` capture (0.733 at h = 5, 0.683 at h = 20). | Seed 5, 4,000 (reviewer). *Repeated:* seed 5, 4,000 (identical output) and seed 6, 4,000. | n = 60: 0.105 (h = 5), 0.203 (h = 20). n = 250: 0.081, 0.119. Seed 6: 0.105, 0.201; 0.084, 0.115. Nominal 0.050; standard error 0.004 to 0.006 at these rates. Negative control: h = 1 with n = 750 gives 0.050 and 0.052. |
-| `null_hac.py [reps] [sessions] [seed]` | The same test on the real pipeline: random-walk opens for 60 names, a factor independent of returns that is AR(1) over time (ρ = 0 or 0.98), `forward_returns`, Spearman `daily_ic`, 300 sessions. | Seed 2026, 400 (reviewer). *Repeated:* seed 7, 2,000. | Persistent factor (ρ = 0.98): 0.072 (h = 5) and 0.120 (h = 20) at 400 replications, standard error about 0.013 and 0.016. *Repeat:* 0.088 and 0.114 at 2,000, standard error about 0.006 and 0.007. Negative control: h = 1 gives 0.062 and 0.051. With ρ = 0 the IC series is barely autocorrelated, and the rate is 0.051 to 0.059 in the repeat. |
+| `null_hac.py [reps] [sessions] [seed]` | The same test on the real pipeline: random-walk opens for 60 names, a factor independent of returns that is AR(1) over time (ρ = 0 or 0.98), `forward_returns`, Spearman `daily_ic`. The `sessions` input is 300 and leaves 301 dates with a label at every horizon. | Seed 2026, 400 (reviewer). *Repeated:* seed 7, 2,000. | Persistent factor (ρ = 0.98): 0.072 (h = 5) and 0.120 (h = 20) at 400 replications, standard error about 0.013 and 0.016. *Repeat:* 0.088 and 0.114 at 2,000, standard error about 0.006 and 0.007. Negative control: h = 1 gives 0.062 and 0.051. With ρ = 0 the IC series is barely autocorrelated, and the rate is 0.051 to 0.059 in the repeat. |
 | `fix_direction.py` | Checks whether a longer Bartlett lag alone fixes the size. | Seed 9, 3,000: `$PY $E/hac/fix_direction.py`. *Repeated 2026-12-31.* | A lag of 2h or 3h still gives 0.068 at n = 250 and h = 5, and 0.083 or 0.080 at n = 750 and h = 20, so the fix needs other kernel weights with matching critical values, or calibration. |
 
 The ChatGPT review of #61 derived the same variance shares (0.7333 and 0.6833) independently.
@@ -37,19 +39,19 @@ The ChatGPT review of #61 derived the same variance shares (0.7333 and 0.6833) i
 The R1 scripts expect two synthetic markets and a search under `$OUT/work`:
 
 ```sh
-W=$OUT/work
-$B/invest-data synthetic --seed 7 --out $W/syn7 --universe-out $W/uni7 --fundamentals-out $W/fund7
-$B/invest-data synthetic --seed 8 --out $W/syn8 --universe-out $W/uni8 --fundamentals-out $W/fund8
-$B/invest-mine search --data $W/syn7 --universe $W/uni7 --trials 200 --ledger $W/ledger.jsonl --out $W/search7
-$B/invest-mine export --data $W/syn7 --universe $W/uni7 --from-search $W/search7 --out $W/sig7
+W="$OUT/work"
+$B/invest-data synthetic --seed 7 --out "$W/syn7" --universe-out "$W/uni7" --fundamentals-out "$W/fund7"
+$B/invest-data synthetic --seed 8 --out "$W/syn8" --universe-out "$W/uni8" --fundamentals-out "$W/fund8"
+$B/invest-mine search --data "$W/syn7" --universe "$W/uni7" --trials 200 --ledger "$W/ledger.jsonl" --out "$W/search7"
+$B/invest-mine export --data "$W/syn7" --universe "$W/uni7" --from-search "$W/search7" --out "$W/sig7"
 ```
 
 The R2 scripts, and the scripts here that take a `<market>`, expect a different layout: the default synthetic market and a 40-trial search under `$OUT/syn`. Two seeds are involved, and both are the defaults: the market's is 7 and the search's is 0. That search writes the factor `f_f4031d273d5d`, which `ntrials_lowered.sh` exports:
 
 ```sh
-D=$OUT/syn
-$B/invest-data synthetic --seed 7 --out $D/market --format parquet --universe-out $D/universe --fundamentals-out $D/fundamentals
-$B/invest-mine search --seed 0 --data $D/market --universe $D/universe --trials 40 --ledger $D/ledger.jsonl --out $D/search
+D="$OUT/syn"
+$B/invest-data synthetic --seed 7 --out "$D/market" --format parquet --universe-out "$D/universe" --fundamentals-out "$D/fundamentals"
+$B/invest-mine search --seed 0 --data "$D/market" --universe "$D/universe" --trials 40 --ledger "$D/ledger.jsonl" --out "$D/search"
 ```
 
 With and without the two `--seed` options, these commands gave the same market (content hash `8b27d0a14384df22…`) and the same five factors.
@@ -60,22 +62,22 @@ With and without the two `--seed` options, these commands gave the same market (
 | `weekly/make_weekly.py`, `weekly/eval_weekly.py` (R3), with the [commands below](#weekly-bars) | REVIEW-59 (R3-1) | A weekly bundle is refused, or its metrics are annualised weekly | CAGR 16.1% and Sharpe 0.66 with status `ok`, where about 3.1% and 0.30 are right for weekly bars (`weekly/RESULT.txt`). *Repeated 2026-12-31:* CAGR 0.1607, Sharpe 0.6624. |
 | `r1_declared_timing_metadata.py <out dir>` | REVIEW-59 (R1-4) | A universe declared with an inclusive end, or fundamentals declared known at the next open, are refused or read as declared | Both are read with the contract's own convention: the member drops one session early, and the value is used at the close one session early. Signals with another `available_at` are refused (the control). *Repeated* (`out/repeat/r1-4.txt`). |
 | `r1_signals_market_and_horizon.sh` | REVIEW-58 (R1-2), REVIEW-60 (R1-3) | Evaluation refuses, or at least warns about, signals scored on another market, and shows the factor's horizon beside the holding period | Signals scored on seed 7 and evaluated on seed 8 exit 0 with `confirmation_passed` and no warning about the market (the one warning, about SYN044, is a missing closing price); the manifest records no market identity for the signals; horizon 1 against `rebalance_every` 5, and `report.md` never mentions the horizon. *Repeated* (`out/repeat/r1-2_3.txt`). |
-| `r1_matching_market_control.sh` (2026-12-31) | REVIEW-58, control | The same signals and config on the market they were scored on | Net CAGR +13.6%, no warning (`out/repeat/r1_matching_market_control.txt`). On seed 8 it repeats the −11.5% above. |
-| `r1_timing_parity.py $OUT/syn/market` | Label convention (checked, consistent) | The engine's holding return for one decision equals the mining label when `rebalance_every = h` and `delay = 0` | Equal to 1e-12. *Repeated 2026-12-31.* |
+| `r1_matching_market_control.sh` (2026-12-31, changed 2027-01-01) | REVIEW-58, control | The same signals, config and universe on the market they were scored on and on seed 8, so that only the market differs (the script checks this by content hash) | Net CAGR +13.6% with no warning on seed 7, −11.6% with the closing-price warning on seed 8 (`out/repeat/r1_matching_market_control.txt`). With seed 8's universe as well, it repeats the −11.5% above. |
+| `r1_timing_parity.py "$OUT/syn/market"` | Label convention (checked, consistent) | The engine's holding return for one decision equals the mining label when `rebalance_every = h` and `delay = 0` | Equal to 1e-12. *Repeated 2026-12-31.* |
 | `r1_bucket_rule_parity.py` | Bucket and tail rules (checked, consistent) | Mining and evaluation assign the same members | 0 mismatches in 377 cases with heavy ties. *Repeated 2026-12-31.* |
-| `r1_scale_invariance_probe.py $OUT/syn/market` | Price-level scale check (checked) | No formula the check accepts changes under an earlier rescale | 421 accepted formulas; the only changes are rounding residue on flat windows, already REVIEW-47 and REVIEW-48. *Repeated 2026-12-31.* |
-| `r1_trade_blotter_units.py $OUT/hist/eval $SNAPSHOT` ([Yahoo replay](#yahoo-replay)) | REVIEW-61 (R1-5) | `trades.csv` says its units are adjusted, or shows as-traded values | Adjusted units without a statement. The output prints vendor-derived prices, so it is not committed. |
-| `yahoo_split_check.py $SNAPSHOT` | Yahoo split and volume adjustment (checked) | `close × volume` unchanged by the adjustment | Largest relative difference 2.2e-16. *Repeated 2026-12-31.* The output prints snapshot rows, so it is not committed. |
+| `r1_scale_invariance_probe.py "$OUT/syn/market"` | Price-level scale check (checked) | No formula the check accepts changes under an earlier rescale | 421 accepted formulas; the only changes are rounding residue on flat windows, already REVIEW-47 and REVIEW-48. *Repeated 2026-12-31.* |
+| `r1_trade_blotter_units.py "$OUT/hist/eval" "$SNAPSHOT"` ([Yahoo replay](#yahoo-replay)) | REVIEW-61 (R1-5) | `trades.csv` says its units are adjusted, or shows as-traded values | Adjusted units without a statement. The output prints vendor-derived prices, so it is not committed. |
+| `yahoo_split_check.py "$SNAPSHOT"` | Yahoo split and volume adjustment (checked) | `close × volume` unchanged by the adjustment | Largest relative difference 2.2e-16. *Repeated 2026-12-31.* The output prints snapshot rows, so it is not committed. |
 | `ntrials_lowered.sh` | K8 remainder (known, documented) | Without search evidence an explicit `--n-trials` replaces the bundle's count | It does, and it can turn a verdict into `supported`; with search evidence the lower value is refused. *Repeated*, and again on 2026-12-31 with a relative and an absolute `$OUT`, from an empty `$OUT` with the `$OUT/syn` setup above (`out/repeat/ntrials_lowered.txt`): the recorded 47 trials give DSR 0.836, check `fail` and portfolio `inconclusive`; `--n-trials 1` exits 0 with DSR 0.999 and portfolio `supported`. |
-| `recheck_bh_2026_10_21_2.py $OUT/syn/market` | BH-2026-10-21-2 (fixed by #58) | A member settled at 0 counts −100% in the universe benchmark | It does. *Repeated 2026-12-31.* |
+| `recheck_bh_2026_10_21_2.py "$OUT/syn/market"` | BH-2026-10-21-2 (fixed by #58) | A member settled at 0 counts −100% in the universe benchmark | It does. *Repeated 2026-12-31.* |
 
 ### Weekly bars
 
 ```sh
-mkdir -p $OUT/weekly/out && cd $OUT/weekly
-$PY $E/handoffs/weekly/make_weekly.py
+mkdir "$OUT/weekly" "$OUT/weekly/out" && cd "$OUT/weekly"
+$PY "$E/handoffs/weekly/make_weekly.py"
 $B/invest-data import-csv out/weekly.csv --out out/market --dataset-id weekly --currency USD --calendar XNYS --price-adjustment total_return_adjusted
-$PY $E/handoffs/weekly/eval_weekly.py
+$PY "$E/handoffs/weekly/eval_weekly.py"
 $B/invest-eval run --data out/market --signals out/signals --config out/config.json --no-scenarios --out out/eval
 ```
 
@@ -83,14 +85,14 @@ $B/invest-eval run --data out/market --signals out/signals --config out/config.j
 
 | Script | Check | Result (reviewer-reported unless marked *repeated*) |
 |---|---|---|
-| `perturb/make_perturbed.py`, `perturb/run_cli.sh`, `perturb/compare.py`, `compare_keyed.py` | Changing prices, volume, bars, universe intervals and fundamentals strictly after 2021-06-15 leaves the compared rows up to that date unchanged, on synthetic data. [Commands and scope](#leak-test-commands-and-scope) | `perturb/compare.out`: every compared row is the same. *Repeated 2026-12-31.* By key (`perturb/compare_keyed.repeat.out`): 16 tables, 144,695 rows, all equal. |
-| `yahoo/make_yahoo.py`, `yahoo/run_cli_y.sh`, `yahoo/compare_y.py`, `compare_keyed.py` | The same on the Yahoo replay for prices, volume and bars after 2017-06-30 (Y1), and a later corporate action that rescales the bars up to that date (Y2) | `yahoo/compare_y.out`: Y1 and Y2 the same within its tolerances. *Repeated 2026-12-31.* By key (`yahoo/compare_keyed_y1.repeat.out`, `compare_keyed_y2.repeat.out`): 15 tables, 1,120,342 rows; Y1 equal with no tolerance, Y2 within the tolerances below. |
+| `perturb/make_perturbed.py`, `perturb/run_cli.sh`, `perturb/compare.py`, `compare_keyed.py` | Changing prices, volume, bars, universe intervals and fundamentals strictly after 2021-06-15 leaves the compared rows up to that date unchanged, on synthetic data. [Commands and scope](#leak-test-commands-and-scope) | `perturb/compare.out`: every compared row is the same. *Repeated 2026-12-31 and 2027-01-01.* By key, with the signals exported from the changed data (`perturb/compare_keyed.repeat.out`) and, since 2027-01-01, with the original signals evaluated on the changed data (`perturb/compare_keyed_original_signals.repeat.out`): 16 tables and 144,695 rows each, all equal. |
+| `yahoo/replay_snapshot.sh`, `yahoo/make_yahoo.py`, `yahoo/run_cli_y.sh`, `yahoo/compare_y.py`, `compare_keyed.py` | The same on the Yahoo replay for prices, volume and bars after 2017-06-30 (Y1), and a later corporate action that rescales the bars up to that date (Y2) | `yahoo/compare_y.out`: Y1 and Y2 the same within its tolerances. *Repeated 2026-12-31 and 2027-01-01.* By key (`yahoo/compare_keyed_y1.repeat.out`, `compare_keyed_y2.repeat.out`): 15 tables, 1,120,342 rows; Y1 equal with no tolerance, Y2 within the tolerances below. |
 | `ledger/ledger_labels.sh` (2026-12-31) | What each command does with and without `--ledger` | `ledger/ledger_labels.repeat.out`: a search that confirms on the reserved window is `unrecorded` without a ledger, `confirmatory` the first time with one, and `exploratory` the second time or after a recorded `evaluate`. `evaluate` refuses the window only with `--ledger` and only until a confirmation has used it; `export` and `invest-eval` never refuse it. |
 | `ledger/ledger_paths.sh` | Reserved-window and reuse paths through the command-line tools, on a ledger copy. Needs the `$OUT/syn` setup in the [hand-offs section](#review-58-to-review-61-hand-offs-handoffs) | `ledger/ledger_paths.out`. *Repeated* from an empty `$OUT` (`ledger/ledger_paths.repeat.out`): the same output apart from the reservation's timestamp. |
 | `stats_check.py` | PSR, DSR, the expected maximum Sharpe, both HAC implementations, Holm, Benjamini-Hochberg, rank IC with ties and the bootstrap block length against the published formulas | `stats_check.out`; the 2014 DSR paper's example gives 0.9004. *Repeated 2026-12-31.* |
 | `null_verdict_stats.py` | Null size of the bootstrap Sharpe interval and PSR on independent returns | `null_verdict_stats.out`: within their nominal rates. *Repeated 2026-12-31.* |
 | `known_recheck.py` | Known findings BH-2026-11-18-2 and BH-2026-11-18-3 | They reproduce. *Repeated 2026-12-31.* |
-| [`history/scan_history.py`](history/scan_history.py) `<full clone>` (2026-12-31) | Credentials, private addresses and data files in all 69 commits up to `eb64ad8`, including the 19 before `d750df0` that the review missed | `history/scan_history.repeat.out`: one match, the made-up proxy login of a test (`user:NOT_A_SECRET`). The 19 earlier commits add no data file. |
+| [`history/scan_history.py`](history/scan_history.py) `<full clone>` (2026-12-31, changed 2027-01-01) | Known credential formats and private addresses in every file version and message of the 69 commits up to `eb64ad8`, including the 19 before `d750df0` that the review missed. It also lists every path in those commits except `.py`, `.sh`, `.md`, `.yml`, `.yaml` and `.toml` files | `history/scan_history.repeat.out`: one match, the made-up proxy login of a test (`user:NOT_A_SECRET`). Of the 30 listed paths, four are in the 19 earlier commits: `.gitignore`, `uv.lock`, the example config `quantile_long_short.json` and `scripts/sp100_members.txt`, a list of S&P 100 tickers. None of the four holds prices or volumes. The scan does not look for data written inside a file of the six suffixes it leaves out. |
 
 ### Leak test: commands and scope
 
@@ -101,30 +103,32 @@ The index did not record the arguments of the 2026-11-18 runs. The two cut dates
 After the `$OUT/syn` setup:
 
 ```sh
-cd $OUT
-bash $E/research/perturb/run_cli.sh syn outO
-$PY $E/research/perturb/make_perturbed.py syn P 2021-06-15
-bash $E/research/perturb/run_cli.sh P outP
-bash $E/research/perturb/run_cli.sh P outPO outO/sig1   # changed bars, original signals
-$PY $E/research/perturb/compare.py outO outP 2021-06-15 outPO
-$PY $E/research/compare_keyed.py outO outP 2021-06-15
-$PY $E/research/compare_keyed.py outO outP 2021-06-16   # control: one session later, 14 of 16 tables differ
+cd "$OUT"
+bash "$E/research/perturb/run_cli.sh" syn outO
+$PY "$E/research/perturb/make_perturbed.py" syn P 2021-06-15
+bash "$E/research/perturb/run_cli.sh" P outP
+bash "$E/research/perturb/run_cli.sh" P outPO outO/sig1   # changed bars, original signals
+$PY "$E/research/perturb/compare.py" outO outP 2021-06-15 outPO
+$PY "$E/research/compare_keyed.py" outO outP 2021-06-15
+$PY "$E/research/compare_keyed.py" outO outPO 2021-06-15
+$PY "$E/research/compare_keyed.py" outO outP 2021-06-16   # control: one session later, 14 of 16 tables differ
 ```
 
 #### Yahoo replay
 
-This needs the saved snapshot of 2026-10-07, which may not be published (vendor terms), so only someone who holds it can repeat this part. `$SNAPSHOT` is its folder, the one with `snapshot.json`:
+This needs the saved snapshot of 2026-10-07, which may not be published (vendor terms), so only someone who holds it can repeat this part. The first script stops before it runs anything unless `$SNAPSHOT` holds the `snapshot.json` of that day, compared with the copy the repository keeps. Without that check the workflow would download from Yahoo when the file is missing.
 
 ```sh
-cp $INVEST/ledgers/yahoo-test.jsonl $OUT/ledger-copy.jsonl   # never the tracked ledger
-(cd $INVEST && PATH=$B:$PATH SNAPSHOT=$SNAPSHOT LEDGER=$OUT/ledger-copy.jsonl bash scripts/historical_workflow.sh $OUT/hist)
-export EVAL_CONFIG=$OUT/hist/eval-config.json
-Y=$OUT/Y; mkdir -p $Y/YO; ln -s $OUT/hist/data/market $Y/YO/market; cp $E/research/yahoo/exprs.txt $Y/
-$PY $E/research/yahoo/make_yahoo.py $Y/YO/market $Y 2017-06-30
-for t in YO Y1 Y2; do bash $E/research/yahoo/run_cli_y.sh $Y/$t $Y/out_$t; done
-$PY $E/research/yahoo/compare_y.py $Y 2017-06-30
-$PY $E/research/compare_keyed.py $Y/out_YO $Y/out_Y1 2017-06-30
-$PY $E/research/compare_keyed.py $Y/out_YO $Y/out_Y2 2017-06-30 --rtol 1e-9 --atol 1e-12 --rescaled-prices
+export SNAPSHOT=<folder of the saved snapshot, the one with snapshot.json>
+bash "$E/research/yahoo/replay_snapshot.sh"   # writes $OUT/hist
+export EVAL_CONFIG="$OUT/hist/eval-config.json"
+Y="$OUT/Y"; mkdir "$Y" "$Y/YO"
+ln -s "$OUT/hist/data/market" "$Y/YO/market"; cp "$E/research/yahoo/exprs.txt" "$Y/"
+$PY "$E/research/yahoo/make_yahoo.py" "$Y/YO/market" "$Y" 2017-06-30
+for t in YO Y1 Y2; do bash "$E/research/yahoo/run_cli_y.sh" "$Y/$t" "$Y/out_$t"; done
+$PY "$E/research/yahoo/compare_y.py" "$Y" 2017-06-30
+$PY "$E/research/compare_keyed.py" "$Y/out_YO" "$Y/out_Y1" 2017-06-30
+$PY "$E/research/compare_keyed.py" "$Y/out_YO" "$Y/out_Y2" 2017-06-30 --rtol 1e-9 --atol 1e-12 --rescaled-prices
 ```
 
 #### What each comparison covers
@@ -134,15 +138,15 @@ $PY $E/research/compare_keyed.py $Y/out_YO $Y/out_Y2 2017-06-30 --rtol 1e-9 --at
 | Changed | After the cut: prices, volume, 5% of the bars removed, universe intervals, fundamentals | After the cut: prices, volume, 3% of the bars removed | Up to the cut: prices × and volume ÷ one factor per instrument |
 | Inputs the tools read | Market, universe, fundamentals | Market only | Market only |
 | `compare.py`, `compare_y.py` (2026-11-18) | Signals, diagnostics, daily rows, trades, memberships and bucket returns. Every column, within 1e-12 relative. Rows matched by position | The same tables, but 12 of 22 daily columns and 5 of 10 trade columns (not the status, reason, decision date, shares or price). Signals exact and matched by key; the rest by position, within 1e-12 relative or up to 1e-6 absolute | As Y1, within 1e-9 relative or up to 1e-6 absolute |
-| `compare_keyed.py` (2026-12-31) | The same tables plus closed episodes. Every column, no tolerance. Rows matched by key | The same | The same, within 1e-9 relative or 1e-12 absolute; trade prices and shares checked for one factor per instrument and an equal product |
+| `compare_keyed.py` (2026-12-31) | The same tables plus closed episodes, for both runs on the changed data. Every column, no tolerance. Rows matched by key | The same, for the one run | The same, within 1e-9 relative or 1e-12 absolute; trade prices and shares checked for one factor per instrument and an equal product |
 
 Neither comparison covers whole-sample summaries (metrics, statistics, verdicts, reports), episodes still open at the cut, or commands the runs do not use (`search`, `confirm`, stress scenarios).
 
 ## REVIEW-62 to REVIEW-64: mutation sample ([mutation/](mutation/))
 
-`mutants.py`, `mutants2.py` and `mutants3.py` define each mutant as an exact edit (file, original text, replacement), the test named for the behavior, and a wider test set to try when the named test passes. `run_mutants*.py` apply one mutant at a time to a throwaway copy of the checkout, run the named test with `pytest -x`, run the wider set if it survives, and restore the file. Run them with `MUTATION_REPO=<copy of eb64ad8>`, `INVEST` and `MUTATION_OUT` set. `results*_all.json` hold the reviewer's outcomes, one record per mutant with the tail of each pytest run.
+`mutants.py`, `mutants2.py` and `mutants3.py` define each mutant as an exact edit (file, original text, replacement), the test named for the behavior, and a wider test set to try when the named test passes. `run_mutants*.py` apply one mutant at a time to a throwaway copy of the checkout, run the named test with `pytest -x`, run the wider set if it survives, and restore the file. Run them with `MUTATION_REPO=<copy of eb64ad8>`, `INVEST` and `MUTATION_OUT=<folder without earlier results>` set. `results*_all.json` hold the reviewer's outcomes, one record per mutant with the tail of each pytest run.
 
-Mutants M1 to M18, M21, M22, M23 and M25 make 22 distinct one-line changes. In batch 3, M1e, M3q, M3p and M2p rerun M1, M3 and M2 against other tests: `tests/test_pipeline.py`, the quantile causality test and `causality_variant_probe.py`, the release-gate causality test with `rebalance_every` 1 as well as 5. Like that test, the probe compares equity up to the cut and nothing else.
+Mutants M1 to M18, M21, M22, M23 and M25 are 22 distinct mutants. Each changes one line, except M18, which changes one line in each of two files (`diagnostics.py` and `strategies.py`). In batch 3, M1e, M3q, M3p and M2p rerun M1, M3 and M2 against other tests: `tests/test_pipeline.py`, the quantile causality test and `causality_variant_probe.py`, the release-gate causality test with `rebalance_every` 1 as well as 5. Like that test, the probe compares equity up to the cut and nothing else.
 
 - The named test kills 14 of the 22. The whole suite kills 20.
 - M16 (no missing-mark warning) and M17 (a no-op `capital_x10`) survive the whole suite: REVIEW-64.

@@ -20,4 +20,4 @@ cfg = json.load(
 )
 cfg["execution"]["min_price"] = 0.0
 cfg["costs"].update({"adv_window": 4, "vol_window": 4})
-json.dump(cfg, open("out/config.json", "w"))
+json.dump(cfg, open("out/config.json", "x"))

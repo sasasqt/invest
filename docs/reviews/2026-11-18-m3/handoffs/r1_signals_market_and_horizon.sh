@@ -7,16 +7,22 @@
 # (2) the documented synthetic workflow mines/confirms at horizon 1 (search default) and
 #     evaluates with rebalance_every 5; nothing compares horizon_days with the holding period.
 set -euo pipefail
-R=${OUT:?set OUT to a scratch folder}
+# Changed on 2026-12-31 and 2027-01-01 (INV-PR61-002): both folders are resolved to absolute
+# paths, the setup is checked, and the results go to paths that must not exist yet.
+: "${OUT:?set OUT to a scratch folder}" "${INVEST:?set INVEST to an invest checkout at eb64ad8}"
+R=$(CDPATH='' cd -- "$OUT" && pwd -P)
+INVEST=$(CDPATH='' cd -- "$INVEST" && pwd -P)
 W=$R/work   # syn7, uni7, syn8, uni8, search7, sig7 made by the $OUT/work setup in the evidence index
-B=${INVEST:?set INVEST to an invest checkout at eb64ad8}/.venv/bin
-CFG=${INVEST:?set INVEST to an invest checkout at eb64ad8}/strategy-evaluation/examples/quantile_long_short.json
-# Changed on 2026-12-31 (INV-PR61-002): the setup is checked before anything is deleted.
+B=$INVEST/.venv/bin
+CFG=$INVEST/strategy-evaluation/examples/quantile_long_short.json
 [[ -e "$W/sig7" && -e "$W/syn8" && -e "$W/uni8" && -e "$CFG" ]] || { echo "missing $W: run the \$OUT/work setup first" >&2; exit 1; }
-rm -rf "$W/x_eval_on8"
-$B/invest-eval run --data "$W/syn8" --universe "$W/uni8" --signals "$W/sig7" --config "$CFG" --out "$W/x_eval_on8" > "$W/x_eval_on8.stdout" 2> "$W/x_eval_on8.stderr"; echo "exit=$?"
-cat "$W/x_eval_on8.stdout"; echo "stderr bytes: $(wc -c < "$W/x_eval_on8.stderr")"
-$B/python - "$W" <<'PY'
+X=$W/x_eval_on8
+for made in "$X" "$X.stdout" "$X.stderr"; do
+  [[ ! -e "$made" ]] || { echo "$made is not a new folder or file: nothing was run" >&2; exit 1; }
+done
+"$B/invest-eval" run --data "$W/syn8" --universe "$W/uni8" --signals "$W/sig7" --config "$CFG" --out "$X" > "$X.stdout" 2> "$X.stderr"; echo "exit=$?"
+cat "$X.stdout"; echo "stderr bytes: $(wc -c < "$X.stderr")"
+"$B/python" - "$W" <<'PY'
 import json, sys
 w = sys.argv[1]
 sig = json.load(open(f"{w}/sig7/manifest.json"))
@@ -32,4 +38,4 @@ cfg = json.load(open(f"{w}/x_eval_on8/config.json"))
 print("(2) factor evidence horizon_days:", v["factor"]["horizon_days"], "| signals horizon_days:", sig["metadata"]["horizon_days"],
       "| backtest rebalance_every:", cfg["strategy"]["rebalance_every"], "| delay:", cfg["execution"]["delay"])
 PY
-grep -c -i "horizon" "$W/x_eval_on8/report.md" | sed 's/^/report.md lines mentioning horizon: /' || true
+grep -c -i "horizon" "$X/report.md" | sed 's/^/report.md lines mentioning horizon: /' || true

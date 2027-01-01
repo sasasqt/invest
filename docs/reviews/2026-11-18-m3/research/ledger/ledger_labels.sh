@@ -10,7 +10,8 @@ B=$INVEST/.venv/bin
 D=$R/syn
 W=$R/ledger/labels
 [[ -e "$D/market" && -e "$D/universe" ]] || { echo "missing $D: run the \$OUT/syn setup first" >&2; exit 1; }
-rm -rf -- "$W"; mkdir -p -- "$W"
+mkdir -p -- "$R/ledger"
+mkdir -- "$W" || { echo "$W is not a new folder: nothing was run" >&2; exit 1; }
 L=$W/ledger.jsonl
 label() { # name, then the search options that differ
   local name=$1; shift

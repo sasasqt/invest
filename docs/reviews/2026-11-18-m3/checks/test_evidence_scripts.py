@@ -1,11 +1,13 @@
-"""Checks of the evidence scripts themselves (ChatGPT review of #61, 2026-12-31).
+"""Checks of the evidence scripts themselves (ChatGPT reviews of #61, 2026-12-31 and 2027-01-01).
 
 Run from a checkout with the packages installed; CI does not collect this folder:
 `uv run pytest docs/reviews/2026-11-18-m3/checks`. The command-line tools are replaced by
 stand-ins, so this needs no data. It takes about a minute.
 """
 
+import json
 import os
+import re
 import shutil
 import subprocess
 import sys
@@ -15,6 +17,8 @@ import pandas as pd
 import pytest
 
 from invest_data.schemas import publish_signals, read_signals
+from invest_data.sources import SyntheticConfig, synthetic_market
+from invest_data.testing import write_fake_snapshot
 
 HERE = Path(__file__).resolve().parent.parent
 SCRIPTS = sorted(HERE.rglob("*.sh"))
@@ -22,57 +26,74 @@ CUT = "2024-01-19"
 
 pytestmark = pytest.mark.skipif(os.name == "nt", reason="the evidence scripts are bash scripts")
 
+# The command-line tools, replaced: each call is logged, and `--out` gets what the scripts read.
 STUB = """#!{python}
 import json, pathlib, sys
-args = sys.argv[1:]
-out = pathlib.Path(args[args.index("--out") + 1])
-out.mkdir(parents=True)
-n = int(args[args.index("--n-trials") + 1]) if "--n-trials" in args else 47
-dump = lambda name, value: (out / name).write_text(json.dumps(value))
-dump("manifest.json", {{"metadata": {{"n_trials": n}}}})
-dump("statistics.json", {{"deflated_sharpe": {{"n_trials": n, "dsr": 1 / n}}}})
-check = {{"name": "deflated_sharpe", "status": "pass" if n == 1 else "fail"}}
-dump("verdict.json", {{"portfolio": {{"checks": [check], "status": "stub", "reasons": []}}}})
+here, args = pathlib.Path(sys.argv[0]), sys.argv[1:]
+value = lambda name: args[args.index(name) + 1] if name in args else None
+with (here.parent / "calls.log").open("a") as log:
+    print(here.name, *args, file=log)
+if value("--out"):
+    out = pathlib.Path(value("--out"))
+    out.mkdir(parents=True)
+    n = int(value("--n-trials") or 47)
+    dump = lambda name, value: (out / name).write_text(json.dumps(value))
+    market = pathlib.Path(value("--data") or "none").name
+    dump("config.json", {{}})
+    dump("manifest.json", {{
+        "metadata": {{"n_trials": n}},
+        "signals": {{"sha256": value("--signals")}},
+        "market_dataset": {{"id": market, "sha256": market}},
+        "warnings": [],
+    }})
+    dump("statistics.json", {{"deflated_sharpe": {{"n_trials": n, "dsr": 1 / n}}}})
+    check = {{"name": "deflated_sharpe", "status": "pass" if n == 1 else "fail"}}
+    dump("verdict.json", {{"portfolio": {{"checks": [check], "status": "stub", "reasons": []}}}})
+    print(json.dumps({{"cagr": 0.1, "sharpe": 1.0, "factor_status": "stub"}}))
 """
+PYTHON = """#!/bin/sh
+echo python >> "$(dirname "$0")/calls.log"
+exec "{python}" "$@"
+"""
+WORKFLOW = HERE.parents[2] / "scripts" / "historical_workflow.sh"
 
 
-def bash(script: Path, cwd: Path, **env: str) -> subprocess.CompletedProcess[str]:
-    keep = {"PATH": os.environ["PATH"], **env}
-    return subprocess.run(
-        ["bash", str(script)], cwd=cwd, env=keep, capture_output=True, text=True, timeout=60
-    )
+def run(
+    command: list[str], cwd: Path, env: dict[str, str] | None = None
+) -> subprocess.CompletedProcess[str]:
+    keep = {"PATH": os.environ["PATH"], **(env or {})}
+    return subprocess.run(command, cwd=cwd, env=keep, capture_output=True, text=True, timeout=60)
 
 
 @pytest.fixture
 def invest(tmp_path: Path) -> Path:
-    """A stand-in checkout whose tools write only what the trial-count script reads."""
-    root = tmp_path / "invest"
+    """A stand-in checkout whose tools only log their calls and write small files."""
+    root = tmp_path / "in vest"
     tools = root / ".venv" / "bin"
     tools.mkdir(parents=True)
-    for name in ("invest-mine", "invest-eval"):
-        (tools / name).write_text(STUB.format(python=sys.executable), encoding="utf-8")
-        (tools / name).chmod(0o755)
-    (tools / "python").symlink_to(sys.executable)
-    config = root / "strategy-evaluation" / "examples" / "quantile_long_short.json"
-    config.parent.mkdir(parents=True)
-    config.write_text("{}", encoding="utf-8")
+    for name, text in (("invest-mine", STUB), ("invest-data", STUB), ("invest-eval", STUB)):
+        (tools / name).write_text(text.format(python=sys.executable), encoding="utf-8")
+    (tools / "python").write_text(PYTHON.format(python=sys.executable), encoding="utf-8")
+    for tool in tools.iterdir():
+        tool.chmod(0o755)
+    example = "strategy-evaluation/examples/quantile_long_short.json"
+    for name in (example, "scripts/historical_workflow.sh"):
+        (root / name).parent.mkdir(parents=True)
+        shutil.copy(HERE.parents[2] / name, root / name)
+    (root / "ledgers").mkdir()
+    (root / "ledgers/yahoo-test.jsonl").write_text("", encoding="utf-8")
     return root
 
 
-@pytest.fixture
-def caller(tmp_path: Path) -> Path:
-    """The folder a reader runs the script from, with a file at the script's scratch path."""
-    keep = tmp_path / "caller" / "r1" / "out" / "keep.txt"
-    keep.parent.mkdir(parents=True)
-    keep.write_text("mine", encoding="utf-8")
-    return tmp_path / "caller"
+def calls(invest: Path) -> list[str]:
+    log = invest / ".venv/bin/calls.log"
+    return log.read_text(encoding="utf-8").splitlines() if log.exists() else []
 
 
-def make_scratch(path: Path) -> Path:
-    for folder in ("market", "universe", "search/factors"):
-        (path / "syn" / folder).mkdir(parents=True)
-    (path / "syn/search/factors/f_f4031d273d5d.json").write_text("{}", encoding="utf-8")
-    return path
+def tree(root: Path) -> dict[str, bytes | None]:
+    """Every path under a folder, with the content of its files."""
+    found = sorted(root.rglob("*"))
+    return {str(p.relative_to(root)): p.read_bytes() if p.is_file() else None for p in found}
 
 
 @pytest.mark.parametrize("script", SCRIPTS, ids=lambda p: p.name)
@@ -88,87 +109,280 @@ def test_the_index_names_every_script() -> None:
     assert [p.name for p in scripts if p.name not in index and p.name not in ignore] == []
 
 
-# Every script that deletes, with a file inside the folder that it deletes under $OUT.
-DELETES = {
-    "handoffs/ntrials_lowered.sh": "r1/out/keep.txt",
-    "handoffs/r1_import_frequency.sh": "work/import_freq/keep.txt",
-    "handoffs/r1_matching_market_control.sh": "work/control_on7/keep.txt",
-    "handoffs/r1_signals_market_and_horizon.sh": "work/x_eval_on8/keep.txt",
-    "research/ledger/ledger_labels.sh": "ledger/labels/keep.txt",
-    "research/ledger/ledger_paths.sh": "ledger/work/keep.txt",
+# --- No script deletes or overwrites: each one writes to a folder or file of its own ---
+
+# Every shell script, with its arguments and the folder it writes, both inside the scratch folder.
+WRITES: dict[str, tuple[list[str], str]] = {
+    "handoffs/ntrials_lowered.sh": ([], "r1/out"),
+    "handoffs/r1_import_frequency.sh": ([], "work/import_freq"),
+    "handoffs/r1_matching_market_control.sh": ([], "work/control"),
+    "handoffs/r1_signals_market_and_horizon.sh": ([], "work/x_eval_on8"),
+    "research/ledger/ledger_labels.sh": ([], "ledger/labels"),
+    "research/ledger/ledger_paths.sh": ([], "ledger/work"),
+    "research/perturb/run_cli.sh": (["syn", "outO"], "outO"),
+    "research/yahoo/run_cli_y.sh": (["syn", "outO"], "outO"),
+    "research/yahoo/replay_snapshot.sh": ([], "hist"),
 }
+# The scripts that take their scratch folder from $OUT.
+WITH_OUT = [name for name, (args, _) in WRITES.items() if not args]
 
 
-def test_every_script_that_deletes_is_checked() -> None:
-    deleting = [
-        path.relative_to(HERE).as_posix()
-        for path in HERE.rglob("*")
-        if path.suffix in {".sh", ".py"}
-        and path.parent.name != "checks"
-        and any(word in path.read_text(encoding="utf-8") for word in ("rm -", "rmtree", "unlink"))
-    ]
-    assert sorted(deleting) == sorted(DELETES)
+def make_scratch(path: Path) -> Path:
+    """The `$OUT/work` and `$OUT/syn` layouts of the index, and a synthetic Yahoo snapshot."""
+    for name in ("syn7", "syn8", "uni7", "uni8", "search7", "sig7"):
+        (path / "work" / name).mkdir(parents=True)
+        (path / "work" / name / "manifest.json").write_text(
+            json.dumps({"content_sha256": name}), encoding="utf-8"
+        )
+    for name in ("market", "universe", "fundamentals", "search/factors"):
+        (path / "syn" / name).mkdir(parents=True)
+    (path / "syn/search/factors/f_f4031d273d5d.json").write_text("{}", encoding="utf-8")
+    bars = synthetic_market(SyntheticConfig(n_instruments=2, n_days=5, seed=1))
+    write_fake_snapshot(bars, path / "snap shot")
+    return path
 
 
-@pytest.mark.parametrize("script", DELETES)
-@pytest.mark.parametrize("out", ["missing", "", None, "a-file", "empty", ".", "not-set-up"])
-def test_a_bad_scratch_folder_stops_before_deleting(
+def settings(invest: Path, scratch: Path, cwd: Path | None = None) -> dict[str, str]:
+    """The variables the index sets, absolute or relative to `cwd`; the snapshot is accepted."""
+    saved = invest / "runs/yahoo-test/2026-10-07/snapshot"
+    saved.mkdir(parents=True)
+    shutil.copy(scratch / "snap shot/snapshot.json", saved)
+    config = invest / "strategy-evaluation/examples/quantile_long_short.json"
+    paths = {"INVEST": invest, "OUT": scratch, "SNAPSHOT": scratch / "snap shot"}
+    named = {k: str(v) if cwd is None else os.path.relpath(v, cwd) for k, v in paths.items()}
+    return {**named, "EVAL_CONFIG": str(config)}
+
+
+def test_no_script_deletes_and_every_shell_script_is_checked() -> None:
+    assert [str(p.relative_to(HERE)) for p in SCRIPTS] == sorted(WRITES)
+    for path in HERE.rglob("*"):
+        if path.suffix in {".sh", ".py"} and path.parent.name != "checks":
+            text = path.read_text(encoding="utf-8")
+            words = re.findall(r"\brm -|rmtree|unlink|\brmdir|-delete\b|\bmv ", text)
+            assert words == [], path.name
+
+
+@pytest.mark.parametrize("script", WRITES)
+def test_earlier_output_is_kept(script: str, invest: Path, tmp_path: Path) -> None:
+    """With a complete setup the script runs its tools; with its folder in the way, none."""
+    args, folder = WRITES[script]
+    scratch = make_scratch(tmp_path / "out put")
+    env = settings(invest, scratch)
+    (scratch / folder).mkdir(parents=True)
+    (scratch / folder / "keep.txt").write_text("mine", encoding="utf-8")
+    before = tree(scratch)
+    done = run(["bash", str(HERE / script), *args], scratch, env)
+    assert done.returncode != 0 and "is not a new folder" in done.stderr
+    assert tree(scratch) == before
+    assert calls(invest) == []
+    shutil.move(scratch / folder, tmp_path / "moved away")
+    run(["bash", str(HERE / script), *args], scratch, env)
+    assert calls(invest) != [] and (scratch / folder).is_dir()
+
+
+@pytest.mark.parametrize("name", ["x_eval_on8.stdout", "x_eval_on8.stderr"])
+def test_an_earlier_log_is_kept(name: str, invest: Path, tmp_path: Path) -> None:
+    scratch = make_scratch(tmp_path / "out put")
+    (scratch / "work" / name).write_text("mine", encoding="utf-8")
+    script = HERE / "handoffs/r1_signals_market_and_horizon.sh"
+    done = run(["bash", str(script)], scratch, settings(invest, scratch))
+    assert done.returncode != 0 and calls(invest) == []
+    assert (scratch / "work" / name).read_text(encoding="utf-8") == "mine"
+
+
+@pytest.mark.parametrize(
+    ("script", "out"),
+    [
+        (script, out)
+        for script in WITH_OUT
+        for out in ("missing", "", None, "a-file", "empty", ".")
+        # An empty folder is what the replay script asks for: it needs no setup there.
+        if (script, out) != ("research/yahoo/replay_snapshot.sh", "empty")
+    ],
+)
+def test_a_bad_scratch_folder_runs_nothing(
     script: str, out: str | None, invest: Path, tmp_path: Path
 ) -> None:
+    env = settings(invest, make_scratch(tmp_path / "out put"))
+    del env["OUT"]
     caller = tmp_path / "caller"
-    kept = [caller / DELETES[script], caller / "not-set-up" / DELETES[script], caller / "a-file"]
-    for path in kept:
-        path.parent.mkdir(parents=True, exist_ok=True)
-        path.write_text("mine", encoding="utf-8")
+    (caller / WRITES[script][1]).mkdir(parents=True)
+    (caller / WRITES[script][1] / "keep.txt").write_text("mine", encoding="utf-8")
+    (caller / "a-file").write_text("mine", encoding="utf-8")
     (caller / "empty").mkdir()
-    before = sorted(caller.rglob("*"))
-    env = {"INVEST": str(invest)} | ({} if out is None else {"OUT": out})
-    done = bash(HERE / script, caller, **env)
-    assert done.returncode != 0
-    assert done.stdout == ""
-    assert sorted(caller.rglob("*")) == before
-    assert [path.read_text(encoding="utf-8") for path in kept] == ["mine"] * 3
+    before = tree(caller)
+    done = run(["bash", str(HERE / script)], caller, env | ({} if out is None else {"OUT": out}))
+    assert done.returncode != 0 and done.stdout == ""
+    assert tree(caller) == before and calls(invest) == []
 
 
 @pytest.mark.parametrize("relative", [True, False])
+@pytest.mark.parametrize(
+    ("script", "lines"),
+    [
+        ("handoffs/ntrials_lowered.sh", ["eval_default: n_trials=47", "eval_n1: n_trials=1 "]),
+        (
+            "handoffs/r1_matching_market_control.sh",
+            ["the first two runs: ['market']", "the last two runs: ['universe']"],
+        ),
+    ],
+)
 def test_a_relative_and_an_absolute_scratch_folder_both_work(
-    relative: bool, invest: Path, caller: Path
+    script: str, lines: list[str], relative: bool, invest: Path, tmp_path: Path
 ) -> None:
-    scratch = make_scratch(caller / "scratch")
-    env = (
-        {"OUT": "scratch", "INVEST": os.path.relpath(invest, caller)}
-        if relative
-        else {"OUT": str(scratch), "INVEST": str(invest)}
-    )
-    done = bash(HERE / "handoffs/ntrials_lowered.sh", caller, CDPATH="/tmp", **env)
+    caller = tmp_path / "caller"
+    (caller / "r1/out").mkdir(parents=True)
+    (caller / "r1/out/keep.txt").write_text("mine", encoding="utf-8")
+    before = tree(caller)
+    env = settings(invest, make_scratch(tmp_path / "out put"), caller if relative else None)
+    done = run(["bash", str(HERE / script)], caller, {"CDPATH": "/tmp", **env})
     assert done.returncode == 0, done.stderr
-    assert done.stdout.splitlines()[0].startswith("exit of --n-trials 1 run: 0")
-    assert "eval_default: n_trials=47" in done.stdout and "eval_n1: n_trials=1 " in done.stdout
-    assert (caller / "r1/out/keep.txt").read_text(encoding="utf-8") == "mine"
+    assert [line for line in lines if line not in done.stdout] == []
+    assert tree(caller) == before
 
 
-def test_the_timing_script_keeps_a_folder_that_holds_files(caller: Path) -> None:
-    script = HERE / "handoffs/r1_declared_timing_metadata.py"
-    done = subprocess.run([sys.executable, str(script), str(caller)], capture_output=True)
-    assert done.returncode != 0
-    assert (caller / "r1/out/keep.txt").exists()
+@pytest.mark.parametrize("script", ["research/perturb/run_cli.sh", "research/yahoo/run_cli_y.sh"])
+def test_a_failed_background_command_stops_the_run(
+    script: str, invest: Path, tmp_path: Path
+) -> None:
+    scratch = make_scratch(tmp_path / "out put")
+    tool = invest / ".venv/bin/invest-mine"
+    fail = '#!/bin/sh\n[ "$1" != export ] || exit 3\n'
+    tool.write_text(fail, encoding="utf-8")
+    done = run(["bash", str(HERE / script), "syn", "outO"], scratch, settings(invest, scratch))
+    assert done.returncode == 3 and "done" not in done.stdout
+    assert not any(line.startswith("invest-eval") for line in calls(invest))
+
+
+def test_the_python_scripts_keep_earlier_files(tmp_path: Path) -> None:
+    (tmp_path / "out").mkdir()
+    for name in ("out/weekly.csv", "out/config.json", "results_M9.json", "keep.txt"):
+        (tmp_path / name).write_text("mine", encoding="utf-8")
+    before = tree(tmp_path)
+    env = {"INVEST": str(HERE.parents[2]), "MUTATION_OUT": ".", "MUTATION_REPO": str(tmp_path)}
+    commands = [
+        ["handoffs/weekly/make_weekly.py"],
+        ["handoffs/r1_declared_timing_metadata.py", "."],
+        ["mutation/run_mutants.py", "M9"],
+    ]
+    for script, *args in commands:
+        done = run([sys.executable, str(HERE / script), *args], tmp_path, env)
+        assert done.returncode != 0, script
+        assert tree(tmp_path) == before, script
+
+
+def test_no_python_script_opens_a_file_it_could_overwrite() -> None:
+    writes = re.compile(r"write_text\(|write_bytes\(|[\"']w[bt]?[\"']\)|to_csv\((?!.*mode=\"x\")")
+    allowed = {"run_mutants.py", "run_mutants2.py", "run_mutants3.py", "run_decisions_probe.py"}
+    found = {
+        path.name
+        for path in HERE.rglob("*.py")
+        if path.parent.name != "checks" and writes.search(path.read_text(encoding="utf-8"))
+    }
+    assert found <= allowed  # those four edit source files in a copy of the checkout only
 
 
 @pytest.mark.parametrize("out", ["", None, "missing"])
 def test_the_mutant_copies_need_a_scratch_folder(out: str | None, tmp_path: Path) -> None:
     script = HERE / "mutation/run_decisions_probe.py"
     env = {"INVEST": str(tmp_path)} | ({} if out is None else {"OUT": out})
-    done = subprocess.run([sys.executable, str(script)], cwd=tmp_path, env=env, capture_output=True)
+    done = run([sys.executable, str(script)], tmp_path, env)
     assert done.returncode != 0
     assert not list(tmp_path.iterdir())
+
+
+# --- replay_snapshot.sh: no download, whatever the folder holds ---
+
+
+@pytest.mark.parametrize("snapshot", ["misspelled", "", None, "empty", "other"])
+def test_a_wrong_snapshot_folder_runs_nothing(
+    snapshot: str | None, invest: Path, tmp_path: Path
+) -> None:
+    scratch = make_scratch(tmp_path / "out put")
+    env = settings(invest, scratch)
+    del env["SNAPSHOT"]
+    (tmp_path / "empty").mkdir()
+    bars = synthetic_market(SyntheticConfig(n_instruments=2, n_days=5, seed=2))
+    write_fake_snapshot(bars, tmp_path / "other")  # a valid snapshot, but not the saved one
+    before = tree(scratch)
+    script = HERE / "research/yahoo/replay_snapshot.sh"
+    wrong = {} if snapshot is None else {"SNAPSHOT": snapshot}
+    done = run(["bash", str(script)], tmp_path, env | wrong)
+    assert done.returncode != 0
+    assert tree(scratch) == before and calls(invest) == []
+
+
+def test_the_workflow_alone_would_download(invest: Path, tmp_path: Path) -> None:
+    """Why the guard exists, and that the stand-in tools would show a download."""
+    path = f"{invest}/.venv/bin:{os.environ['PATH']}"
+    env = {"PATH": path, "SNAPSHOT": str(tmp_path / "misspelled")}
+    run(["bash", str(WORKFLOW), str(tmp_path / "hist")], tmp_path, env)
+    assert any(line.startswith("invest-data yahoo download") for line in calls(invest))
+
+
+@pytest.mark.parametrize("relative", [True, False])
+def test_the_saved_snapshot_is_replayed(relative: bool, invest: Path, tmp_path: Path) -> None:
+    scratch = make_scratch(tmp_path / "out put")
+    env = settings(invest, scratch, tmp_path if relative else None)
+    # Settings of the caller's own must not reach the workflow.
+    env |= {"START": "1999-01-01", "RECORD": str(tmp_path / "record"), "CONFIG": "missing"}
+    script = HERE / "research/yahoo/replay_snapshot.sh"
+    done = run(["bash", str(script)], tmp_path, env)
+    assert done.returncode == 0, done.stderr
+    assert "Replaying existing snapshot" in done.stderr
+    made = [line for line in calls(invest) if line.startswith("invest-data")]
+    assert len(made) == 2 and not any("download" in line for line in made)
+    assert all(f"publish --snapshot {scratch / 'snap shot'}" in line for line in made)
+    assert (invest / "ledgers/yahoo-test.jsonl").read_text(encoding="utf-8") == ""
+    assert (scratch / "hist/eval-config.json").is_file() and not (tmp_path / "record").exists()
+
+
+# --- scan_history.py: what it inventories ---
+
+
+def test_the_history_scan_lists_every_path_of_old_commits(tmp_path: Path) -> None:
+    repo = tmp_path / "repo"
+    repo.mkdir()
+    who = {
+        f"GIT_{role}_{key}": "x" for role in ("AUTHOR", "COMMITTER") for key in ("NAME", "EMAIL")
+    }
+
+    def git(*args: str) -> str:
+        done = run(["git", *args], repo, who)
+        assert done.returncode == 0, done.stderr
+        return done.stdout.strip()
+
+    def commit(files: dict[str, str]) -> str:
+        for name, text in files.items():
+            (repo / name).parent.mkdir(parents=True, exist_ok=True)
+            (repo / name).write_text(text, encoding="utf-8")
+        git("add", "--all")
+        git("commit", "-q", "-m", "a commit")
+        return git("rev-parse", "HEAD")
+
+    git("init", "-q")
+    raw = json.dumps({"chart": {"result": [{"close": [1.0]}]}})  # a raw Yahoo response
+    commit({"snapshot/raw/AAA.json": raw, "notes.md": raw, "a.py": "x = 1"})
+    (repo / "snapshot/raw/AAA.json").unlink()
+    first = commit({"a.py": "x = 2"})
+    fake_login = "https://user:" + "made-up@example.com"
+    last = commit({"prices.csv": raw, "b.py": fake_login, "b.md": fake_login})
+    script = HERE / "history/scan_history.py"
+    done = run([sys.executable, str(script), str(repo), last, first], tmp_path)
+    lines = done.stdout.splitlines()
+    assert lines[0].endswith("before " + first) and lines[0].startswith("3 commits")
+    assert "  earlier commits: snapshot/raw/AAA.json" in lines
+    assert "  reviewed commits: prices.csv" in lines
+    assert "MATCH address with a login: b.md = b.py line 1" in lines and "1 matches" in lines
+    assert done.returncode == 1
 
 
 # --- compare_keyed.py: a difference of each kind must be reported ---
 
 
-def make_outputs(root: Path) -> Path:
+def make_outputs(root: Path, n_days: int = 20) -> Path:
     """A minimal output folder with every table compare_keyed.py reads."""
-    days = pd.bdate_range("2024-01-01", periods=20)
+    days = pd.bdate_range("2024-01-01", periods=n_days)
     names = ["A", "B"]
     pairs = pd.DataFrame([(d, n) for d in days for n in names], columns=["date", "instrument"])
     pairs["x"] = range(len(pairs))
@@ -182,7 +396,7 @@ def make_outputs(root: Path) -> Path:
     for folder in ("diag7/tables", "eval/tables", "quant/tables"):
         (root / folder).mkdir(parents=True)
     (root / "diag7/config.json").write_text('{"horizon": 5}', encoding="utf-8")
-    daily = pd.DataFrame({"date": days, "v": [0.1 * i for i in range(20)]})
+    daily = pd.DataFrame({"date": days, "v": [0.1 * i for i in range(n_days)]})
     for name in ("diag7/tables/daily_ic.csv", "diag7/tables/quantile_returns.csv"):
         daily.to_csv(root / name, index=False)
     daily.to_csv(root / "eval/tables/daily.csv", index=False)
@@ -197,9 +411,11 @@ def make_outputs(root: Path) -> Path:
     return root
 
 
-def compare(base: Path, other: Path, *options: str) -> subprocess.CompletedProcess[str]:
+def compare(
+    base: Path, other: Path, *options: str, cut: str = CUT
+) -> subprocess.CompletedProcess[str]:
     command = [sys.executable, str(HERE / "research/compare_keyed.py"), str(base), str(other)]
-    return subprocess.run([*command, CUT, *options], capture_output=True, text=True)
+    return subprocess.run([*command, cut, *options], capture_output=True, text=True)
 
 
 def edit(path: Path, change: str) -> None:
@@ -288,6 +504,50 @@ def test_each_kind_of_difference_is_reported(
     expected = [] if change == "after the cut" else [f"DIFF {name}"]
     assert [line.split(":")[0] for line in changed] == expected, done.stdout + done.stderr
     assert done.returncode == len(expected)
+
+
+@pytest.mark.parametrize(("visible", "labels"), [(1, 0), (6, 0), (7, 1), (8, 2)])
+def test_only_labels_known_by_the_cut_are_compared(
+    visible: int, labels: int, tmp_path: Path
+) -> None:
+    """Horizon 5 of 10 sessions: the label of session t ends at t + 6, so 7 must be visible."""
+    for name in ("a", "b"):
+        make_outputs(tmp_path / name, n_days=10)
+    path = tmp_path / "b/diag7/tables/daily_ic.csv"
+    table = pd.read_csv(path)
+    table.loc[labels:, "v"] += 1.0  # only labels that are not known yet differ
+    table.to_csv(path, index=False)
+    cut = str(pd.bdate_range("2024-01-01", periods=10)[visible - 1].date())
+    done = compare(tmp_path / "a", tmp_path / "b", cut=cut)
+    if labels:
+        assert f"same diag7/daily_ic.csv: {labels} rows" in done.stdout
+        assert f"same diag7/quantile_returns.csv: {labels} rows" in done.stdout
+    else:
+        assert "DIFF diag7/daily_ic.csv: no comparable row up to the cut" in done.stdout
+        assert "DIFF diag7/quantile_returns.csv: no comparable row up to the cut" in done.stdout
+        assert done.returncode == 1
+
+
+@pytest.mark.parametrize("script", ["perturb/compare.py", "yahoo/compare_y.py"])
+@pytest.mark.parametrize(("visible", "labels"), [(6, 0), (7, 1)])
+def test_the_first_comparers_stop_without_a_known_label(
+    script: str, visible: int, labels: int, tmp_path: Path
+) -> None:
+    source = HERE / "research" / script
+    exprs = (source.parent / "exprs.txt").read_text(encoding="utf-8")
+    (tmp_path / "exprs.txt").write_text(exprs, encoding="utf-8")
+    n = len(exprs.split("\n")) - 1
+    for name in ("out_YO", "out_Y1", "out_Y2"):
+        root = make_outputs(tmp_path / name, n_days=10)
+        for i in range(2, n + 1):
+            shutil.copytree(root / "sig1", root / f"sig{i}")
+        for i in {n + 1, n + 2} - {7}:
+            shutil.copytree(root / "diag7", root / f"diag{i}")
+    cut = str(pd.bdate_range("2024-01-01", periods=10)[visible - 1].date())
+    folders = [tmp_path / "out_YO", tmp_path / "out_Y1"] if "perturb" in script else [tmp_path]
+    done = run([sys.executable, str(source), *map(str, folders), cut], tmp_path)
+    assert (f"no label is known by {cut}" in done.stderr) == (labels == 0), done.stderr
+    assert ("labels known by" in done.stdout) == (labels > 0)
 
 
 @pytest.mark.parametrize(("shares", "same"), [(1.0, True), (1.0 + 1e-6, False)])

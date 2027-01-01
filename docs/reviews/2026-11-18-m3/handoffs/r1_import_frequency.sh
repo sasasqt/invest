@@ -3,14 +3,15 @@
 # weekly bars (every 5th synthetic session) and bars dated on Saturdays publish as "1d"/"XNYS".
 set -euo pipefail
 : "${OUT:?set OUT to a scratch folder}" "${INVEST:?set INVEST to an invest checkout at eb64ad8}"
-# Changed on 2026-12-31 (INV-PR61-002): both folders are resolved to absolute paths before the cd
-# below, and the setup is checked before anything is deleted.
+# Changed on 2026-12-31 and 2027-01-01 (INV-PR61-002): both folders are resolved to absolute
+# paths before the cd below, and the results go to a folder that must not exist yet.
 R=$(CDPATH='' cd -- "$OUT" && pwd -P)
 INVEST=$(CDPATH='' cd -- "$INVEST" && pwd -P)
 B=$INVEST/.venv/bin
 [[ -e "$R/work/syn7" && -e "$B/invest-eval" ]] || { echo "missing $R/work/syn7: run the \$OUT/work setup first" >&2; exit 1; }
-W=$R/work/import_freq; rm -rf "$W"; mkdir -p "$W"
-$B/python - "$R/work/syn7" "$W" <<'PY'
+W=$R/work/import_freq
+mkdir -- "$W" || { echo "$W is not a new folder: nothing was run" >&2; exit 1; }
+"$B"/python - "$R/work/syn7" "$W" <<'PY'
 import sys
 from invest_data.schemas import read_market_bars
 _, bars = read_market_bars(sys.argv[1])
@@ -22,9 +23,9 @@ sat.assign(date=sat["date"].dt.strftime("%Y-%m-%d")).to_csv(f"{sys.argv[2]}/satu
 gaps = __import__("pandas").Series(sorted(weekly["date"].unique())).diff().dt.days.median()
 print("weekly.csv median gap between sessions (calendar days):", gaps)
 PY
-$B/invest-data import-csv "$W/weekly.csv" --out "$W/weekly" --dataset-id weekly --currency USD --calendar XNYS --price-adjustment total_return_adjusted > /dev/null
-$B/invest-data import-csv "$W/saturday.csv" --out "$W/saturday" --dataset-id sat --currency USD --calendar XNYS --price-adjustment total_return_adjusted > /dev/null
-$B/python - "$W" <<'PY'
+"$B"/invest-data import-csv "$W/weekly.csv" --out "$W/weekly" --dataset-id weekly --currency USD --calendar XNYS --price-adjustment total_return_adjusted > /dev/null
+"$B"/invest-data import-csv "$W/saturday.csv" --out "$W/saturday" --dataset-id sat --currency USD --calendar XNYS --price-adjustment total_return_adjusted > /dev/null
+"$B"/python - "$W" <<'PY'
 import json, sys
 import pandas as pd
 from invest_data.schemas import read_market_bars
@@ -38,9 +39,9 @@ PY
 # Downstream (known consumer side BH-2026-11-17-2 / BH-2026-11-18-1): the "1d" weekly bundle runs end to end.
 cd "$W"
 python3 -c "
-import json;c=json.load(open('${INVEST:?set INVEST to an invest checkout at eb64ad8}/strategy-evaluation/examples/quantile_long_short.json'));c['execution']['min_price']=0.0;json.dump(c,open('cfg0.json','w'))"
-$B/invest-mine freeze --expr "close / delay(close, 1) - 1" --horizon 1 --orientation -1 --out f.json > /dev/null
-$B/invest-mine export --data weekly --factor f.json --out sig > /dev/null
-$B/invest-eval run --data weekly --signals sig --config cfg0.json --out ev --no-scenarios
+import json;c=json.load(open('$INVEST/strategy-evaluation/examples/quantile_long_short.json'));c['execution']['min_price']=0.0;json.dump(c,open('cfg0.json','w'))"
+"$B"/invest-mine freeze --expr "close / delay(close, 1) - 1" --horizon 1 --orientation -1 --out f.json > /dev/null
+"$B"/invest-mine export --data weekly --factor f.json --out sig > /dev/null
+"$B"/invest-eval run --data weekly --signals sig --config cfg0.json --out ev --no-scenarios
 python3 -c "
 import json;print('annualization used:', json.load(open('ev/config.json'))['annualization'], '| signals horizon_days:', json.load(open('sig/manifest.json'))['metadata']['horizon_days'], '(one bar = 7 calendar days)')"

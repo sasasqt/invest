@@ -1,9 +1,9 @@
 #!/usr/bin/env bash
 # R2-1 evidence: invest-eval run accepts --n-trials below the signals' recorded n_trials
 # when the signals carry no factor_evidence (search factor exported with --factor).
-# Changed on 2026-12-31 (INV-PR61-002): OUT and INVEST are resolved to absolute folders
-# before anything is deleted, every path hangs off them, and a failed step stops the run.
-# The commands and what they print are those of 2026-11-18.
+# Changed on 2026-12-31 and 2027-01-01 (INV-PR61-002): OUT and INVEST are resolved to absolute
+# folders, every path hangs off them, a failed step stops the run, and the results go to a
+# folder that must not exist yet. The commands and what they print are those of 2026-11-18.
 set -euo pipefail
 : "${OUT:?set OUT to a scratch folder}" "${INVEST:?set INVEST to an invest checkout at eb64ad8}"
 R=$(CDPATH='' cd -- "$OUT" && pwd -P)
@@ -15,7 +15,8 @@ W=$R/r1/out
 for need in "$D/market" "$D/universe" "$D/search/factors/f_f4031d273d5d.json" "$CFG" "$B/invest-eval"; do
   [[ -e "$need" ]] || { echo "missing $need: run the \$OUT/syn setup in the evidence index first" >&2; exit 1; }
 done
-rm -rf -- "$W"; mkdir -p -- "$W"
+mkdir -p -- "$R/r1"
+mkdir -- "$W" || { echo "$W is not a new folder: nothing was run" >&2; exit 1; }
 "$B/invest-mine" export --data "$D/market" --universe "$D/universe" \
   --factor "$D/search/factors/f_f4031d273d5d.json" --out "$W/signals" > /dev/null
 "$B/invest-eval" run --data "$D/market" --signals "$W/signals" --universe "$D/universe" \

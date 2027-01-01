@@ -25,6 +25,12 @@ env["PYTHONPATH"] = ":".join(
 )
 env["PATH"] = os.environ["INVEST"] + "/.venv/bin:" + env["PATH"]
 only = set(sys.argv[1:])
+# Changed on 2027-01-01 (INV-PR61-002): MUTATION_OUT is required and checked before the run.
+target_file = Path(os.environ["MUTATION_OUT"]) / (
+    "results_" + ("_".join(sorted(only)) if only else "all") + ".json"
+)
+if target_file.exists() or not target_file.parent.is_dir():
+    sys.exit(f"{target_file} exists or its folder does not: nothing was run")
 results = []
 
 
@@ -80,7 +86,5 @@ for mid, rel, old, new, target, wider in MUTANTS:
         f.write_text(src, encoding="utf-8")
     print(json.dumps(rec), flush=True)
     results.append(rec)
-out = Path(os.environ.get("MUTATION_OUT", ".")) / (
-    "results_" + ("_".join(sorted(only)) if only else "all") + ".json"
-)
-out.write_text(json.dumps(results, indent=1))
+with target_file.open("x") as saved:
+    json.dump(results, saved, indent=1)

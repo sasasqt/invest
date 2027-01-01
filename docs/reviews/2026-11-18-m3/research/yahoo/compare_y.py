@@ -57,6 +57,8 @@ for tag, rtol, atol in (("Y1", 0.0, 0.0), ("Y2", 1e-9, 1e-12)):
             a = pd.read_csv(o / f"diag{k}" / "tables" / table, parse_dates=[0])
             b = pd.read_csv(p / f"diag{k}" / "tables" / table, parse_dates=[0])
             pos = int((a.iloc[:, 0] <= T).sum()) - 1
+            if pos < 1 + H:  # added 2027-01-01 (INV-PR61-003): iloc would count from the end
+                sys.exit(f"diag{k} {table}: no label is known by {T.date()}")
             cutoff = a.iloc[pos - 1 - H, 0]
             a, b = a[a.iloc[:, 0] <= cutoff], b[b.iloc[:, 0] <= cutoff]
             bad = sum(cmp_num(a[c], b[c], max(rtol, 1e-12), atol) for c in a.columns[1:])

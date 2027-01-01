@@ -61,6 +61,8 @@ for k in (len(exprs) + 1, len(exprs) + 2):
         b = pd.read_csv(p / f"diag{k}" / "tables" / table, parse_dates=[0])
         sessions = a.iloc[:, 0]
         pos_T = int((sessions <= T).sum()) - 1
+        if pos_T < 1 + h:  # added 2027-01-01 (INV-PR61-003): iloc would count from the end
+            sys.exit(f"diag{k} {table}: no label is known by {T.date()}")
         cutoff = sessions.iloc[pos_T - 1 - h]  # t + 1 + h <= T
         same(
             a[a.iloc[:, 0] <= cutoff],
