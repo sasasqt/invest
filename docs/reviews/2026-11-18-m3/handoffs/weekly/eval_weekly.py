@@ -4,6 +4,8 @@ import os
 from invest_data.bundle import read_bundle
 from invest_data.schemas import publish_signals
 
+if os.path.exists("out/config.json"):
+    raise SystemExit("out/config.json exists: nothing was written")
 m, bars = read_bundle("out/market")
 close = bars.pivot(index="date", columns="instrument", values="close")
 score = -(close / close.shift(1) - 1)

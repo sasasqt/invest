@@ -3,8 +3,11 @@ set -euo pipefail
 DATA="$1"; OUT="$2"
 B=${INVEST:?set INVEST to an invest checkout at eb64ad8}/.venv/bin
 CFG=${EVAL_CONFIG:?set EVAL_CONFIG to the eval-config.json that scripts/historical_workflow.sh wrote}
-# Changed on 2027-01-01 (INV-PR61-002): OUT must not exist yet, and a failed command in the
-# background stops the run.
+# Changed on 2027-01-01 (INV-PR61-002): the inputs are checked, OUT must not exist yet, and a
+# failed command in the background stops the run.
+for need in "$DATA/market" "$CFG"; do
+  [[ -e "$need" ]] || { echo "missing $need: nothing was run" >&2; exit 1; }
+done
 mkdir -- "$OUT" || { echo "$OUT is not a new folder: nothing was run" >&2; exit 1; }
 pids=()
 finish() { local p; for p in "${pids[@]}"; do wait "$p"; done; pids=(); }

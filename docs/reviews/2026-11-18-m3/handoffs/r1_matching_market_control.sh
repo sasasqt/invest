@@ -20,24 +20,28 @@ C=$W/control
 mkdir -- "$C" || { echo "$C is not a new folder: nothing was run" >&2; exit 1; }
 for pair in "7 7" "8 7" "8 8"; do
   read -r market universe <<< "$pair"
-  "$B/invest-eval" run --data "$W/syn$market" --universe "$W/uni$universe" --signals "$W/sig7" \
-    --config "$CFG" --out "$C/syn$market-uni$universe" > "$C/syn$market-uni$universe.stdout"
+  run=$C/syn$market-uni$universe
+  args=(--data "$W/syn$market" --universe "$W/uni$universe" --signals "$W/sig7" --config "$CFG")
+  printf '%s\n' "${args[@]}" > "$run.args"   # what was passed; no run manifest names the universe
+  "$B/invest-eval" run "${args[@]}" --out "$run" > "$run.stdout"
 done
-"$B/python" - "$W" "$C" <<'PY'
+"$B/python" - "$C" <<'PY'
 import json, sys
-w, c = sys.argv[1:]
+c = sys.argv[1]
 load = lambda path: json.load(open(path))
 inputs = {}
 for market, universe in ((7, 7), (8, 7), (8, 8)):
     run = f"{c}/syn{market}-uni{universe}"
     out, ev = load(f"{run}.stdout"), load(f"{run}/manifest.json")
+    args = open(f"{run}.args").read().splitlines()
+    passed = load(args[args.index("--universe") + 1] + "/manifest.json")
     inputs[market, universe] = {
         "signals": ev["signals"]["sha256"],
         "config": load(f"{run}/config.json"),
-        "universe": load(f"{w}/uni{universe}/manifest.json")["content_sha256"],
+        "universe": passed["content_sha256"],
         "market": ev["market_dataset"]["sha256"],
     }
-    print(f"signals of synthetic-7 on {ev['market_dataset']['id']} with universe {universe}: "
+    print(f"signals of synthetic-7 on {ev['market_dataset']['id']} with {passed['dataset_id']}: "
           f"net CAGR {out['cagr']:.4f}, Sharpe {out['sharpe']:.2f}, factor_status {out['factor_status']}")
     print("  warnings:", ev["warnings"] or "none")
 def changed(a, b):

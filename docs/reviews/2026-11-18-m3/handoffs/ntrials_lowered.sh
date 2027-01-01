@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# R2-1 evidence: invest-eval run accepts --n-trials below the signals' recorded n_trials
+# K8 remainder (not R2-1, its first label): invest-eval run accepts --n-trials below the signals' recorded n_trials
 # when the signals carry no factor_evidence (search factor exported with --factor).
 # Changed on 2026-12-31 and 2027-01-01 (INV-PR61-002): OUT and INVEST are resolved to absolute
 # folders, every path hangs off them, a failed step stops the run, and the results go to a

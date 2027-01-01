@@ -171,6 +171,7 @@ def main() -> int:
     parser.add_argument("--rescaled-prices", action="store_true")
     args = parser.parse_args()
     tol = Tolerance(args.rtol, args.atol)
+    print(f"base {args.base.name}, other {args.other.name}")
     failed = compared = missing = 0
     names = []
     for table in tables(args.base, args.other, args.cut):

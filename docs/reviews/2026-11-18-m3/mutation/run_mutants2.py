@@ -11,8 +11,13 @@ sys.path.insert(0, str(Path(__file__).parent))
 from mutants2 import MUTANTS2 as MUTANTS
 
 R = Path(__file__).resolve().parent.parent
-REPO = Path(os.environ["MUTATION_REPO"])  # a throwaway copy of the checkout at eb64ad8
-PY = os.environ["INVEST"] + "/.venv/bin/python"
+# Changed on 2027-01-01: absolute paths, because pytest runs inside REPO. With a relative
+# MUTATION_REPO it imported the unchanged checkout, and every mutant seemed to survive.
+REPO = Path(os.environ["MUTATION_REPO"]).resolve(strict=True)  # a throwaway copy of eb64ad8
+INVEST = Path(os.environ["INVEST"]).resolve(strict=True)
+if REPO == INVEST:
+    sys.exit("MUTATION_REPO must be a copy: the mutants are written into its files")
+PY = str(INVEST / ".venv/bin/python")
 env = dict(os.environ)
 env["PYTHONDONTWRITEBYTECODE"] = "1"
 env["PYTHONPATH"] = ":".join(
@@ -23,8 +28,10 @@ env["PYTHONPATH"] = ":".join(
         "strategy-evaluation/src",
     )
 )
-env["PATH"] = os.environ["INVEST"] + "/.venv/bin:" + env["PATH"]
+env["PATH"] = f"{INVEST}/.venv/bin:" + env["PATH"]
 only = set(sys.argv[1:])
+if unknown := only - {mutant[0] for mutant in MUTANTS}:
+    sys.exit(f"no such mutant: {sorted(unknown)}")
 # Changed on 2027-01-01 (INV-PR61-002): MUTATION_OUT is required and checked before the run.
 target_file = Path(os.environ["MUTATION_OUT"]) / (
     "results2_" + ("_".join(sorted(only)) if only else "all") + ".json"

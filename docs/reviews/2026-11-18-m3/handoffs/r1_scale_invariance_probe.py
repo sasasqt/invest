@@ -1,8 +1,9 @@
 """Numerical probe of the mining scale check: for formulas check_scale_free accepts (hand list
 plus 400 search draws), rescale one instrument's history before date T as a later corporate
 action would (prices x c, volume / c, close_as_traded unchanged) and compare values before T.
-A formula that passes the check but changes = a gap (ignoring the known REVIEW-47/48 residue
-on flat windows, which synthetic prices do not have)."""
+A formula that passes the check but changes = a gap, unless it is the rounding residue of
+`ts_std` and `ts_corr` that REVIEW-47 and REVIEW-48 record. Changed on 2027-01-01: it prints
+every formula that changes, not the first ten."""
 
 import sys
 
@@ -73,4 +74,6 @@ for text in hand + draws:
 # cross-sectional operators: compare the instrument's value against others on dates < T
 print(f"accepted formulas probed: {checked}; refused by the check: {len(refused)}")
 print("hand-list refusals:", [h for h in hand if h in refused])
-print("accepted but changed by a later rescale (expected none):", gaps[:10])
+print(f"accepted but changed by a later rescale: {len(gaps)} (formula, values, largest change)")
+for text, values, change in gaps:
+    print(f"  {text}: {values}, {change:.2g}")

@@ -1,4 +1,4 @@
-"""Fix direction for R2-2: same MA(h-1) null, other lag choices (library test unchanged)."""
+"""Fix direction for R2-1 (REVIEW-57): same MA(h-1) null, other lag choices (test unchanged)."""
 
 import numpy as np
 

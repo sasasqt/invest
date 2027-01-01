@@ -8,6 +8,7 @@ stand-ins, so this needs no data. It takes about a minute.
 import json
 import os
 import re
+import runpy
 import shutil
 import subprocess
 import sys
@@ -132,7 +133,7 @@ def make_scratch(path: Path) -> Path:
     for name in ("syn7", "syn8", "uni7", "uni8", "search7", "sig7"):
         (path / "work" / name).mkdir(parents=True)
         (path / "work" / name / "manifest.json").write_text(
-            json.dumps({"content_sha256": name}), encoding="utf-8"
+            json.dumps({"content_sha256": name, "dataset_id": name}), encoding="utf-8"
         )
     for name in ("market", "universe", "fundamentals", "search/factors"):
         (path / "syn" / name).mkdir(parents=True)
@@ -241,17 +242,78 @@ def test_a_relative_and_an_absolute_scratch_folder_both_work(
     assert tree(caller) == before
 
 
-@pytest.mark.parametrize("script", ["research/perturb/run_cli.sh", "research/yahoo/run_cli_y.sh"])
+def test_the_control_changes_only_the_market(invest: Path, tmp_path: Path) -> None:
+    scratch = make_scratch(tmp_path / "out put")
+    script = HERE / "handoffs/r1_matching_market_control.sh"
+    done = run(["bash", str(script)], scratch, settings(invest, scratch))
+    assert done.returncode == 0, done.stderr
+    runs = [line for line in calls(invest) if line.startswith("invest-eval run")]
+    inputs = [re.findall(r"--(?:data|universe|signals) \S+ put/work/(\w+)", line) for line in runs]
+    assert inputs == [["syn7", "uni7", "sig7"], ["syn8", "uni7", "sig7"], ["syn8", "uni8", "sig7"]]
+    # The script's own check reads what was passed: swapping the universe too must stop it.
+    planted = tmp_path / "planted.sh"
+    text = script.read_text(encoding="utf-8")
+    assert '--universe "$W/uni$universe"' in text
+    planted.write_text(text.replace('uni$universe" --sig', 'uni$market" --sig'), encoding="utf-8")
+    shutil.move(scratch / "work/control", tmp_path / "moved away")
+    done = run(["bash", str(planted)], scratch, {"OUT": str(scratch), "INVEST": str(invest)})
+    assert done.returncode != 0 and "AssertionError" in done.stderr
+
+
+RUN_CLI = ["research/perturb/run_cli.sh", "research/yahoo/run_cli_y.sh"]
+
+
+@pytest.mark.parametrize("script", RUN_CLI)
+@pytest.mark.parametrize("failing", ["export", "evaluate", "run", "quantiles"])
 def test_a_failed_background_command_stops_the_run(
-    script: str, invest: Path, tmp_path: Path
+    script: str, failing: str, invest: Path, tmp_path: Path
 ) -> None:
     scratch = make_scratch(tmp_path / "out put")
-    tool = invest / ".venv/bin/invest-mine"
-    fail = '#!/bin/sh\n[ "$1" != export ] || exit 3\n'
-    tool.write_text(fail, encoding="utf-8")
+    tool = (
+        invest / ".venv/bin" / ("invest-eval" if failing in {"run", "quantiles"} else "invest-mine")
+    )
+    tool.write_text(f'#!/bin/sh\n[ "$1" != {failing} ] || exit 3\n', encoding="utf-8")
     done = run(["bash", str(HERE / script), "syn", "outO"], scratch, settings(invest, scratch))
     assert done.returncode == 3 and "done" not in done.stdout
-    assert not any(line.startswith("invest-eval") for line in calls(invest))
+    if failing in {"export", "evaluate"}:
+        assert not any(line.startswith("invest-eval") for line in calls(invest))
+
+
+@pytest.mark.parametrize("script", RUN_CLI)
+def test_a_missing_input_runs_nothing(script: str, invest: Path, tmp_path: Path) -> None:
+    scratch = make_scratch(tmp_path / "out put")
+    done = run(["bash", str(HERE / script), "sny", "outO"], scratch, settings(invest, scratch))
+    assert done.returncode != 0 and "missing sny/market" in done.stderr
+    assert calls(invest) == [] and not (scratch / "outO").exists()
+
+
+@pytest.mark.parametrize("relative", [True, False])
+def test_a_mutant_is_tested_in_the_copy(relative: bool, invest: Path, tmp_path: Path) -> None:
+    """pytest runs inside the copy, so relative source paths would miss the mutated files."""
+    mutants = runpy.run_path(str(HERE / "mutation/mutants.py"))["MUTANTS"]
+    _, name, old, new, *_ = next(mutant for mutant in mutants if mutant[0] == "M9")
+    source = tmp_path / "copy" / name
+    source.parent.mkdir(parents=True)
+    source.write_text(old, encoding="utf-8")
+    (tmp_path / "results").mkdir()
+    # Stands in for pytest: fails when the metrics module on its path is the mutated one.
+    check = (
+        f'#!/bin/sh\ngrep -qF -- "{new.strip()}" "${{PYTHONPATH##*:}}/invest_evaluation/metrics.py"'
+    )
+    (invest / ".venv/bin/python").write_text(f"{check} && exit 1\nexit 0\n", encoding="utf-8")
+    paths = {
+        "INVEST": invest,
+        "MUTATION_REPO": tmp_path / "copy",
+        "MUTATION_OUT": tmp_path / "results",
+    }
+    env = {k: os.path.relpath(v, tmp_path) if relative else str(v) for k, v in paths.items()}
+    runner = [sys.executable, str(HERE / "mutation/run_mutants.py")]
+    assert run([*runner, "M99"], tmp_path, env).returncode != 0
+    assert run([*runner, "M9"], tmp_path, env | {"MUTATION_REPO": env["INVEST"]}).returncode != 0
+    assert list((tmp_path / "results").iterdir()) == []
+    done = run([*runner, "M9"], tmp_path, env)
+    assert json.loads(done.stdout)["verdict"] == "killed by target", done.stderr
+    assert source.read_text(encoding="utf-8") == old
 
 
 def test_the_python_scripts_keep_earlier_files(tmp_path: Path) -> None:
@@ -262,6 +324,7 @@ def test_the_python_scripts_keep_earlier_files(tmp_path: Path) -> None:
     env = {"INVEST": str(HERE.parents[2]), "MUTATION_OUT": ".", "MUTATION_REPO": str(tmp_path)}
     commands = [
         ["handoffs/weekly/make_weekly.py"],
+        ["handoffs/weekly/eval_weekly.py"],
         ["handoffs/r1_declared_timing_metadata.py", "."],
         ["mutation/run_mutants.py", "M9"],
     ]
