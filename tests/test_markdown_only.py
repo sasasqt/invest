@@ -85,40 +85,65 @@ def test_only_changes_to_md_files_count(
 ) -> None:
     _commit(base, files)
     _merge(base)
-    assert markdown_only.markdown_only(base, "pull_request") is expected
+    assert markdown_only.markdown_only(base, "pull_request", "main") is expected
 
 
 def test_every_commit_of_the_pull_request_counts(base: Path) -> None:
     _commit(base, {"tool.py": "x = 2\n"})
     _commit(base, {"README.md": "# New\n"})
     _merge(base)
-    assert markdown_only.markdown_only(base, "pull_request") is False
+    assert markdown_only.markdown_only(base, "pull_request", "main") is False
 
 
 @pytest.mark.parametrize("event", ["push", "workflow_dispatch", ""])
 def test_other_events_run_everything(base: Path, event: str) -> None:
     _commit(base, {"README.md": "# New\n"})
     _merge(base)
-    assert markdown_only.markdown_only(base, event) is False
+    assert markdown_only.markdown_only(base, event, "main") is False
+
+
+@pytest.mark.parametrize("target", ["topic-a", "main-2", "release/main", ""])
+def test_a_pull_request_into_another_branch_runs_everything(base: Path, target: str) -> None:
+    """It can be moved to main later, with that branch's code and without a new run."""
+    _commit(base, {"README.md": "# New\n"})
+    _merge(base)
+    assert markdown_only.markdown_only(base, "pull_request", target) is False
+
+
+def test_a_submodule_change_counts_even_if_gitmodules_ignores_it(base: Path) -> None:
+    def link(commit: str) -> None:
+        _git(base, "update-index", "--add", "--cacheinfo", f"160000,{commit * 40},vendor")
+        _git(base, "add", "README.md", ".gitmodules")
+        _git(base, "commit", "-q", "-m", "submodule")
+
+    _git(base, "switch", "-q", "main")
+    settings = '[submodule "vendor"]\n\tpath = vendor\n\turl = ../vendor\n\tignore = all\n'
+    (base / ".gitmodules").write_text(settings, encoding="utf-8", newline="\n")
+    link("a")
+    _git(base, "switch", "-q", "-C", "topic")
+    (base / "README.md").write_text("# New\n", encoding="utf-8", newline="\n")
+    link("b")
+    _merge(base)
+    assert markdown_only.markdown_only(base, "pull_request", "main") is False
 
 
 def test_a_checkout_other_than_the_merge_commit_runs_everything(base: Path, tmp_path: Path) -> None:
     """The head commit alone, or a depth-1 clone, does not show what the base lacks."""
     _commit(base, {"tool.py": "x = 2\n"})
     _commit(base, {"README.md": "# New\n"})
-    assert markdown_only.markdown_only(base, "pull_request") is False
+    assert markdown_only.markdown_only(base, "pull_request", "main") is False
     _merge(base)
     for depth in (1, 2):
         clone = tmp_path / f"depth-{depth}"
         _git(tmp_path, "clone", "-q", f"--depth={depth}", base.as_uri(), str(clone))
-        assert markdown_only.markdown_only(clone, "pull_request") is False
+        assert markdown_only.markdown_only(clone, "pull_request", "main") is False
 
 
 def test_the_depth_2_clone_of_ci_is_enough(base: Path, tmp_path: Path) -> None:
     _commit(base, {"README.md": "# New\n"})
     _merge(base)
     _git(tmp_path, "clone", "-q", "--depth=2", base.as_uri(), str(tmp_path / "clone"))
-    assert markdown_only.markdown_only(tmp_path / "clone", "pull_request") is True
+    assert markdown_only.markdown_only(tmp_path / "clone", "pull_request", "main") is True
 
 
 def test_a_failed_comparison_raises_instead_of_answering(base: Path) -> None:
@@ -132,11 +157,12 @@ def test_a_failed_comparison_raises_instead_of_answering(base: Path) -> None:
     missing.chmod(0o644)  # Windows does not delete a read-only file
     missing.unlink()
     with pytest.raises(subprocess.CalledProcessError):
-        markdown_only.markdown_only(base, "pull_request")
+        markdown_only.markdown_only(base, "pull_request", "main")
 
 
 def _run(repo: Path, output: Path, monkeypatch: pytest.MonkeyPatch) -> int:
     monkeypatch.setenv("GITHUB_EVENT_NAME", "pull_request")
+    monkeypatch.setenv("GITHUB_BASE_REF", "main")
     monkeypatch.setenv("GITHUB_OUTPUT", str(output))
     return subprocess.run([sys.executable, str(SCRIPT)], cwd=repo, capture_output=True).returncode
 
@@ -162,34 +188,82 @@ def test_the_script_fails_without_an_answer_when_git_fails(
     assert not output.exists()
 
 
-def test_every_ci_job_reports_and_only_test_steps_depend_on_the_answer() -> None:
-    """A skipped matrix job never reports its per-version check, and a misspelled condition
-    would skip a step on every pull request, so ci.yml may hold only these conditions."""
-    lines = (ROOT / ".github/workflows/ci.yml").read_text(encoding="utf-8").splitlines()
-    jobs = [line for line in lines if re.fullmatch(r"  [\w-]+:", line)]
-    jobs = jobs[jobs.index("  checks:") :]
-    for needed in (
-        "          fetch-depth: 2 # the merge commit and its parents, for markdown_only.py",
-        "      - id: scope",
-        "        run: uv run --no-project python scripts/markdown_only.py",
-    ):
-        assert lines.count(needed) == len(jobs) == 4
-    conditions = [line for line in lines if re.match(r"\s*(- )?['\"]?if['\"]?\s*:", line)]
-    step = "        if: "
-    assert sorted(conditions) == sorted(
-        [f"{step}steps.scope.outputs.markdown_only != 'true'"] * 6
-        + [f"{step}steps.scope.outputs.markdown_only == 'true'"] * 2
-        + [f"{step}matrix.component == 'strategy-evaluation'"]
-    )
+def _steps(workflow: str) -> dict[str, list[list[str]]]:
+    """The steps of each job in ci.yml, each step as its lines without indentation."""
+    jobs: dict[str, list[list[str]]] = {}
+    job: list[list[str]] = []
+    for line in workflow.split("\njobs:\n")[1].splitlines():
+        if re.fullmatch(r"  [\w-]+:", line):
+            job = jobs.setdefault(line.strip(" :"), [])
+        elif line.startswith("      - "):
+            job.append([line.strip()])
+        elif line.startswith("        ") and job:
+            job[-1].append(line.strip())
+        elif line.startswith("    ") and not line.startswith("     "):  # a key of the job
+            assert not re.match(r"['\"]?(if|needs)\b", line.strip()), f"{line} can skip a job"
+    return jobs
+
+
+def test_ci_skips_exactly_the_long_test_steps_and_never_a_job() -> None:
+    """A skipped matrix job never reports its per-version checks, and a condition on the wrong
+    step or with a misspelled name would leave tests out of other pull requests, so this names
+    every conditional step of ci.yml and the two events that start it."""
+    workflow = (ROOT / ".github/workflows/ci.yml").read_text(encoding="utf-8")
+    assert "\non:\n  push:\n    branches: [main]\n  pull_request:\n\npermissions:\n" in workflow
+    jobs = _steps(workflow)
+    for steps in jobs.values():
+        assert steps[0][-1].startswith("fetch-depth: 2 ")
+        assert steps[2] == [
+            "- id: scope",
+            "run: uv run --no-project python scripts/markdown_only.py",
+        ]
+    left_out = "if: steps.scope.outputs.markdown_only != 'true'"
+    kept = [
+        "- name: Repository tests, which also read the Markdown docs",
+        "if: steps.scope.outputs.markdown_only == 'true'",
+        "run: uv run pytest tests --ignore=tests/test_pipeline.py",
+    ]
+    packages = "--cov=invest_data --cov=invest_mining --cov=invest_evaluation"
+    component_tests = "/tmp/venv/bin/python -m pytest -p no:cacheprovider"
+    conditional = {
+        job: [step[:3] for step in steps if any(re.match(r"(- )?['\"]?if\b", s) for s in step)]
+        for job, steps in jobs.items()
+    }
+    assert conditional == {
+        "checks": [
+            [f"- run: uv run pytest {packages} --cov-branch --cov-report=term-missing", left_out],
+            ["- run: uv run coverage json -q -o coverage.json", left_out],
+            ["- run: uv run python scripts/check_coverage_floors.py coverage.json", left_out],
+            kept,
+        ],
+        "tests-windows": [["- run: uv run pytest", left_out], kept],
+        "wheels": [
+            [
+                "- name: Component and end-to-end tests against the installed wheels",
+                left_out,
+                "working-directory: ${{ runner.temp }}",
+            ]
+        ],
+        "independent-install": [
+            [
+                "- name: Mining must not be importable from evaluation",
+                "if: matrix.component == 'strategy-evaluation'",
+                'run: /tmp/venv/bin/python -c "import importlib.util, sys; '
+                "sys.exit(importlib.util.find_spec('invest_mining') is not None)\"",
+            ],
+            [f"- run: {component_tests} ${{{{ matrix.component }}}}/tests", left_out],
+        ],
+    }
 
 
 def test_tests_left_out_on_markdown_only_changes_do_not_read_the_docs() -> None:
     """A Markdown-only pull request runs tests/ without test_pipeline.py, so a test that reads
-    one of the repository's Markdown files belongs there. This finds the usual spelling, a
-    path built from ROOT or parents[...], not every possible one."""
-    left_out = [*ROOT.glob("*/tests/*.py"), *ROOT.glob("*/*/tests/*.py")]
-    left_out.append(ROOT / "tests/test_pipeline.py")
-    assert len({path.parent for path in left_out}) == 4
-    reads_docs = re.compile(r"(\bROOT\b|\bparents\[\d\]).*\.md\b")
-    found = [path.name for path in left_out if reads_docs.search(path.read_text(encoding="utf-8"))]
+    one of the repository's Markdown files belongs there. Component tests may not look for the
+    repository at all; test_pipeline.py may, but not for a .md file. This finds the usual
+    spelling, a path built from ROOT, not every possible one."""
+    components = [*ROOT.glob("*/tests/*.py"), *ROOT.glob("*/*/tests/*.py")]
+    assert len({path.parent for path in components}) == 3
+    found = [path.name for path in components if "__file__" in path.read_text(encoding="utf-8")]
     assert found == []
+    pipeline = (ROOT / "tests/test_pipeline.py").read_text(encoding="utf-8")
+    assert re.findall(r"\bROOT\b.*\.md\b", pipeline) == []

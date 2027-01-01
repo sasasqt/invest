@@ -131,7 +131,7 @@ uv run python scripts/check_coverage_floors.py coverage.json
 uv run python scripts/check_markdown_links.py
 ```
 
-CI also builds all three wheels (`uv build --all-packages`), checks that every wheel and source archive carries the license text and metadata (`scripts/check_dist_license.py`), installs the wheels in a clean environment, smoke-tests the CLIs, and runs the component and end-to-end tests against the installed packages. On Windows (`tests-windows`, Python 3.11 and 3.13, in Git Bash) it runs `uv sync --frozen`, the `mypy` command above and `uv run pytest` without coverage. A pull request that changes only Markdown runs `uv run pytest tests --ignore=tests/test_pipeline.py` instead of the long test suites ([what CI checks](CI_CD_GUIDELINES.md#what-ci-checks-today)). A zero-test run does not demonstrate readiness.
+CI also builds all three wheels (`uv build --all-packages`), checks that every wheel and source archive carries the license text and metadata (`scripts/check_dist_license.py`), installs the wheels in a clean environment, smoke-tests the CLIs, and runs the component and end-to-end tests against the installed packages. On Windows (`tests-windows`, Python 3.11 and 3.13, in Git Bash) it runs `uv sync --frozen`, the `mypy` command above and `uv run pytest` without coverage. A pull request into `main` that changes only Markdown runs `uv run pytest tests --ignore=tests/test_pipeline.py` instead of the long test suites ([what CI checks](CI_CD_GUIDELINES.md#what-ci-checks-today)). A zero-test run does not demonstrate readiness.
 
 ## Continuous integration and change review
 

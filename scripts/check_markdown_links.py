@@ -8,6 +8,7 @@ deterministic. Exits non-zero and lists every broken link.
 
 from __future__ import annotations
 
+import io
 import os
 import re
 import subprocess
@@ -102,6 +103,9 @@ def check(root: Path) -> list[str]:
 
 def main(argv: list[str]) -> int:
     root = Path(argv[1] if len(argv) > 1 else ".").resolve()
+    if isinstance(sys.stdout, io.TextIOWrapper):
+        # A file name may hold characters a legacy code page cannot print.
+        sys.stdout.reconfigure(errors="backslashreplace")
     errors = check(root)
     for e in errors:
         print(e)

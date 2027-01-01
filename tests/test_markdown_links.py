@@ -1,7 +1,9 @@
 """The Markdown link checker used by CI catches broken files and anchors."""
 
 import importlib.util
+import os
 import subprocess
+import sys
 from pathlib import Path
 
 import pytest
@@ -50,6 +52,16 @@ def test_links_in_a_file_with_a_non_ascii_name_are_checked(tmp_path: Path) -> No
     subprocess.run(["git", "init", "-q"], cwd=tmp_path, check=True)
     subprocess.run(["git", "add", "."], cwd=tmp_path, check=True)
     assert mdlinks.check(tmp_path) == ["Übersicht.md: missing.md -> missing file"]
+    (tmp_path / "指南.md").write_text("[gone](missing.md)\n", encoding="utf-8")
+    result = subprocess.run(
+        [sys.executable, str(ROOT / "scripts/check_markdown_links.py"), str(tmp_path)],
+        env={**os.environ, "PYTHONIOENCODING": "cp1252"},  # what a Windows pipe uses by default
+        capture_output=True,
+        text=True,
+        encoding="cp1252",
+    )
+    assert result.returncode == 1
+    assert "\\u6307\\u5357.md: missing.md -> missing file" in result.stdout
 
 
 def test_repository_links_resolve():
