@@ -498,17 +498,11 @@ def _wheel_entries(dist: Path, entries: list[tuple[str, bytes]]) -> None:
     path.unlink()
     with zipfile.ZipFile(path, "w") as wheel:
         for name, data in entries:
-            info = zipfile.ZipInfo(name)
-            info.filename = name  # on Windows ZipInfo turns a backslash into a slash
-            wheel.writestr(info, data)
-
-
-def _not_plain_message(name: str) -> str:
-    """What the check says about a wheel entry whose name is not a plain path. On Windows
-    zipfile reads a backslash as a slash, and the check reports that difference instead."""
-    if zipfile.ZipInfo(name).filename != name:
-        return "are named differently by some readers"
-    return "are not plain relative paths"
+            entry: str | zipfile.ZipInfo = name
+            if "\\" in name:  # on Windows ZipInfo turns a backslash into a slash
+                entry = zipfile.ZipInfo(name)
+                entry.filename = name
+            wheel.writestr(entry, data)
 
 
 @pytest.mark.parametrize(
@@ -549,7 +543,10 @@ def test_wheel_entry_names_unpackers_place_elsewhere_fail(
     )
     status, out = _run(dist, root, capsys)
     assert status == 1
-    assert _not_plain_message(license_name) in out
+    if zipfile.ZipInfo(license_name).filename != license_name:  # Windows reads the backslash as /
+        assert "are named differently by some readers" in out
+    else:
+        assert "are not plain relative paths" in out
 
 
 @pytest.mark.parametrize(
@@ -2069,9 +2066,8 @@ def test_long_names_and_values_give_a_short_message(
         _wheel(dist, "pkg_a", _metadata("pkg-a", **{"License-File": long}))
         expected = "no License-File: LICENSE entry"
     elif case == "not-a-plain-path":
-        name = f"pkg_a/{long}\\y"
-        _wheel_entries(dist, [(name, b""), *wanted])
-        expected = _not_plain_message(name)
+        _wheel_entries(dist, [(f"pkg_a/{long}:y", b""), *wanted])
+        expected = "are not plain relative paths"
     elif case == "dist-info-below-the-top":
         _wheel_entries(dist, [(f"pkg_a/{part}.dist-info/METADATA", b""), *wanted])
         expected = "put a .dist-info folder below the top"
