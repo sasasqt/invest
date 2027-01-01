@@ -1,0 +1,15 @@
+{
+  "current_JSON_ascii_escaping_survives_cp1252_in_reference": true,
+  "decoded_records_match_all_three_transports": true,
+  "encoding_limit": "The unescaped fixture is external to the default JSON serialization, so no workflow-caused encoding failure is asserted",
+  "existing_CRLF_prefix_stays_CRLF_after_guarded_append": true,
+  "expected_native_contract_for_new_records": "UTF-8 transport and LF suffix",
+  "explicit_LF_append_preserves_legacy_CRLF_prefix": true,
+  "externally_unescaped_UTF8_differs_if_decoded_cp1252": true,
+  "model_append_preserves_existing_prefix": true,
+  "native_CRLF_policy_emulated_suffix_hex": "0d0a",
+  "new_LF_suffix_hex": "7d0a",
+  "newline_only_rewrite_matches_decoded_fields_but_fails_byte_equality": true,
+  "scope": "audit-only text transport on Linux, explicit CRLF models the configured Windows separator; no product execution",
+  "true_no_write_control_byte_equality": true
+}

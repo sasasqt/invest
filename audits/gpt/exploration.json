@@ -1,21 +1,21 @@
 {
-  "run_id": "2026-12-31-integration",
+  "run_id": "2027-01-01-engineering",
   "planned_percent": {
-    "exploitation": 60,
-    "exploration": 40
+    "exploitation": 70,
+    "exploration": 30
   },
   "actual_primary_unique_lines": {
-    "exploitation": 193,
-    "exploration": 126
+    "exploitation": 164,
+    "exploration": 77
   },
   "new_verified_distinct_root_causes": {
     "exploitation": 0,
     "exploration": 0
   },
-  "evidence_scope": "Four comparable integration visits. Established replay-recipe root advanced without new root credit.",
+  "evidence_scope": "Four comparable engineering visits. An established ledger transport root advances without new root credit.",
   "pooled_rates_per_1000_lines": {
-    "exploitation": 4.49438202247191,
-    "exploration": 1.968503937007874
+    "exploitation": 2.4301336573511545,
+    "exploration": 0.0
   },
   "runs": 2,
   "completed_full_audits": 0,
@@ -867,26 +867,25 @@
   ],
   "helper_overlap": 1165,
   "selection": {
-    "seed_sha256": "db22407c8b91f445505381b7614efd86b0c76ba31ef9674723193be7c9d4a991",
+    "seed_sha256": "56bb7ffbcf7166a971665f1e429da08dc802e469ea42971499c7702a53ca285e",
     "eligible": [
-      "docs/audits/README.md",
-      "tests/test_check_coverage_floors.py",
-      "tests/test_markdown_links.py"
+      "data-mining-framework/tests/test_coverage_mining.py",
+      "tests/test_check_coverage_floors.py"
     ],
-    "draw": "tests/test_markdown_links.py",
+    "draw": "data-mining-framework/tests/test_coverage_mining.py",
     "checked_ranges": [
       [
-        16,
-        96
+        1,
+        56
       ]
     ],
-    "lens": "Can a consumer use only archived dispatch instructions to reconstruct effective inputs and side-effect context?",
-    "oldest_feasible_material_queue": "Cumulative historical replay and original BH-2026-11-03-3 from November; older runtime-dependent cases kept through their existing prerequisites.",
+    "lens": "Can passing decoded output comparisons detect a byte-level contract violation?",
+    "oldest_feasible_material_queue": "November 7 ledger append portability. Older runner fail-stop and child-origin acceptance require a qualified worker.",
     "peer_exact_range_compatibility": "unavailable"
   },
   "actual_percent": {
-    "exploitation": 60.50156739811912,
-    "exploration": 39.49843260188088
+    "exploitation": 68.04979253112033,
+    "exploration": 31.95020746887967
   },
   "limitations": "Primary allocations count main unique ranges for the visit. Independent ranges are tracked separately and excluded. Mandatory lines are outside the split.",
   "rotation_v3_visits": [
@@ -10637,9 +10636,73 @@
         "exploitation": 70,
         "exploration": 30
       }
+    },
+    {
+      "date": "2027-01-01",
+      "run_id": "2027-01-01-engineering",
+      "source_sha": "649f1820fbf97cdfc98632ea06022b988300f5df",
+      "field": "engineering",
+      "planned_percent": {
+        "exploitation": 70,
+        "exploration": 30
+      },
+      "actual_discretionary_unique_lines": {
+        "exploitation": 164,
+        "exploration": 77
+      },
+      "actual_percent": {
+        "exploitation": 68.04979253112033,
+        "exploration": 31.95020746887967
+      },
+      "new_verified_distinct_roots": {
+        "exploitation": 0,
+        "exploration": 0
+      },
+      "evidence": "2027-01-01-engineering/reading.json",
+      "selection": {
+        "seed_sha256": "56bb7ffbcf7166a971665f1e429da08dc802e469ea42971499c7702a53ca285e",
+        "eligible": [
+          "data-mining-framework/tests/test_coverage_mining.py",
+          "tests/test_check_coverage_floors.py"
+        ],
+        "draw": "data-mining-framework/tests/test_coverage_mining.py",
+        "checked_ranges": [
+          [
+            1,
+            56
+          ]
+        ],
+        "lens": "Can passing decoded output comparisons detect a byte-level contract violation?",
+        "oldest_feasible_material_queue": "November 7 ledger append portability. Older runner fail-stop and child-origin acceptance require a qualified worker.",
+        "peer_exact_range_compatibility": "unavailable"
+      },
+      "research": "not scheduled",
+      "pooled_eligible_visits": 4,
+      "pooled_dates": [
+        "2026-12-11",
+        "2026-12-18",
+        "2026-12-25",
+        "2027-01-01"
+      ],
+      "pooled_lines": {
+        "exploitation": 823,
+        "exploration": 392
+      },
+      "pooled_roots": {
+        "exploitation": 2,
+        "exploration": 0
+      },
+      "pooled_rates_per_1000_lines": {
+        "exploitation": 2.4301336573511545,
+        "exploration": 0.0
+      },
+      "next_percent": {
+        "exploitation": 70,
+        "exploration": 30
+      }
     }
   ],
-  "date": "2026-12-31",
+  "date": "2027-01-01",
   "note": "Research allocations retained separately",
   "latest_research_non_code_visit": {
     "date": "2026-12-13",

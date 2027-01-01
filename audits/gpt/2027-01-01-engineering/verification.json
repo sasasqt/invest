@@ -1,0 +1,128 @@
+{
+  "date": "2027-01-01",
+  "field": "engineering",
+  "source_sha": "649f1820fbf97cdfc98632ea06022b988300f5df",
+  "historical_native_checkout": "ff626ba1c1c00c2ab4dbea31287966775dc90d2c",
+  "historical_native_parents": [
+    "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6",
+    "448fa537cc156ff7dfb71e5b9996b690a06208e1"
+  ],
+  "review": {
+    "reviewer1": "reviewer1-initial.md",
+    "reviewer2_first_pass": "reviewer2-initial.md",
+    "reviewer2_independent_reconciliation": "reviewer2-crossover.md",
+    "scope": "Fresh blind source and original-log inspection frozen before crossover. Compared current and historical native fixtures and kept older author/peer status distinct.",
+    "reviewer2_first_pass_frozen_utc": "2027-01-01T02:09:10+00:00",
+    "reviewer2_crossover_frozen_utc": "2027-01-01T02:10:41+00:00",
+    "elapsed_between_freezes_seconds": 90.43,
+    "full_helper_runtime_and_effort": null,
+    "substantive_disagreement": false,
+    "deciding_verifier": null,
+    "closing_question": {
+      "checked": [
+        "ledger.py append/load and consuming CLI paths",
+        "tests/test_pipeline.py current and preview RECORD successes/refusals",
+        "two original historical native jobs"
+      ],
+      "unchecked_in_priority_order": [
+        "native positive append prefix and exact suffix",
+        "native date stdout and received arguments",
+        "native proof of which shell the test subprocess actually selects"
+      ]
+    }
+  },
+  "candidates": [
+    {
+      "id": "BF-2026-11-07-2",
+      "alias": "REVIEW-40",
+      "kind": "carried engineering portability finding",
+      "evidence_label": "independently corroborated static byte-contract gap; exact native product acceptance pending",
+      "severity": "Low/P3",
+      "confidence": "high static; observed incidence unknown",
+      "sources": [
+        "https://github.com/sasasqt/invest/blob/649f1820fbf97cdfc98632ea06022b988300f5df/PYTHON_GUIDELINES.md#L66-L76",
+        "https://github.com/sasasqt/invest/blob/649f1820fbf97cdfc98632ea06022b988300f5df/CI_CD_GUIDELINES.md#L69-L76",
+        "https://github.com/sasasqt/invest/blob/649f1820fbf97cdfc98632ea06022b988300f5df/docs/audits/open-bugs.md#L82",
+        "https://github.com/sasasqt/invest/blob/649f1820fbf97cdfc98632ea06022b988300f5df/data-mining-framework/src/invest_mining/ledger.py#L161-L191",
+        "https://github.com/sasasqt/invest/blob/649f1820fbf97cdfc98632ea06022b988300f5df/data-mining-framework/src/invest_mining/ledger.py#L100-L118",
+        "https://docs.python.org/3.13/library/functions.html#open"
+      ],
+      "reviewer1": "Keep existing ID. Native default text append predicts CRLF. Positive tests normalize it away.",
+      "reviewer2": "Keep existing priority and ID. Both locale defaults are implicit. ASCII escaping avoids inferring a supported writer-to-reader encoding incident.",
+      "expected": "Canonical UTF-8 bytes and one terminal LF after durable append. Preserve existing legacy prefix.",
+      "actual": "Source passes default encoding/newline to the platform. Positive test assertions compare decoded values.",
+      "controls": {
+        "command": "python -I -S ledger_reference.py, twice; byte-compare result files",
+        "results": "Identical; explicit LF versus modeled CRLF had equal parsed data. Exact byte equality detected a newline-only rewrite.",
+        "limits": "Standalone Linux text transport, not repository runtime. The two newline policies are explicit test inputs, JSON delimiters differ from the producer, and the no-write equality illustrates the oracle using identical bytes."
+      },
+      "sibling_scope": "Five direct call sites: evaluate, search, confirm, ledger reserve/inspect, and RECORD. Read-only ledger check and synthetic shell delegation also traced.",
+      "missing": "Qualified native real product execution at this source, built/installed origins, and actual append suffix evidence.",
+      "changes_verdict": "Native standard run of temporary synthetic ledger gives exact prefix and suffix with provenance. Confirm a correction on its pinned revision using the untouched baseline as contrast.",
+      "impact": "Mixed line endings in a tracked file, byte instability invisible to semantic checks. No demonstrated investment outcome impact."
+    },
+    {
+      "id": "BF-2026-11-07-2",
+      "alias": "REVIEW-40",
+      "kind": "same-root positive and negative oracle comparison",
+      "evidence_label": "independently verified static",
+      "severity": "Low/P3",
+      "confidence": "high",
+      "sources": [
+        "https://github.com/sasasqt/invest/blob/649f1820fbf97cdfc98632ea06022b988300f5df/data-mining-framework/tests/test_ledger.py#L38-L91",
+        "https://github.com/sasasqt/invest/blob/649f1820fbf97cdfc98632ea06022b988300f5df/tests/test_pipeline.py#L421-L469",
+        "https://github.com/sasasqt/invest/blob/649f1820fbf97cdfc98632ea06022b988300f5df/tests/test_pipeline.py#L505-L549",
+        "https://github.com/sasasqt/invest/blob/ff626ba1c1c00c2ab4dbea31287966775dc90d2c/tests/test_pipeline.py#L481-L589",
+        "https://github.com/sasasqt/invest/actions/runs/45479385159"
+      ],
+      "reviewer1": "Keep as scoped advance under existing root. Compare successful JSON/text with raw no-mutation refusal.",
+      "reviewer2": "Keep; rerun and covered replay also use normalized comparisons, so add exact no-op byte equality.",
+      "expected": "Positive append detects CRLF; valid no-op replay and invalid refusal detect any byte mutation.",
+      "actual": "Existing success and no-op replay compare logical records or normalized text. Negative raw-byte checks establish refusal immutability for their scope.",
+      "controls": "Same standalone semantic/byte comparison and historical native fixture evidence. No native exact append evidence.",
+      "missing": "Targeted native named receipts and untouched synthetic byte observations.",
+      "changes_verdict": "A successful exact-site byte assertion in existing or new qualified native evidence would close the oracle gap for that site.",
+      "impact": "Successful native suite can allow a newline-only change in the shared append."
+    },
+    {
+      "id": "BF-2026-11-07-3",
+      "alias": "REVIEW-41",
+      "kind": "carried conditional captured-date check",
+      "evidence_label": "plausible mechanism; historical behavioral result; exact boundary unavailable",
+      "severity": "existing backlog; unchanged",
+      "confidence": "high static call trace, incomplete runtime causal evidence",
+      "sources": [
+        "https://github.com/sasasqt/invest/blob/649f1820fbf97cdfc98632ea06022b988300f5df/scripts/historical_workflow.sh#L83-L91",
+        "https://github.com/sasasqt/invest/blob/649f1820fbf97cdfc98632ea06022b988300f5df/scripts/historical_workflow.sh#L190-L215",
+        "https://github.com/sasasqt/invest/actions/runs/45479385159",
+        "https://github.com/sasasqt/invest/commit/e8b9f8f14fe6bfc550f44edadd9f20c9d8fc7071"
+      ],
+      "reviewer1": "Keep conditional; source does not prove a carriage return reaches a date argument.",
+      "reviewer2": "Keep conditional; the preview tests exercise expected date behavior but do not reveal child argument code points or stdout bytes.",
+      "expected": "Valid unmodified default and explicit replay date arguments, plus intended diagnostics minimum.",
+      "actual": "Historical native preview suites green. Same current text capture structure is statically visible; current untouched native evidence unavailable.",
+      "controls": "Historical default/subset replay assertions only. Check both raw emitted bytes and received Unicode code points in a separately captured input.",
+      "missing": "Current native logs including child shell and argument code points. A causal explanation for any normalization is unverified.",
+      "changes_verdict": "Qualified native behavior and subprocess boundary capture at current pin.",
+      "impact": "Potential replay refusal if carriage returns reach a date parser; current likelihood unmeasured."
+    },
+    {
+      "id": "unassigned",
+      "kind": "proposed drops",
+      "evidence_label": "dropped",
+      "severity": null,
+      "reviewer1": "Drop any claim of known outcome changes, unconditional Windows date failure, or encoding corruption caused by producer-authored JSON.",
+      "reviewer2": "Drop the same claims. Historical preview passed; ASCII escaping is documented; no outcome differences demonstrated.",
+      "sources": [
+        "https://github.com/sasasqt/invest/blob/649f1820fbf97cdfc98632ea06022b988300f5df/data-mining-framework/src/invest_mining/ledger.py#L161-L191",
+        "https://github.com/sasasqt/invest/blob/649f1820fbf97cdfc98632ea06022b988300f5df/TODO.md#L71-L72",
+        "https://github.com/sasasqt/invest/actions/runs/45479385159"
+      ],
+      "expected": "An escaped note round trips with correct ASCII-compatible decoding. A universal date-failure claim needs failure in the historical native environment.",
+      "actual": "Standalone escaped Unicode survived cp1252 model. Separate external literal UTF-8 model differs if decoded with cp1252. Neither establishes a product outcome.",
+      "controls": "Standalone differential read model repeated; external literal UTF-8 remains separate from the current producer path.",
+      "drop_counterfactual": "Preserve a distinct candidate if qualified supported workflow evidence shows a reproducible metric/result change under newline-only manipulation, a captured carriage return reaching the date parser, or corrupted valid data emitted by the supported writer.",
+      "missing": "Native exact synthetic observations for these scenarios. No separate observed encoding finding was created."
+    }
+  ]
+}

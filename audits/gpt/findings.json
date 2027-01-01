@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "run_id": "2026-12-31-integration",
+  "run_id": "2027-01-01-engineering",
   "audited_sha": "649f1820fbf97cdfc98632ea06022b988300f5df",
   "findings": [
     {
@@ -1875,6 +1875,28 @@
           "credit": "existing root"
         }
       ]
+    },
+    {
+      "id": "BF-2026-11-07-2",
+      "source": "https://github.com/sasasqt/invest/blob/649f1820fbf97cdfc98632ea06022b988300f5df/docs/audits/open-bugs.md#L82",
+      "title": "Windows append uses the platform line separator for a committed ledger",
+      "owner": "engineering",
+      "alias": "REVIEW-40",
+      "severity": "Low/P3",
+      "history": [
+        {
+          "date": "2027-01-01",
+          "scope": "engineering",
+          "source_sha": "649f1820fbf97cdfc98632ea06022b988300f5df",
+          "evidence": "2027-01-01-engineering/verification.json",
+          "id": "BF-2026-11-07-2",
+          "status": "open as REVIEW-40; current static LF gap and positive assertion limits independently corroborated",
+          "runtime": "qualified untouched native append pending",
+          "confidence": "high static; observed product incidence pending",
+          "severity": "Low/P3",
+          "new_distinct_root": false
+        }
+      ]
     }
   ],
   "dropped_candidates": [
@@ -2845,6 +2867,16 @@
         "BH-2026-11-03-3"
       ],
       "evidence": "2026-12-31-integration/verification.json"
+    },
+    {
+      "date": "2027-01-01",
+      "run_id": "2027-01-01-engineering",
+      "source_sha": "649f1820fbf97cdfc98632ea06022b988300f5df",
+      "confirmed_new": [],
+      "evidence_advanced": [
+        "BF-2026-11-07-2"
+      ],
+      "evidence": "2027-01-01-engineering/verification.json"
     }
   ],
   "carried_cross_checks": [
@@ -2880,28 +2912,29 @@
     }
   ],
   "current_visit": {
-    "date": "2026-12-31",
+    "date": "2027-01-01",
     "source_sha": "649f1820fbf97cdfc98632ea06022b988300f5df",
     "confirmed_new": [],
     "known_evidence_advances": [
       {
-        "date": "2026-12-31",
-        "scope": "integration",
+        "date": "2027-01-01",
+        "scope": "engineering",
         "source_sha": "649f1820fbf97cdfc98632ea06022b988300f5df",
-        "evidence": "2026-12-31-integration/verification.json",
-        "id": "BH-2026-11-03-3",
-        "status": "open; static recipe/input and optional snapshot discrepancies independently corroborated",
-        "runtime": "untouched product acceptance pending",
-        "archived_default": "historical metadata control only",
-        "credit": "existing root"
+        "evidence": "2027-01-01-engineering/verification.json",
+        "id": "BF-2026-11-07-2",
+        "status": "open as REVIEW-40; current static LF gap and positive assertion limits independently corroborated",
+        "runtime": "qualified untouched native append pending",
+        "confidence": "high static; observed product incidence pending",
+        "severity": "Low/P3",
+        "new_distinct_root": false
       }
     ],
     "dropped": [
-      "ledger always mutates",
-      "historical default archive demonstrates mismatch"
+      "an observed outcome or current-workflow encoding error",
+      "an unconditional Windows date failure"
     ]
   },
-  "date": "2026-12-31",
+  "date": "2027-01-01",
   "performance_leads": [
     {
       "id": "OPEN-PERF-NET-SIZING-SCALE-001",

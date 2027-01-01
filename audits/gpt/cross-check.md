@@ -363,3 +363,7 @@ Fresh independent trace and crossover agreed with the carried bug-hunt row **BF-
 #### 31 December 2026 · Integration
 
 The newest accessible peer report is 32 days old. No same-question exact-source peer check or comparable peer line map was available. The primary-source bug ledger supplies the replay finding's original 3 November identity. Review 2 independently corroborated the current source behavior. [Peer history](https://github.com/sasasqt/invest/blob/4f1a834c1ad92d9248b6fab13b3f7374189ee520/audits/claude/2026-11-29.md) · [Original finding](https://github.com/sasasqt/invest/blob/649f1820fbf97cdfc98632ea06022b988300f5df/docs/audits/open-bugs.md#L72) · [Review](2026-12-31-integration/verification.json)
+
+#### 1 January 2027 · Engineering
+
+The 29 November peer report is historical at 33 days old. Its checkout cleanliness, readable ledger and snapshot parity checks do not expose a successful ledger's new suffix or recorded native date bytes. Correspondence with the pinned method's current byte scope remains unavailable. Reviewer 2 independently corroborated the current source, decoded test assertions and historical preview evidence. [Peer history](https://github.com/sasasqt/invest/blob/4f1a834c1ad92d9248b6fab13b3f7374189ee520/audits/claude/2026-11-29.md) · [Review](2027-01-01-engineering/verification.json)
