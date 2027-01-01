@@ -59,9 +59,9 @@ if [[ -n "$record" ]]; then
   # Outputs inside the checkout that Git does not ignore would be untracked files by the
   # time the evaluation records code_dirty, and save_run.py would refuse the finished run.
   for dir in "$out" "$snapshot"; do
-    # Written without a newline (a Windows Python ends a line in CRLF, which command
-    # substitution may keep outside Git Bash; REVIEW-41) and with forward slashes, which
-    # Git takes on every platform.
+    # Written without a newline (a Windows Python ends a line in CRLF, and a command
+    # substitution that strips only the newline would keep the CR; REVIEW-41) and with
+    # forward slashes, which Git takes on every platform.
     abs="$(python -c 'import os, sys; sys.stdout.write(os.path.abspath(sys.argv[1]).replace(os.sep, "/"))' "$dir")"
     # Asked about as a folder (trailing slash), so that a directory-only pattern such as
     # /artifacts/ matches the folder itself before it exists.

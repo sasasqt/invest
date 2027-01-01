@@ -212,8 +212,9 @@ def download_snapshot(
     the whole download. Exclusively reserve a new destination, write in a private staging
     directory, then publish the whole snapshot with one rename. Existing paths are refused.
     On Windows, whose rename cannot replace the empty reservation, the reservation is given
-    up just before the rename: a writer that reserves the path in that moment fetches and
-    publishes, and this one fails with ``FileExistsError``; neither overwrites the other.
+    up just before the rename, so another writer can reserve the path and fetch too. The
+    first rename to complete publishes; a rename onto a path that exists, as a reservation
+    or a snapshot, fails with ``FileExistsError``, so nothing is ever overwritten.
     """
     root = Path(out)
     names = list(dict.fromkeys(s.strip() for s in symbols if s.strip()))
@@ -262,11 +263,12 @@ def download_snapshot(
             }
             _atomic_write(stage / "snapshot.json", (json.dumps(manifest, indent=2) + "\n").encode())
             if _RENAME_REFUSES_EXISTING_TARGET:
-                # Give the empty reservation up just before the rename. A writer that
-                # reserves the path in between keeps it, and this rename then fails
-                # without overwriting anything. Once the rmdir may have happened, the
-                # path may be that writer's, so it is ours again only if the rmdir failed
-                # on a folder that was still there.
+                # Give the empty reservation up just before the rename. Another writer can
+                # reserve the path in between. While its reservation or snapshot is there,
+                # this rename fails without overwriting anything; once it has given its
+                # reservation up too, the first rename to complete publishes. Once the
+                # rmdir may have happened, the path may be that writer's, so it is ours
+                # again only if the rmdir failed on a folder that was still there.
                 reserved = False
                 try:
                     root.rmdir()

@@ -232,6 +232,53 @@ def test_windows_publication_leaves_a_competing_reservation_alone(
     assert [p.name for p in tmp_path.iterdir()] == ["s"]
 
 
+@pytest.mark.parametrize("winner", ["first", "second"])
+def test_windows_publishes_the_first_completed_rename_of_two_writers(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, windows_rename: None, winner: str
+) -> None:
+    # The first writer gives its reservation up. Before it renames, a second one reserves
+    # the path, downloads and gives its reservation up too. Either rename can now complete
+    # first; that one publishes, and the other fails without touching the snapshot.
+    root = tmp_path / "s"
+    payloads = {
+        name: json.dumps(fake_chart(bars(1, days), "AAA")).encode()
+        for name, days in (("first", 5), ("second", 6))
+    }
+    rename: Callable[[str | os.PathLike[str], str | os.PathLike[str]], None] = os.rename
+    waiting: list[str | os.PathLike[str]] = []
+
+    def download(name: str) -> None:
+        download_snapshot(
+            ["AAA"], "2020-01-01", "2020-02-01", root, fetcher=lambda u, t: payloads[name]
+        )
+
+    def rename_when_both_wait(src: str | os.PathLike[str], dst: str | os.PathLike[str]) -> None:
+        assert not os.path.lexists(dst)  # no reservation is left
+        waiting.append(src)
+        if len(waiting) == 2:  # the second writer, called from the first one's rename below
+            if winner == "first":
+                rename(waiting[0], dst)
+            rename(src, dst)
+        elif winner == "first":
+            with pytest.raises(FileExistsError):
+                download("second")  # completes this writer's rename before its own
+        else:
+            download("second")
+            rename(src, dst)
+
+    monkeypatch.setattr(os, "rename", rename_when_both_wait)
+    if winner == "first":
+        download("first")
+    else:
+        with pytest.raises(FileExistsError):
+            download("first")
+    assert len(waiting) == 2
+    assert [p.name for p in tmp_path.iterdir()] == ["s"]  # one snapshot, no staging folder
+    (entry,) = json.loads((root / "snapshot.json").read_bytes())["files"].values()
+    assert (root / entry["path"]).read_bytes() == payloads[winner]
+    assert len(list(root.iterdir())) == 2
+
+
 def test_a_failed_reservation_removal_does_not_hide_the_first_error(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch, windows_rename: None
 ) -> None:
