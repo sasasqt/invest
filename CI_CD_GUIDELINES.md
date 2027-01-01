@@ -1,22 +1,21 @@
 # CI/CD Guidelines
 
-How changes are checked, released, and turned into reproducible research results. The standard checks live in [`.github/workflows/ci.yml`](.github/workflows/ci.yml) and [`.github/workflows/docs.yml`](.github/workflows/docs.yml); keep this document and those files consistent.
+How changes are checked, released, and turned into reproducible research results. The workflow lives in [`.github/workflows/ci.yml`](.github/workflows/ci.yml); keep this document and that file consistent.
 
 ## What CI checks today
 
-Every pull request and every push to `main` runs `docs`, `changes` and `ci-ok`. The other jobs run too, except for a pull request that changes only `.md` files (a renamed file counts its old name as well): no test, build or type check can fail on Markdown except formatting and links, which `docs` checks. A Markdown change under `audits/gpt/runner/` also starts the [conditional audit checks](#conditional-isolated-audit-checks).
+Every pull request and every push to `main` runs:
 
 | Job | Checks |
 |---|---|
-| `docs` (`docs.yml`, `ubuntu-latest` and `windows-latest`) | `ruff format --check` (which also formats the Python blocks in `.md` files) and the Markdown link check below, with `uv run --frozen --only-group dev`; the Windows checkout also refuses file names Windows cannot hold |
-| `changes` | Decides from the pull request's changed files whether the jobs below run; on a push to `main` they always do |
 | `checks` (Python 3.11 and 3.13) | `uv sync --frozen`, `ruff format --check`, `ruff check`, `mypy` in strict mode on all three `src/` trees, `scripts/` and the type tests in `tests/type_checks/`, `pytest` with branch coverage, the per-file and total coverage floors (`scripts/check_coverage_floors.py`, floors in `pyproject.toml`), and an offline check of relative Markdown links and heading anchors (`scripts/check_markdown_links.py`) |
-| `tests-windows` (Python 3.11 and 3.13, `windows-latest`) | `uv sync --frozen`, strict `mypy` (which also type-checks the Windows side of platform checks) and `pytest` without coverage, in Git Bash. Lint and coverage floors do not depend on the platform and run only in `checks`; formatting and links also run on Windows in `docs` |
-| `wheels` | Builds all three wheels, installs them into a clean venv, runs each CLI's `--help`, then runs the component tests and the end-to-end test against the installed wheels |
+| `tests-windows` (Python 3.11 and 3.13, `windows-latest`) | `uv sync --frozen`, strict `mypy` (which also type-checks the Windows side of platform checks) and `pytest` without coverage, in Git Bash. Formatting, lint, coverage floors and link checks do not depend on the platform and run only in `checks` |
+| `wheels` | Builds all three wheels and their source archives, checks that each carries the license text and metadata (`scripts/check_dist_license.py`), installs the wheels into a clean venv, runs each CLI's `--help`, then runs the component tests and the end-to-end test against the installed wheels |
 | `independent-install` (one per component) | Installs the component into a clean venv with only its declared dependencies and runs its own tests. Also fails if evaluation can import mining. |
-| `ci-ok` | Passes when `changes` succeeded and `checks`, `tests-windows`, `wheels` and `independent-install` all passed, or were all skipped for a Markdown-only pull request; fails otherwise. `docs` runs in its own workflow, which `ci-ok` does not see, so it is required separately |
 
-A PR is mergeable only when `docs` and `ci-ok` are green on its latest commit, and so is every other job that ran (the conditional audit checks below).
+A PR is mergeable only when all jobs are green on its latest commit.
+
+**Markdown-only pull requests** leave out the long test suites. When every path a pull request changes ends in `.md` (a renamed file also counts under its old name), each job still runs and reports under its usual name, but skips its own test suite; [`scripts/markdown_only.py`](scripts/markdown_only.py) decides this in every job, and a push to `main` always runs everything. What remains covers what a Markdown change can break: formatting (`ruff format` also formats the Python blocks in `.md` files), links, types, the builds with their license check, the installs, and, on Linux and Windows, `uv run pytest tests --ignore=tests/test_pipeline.py`, because some of those tests read the README and this guide. Coverage is not measured. Do not skip a whole job instead, with a job-level `if` or a path filter: a skipped matrix job reports under its bare name and a workflow that a path filter leaves out reports nothing, so a required check such as `checks (3.11)` would stay pending and block the merge. Markdown under `audits/gpt/runner/` also starts the [conditional audit checks](#conditional-isolated-audit-checks).
 
 mypy runs in strict mode with the settings in `pyproject.toml` ([type rules](PYTHON_GUIDELINES.md#use-the-type-system)), which add `warn_unreachable` and the error codes `ignore-without-code`, `truthy-bool`, `redundant-expr` and `possibly-undefined`. It checks the three `src/` trees, `scripts/` and the type tests in `tests/type_checks/`; [QUALITY-04](TODO.md#m1--packages-and-tooling) adds the test trees.
 
@@ -36,7 +35,7 @@ start workflow commands.
 After those checks pass, the workflow runs both full isolated audit jobs. Current
 `main` is resolved once and pinned for the complete matrix; manual runs may instead
 specify an exact source SHA and an optional historical control SHA. Old failing
-trials remain historical failures. These jobs supplement the normal CI jobs;
+trials remain historical failures. These jobs supplement the normal eight CI jobs;
 they do not replace their tests or establish a Docker audit on a Windows host or
 historical investment results. See the [Python checks](PYTHON_GUIDELINES.md#development-checks)
 for local commands and the runner README for limits.
@@ -51,7 +50,7 @@ for local commands and the runner README for limits.
 - **No secrets in pull-request jobs.** Jobs triggered by `pull_request` must not need credentials. Never use `pull_request_target` to run code from a PR branch. Store data-vendor keys as environment secrets available only to protected-branch or manual workflows.
 - **Never weaken a check to get green.** Don't skip, mark `xfail`, or delete a failing test, loosen a tolerance, or add a `# type: ignore` without its error code and a reason on the line and in the pull request ([type rules](PYTHON_GUIDELINES.md#use-the-type-system)). A failing test is a bug until proven otherwise; re-run once only for infrastructure failures (checkout, install, runner loss). The one exception: a test may skip where the platform or a tool cannot do what it checks (POSIX permission bits or symbolic links on Windows, permission checks run as root, a Git older than 2.32, `chattr` without root), with the reason in the marker or the `pytest.skip` message ([Linux and Windows rules](PYTHON_GUIDELINES.md#linux-and-windows)).
 - **Fail on warnings that signal bugs.** `RuntimeWarning` from project code is an error in pytest (see `filterwarnings` in `pyproject.toml`). It usually means a division by zero or NaN propagation.
-- **Required checks on `main`.** Protect `main`: require `docs (ubuntu-latest)`, `docs (windows-latest)` and `ci-ok` (not the jobs `ci-ok` summarizes: a matrix job skipped for a Markdown-only pull request reports under its bare job name, so `checks (3.11)` and the other per-version names would stay pending), at least one review, and an up-to-date branch before merge. Prefer squash or merge commits per the [Git guidelines](GIT_GUIDELINES.md); never force-push `main`.
+- **Required checks on `main`.** Protect `main`: require the CI jobs above, at least one review, and an up-to-date branch before merge. Prefer squash or merge commits per the [Git guidelines](GIT_GUIDELINES.md); never force-push `main`.
 
 ## What every change must keep green
 
@@ -66,7 +65,7 @@ This is a library and research toolkit, so "delivery" means versioned packages a
 
 1. **Versioning.** Each component follows semantic versioning in its own `pyproject.toml`. Bump the minor version for new behavior, the major version for breaking changes to a public API, CLI, or artifact contract, and record the change in a `CHANGELOG.md` entry.
 2. **Tagging.** Release from `main` only, with tags `<package>-v<version>` (for example `invest-evaluation-v0.2.0`).
-3. **Build and verify.** The `wheels` CI job already builds, installs and tests every wheel. A release workflow (not added yet) repeats that for the tagged package with `uv build --package <name>`, then publishes. Use PyPI trusted publishing (OIDC) rather than stored API tokens.
+3. **Build and verify.** The `wheels` CI job already builds every wheel and source archive, checks that each carries the license (`scripts/check_dist_license.py`, which expects the archives of every workspace member), and installs and tests every wheel. A release workflow (not added yet) repeats the build, install and tests for the tagged package with `uv build --package <name>`, then publishes; to run the license check as well, it builds all packages or first gives the check a package option. Use PyPI trusted publishing (OIDC) rather than stored API tokens.
 4. **Operator or contract changes.** If `OPERATOR_VERSION`, `ARTIFACT_VERSION`, or `CONTRACT_VERSION` changes, the release notes must say which saved factors, signals, or bundles need regenerating.
 
 ## Reproducible research runs

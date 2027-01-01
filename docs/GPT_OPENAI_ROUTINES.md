@@ -120,7 +120,7 @@ flowchart TD
     G --> I["Reports and state on gpt/repo-audits"]
 ```
 
-GitHub Actions runs on PRs and pushes to `main`. The jobs cover two Python versions on Linux and on Windows, wheel installs, three independent component installs, and formatting and Markdown links on both systems ([`docs.yml`](../.github/workflows/docs.yml)); a PR that changes only Markdown runs just the last ones (and the conditional audit checks for Markdown under `audits/gpt/runner/`). Both ChatGPT routines can use matching-revision CI evidence. A proposed fix becomes part of `main` after merge and can be checked against the newly pinned source. [CI workflow](../.github/workflows/ci.yml) · [CI/CD guidelines](../CI_CD_GUIDELINES.md#what-ci-checks-today).
+GitHub Actions runs on PRs and pushes to `main`. The eight jobs cover two Python versions on Linux and on Windows, wheel installs, and three independent component installs. On a PR that changes only Markdown the same eight jobs report, but without their long test suites, so such a run says nothing about the product tests; a push to `main` always runs them. Both ChatGPT routines can use matching-revision CI evidence. A proposed fix becomes part of `main` after merge and can be checked against the newly pinned source. [CI workflow](../.github/workflows/ci.yml) · [CI/CD guidelines](../CI_CD_GUIDELINES.md#what-ci-checks-today).
 
 | Peer routine | Handoff visible in the repository |
 | --- | --- |
