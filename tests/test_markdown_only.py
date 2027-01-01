@@ -207,10 +207,11 @@ def _steps(workflow: str) -> dict[str, list[list[str]]]:
 def test_ci_skips_exactly_the_long_test_steps_and_never_a_job() -> None:
     """A skipped matrix job never reports its per-version checks. A condition on the wrong step
     would leave tests out of other pull requests, and a misspelled name would leave the kept
-    tests out of Markdown-only ones. So this names every conditional step of ci.yml and the two
-    events that start it."""
+    tests out of Markdown-only ones. So this lists every conditional step of ci.yml in full,
+    and the two events that start it."""
     workflow = (ROOT / ".github/workflows/ci.yml").read_text(encoding="utf-8")
     assert "\non:\n  push:\n    branches: [main]\n  pull_request:\n\npermissions:\n" in workflow
+    assert "continue-on-error" not in workflow  # it would report a failed test as success
     jobs = _steps(workflow)
     for steps in jobs.values():
         assert steps[0][-1].startswith("fetch-depth: 2 ")
@@ -227,7 +228,7 @@ def test_ci_skips_exactly_the_long_test_steps_and_never_a_job() -> None:
     packages = "--cov=invest_data --cov=invest_mining --cov=invest_evaluation"
     component_tests = "/tmp/venv/bin/python -m pytest -p no:cacheprovider"
     conditional = {
-        job: [step[:3] for step in steps if any(re.match(r"(- )?['\"]?if\b", s) for s in step)]
+        job: [step for step in steps if any(re.match(r"(- )?['\"]?if\b", s) for s in step)]
         for job, steps in jobs.items()
     }
     assert conditional == {
@@ -243,6 +244,13 @@ def test_ci_skips_exactly_the_long_test_steps_and_never_a_job() -> None:
                 "- name: Component and end-to-end tests against the installed wheels",
                 left_out,
                 "working-directory: ${{ runner.temp }}",
+                "run: |",
+                '"$RUNNER_TEMP/venv/bin/python" -m pytest -p no:cacheprovider '
+                '--rootdir "$GITHUB_WORKSPACE" \\',
+                '"$GITHUB_WORKSPACE/data-pipeline/data-preparation/tests" \\',
+                '"$GITHUB_WORKSPACE/data-mining-framework/tests" \\',
+                '"$GITHUB_WORKSPACE/strategy-evaluation/tests" \\',
+                '"$GITHUB_WORKSPACE/tests/test_pipeline.py"',
             ]
         ],
         "independent-install": [
