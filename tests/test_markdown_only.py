@@ -205,9 +205,10 @@ def _steps(workflow: str) -> dict[str, list[list[str]]]:
 
 
 def test_ci_skips_exactly_the_long_test_steps_and_never_a_job() -> None:
-    """A skipped matrix job never reports its per-version checks, and a condition on the wrong
-    step or with a misspelled name would leave tests out of other pull requests, so this names
-    every conditional step of ci.yml and the two events that start it."""
+    """A skipped matrix job never reports its per-version checks. A condition on the wrong step
+    would leave tests out of other pull requests, and a misspelled name would leave the kept
+    tests out of Markdown-only ones. So this names every conditional step of ci.yml and the two
+    events that start it."""
     workflow = (ROOT / ".github/workflows/ci.yml").read_text(encoding="utf-8")
     assert "\non:\n  push:\n    branches: [main]\n  pull_request:\n\npermissions:\n" in workflow
     jobs = _steps(workflow)
@@ -260,10 +261,10 @@ def test_tests_left_out_on_markdown_only_changes_do_not_read_the_docs() -> None:
     """A Markdown-only pull request runs tests/ without test_pipeline.py, so a test that reads
     one of the repository's Markdown files belongs there. Component tests may not look for the
     repository at all; test_pipeline.py may, but not for a .md file. This finds the usual
-    spelling, a path built from ROOT, not every possible one."""
+    spellings, a path built from ROOT or __file__, not every possible one."""
     components = [*ROOT.glob("*/tests/*.py"), *ROOT.glob("*/*/tests/*.py")]
     assert len({path.parent for path in components}) == 3
     found = [path.name for path in components if "__file__" in path.read_text(encoding="utf-8")]
     assert found == []
     pipeline = (ROOT / "tests/test_pipeline.py").read_text(encoding="utf-8")
-    assert re.findall(r"\bROOT\b.*\.md\b", pipeline) == []
+    assert re.findall(r"(?:\bROOT\b|__file__).*\.md\b", pipeline) == []
