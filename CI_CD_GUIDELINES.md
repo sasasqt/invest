@@ -10,7 +10,7 @@ Every pull request and every push to `main` runs:
 |---|---|
 | `checks` (Python 3.11 and 3.13) | `uv sync --frozen`, `ruff format --check`, `ruff check`, `mypy` in strict mode on all three `src/` trees, `scripts/` and the type tests in `tests/type_checks/`, `pytest` with branch coverage, the per-file and total coverage floors (`scripts/check_coverage_floors.py`, floors in `pyproject.toml`), and an offline check of relative Markdown links and heading anchors (`scripts/check_markdown_links.py`) |
 | `tests-windows` (Python 3.11 and 3.13, `windows-latest`) | `uv sync --frozen`, strict `mypy` (which also type-checks the Windows side of platform checks) and `pytest` without coverage, in Git Bash. Formatting, lint, coverage floors and link checks do not depend on the platform and run only in `checks` |
-| `wheels` | Builds all three wheels, installs them into a clean venv, runs each CLI's `--help`, then runs the component tests and the end-to-end test against the installed wheels |
+| `wheels` | Builds all three wheels and their source archives, checks that each carries the license text and metadata (`scripts/check_dist_license.py`), installs the wheels into a clean venv, runs each CLI's `--help`, then runs the component tests and the end-to-end test against the installed wheels |
 | `independent-install` (one per component) | Installs the component into a clean venv with only its declared dependencies and runs its own tests. Also fails if evaluation can import mining. |
 
 A PR is mergeable only when all jobs are green on its latest commit.
@@ -63,7 +63,7 @@ This is a library and research toolkit, so "delivery" means versioned packages a
 
 1. **Versioning.** Each component follows semantic versioning in its own `pyproject.toml`. Bump the minor version for new behavior, the major version for breaking changes to a public API, CLI, or artifact contract, and record the change in a `CHANGELOG.md` entry.
 2. **Tagging.** Release from `main` only, with tags `<package>-v<version>` (for example `invest-evaluation-v0.2.0`).
-3. **Build and verify.** The `wheels` CI job already builds, installs and tests every wheel. A release workflow (not added yet) repeats that for the tagged package with `uv build --package <name>`, then publishes. Use PyPI trusted publishing (OIDC) rather than stored API tokens.
+3. **Build and verify.** The `wheels` CI job already builds every wheel and source archive, checks that each carries the license (`scripts/check_dist_license.py`, which expects the archives of every workspace member), and installs and tests every wheel. A release workflow (not added yet) repeats the build, install and tests for the tagged package with `uv build --package <name>`, then publishes; to run the license check as well, it builds all packages or first gives the check a package option. Use PyPI trusted publishing (OIDC) rather than stored API tokens.
 4. **Operator or contract changes.** If `OPERATOR_VERSION`, `ARTIFACT_VERSION`, or `CONTRACT_VERSION` changes, the release notes must say which saved factors, signals, or bundles need regenerating.
 
 ## Reproducible research runs
