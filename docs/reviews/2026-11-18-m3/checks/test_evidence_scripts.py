@@ -288,30 +288,34 @@ def test_a_missing_input_runs_nothing(script: str, invest: Path, tmp_path: Path)
 
 
 @pytest.mark.parametrize("relative", [True, False])
-def test_a_mutant_is_tested_in_the_copy(relative: bool, invest: Path, tmp_path: Path) -> None:
+@pytest.mark.parametrize(("batch", "mutant"), [("", "M9"), ("2", "M21"), ("3", "M22")])
+def test_a_mutant_is_tested_in_the_copy(
+    batch: str, mutant: str, relative: bool, invest: Path, tmp_path: Path
+) -> None:
     """pytest runs inside the copy, so relative source paths would miss the mutated files."""
-    mutants = runpy.run_path(str(HERE / "mutation/mutants.py"))["MUTANTS"]
-    _, name, old, new, *_ = next(mutant for mutant in mutants if mutant[0] == "M9")
+    mutants = runpy.run_path(str(HERE / f"mutation/mutants{batch}.py"))[f"MUTANTS{batch}"]
+    found = next(entry for entry in mutants if entry[0] == mutant)
+    name, old, new = found[1][0] if batch else found[1:4]
     source = tmp_path / "copy" / name
     source.parent.mkdir(parents=True)
     source.write_text(old, encoding="utf-8")
     (tmp_path / "results").mkdir()
-    # Stands in for pytest: fails when the metrics module on its path is the mutated one.
-    check = (
-        f'#!/bin/sh\ngrep -qF -- "{new.strip()}" "${{PYTHONPATH##*:}}/invest_evaluation/metrics.py"'
-    )
-    (invest / ".venv/bin/python").write_text(f"{check} && exit 1\nexit 0\n", encoding="utf-8")
+    # Stands in for pytest: fails when a file on its module path holds the mutated line.
+    line = tmp_path / "mutated-line"
+    line.write_text(new, encoding="utf-8")
+    fake = f'#!/bin/sh\nIFS=:\ngrep -rqFf "{line}" $PYTHONPATH 2> /dev/null && exit 1\nexit 0\n'
+    (invest / ".venv/bin/python").write_text(fake, encoding="utf-8")
     paths = {
         "INVEST": invest,
         "MUTATION_REPO": tmp_path / "copy",
         "MUTATION_OUT": tmp_path / "results",
     }
     env = {k: os.path.relpath(v, tmp_path) if relative else str(v) for k, v in paths.items()}
-    runner = [sys.executable, str(HERE / "mutation/run_mutants.py")]
+    runner = [sys.executable, str(HERE / f"mutation/run_mutants{batch}.py")]
     assert run([*runner, "M99"], tmp_path, env).returncode != 0
-    assert run([*runner, "M9"], tmp_path, env | {"MUTATION_REPO": env["INVEST"]}).returncode != 0
+    assert run([*runner, mutant], tmp_path, env | {"MUTATION_REPO": env["INVEST"]}).returncode != 0
     assert list((tmp_path / "results").iterdir()) == []
-    done = run([*runner, "M9"], tmp_path, env)
+    done = run([*runner, mutant], tmp_path, env)
     assert json.loads(done.stdout)["verdict"] == "killed by target", done.stderr
     assert source.read_text(encoding="utf-8") == old
 
