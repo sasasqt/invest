@@ -8,6 +8,7 @@ deterministic. Exits non-zero and lists every broken link.
 
 from __future__ import annotations
 
+import os
 import re
 import subprocess
 import sys
@@ -21,10 +22,11 @@ EXTERNAL = ("http://", "https://", "mailto:")
 
 
 def _markdown_files(root: Path) -> list[Path]:
+    # -z: without it git quotes a name with a non-ASCII character, a quote or a backslash.
     out = subprocess.run(
-        ["git", "ls-files", "*.md"], cwd=root, capture_output=True, text=True, check=True
+        ["git", "ls-files", "-z", "*.md"], cwd=root, capture_output=True, check=True
     )
-    return [root / line for line in out.stdout.splitlines() if line]
+    return [root / os.fsdecode(name) for name in out.stdout.split(b"\0") if name]
 
 
 def _lines_outside_code(text: str) -> list[str]:

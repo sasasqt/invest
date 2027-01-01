@@ -41,6 +41,17 @@ def test_check_reports_missing_files_and_anchors(tmp_path):
     ]
 
 
+def test_links_in_a_file_with_a_non_ascii_name_are_checked(tmp_path: Path) -> None:
+    """Git quotes such a name unless asked not to, and the quoted name is no file."""
+    (tmp_path / "Übersicht.md").write_text(
+        "# Ü\n\n[ok](指南.md#part) [gone](missing.md)\n", encoding="utf-8"
+    )
+    (tmp_path / "指南.md").write_text("# Part\n", encoding="utf-8")
+    subprocess.run(["git", "init", "-q"], cwd=tmp_path, check=True)
+    subprocess.run(["git", "add", "."], cwd=tmp_path, check=True)
+    assert mdlinks.check(tmp_path) == ["Übersicht.md: missing.md -> missing file"]
+
+
 def test_repository_links_resolve():
     assert mdlinks.check(ROOT) == []
 
