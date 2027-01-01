@@ -204,6 +204,33 @@ def _steps(workflow: str) -> dict[str, list[list[str]]]:
     return jobs
 
 
+def test_ci_reports_exactly_the_checks_that_main_requires() -> None:
+    """The ruleset on main names each required check: the job, with its matrix value if it has
+    one, such as `checks (3.13)`. One that no longer reports would block every merge, so a job
+    or matrix value changes here only together with the ruleset."""
+    workflow = (ROOT / ".github/workflows/ci.yml").read_text(encoding="utf-8")
+    jobs = re.split(r"^  ([\w-]+):\n", workflow.split("\njobs:\n")[1], flags=re.M)[1:]
+    strategies: dict[str, list[str]] = {}
+    for job, text in zip(jobs[::2], jobs[1::2], strict=True):
+        assert not re.search(r"^    ['\"]?name\b", text, re.M), f"{job} reports another name"
+        block = re.search(r"^    strategy:\n((?:      .*\n)+)", text, re.M)
+        strategies[job] = [line.strip() for line in block[1].splitlines()] if block else []
+    pythons = ["fail-fast: false", "matrix:", 'python: ["3.11", "3.13"]']
+    components = ["data-pipeline/data-preparation", "data-mining-framework", "strategy-evaluation"]
+    assert strategies == {
+        "checks": pythons,
+        "tests-windows": pythons,
+        "wheels": [],
+        "independent-install": [
+            "fail-fast: false",
+            "matrix:",
+            "component:",
+            *(f"- {component}" for component in components),
+        ],
+    }
+    assert workflow.count("python-version: ${{ matrix.python }}\n") == 2
+
+
 def test_ci_skips_exactly_the_long_test_steps_and_never_a_job() -> None:
     """A skipped matrix job never reports its per-version checks. A condition on the wrong step
     would leave tests out of other pull requests, and a misspelled name would leave the kept
