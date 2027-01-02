@@ -96,6 +96,13 @@ LATER_VERSIONS = (
     "([#72](https://github.com/sasasqt/invest/pull/72)) and this rule, keep that choice for "
     "whoever uses them."
 )
+VERSION_HISTORY = (
+    " Added in [#72](https://github.com/sasasqt/invest/pull/72) as version 3 "
+    '"or any later version"; the archive check and the section 6 summary came from '
+    "[#81](https://github.com/sasasqt/invest/pull/81); version 3 with a proxy for later "
+    "versions, the file headers and the section 7(b) term came from "
+    "[#88](https://github.com/sasasqt/invest/pull/88).\n"
+)
 README_TERMS = (
     "under the terms of the GNU Affero General Public License as published by the Free Software "
     f"Foundation, version 3 of the License (SPDX: `{LICENSE_EXPRESSION}`). It is distributed",
@@ -115,10 +122,11 @@ def test_readme_license_section_states_the_term(term: str) -> None:
 
 
 def test_readme_says_nothing_else_about_later_versions() -> None:
-    lines = _readme_license_section().splitlines()
-    about = [line for line in lines if re.search("accept|(later|future|any) version", line)]
-    assert about[:-1] == [LATER_VERSIONS]
-    assert about[-1].startswith("**Code and history:**")
+    rest = _readme_license_section() + "\n"
+    for text in (f"{LATER_VERSIONS}\n", VERSION_HISTORY):
+        assert rest.count(text) == 1
+        rest = rest.replace(text, "")
+    assert re.findall("accept|(?:later|future|any) version", rest, re.IGNORECASE) == []
 
 
 def test_file_header_carries_the_line_the_readme_term_protects() -> None:
