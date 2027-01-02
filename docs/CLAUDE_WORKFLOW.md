@@ -137,7 +137,7 @@ flowchart TD
   S7b --> S8["Final overlap check, push,<br/>open the PR, assign the user"]
   S8 -- "nothing left to do" --> RD["PR ready for review"]
   S8 -- "waits on the user's decision,<br/>or a check still fails" --> HD["Held draft"]
-  S8 -- "review not finished" --> UD["Unfinished draft: the next run<br/>goes on with it before new work"]
+  S8 -- "only the review is not finished" --> UD["Unfinished draft: the next run<br/>goes on with it before new work"]
   RD --> T2["Typing work: types only,<br/>in the one typing PR"]
   HD --> T2
   UD --> T2
