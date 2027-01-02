@@ -8,6 +8,7 @@ import time
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent))
+from applied import applied
 from mutants import MUTANTS
 
 R = Path(__file__).resolve().parent.parent
@@ -32,12 +33,15 @@ env["PATH"] = f"{INVEST}/.venv/bin:" + env["PATH"]
 only = set(sys.argv[1:])
 if unknown := only - {mutant[0] for mutant in MUTANTS}:
     sys.exit(f"no such mutant: {sorted(unknown)}")
-# Changed on 2027-01-01 (INV-PR61-002): MUTATION_OUT is required and checked before the run.
+# Changed on 2027-01-01 and 2027-01-02 (INV-PR61-002): MUTATION_OUT is required, and the
+# results file is made before the run, so a second run with the same name stops here.
 target_file = Path(os.environ["MUTATION_OUT"]) / (
     "results_" + ("_".join(sorted(only)) if only else "all") + ".json"
 )
-if target_file.exists() or not target_file.parent.is_dir():
-    sys.exit(f"{target_file} exists or its folder does not: nothing was run")
+try:
+    results_file = target_file.open("x")
+except OSError as error:
+    sys.exit(f"{error}: nothing was run")
 results = []
 
 
@@ -56,11 +60,7 @@ def run(tests):
 for mid, rel, old, new, target, wider in MUTANTS:
     if only and mid not in only:
         continue
-    f = REPO / rel
-    src = f.read_text(encoding="utf-8")
-    assert src.count(old) == 1, (mid, src.count(old))
-    f.write_text(src.replace(old, new), encoding="utf-8")
-    try:
+    with applied(REPO, [(rel, old, new)]):
         rc, dt, out = run(target)
         rec = {
             "id": mid,
@@ -89,9 +89,7 @@ for mid, rel, old, new, target, wider in MUTANTS:
             )
         else:
             rec["verdict"] = f"target error rc {rc}"
-    finally:
-        f.write_text(src, encoding="utf-8")
     print(json.dumps(rec), flush=True)
     results.append(rec)
-with target_file.open("x") as saved:
-    json.dump(results, saved, indent=1)
+with results_file:
+    json.dump(results, results_file, indent=1)

@@ -4,7 +4,8 @@
 set -euo pipefail
 : "${OUT:?set OUT to a scratch folder}" "${INVEST:?set INVEST to an invest checkout at eb64ad8}"
 # Changed on 2026-12-31 and 2027-01-01 (INV-PR61-002): both folders are resolved to absolute
-# paths before the cd below, and the results go to a folder that must not exist yet.
+# paths before the cd below, and the results go to a folder that must not exist yet. Since
+# 2027-01-02 (INV-PR61-DOC-13) Python gets every path as an argument, never inside its code.
 R=$(CDPATH='' cd -- "$OUT" && pwd -P)
 INVEST=$(CDPATH='' cd -- "$INVEST" && pwd -P)
 B=$INVEST/.venv/bin
@@ -38,10 +39,14 @@ print("expected: a refusal, or frequency matching the data (not '1d' for weekly 
 PY
 # Downstream (known consumer side BH-2026-11-17-2 / BH-2026-11-18-1): the "1d" weekly bundle runs end to end.
 cd "$W"
-python3 -c "
-import json;c=json.load(open('$INVEST/strategy-evaluation/examples/quantile_long_short.json'));c['execution']['min_price']=0.0;json.dump(c,open('cfg0.json','w'))"
+"$B"/python - "$INVEST/strategy-evaluation/examples/quantile_long_short.json" <<'PY'
+import json, sys
+c = json.load(open(sys.argv[1])); c["execution"]["min_price"] = 0.0; json.dump(c, open("cfg0.json", "x"))
+PY
 "$B"/invest-mine freeze --expr "close / delay(close, 1) - 1" --horizon 1 --orientation -1 --out f.json > /dev/null
 "$B"/invest-mine export --data weekly --factor f.json --out sig > /dev/null
 "$B"/invest-eval run --data weekly --signals sig --config cfg0.json --out ev --no-scenarios
-python3 -c "
-import json;print('annualization used:', json.load(open('ev/config.json'))['annualization'], '| signals horizon_days:', json.load(open('sig/manifest.json'))['metadata']['horizon_days'], '(one bar = 7 calendar days)')"
+"$B"/python - <<'PY'
+import json
+print("annualization used:", json.load(open("ev/config.json"))["annualization"], "| signals horizon_days:", json.load(open("sig/manifest.json"))["metadata"]["horizon_days"], "(one bar = 7 calendar days)")
+PY

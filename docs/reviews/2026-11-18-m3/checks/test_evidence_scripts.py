@@ -1,4 +1,4 @@
-"""Checks of the evidence scripts themselves (ChatGPT reviews of #61, 2026-12-31 and 2027-01-01).
+"""Checks of the evidence scripts themselves (ChatGPT reviews of #61, 2026-12-31 to 2027-01-02).
 
 Run from a checkout with the packages installed; CI does not collect this folder:
 `uv run pytest docs/reviews/2026-11-18-m3/checks`. The command-line tools are replaced by
@@ -12,44 +12,60 @@ import runpy
 import shutil
 import subprocess
 import sys
+from collections.abc import Callable, Iterable
+from contextlib import AbstractContextManager
 from pathlib import Path
 
 import pandas as pd
 import pytest
 
-from invest_data.schemas import publish_signals, read_signals
-from invest_data.sources import SyntheticConfig, synthetic_market
+from invest_data.schemas import publish_market_bars, publish_signals, read_signals
+from invest_data.sources import SYNTHETIC_METADATA, SyntheticConfig, synthetic_market
 from invest_data.testing import write_fake_snapshot
 
 HERE = Path(__file__).resolve().parent.parent
 SCRIPTS = sorted(HERE.rglob("*.sh"))
 CUT = "2024-01-19"
+Applied = Callable[[Path, Iterable[tuple[str, str, str]]], AbstractContextManager[None]]
 
 pytestmark = pytest.mark.skipif(os.name == "nt", reason="the evidence scripts are bash scripts")
 
 # The command-line tools, replaced: each call is logged, and `--out` gets what the scripts read.
+# Only `import-csv` is the real one, because a script reads the published bars back.
 STUB = """#!{python}
-import json, pathlib, sys
+import json, pathlib, subprocess, sys
 here, args = pathlib.Path(sys.argv[0]), sys.argv[1:]
 value = lambda name: args[args.index(name) + 1] if name in args else None
 with (here.parent / "calls.log").open("a") as log:
     print(here.name, *args, file=log)
-if value("--out"):
+if args[:2] == ["ledger", "reserve"]:
+    pathlib.Path(value("--ledger")).write_text(json.dumps({{"kind": "reserve"}}))
+elif args[0] == "import-csv":
+    sys.exit(subprocess.call([pathlib.Path(sys.executable).parent / here.name, *args]))
+elif value("--out"):
     out = pathlib.Path(value("--out"))
     out.mkdir(parents=True)
     n = int(value("--n-trials") or 47)
     dump = lambda name, value: (out / name).write_text(json.dumps(value))
     market = pathlib.Path(value("--data") or "none").name
-    dump("config.json", {{}})
+    dump("config.json", {{
+        "annualization": 252,
+        "strategy": {{"rebalance_every": 5}},
+        "execution": {{"delay": 0}},
+    }})
+    evidence = {{"confirmation_use": "stub", "status": "stub", "test_outcome": "stub"}}
     dump("manifest.json", {{
-        "metadata": {{"n_trials": n}},
+        "metadata": {{"n_trials": n, "horizon_days": 1, "factor_evidence": evidence}},
+        "provenance": {{"market_dataset_id": market}},
         "signals": {{"sha256": value("--signals")}},
         "market_dataset": {{"id": market, "sha256": market}},
         "warnings": [],
     }})
     dump("statistics.json", {{"deflated_sharpe": {{"n_trials": n, "dsr": 1 / n}}}})
     check = {{"name": "deflated_sharpe", "status": "pass" if n == 1 else "fail"}}
-    dump("verdict.json", {{"portfolio": {{"checks": [check], "status": "stub", "reasons": []}}}})
+    portfolio = {{"checks": [check], "status": "stub", "reasons": []}}
+    dump("verdict.json", {{"portfolio": portfolio, "factor": {{"horizon_days": 1}}}})
+    (out / "report.md").write_text("stub")
     print(json.dumps({{"cagr": 0.1, "sharpe": 1.0, "factor_status": "stub"}}))
 """
 PYTHON = """#!/bin/sh
@@ -69,7 +85,7 @@ def run(
 @pytest.fixture
 def invest(tmp_path: Path) -> Path:
     """A stand-in checkout whose tools only log their calls and write small files."""
-    root = tmp_path / "in vest"
+    root = tmp_path / "it's in $vest"
     tools = root / ".venv" / "bin"
     tools.mkdir(parents=True)
     for name, text in (("invest-mine", STUB), ("invest-data", STUB), ("invest-eval", STUB)):
@@ -117,7 +133,7 @@ WRITES: dict[str, tuple[list[str], str]] = {
     "handoffs/ntrials_lowered.sh": ([], "r1/out"),
     "handoffs/r1_import_frequency.sh": ([], "work/import_freq"),
     "handoffs/r1_matching_market_control.sh": ([], "work/control"),
-    "handoffs/r1_signals_market_and_horizon.sh": ([], "work/x_eval_on8"),
+    "handoffs/r1_signals_market_and_horizon.sh": ([], "work/wrong_market"),
     "research/ledger/ledger_labels.sh": ([], "ledger/labels"),
     "research/ledger/ledger_paths.sh": ([], "ledger/work"),
     "research/perturb/run_cli.sh": (["syn", "outO"], "outO"),
@@ -135,6 +151,14 @@ def make_scratch(path: Path) -> Path:
         (path / "work" / name / "manifest.json").write_text(
             json.dumps({"content_sha256": name, "dataset_id": name}), encoding="utf-8"
         )
+    manifest = path / "work/sig7/manifest.json"
+    made = {"provenance": {"market_dataset_id": "syn7"}, "metadata": {"horizon_days": 1}}
+    manifest.write_text(json.dumps(made), encoding="utf-8")
+    shutil.rmtree(path / "work/syn7")
+    weeks = synthetic_market(SyntheticConfig(n_instruments=2, n_days=15, seed=1))
+    publish_market_bars(
+        weeks, path / "work/syn7", dataset_id="syn7", metadata=dict(SYNTHETIC_METADATA)
+    )
     for name in ("market", "universe", "fundamentals", "search/factors"):
         (path / "syn" / name).mkdir(parents=True)
     (path / "syn/search/factors/f_f4031d273d5d.json").write_text("{}", encoding="utf-8")
@@ -181,14 +205,49 @@ def test_earlier_output_is_kept(script: str, invest: Path, tmp_path: Path) -> No
     assert calls(invest) != [] and (scratch / folder).is_dir()
 
 
-@pytest.mark.parametrize("name", ["x_eval_on8.stdout", "x_eval_on8.stderr"])
-def test_an_earlier_log_is_kept(name: str, invest: Path, tmp_path: Path) -> None:
+@pytest.mark.parametrize("script", WRITES)
+def test_every_script_finishes_below_awkward_folders(
+    script: str, invest: Path, tmp_path: Path
+) -> None:
+    """A folder name may hold anything: it reaches Python as an argument, not inside its code."""
+    scratch = make_scratch(tmp_path / """it's "an" $OUT""")
+    args, _ = WRITES[script]
+    done = run(["bash", str(HERE / script), *args], scratch, settings(invest, scratch))
+    assert (done.returncode, "Error" in done.stderr) == (0, False), done.stderr
+
+
+# Starts a second run of the same script just before the first command that runs a tool. Bash
+# calls it before that command's redirections open their files.
+OVERLAP = """
+unset BASH_ENV
+second() {
+  case "$BASH_COMMAND" in
+    "[["* | "for "*) return 0 ;;
+    *'$B'* | "PATH="*) ;;
+    *) return 0 ;;
+  esac
+  trap - DEBUG
+  local code=0
+  bash "$0" "$@" < /dev/null > "$SECOND" 2>&1 || code=$?
+  echo "second run: exit $code" >> "$SECOND"
+}
+trap 'second "$@"' DEBUG
+"""
+
+
+@pytest.mark.parametrize("script", WRITES)
+def test_of_two_overlapping_runs_one_stops(script: str, invest: Path, tmp_path: Path) -> None:
     scratch = make_scratch(tmp_path / "out put")
-    (scratch / "work" / name).write_text("mine", encoding="utf-8")
-    script = HERE / "handoffs/r1_signals_market_and_horizon.sh"
-    done = run(["bash", str(script)], scratch, settings(invest, scratch))
-    assert done.returncode != 0 and calls(invest) == []
-    assert (scratch / "work" / name).read_text(encoding="utf-8") == "mine"
+    args, _ = WRITES[script]
+    hook, second = tmp_path / "overlap.bash", tmp_path / "second.txt"
+    hook.write_text(OVERLAP, encoding="utf-8")
+    env = settings(invest, scratch) | {"BASH_ENV": str(hook), "SECOND": str(second)}
+    done = run(["bash", str(HERE / script), *args], scratch, env)
+    assert done.returncode == 0, done.stderr
+    told = second.read_text(encoding="utf-8")
+    assert "is not a new folder" in told and told.endswith("second run: exit 1\n")
+    if script == "handoffs/r1_signals_market_and_horizon.sh":
+        assert "factor_status" in (scratch / "work/wrong_market/eval.stdout").read_text()
 
 
 @pytest.mark.parametrize(
@@ -320,6 +379,135 @@ def test_a_mutant_is_tested_in_the_copy(
     assert source.read_text(encoding="utf-8") == old
 
 
+def test_a_second_mutant_run_with_the_same_results_file_stops(invest: Path, tmp_path: Path) -> None:
+    mutants = runpy.run_path(str(HERE / "mutation/mutants.py"))["MUTANTS"]
+    _, name, old, *_ = next(entry for entry in mutants if entry[0] == "M9")
+    source = tmp_path / "copy" / name
+    source.parent.mkdir(parents=True)
+    source.write_text(old, encoding="utf-8")
+    (tmp_path / "results").mkdir()
+    env = {
+        "INVEST": str(invest),
+        "MUTATION_REPO": str(tmp_path / "copy"),
+        "MUTATION_OUT": str(tmp_path / "results"),
+    }
+    runner = f'"{sys.executable}" "{HERE / "mutation/run_mutants.py"}" M9'
+    # Stands in for pytest: starts a second run while the first one tests its mutant.
+    fake = (
+        f'#!/bin/sh\n{runner} > "{tmp_path}/second" 2>&1\necho "exit $?" >> "{tmp_path}/second"\n'
+    )
+    (invest / ".venv/bin/python").write_text(fake, encoding="utf-8")
+    done = run([sys.executable, str(HERE / "mutation/run_mutants.py"), "M9"], tmp_path, env)
+    assert done.returncode == 0, done.stderr
+    told = (tmp_path / "second").read_text(encoding="utf-8")
+    assert "nothing was run" in told and told.splitlines()[-1] == "exit 1"
+    assert source.read_text(encoding="utf-8") == old
+
+
+@pytest.fixture
+def applied(monkeypatch: pytest.MonkeyPatch) -> Applied:
+    found: Applied = runpy.run_path(str(HERE / "mutation/applied.py"))["applied"]
+    return found
+
+
+EDITS = [("a.py", "one", "1"), ("b.py", "two", "2"), ("a.py", "three", "3")]
+
+
+def two_files(tmp_path: Path) -> dict[str, bytes | None]:
+    (tmp_path / "a.py").write_bytes(b"one\r\nthree\n")
+    (tmp_path / "b.py").write_bytes(b"two\n")
+    return tree(tmp_path)
+
+
+def test_edits_are_made_and_taken_out_again(applied: Applied, tmp_path: Path) -> None:
+    before = two_files(tmp_path)
+    with applied(tmp_path, EDITS):
+        assert tree(tmp_path) == {"a.py": b"1\r\n3\n", "b.py": b"2\n"}
+    assert tree(tmp_path) == before
+    with pytest.raises(RuntimeError, match="the test run"), applied(tmp_path, EDITS):
+        raise RuntimeError("the test run")
+    assert tree(tmp_path) == before
+
+
+@pytest.mark.parametrize("original", ["missing", "twice"])
+def test_no_file_is_changed_when_a_later_edit_does_not_fit(
+    original: str, applied: Applied, tmp_path: Path
+) -> None:
+    two_files(tmp_path)
+    (tmp_path / "b.py").write_bytes(b"" if original == "missing" else b"two two")
+    before = tree(tmp_path)
+    with pytest.raises(ValueError, match=r"b\.py holds"), applied(tmp_path, EDITS):
+        pytest.fail("the mutant would be tested with one edit missing")
+    assert tree(tmp_path) == before
+
+
+@pytest.mark.parametrize("partly", [False, True])
+def test_files_are_put_back_when_a_later_write_fails(
+    partly: bool, applied: Applied, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    before = two_files(tmp_path)
+    write = Path.write_bytes
+
+    def refuse_the_second(path: Path, data: bytes) -> int:
+        if path.name == "b.py" and data == b"2\n":
+            if partly:
+                write(path, b"")
+            raise OSError("no space left")
+        return write(path, data)
+
+    monkeypatch.setattr(Path, "write_bytes", refuse_the_second)
+    with pytest.raises(OSError, match="no space left"), applied(tmp_path, EDITS):
+        pytest.fail("the mutant would be tested with one edit missing")
+    assert tree(tmp_path) == before
+
+
+def test_a_mutant_with_two_edits_is_put_back_when_the_second_does_not_fit(
+    invest: Path, tmp_path: Path
+) -> None:
+    """The same through the runner, with M18, the mutant that changes two files."""
+    mutants = runpy.run_path(str(HERE / "mutation/mutants2.py"))["MUTANTS2"]
+    edits = next(entry for entry in mutants if entry[0] == "M18")[1]
+    assert len({name for name, _, _ in edits}) == 2
+    for (name, _, _), text in zip(edits, (edits[0][1], "something else"), strict=True):
+        (tmp_path / "copy" / name).parent.mkdir(parents=True)
+        (tmp_path / "copy" / name).write_text(text, encoding="utf-8")
+    (tmp_path / "results").mkdir()
+    before = tree(tmp_path / "copy")
+    env = {
+        "INVEST": str(invest),
+        "MUTATION_REPO": str(tmp_path / "copy"),
+        "MUTATION_OUT": str(tmp_path / "results"),
+    }
+    done = run([sys.executable, str(HERE / "mutation/run_mutants2.py"), "M18"], tmp_path, env)
+    assert done.returncode != 0 and calls(invest) == []
+    assert tree(tmp_path / "copy") == before
+
+
+def test_two_runs_on_one_copy_take_turns(applied: Applied, invest: Path, tmp_path: Path) -> None:
+    mutants = runpy.run_path(str(HERE / "mutation/mutants.py"))["MUTANTS"]
+    _, name, old, *_ = next(entry for entry in mutants if entry[0] == "M9")
+    source = tmp_path / "copy" / name
+    source.parent.mkdir(parents=True)
+    source.write_text(old, encoding="utf-8")
+    (tmp_path / "results").mkdir()
+    env = {
+        "PATH": os.environ["PATH"],
+        "INVEST": str(invest),
+        "MUTATION_REPO": str(tmp_path / "copy"),
+        "MUTATION_OUT": str(tmp_path / "results"),
+    }
+    (invest / ".venv/bin/python").write_text("#!/bin/sh\nexit 1\n", encoding="utf-8")
+    command = [sys.executable, str(HERE / "mutation/run_mutants.py"), "M9"]
+    with applied(tmp_path / "copy", [(name, old, old + " ")]):
+        other = subprocess.Popen(command, env=env, stdout=subprocess.PIPE, text=True)
+        with pytest.raises(subprocess.TimeoutExpired):
+            other.wait(timeout=1.5)
+        assert source.read_text(encoding="utf-8") == old + " "
+    told, _ = other.communicate(timeout=30)
+    assert json.loads(told)["verdict"] == "killed by target"
+    assert source.read_text(encoding="utf-8") == old
+
+
 def test_the_python_scripts_keep_earlier_files(tmp_path: Path) -> None:
     (tmp_path / "out").mkdir()
     for name in ("out/weekly.csv", "out/config.json", "results_M9.json", "keep.txt"):
@@ -340,13 +528,13 @@ def test_the_python_scripts_keep_earlier_files(tmp_path: Path) -> None:
 
 def test_no_python_script_opens_a_file_it_could_overwrite() -> None:
     writes = re.compile(r"write_text\(|write_bytes\(|[\"']w[bt]?[\"']\)|to_csv\((?!.*mode=\"x\")")
-    allowed = {"run_mutants.py", "run_mutants2.py", "run_mutants3.py", "run_decisions_probe.py"}
+    allowed = {"applied.py", "run_decisions_probe.py"}
     found = {
         path.name
         for path in HERE.rglob("*.py")
         if path.parent.name != "checks" and writes.search(path.read_text(encoding="utf-8"))
     }
-    assert found <= allowed  # those four edit source files in a copy of the checkout only
+    assert found <= allowed  # those two edit source files in a copy of the checkout only
 
 
 @pytest.mark.parametrize("out", ["", None, "missing"])
@@ -356,6 +544,38 @@ def test_the_mutant_copies_need_a_scratch_folder(out: str | None, tmp_path: Path
     done = run([sys.executable, str(script)], tmp_path, env)
     assert done.returncode != 0
     assert not list(tmp_path.iterdir())
+
+
+# --- What two of the probes observe ---
+
+
+def test_the_scale_probe_sees_a_change_in_the_other_scores_only() -> None:
+    probe = runpy.run_path(str(HERE / "handoffs/r1_scale_invariance_probe.py"))
+    bars = synthetic_market(SyntheticConfig(n_instruments=8, n_days=60, seed=4))
+    before = sorted(bars["date"].unique())[50]
+    pair = probe["panels"](bars, before)
+    own = probe["SYMBOL"]
+
+    def changed(text: str) -> tuple[int, int, int]:
+        """Scores of the rescaled stock, how many of them change, and how many of the others'."""
+        t = probe["compare"](text, pair, before)
+        return int(t["scores"][own]), int(t["changed"][own]), int(t["changed"].drop(own).sum())
+
+    # A level, which the mining check refuses: the stock stays below the mean when its price
+    # falls, and the falling mean moves another stock from below it to above it.
+    assert changed("sign(cs_demean(close))") == (50, 0, 97)
+    assert changed("close / delay(close, 5) - 1") == (45, 0, 0)
+    assert changed("ts_mean(close, 250) / close") == (0, 0, 0)
+
+
+def test_a_settlement_on_another_basis_gives_a_wrong_gain() -> None:
+    script = HERE / "handoffs/settlement_basis.py"
+    done = run([sys.executable, str(script)], HERE)
+    assert done.stdout == (HERE / "handoffs/out/repeat/settlement_basis.txt").read_text()
+    assert [line.split("P&L ")[1] for line in done.stdout.splitlines()] == [
+        "0 (right: 0), benchmark on the day +0%",
+        "1000000 (right: 0), benchmark on the day +100%",
+    ]
 
 
 # --- replay_snapshot.sh: no download, whatever the folder holds ---
