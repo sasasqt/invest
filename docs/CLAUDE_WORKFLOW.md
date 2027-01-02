@@ -112,7 +112,7 @@ A GPT objection to a hunt row (a "disagree" in GPT's `cross-check.md`, or a drop
 
 ## Bug fix (daily)
 
-Turns open ledger rows into pull requests: one coherent group per pull request, every fix proven by a check that fails before it and passes after it, reviewed with the [review ladder](#review-ladder) (docs-only pull requests with a lighter review), and left for the user to merge, except the one pull request per run that the gated merge below may merge during its trial. It reads the open rows of the hunt ledger (`BH-`, `BF-`, the repo audit's `RA-` defect rows and older prefixes) and the open or plausible rows of the docs-audit ledger whose Area is `repo`, and it takes up the repo audit's open handoffs to it (`audits/claude/handoffs.md` on `claude/repo-audits`).
+Turns open ledger rows into pull requests: one coherent group per pull request, every fix proven by a check that fails before it and passes after it, reviewed with the [review ladder](#review-ladder) (docs-only pull requests with a lighter review), and left for the user to merge, except the one pull request per run that the gated merge below may merge during its trial. It reads the open rows of the hunt ledger (`BH-`, `BF-`, the repo audit's `RA-` defect rows and older prefixes) and the open or plausible rows of the docs-audit ledger whose Area is `repo`, and it takes up the repo audit's open handoffs to it (`audits/claude/handoffs.md` on `claude/repo-audits`); a pull request that fixes one of these always waits for the user's merge.
 
 ```mermaid
 flowchart TD
@@ -131,12 +131,14 @@ flowchart TD
   S7 --> RE{"Did the review finish?"}
   RE -- yes --> S6b["The checks again,<br/>on the final code"]
   S6b --> S7b["Reviewer 2 checks every judgment call"]
+  S6b -- "a defect above low" --> S7
+  S7b -- "a verdict to fix" --> S7
   RE -- "no: a limit on helpers<br/>or usage stopped it" --> S7b
   S7b --> S8["Final overlap check, push,<br/>open the PR, assign the user"]
   S8 --> ST{"What is left to do?"}
   ST -- "nothing" --> RD["PR ready for review"]
   ST -- "the user's decision,<br/>or a check that still fails" --> HD["Held draft"]
-  ST -- "the rest of the review" --> UD["Unfinished draft: the next run<br/>goes on with it in its first step"]
+  ST -- "the rest of the review" --> UD["Unfinished draft: the next run<br/>goes on with it before new work"]
   RD --> T2["Typing work: types only,<br/>in the one typing PR"]
   HD --> T2
   UD --> T2
@@ -145,7 +147,7 @@ flowchart TD
 ```
 
 - **Merges only through the gate.** During the trial (up to `trial_ends` in [`.github/auto-merge.json`](../.github/auto-merge.json)), a scheduled run may squash-merge at most one of its own pull requests, before it pushes anything, and only one that the previous run's report announced at least `veto_hours` earlier with the same head and `main`. It merges only a pull request that its merge tool, `merge_gates.py` in the project library, passes: the pull request is ready and of a kind that `kinds` lists, every required check is green on that exact head, the head contains `main`, two clean ChatGPT rounds from separate nightly passes are bound to that head and `main`, its own `## Review` section, those two rounds and every newer ChatGPT round or status refresh on that head and `main` show no open finding (an older round with an open finding does not block for good: once the finding is withdrawn or verified as fixed, two clean rounds dated after that round count), every ledger row it fixes, or names anywhere outside its `## Found, not fixed` and `## Skipped` sections, is rated low or medium, no question to the user names it, every design choice it makes is recorded as decided, reviewer 2 has no disagreement that was not adopted, it was never a held draft, it touches no guideline, rule, CI, dependency or merge-config file, and the user's ruleset on `main` is in place. It merges only pull requests that a run with the gate recorded when it opened them, so its pull requests opened before that (such as #63 and #73) always wait for the user. To stop an announced pull request, add a label named `hold` to it (the repository has no such label yet, so create it once under Labels) or convert it to a draft before the next run (04:00 Berlin). After a merge it checks `main`'s CI: a red result, or a merge it cannot confirm, pauses merging until the user lifts the pause in the routine's thread, and while that CI is pending or cannot be read, nothing else merges. Otherwise it never merges, pushes to `main`, approves, enables auto-merge, or closes or reopens a pull request, and never force-pushes; it brings `main` into a branch with a merge commit.
-- **Limits.** At most one new fix pull request and one new docs-only pull request per run, and none while five or more of its own pull requests are open. Three kinds never count toward the five: the one **coverage** pull request, which only adds tests and gets the run's work once the five are reached; the one **typing** pull request, to which every run adds missing types to code on `main` without changing behavior; and **held drafts**, fixes that wait on the user's decision or whose checks still fail, opened as drafts with the question in the description and marked ready only after the user answers in the routine's thread (one whose checks still fail is marked ready once a later run fixes them). A new **unfinished draft**, whose review ladder or cut-off run carries over to a later night, does not count either, but while it is open the routine opens no other pull request of its kind. The coverage and typing pull requests stop growing at about 400 changed lines until they merge (the coverage pull request also through the merge gate during the trial, the typing pull request only by the user). It installs nothing and makes no structural change beyond the fix: those go under "Decisions needed" in its report.
+- **Limits.** At most one new fix pull request and one new docs-only pull request per run, and none while five or more of its own pull requests are open. Three kinds never count toward the five: the one **coverage** pull request, which only adds tests and gets the run's work once the five are reached; the one **typing** pull request, to which every run adds missing types to code on `main` without changing behavior; and **held drafts**, fixes that wait on the user's decision or whose checks still fail, opened as drafts with the question in the description and marked ready only after the user answers in the routine's thread (one whose checks still fail is marked ready once a later run fixes them). A new **unfinished draft**, whose review ladder or cut-off run carries over to a later night, does not count either, but while it is open the routine opens no other pull request of its kind. Docs-only edits whose review finds no free helper are not pushed; they wait for the next run. The coverage and typing pull requests stop growing at about 400 changed lines until they merge (the coverage pull request also through the merge gate during the trial, the typing pull request only by the user). It installs nothing and makes no structural change beyond the fix: those go under "Decisions needed" in its report.
 - **Overlap filter.** A group is blocked when any line its bugs cite or its fix would change is in the same file as, and within 10 lines of, a line an open pull request changes, or when an open pull request claims one of its bugs. `README.md`, `ROADMAP.md` and `TODO.md` are exempt, except for a docs finding's own lines, and the typing pull request blocks no bug group.
 - **Related and unrelated bugs.** A bug the fix or its tests need counts as related and is fixed in the same pull request, in its own commit with its own failing check. Unrelated bugs found while fixing get a `BF-<date>-<n>` row in the hunt ledger, a `REVIEW-xx` item in `TODO.md` and a "Found, not fixed" line in the pull request ([author steps](../GIT_GUIDELINES.md#before-marking-ready), step 6); an unrelated high-severity bug makes the pull request a held draft that asks the user.
 - **Docs findings.** A docs finding rides in the bug pull request when that pull request edits its lines or changes the behavior it describes; the others go into one docs-only pull request. In the docs-audit ledger it changes only the Status and Resolved by cells of the rows it fixed.
@@ -183,7 +185,7 @@ flowchart TD
 A weekly look back over the project's lessons log, so that a lesson ends as a change in the right file and not only as a row. Each run reads the whole log and, from every routine report since its last run, the sections on lessons, open decisions and health. It then:
 
 1. notes on an open lesson's row when its cause came back;
-2. checks that each fix recorded as applied is still in the file its row names, and reopens the row when the fix is gone;
+2. checks that each fix recorded as applied is still in the file its row names, reopens the row when the fix is gone, and only counts the rows whose place it cannot read;
 3. gives every open lesson a target: the one file, skill, tool or rule its fix belongs in;
 4. lists the loops that did not close, such as a routine without a report, a report without its lessons section, or a handoff without a verdict after 14 days;
 5. proposes in at most ten lines which files to change next.
@@ -287,7 +289,7 @@ flowchart TD
   R --> S["Author steps 2 to 8, with the<br/>end-to-end run on the final code"]
   S --> E{"What did these steps find?"}
   E -- "nothing open, and<br/>every step is done" --> RR["Mark ready for review"]
-  E -- "a low defect: fix it<br/>with its check" --> S
+  E -- "a related low defect: fix it with its check;<br/>an unrelated bug below high: record it in TODO" --> S
   E -- "a related defect above low:<br/>it counts as this round's finding" --> C
   E -- "an unrelated<br/>high-severity bug" --> Q["Keep the pull request a draft;<br/>go on only after the requester answers"]
   C -- "no, before round 13" --> D["Next round, 8 to 13"]
