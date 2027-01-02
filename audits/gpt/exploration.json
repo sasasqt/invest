@@ -1,20 +1,20 @@
 {
-  "run_id": "2027-01-01-engineering",
+  "run_id": "2027-01-02-performance",
   "planned_percent": {
     "exploitation": 70,
     "exploration": 30
   },
   "actual_primary_unique_lines": {
-    "exploitation": 164,
-    "exploration": 77
+    "exploitation": 171,
+    "exploration": 86
   },
   "new_verified_distinct_root_causes": {
-    "exploitation": 0,
+    "exploitation": 1,
     "exploration": 0
   },
-  "evidence_scope": "Four comparable engineering visits. An established ledger transport root advances without new root credit.",
+  "evidence_scope": "Comparable performance visits only. The repeated-member comparator has one distinct root; newer evidence for the same root will not add yield.",
   "pooled_rates_per_1000_lines": {
-    "exploitation": 2.4301336573511545,
+    "exploitation": 2.770083102493075,
     "exploration": 0.0
   },
   "runs": 2,
@@ -867,25 +867,26 @@
   ],
   "helper_overlap": 1165,
   "selection": {
-    "seed_sha256": "56bb7ffbcf7166a971665f1e429da08dc802e469ea42971499c7702a53ca285e",
+    "seed_sha256": "0f379f8bb4eed7dff00854a166dfd91ccab6459c7c0e13ac757249c5700b3a9c",
     "eligible": [
-      "data-mining-framework/tests/test_coverage_mining.py",
-      "tests/test_check_coverage_floors.py"
+      "data-mining-framework/tests/test_reporting.py",
+      "strategy-evaluation/tests/test_config.py"
     ],
-    "draw": "data-mining-framework/tests/test_coverage_mining.py",
+    "draw": "data-mining-framework/tests/test_reporting.py",
     "checked_ranges": [
       [
         1,
-        56
+        58
       ]
     ],
-    "lens": "Can passing decoded output comparisons detect a byte-level contract violation?",
-    "oldest_feasible_material_queue": "November 7 ledger append portability. Older runner fail-stop and child-origin acceptance require a qualified worker.",
+    "extra_consumer": "strategy-evaluation/tests/test_stats_and_cli.py:591-618",
+    "oldest_feasible_material_queue": "Revisit default benchmark JSON comparator and check whether discarded object members can admit wrong evidence. Full synth-S artifact and runtime performance cases remain blocked.",
+    "lens": "Preserve raw JSON member multiplicity before comparing decoded evidence, and trace the separate figure test oracle.",
     "peer_exact_range_compatibility": "unavailable"
   },
   "actual_percent": {
-    "exploitation": 68.04979253112033,
-    "exploration": 31.95020746887967
+    "exploitation": 66.53696498054475,
+    "exploration": 33.463035019455255
   },
   "limitations": "Primary allocations count main unique ranges for the visit. Independent ranges are tracked separately and excluded. Mandatory lines are outside the split.",
   "rotation_v3_visits": [
@@ -10700,9 +10701,72 @@
         "exploitation": 70,
         "exploration": 30
       }
+    },
+    {
+      "date": "2027-01-02",
+      "run_id": "2027-01-02-performance",
+      "source_sha": "649f1820fbf97cdfc98632ea06022b988300f5df",
+      "field": "performance",
+      "planned_percent": {
+        "exploitation": 70,
+        "exploration": 30
+      },
+      "actual_discretionary_unique_lines": {
+        "exploitation": 171,
+        "exploration": 86
+      },
+      "actual_percent": {
+        "exploitation": 66.53696498054475,
+        "exploration": 33.463035019455255
+      },
+      "new_verified_distinct_roots": {
+        "exploitation": 1,
+        "exploration": 0
+      },
+      "evidence": "2027-01-02-performance/reading.json",
+      "selection": {
+        "seed_sha256": "0f379f8bb4eed7dff00854a166dfd91ccab6459c7c0e13ac757249c5700b3a9c",
+        "eligible": [
+          "data-mining-framework/tests/test_reporting.py",
+          "strategy-evaluation/tests/test_config.py"
+        ],
+        "draw": "data-mining-framework/tests/test_reporting.py",
+        "checked_ranges": [
+          [
+            1,
+            58
+          ]
+        ],
+        "extra_consumer": "strategy-evaluation/tests/test_stats_and_cli.py:591-618",
+        "oldest_feasible_material_queue": "Revisit default benchmark JSON comparator and check whether discarded object members can admit wrong evidence. Full synth-S artifact and runtime performance cases remain blocked.",
+        "lens": "Preserve raw JSON member multiplicity before comparing decoded evidence, and trace the separate figure test oracle.",
+        "peer_exact_range_compatibility": "unavailable"
+      },
+      "research": "not scheduled",
+      "pooled_eligible_visits": 2,
+      "pooled_dates": [
+        "2026-12-26",
+        "2027-01-02"
+      ],
+      "pooled_lines": {
+        "exploitation": 361,
+        "exploration": 158
+      },
+      "pooled_roots": {
+        "exploitation": 1,
+        "exploration": 0
+      },
+      "pooled_rates_per_1000_lines": {
+        "exploitation": 2.770083102493075,
+        "exploration": 0.0
+      },
+      "next_percent": {
+        "exploitation": 70,
+        "exploration": 30
+      }
     }
   ],
-  "date": "2027-01-01",
+  "date": "2027-01-02",
   "note": "Research allocations retained separately",
   "latest_research_non_code_visit": {
     "date": "2026-12-13",

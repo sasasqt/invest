@@ -1,0 +1,77 @@
+{
+  "scope": "standalone Linux Python stdlib approximation of the observed parser and canonical ordering; no runner invocation",
+  "cases": {
+    "json_duplicate_nested_member": {
+      "format": "json",
+      "reference": "{\"stats\":{\"n_trials\":27},\"verdict\":\"inconclusive\"}",
+      "observed": "{\"stats\":{\"n_trials\":1,\"n_trials\":27},\"verdict\":\"inconclusive\"}",
+      "default_equal": true,
+      "strict_equal": false,
+      "strict_error": "duplicate-object-member:n_trials"
+    },
+    "json_duplicate_escaped_alias": {
+      "format": "json",
+      "reference": "{\"stats\":{\"n_trials\":27},\"verdict\":\"inconclusive\"}",
+      "observed": "{\"stats\":{\"n_trials\":1,\"\\u006e_trials\":27},\"verdict\":\"inconclusive\"}",
+      "default_equal": true,
+      "strict_equal": false,
+      "strict_error": "duplicate-object-member:n_trials"
+    },
+    "json_valid_member_change": {
+      "format": "json",
+      "reference": "{\"stats\":{\"n_trials\":27},\"verdict\":\"inconclusive\"}",
+      "observed": "{\"stats\":{\"n_trials\":1},\"verdict\":\"inconclusive\"}",
+      "default_equal": false,
+      "strict_equal": false,
+      "strict_error": null
+    },
+    "json_valid_member_reorder": {
+      "format": "json",
+      "reference": "{\"stats\":{\"n_trials\":27},\"verdict\":\"inconclusive\"}",
+      "observed": "{\"verdict\":\"inconclusive\",\"stats\":{\"n_trials\":27}}",
+      "default_equal": true,
+      "strict_equal": true,
+      "strict_error": null
+    },
+    "jsonl_duplicate_substantive_member": {
+      "format": "jsonl",
+      "reference": "{\"experiment_id\":\"synthetic-A\",\"n_proposals\":27,\"recorded_at\":\"first\"}\n",
+      "observed": "{\"experiment_id\":\"synthetic-A\",\"n_proposals\":1,\"n_proposals\":27,\"recorded_at\":\"first\"}\n",
+      "default_equal": true,
+      "strict_equal": false,
+      "strict_error": "duplicate-object-member:n_proposals"
+    },
+    "jsonl_valid_substantive_change": {
+      "format": "jsonl",
+      "reference": "{\"experiment_id\":\"synthetic-A\",\"n_proposals\":27,\"recorded_at\":\"first\"}\n",
+      "observed": "{\"experiment_id\":\"synthetic-A\",\"n_proposals\":1,\"recorded_at\":\"first\"}\n",
+      "default_equal": false,
+      "strict_equal": false,
+      "strict_error": null
+    },
+    "jsonl_valid_volatile_change": {
+      "format": "jsonl",
+      "reference": "{\"experiment_id\":\"synthetic-A\",\"n_proposals\":27,\"recorded_at\":\"first\"}\n",
+      "observed": "{\"experiment_id\":\"synthetic-A\",\"n_proposals\":27,\"recorded_at\":\"later\"}\n",
+      "default_equal": true,
+      "strict_equal": true,
+      "strict_error": null
+    },
+    "jsonl_valid_record_reorder": {
+      "format": "jsonl",
+      "reference": "{\"experiment_id\":\"synthetic-A\",\"n_proposals\":27,\"recorded_at\":\"first\"}\n{\"experiment_id\":\"synthetic-B\",\"n_proposals\":27,\"recorded_at\":\"first\"}\n",
+      "observed": "{\"experiment_id\":\"synthetic-B\",\"n_proposals\":27,\"recorded_at\":\"first\"}\n{\"experiment_id\":\"synthetic-A\",\"n_proposals\":27,\"recorded_at\":\"first\"}\n",
+      "default_equal": false,
+      "strict_equal": false,
+      "strict_error": null
+    },
+    "json_per_object_same_name_valid": {
+      "format": "json",
+      "reference": "{\"a\":{\"n_trials\":1},\"b\":{\"n_trials\":27}}",
+      "observed": "{\"b\":{\"n_trials\":27},\"a\":{\"n_trials\":1}}",
+      "default_equal": true,
+      "strict_equal": true,
+      "strict_error": null
+    }
+  }
+}

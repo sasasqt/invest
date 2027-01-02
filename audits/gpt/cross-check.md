@@ -367,3 +367,7 @@ The newest accessible peer report is 32 days old. No same-question exact-source 
 #### 1 January 2027 · Engineering
 
 The 29 November peer report is historical at 33 days old. Its checkout cleanliness, readable ledger and snapshot parity checks do not expose a successful ledger's new suffix or recorded native date bytes. Correspondence with the pinned method's current byte scope remains unavailable. Reviewer 2 independently corroborated the current source, decoded test assertions and historical preview evidence. [Peer history](https://github.com/sasasqt/invest/blob/4f1a834c1ad92d9248b6fab13b3f7374189ee520/audits/claude/2026-11-29.md) · [Review](2027-01-01-engineering/verification.json)
+
+#### 2 January 2027 · Benchmark JSON
+
+Peer branch head 4e594e0e1f933551004f60f7500cf28d16ac7a0f retains 15 and 22 November corroboration of the zero-byte gzip finding at standard-library scope. Its latest dated report is 29 November. No comparable duplicate-member result or compatible exact ranges were located in the scoped peer ledgers. Python parser controls address a separate defect. [Peer history](https://github.com/sasasqt/invest/blob/4e594e0e1f933551004f60f7500cf28d16ac7a0f/audits/claude/cross-check.md#L21) · [Verification](2027-01-02-performance/verification.json)

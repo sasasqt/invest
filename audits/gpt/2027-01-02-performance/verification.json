@@ -1,0 +1,157 @@
+{
+  "date": "2027-01-02",
+  "field": "performance",
+  "source_sha": "649f1820fbf97cdfc98632ea06022b988300f5df",
+  "review": {
+    "independent_scope": "complete",
+    "helpers": 1,
+    "deciding_verifiers": 0,
+    "substantive_disagreement": false,
+    "blind_pass": "reviewer2-initial.md",
+    "producer_addendum": "reviewer2-blind-producer-addendum.md",
+    "crossover": "reviewer2-crossover.md",
+    "blind_frozen_utc": "2027-01-02T02:08:47+00:00",
+    "crossover_frozen_utc": "2027-01-02T02:12:32+00:00",
+    "elapsed_between_freezes_seconds": 224.92,
+    "review_stage_total_effort": null,
+    "closing": {
+      "checked": [
+        "W5 parse and eligibility",
+        "snapshot reader duplicate rejection",
+        "mining ledger read/write",
+        "synthetic wrapper",
+        "report writer and report reader",
+        "guard assertions"
+      ],
+      "unchecked_in_priority_order": [
+        "Qualified duplicate-name and malformed-blank controls and timing eligibility",
+        "External ledger input scope for raw Unicode line separators",
+        "Substantive timestamp-named fields and validation of otherwise matching malformed artifacts"
+      ]
+    }
+  },
+  "candidates": [
+    {
+      "id": "GA-2027-01-02-1",
+      "kind": "default benchmark comparator correctness",
+      "severity": "Low",
+      "priority": "P3",
+      "evidence_label": "verified static with independent standard-library controls",
+      "confidence": "high for parser and pinned code path; unmeasured runtime incidence and performance effect",
+      "source_sha": "649f1820fbf97cdfc98632ea06022b988300f5df",
+      "exact_locations": [
+        "https://github.com/sasasqt/invest/blob/649f1820fbf97cdfc98632ea06022b988300f5df/audits/gpt/runner/runner_workload.py#L69-L106",
+        "https://github.com/sasasqt/invest/blob/649f1820fbf97cdfc98632ea06022b988300f5df/audits/gpt/runner/runner_workload.py#L573-L609",
+        "https://github.com/sasasqt/invest/blob/649f1820fbf97cdfc98632ea06022b988300f5df/audits/gpt/runner/CONTRACT.md#L139-L152",
+        "https://github.com/sasasqt/invest/blob/bab6ba12399787496ba1108a9a368e00f8643441/audits/gpt/protocol/rotation-v3-2026-11-02/methods/09-performance.md#L63-L67",
+        "https://www.rfc-editor.org/rfc/rfc8259.html#section-4"
+      ],
+      "reviewer_1": "Keep Low. The earlier substantive member is lost before permitted normalization, so malformed shapes can be counted as equal.",
+      "reviewer_2": "Keep Low. Verified both format branches and warm-up timing eligibility. Independently reproduced last-value selection and found a rejecting snapshot-parser sibling. Normal producer exposure remains unverified.",
+      "expected": "Fail ambiguous objects by decoded member name before hashing while retaining key order independence and declared timestamp normalization.",
+      "actual": "Clean 27 versus duplicated 1 then 27 produces equal projections in JSON and JSONL. Escaped alias of the same decoded member name also collapses.",
+      "repeats": {
+        "command": "python -I -S duplicate_members_reference.py twice; cmp",
+        "primary_receipt": "reference.json",
+        "independent_script": "duplicate-name-control.py",
+        "independent_receipts": [
+          "duplicate-name-control-first.txt",
+          "duplicate-name-control-second.txt"
+        ],
+        "result": "Repeat outputs byte-identical in both independent models. Nine primary cases. Valid key reorder, timestamp-only change and same member name in different objects pass. A unique trial-count change and row reorder differ.",
+        "limit": "Standalone standard-library simulations; no untouched workload or runner entry point invoked."
+      },
+      "sibling_locations": [
+        "https://github.com/sasasqt/invest/blob/649f1820fbf97cdfc98632ea06022b988300f5df/audits/gpt/runner/verify_snapshot.py#L15-L28",
+        "https://github.com/sasasqt/invest/blob/649f1820fbf97cdfc98632ea06022b988300f5df/audits/gpt/runner/test_guards.py#L421-L424",
+        "https://github.com/sasasqt/invest/blob/649f1820fbf97cdfc98632ea06022b988300f5df/data-mining-framework/src/invest_mining/ledger.py#L100-L118",
+        "https://github.com/sasasqt/invest/blob/649f1820fbf97cdfc98632ea06022b988300f5df/data-mining-framework/src/invest_mining/ledger.py#L161-L191",
+        "https://github.com/sasasqt/invest/blob/649f1820fbf97cdfc98632ea06022b988300f5df/strategy-evaluation/src/invest_evaluation/reporting.py#L22-L60"
+      ],
+      "duplicates_checked": [
+        "GA-2026-11-28-1 nonfinite number handling needs a separate constant/range mechanism",
+        "GA-2026-12-05-1 / OPEN-PERF-OUTPUT-ROOT-001 prefix replacement separate",
+        "GA-2026-11-02-3/K14 different dataset reader",
+        "PR #36's snapshot parser separately rejects duplicate members; W5 comparator remains permissive",
+        "PR #32 introduced gate; matched instructions do not define duplicates as permitted normalization",
+        "Direct PR/issue search and latest accessible peer, GA, bug-hunt, bug-fix and docs-audit ledgers checked for equivalent scoped W5 item"
+      ],
+      "impact": "An ambiguous repetition can be admitted to timing when its digest matches warm-up. No product writer generating duplicates, actual workload admission, or financial effect was observed.",
+      "correction": "Reject duplicates at the decoder before canonical normalization; include file or row in diagnostic.",
+      "missing_check": "Qualified untouched runner against pinned source with synthetic valid warm-up, one-sided and equal duplicate artifacts, robust stop-on-failure and no recorded passing timing.",
+      "deciding_check": null,
+      "verdict_change": "A versioned comparator contract explicitly declaring last-member-wins for substantive members would change the static disposition. A genuine producer observation and isolated exact-source negative cases would extend evidence."
+    },
+    {
+      "id": "GA-2026-12-05-1",
+      "kind": "known path-root comparator issue",
+      "disposition": "deduplicated",
+      "reviewer_1": "Source comparison shows the same plain substring replacement as prior queue.",
+      "reviewer_2": "Same prior root and impact; control also changes a path prefix outside output root.",
+      "evidence": [
+        "https://github.com/sasasqt/invest/blob/649f1820fbf97cdfc98632ea06022b988300f5df/audits/gpt/runner/runner_workload.py#L69-L76"
+      ],
+      "missing": "qualified execution",
+      "counterfactual": "A distinct normalization mechanism or a new affected artifact would extend evidence without allocating a duplicate ID."
+    },
+    {
+      "id": "OPEN-PERF-JSON-COMPARATOR-001",
+      "kind": "Unicode-only blank row",
+      "disposition": "plausible malformed-input contract follow-up",
+      "reviewer_1": "Keep as a separate narrow input case within the existing queue. The documented ledger reader ignores blank rows.",
+      "reviewer_2": "Non-JSON Unicode whitespace-only rows are filtered before decoding; current blank-line acceptance makes severity and expected treatment policy-dependent.",
+      "expected": "Versioned policy should distinguish physically blank rows, JSON-whitespace-only rows and arbitrary Unicode whitespace.",
+      "control": "Standalone U+00A0 row disappears; an ordinary blank row intentionally compares equal.",
+      "source": [
+        "https://github.com/sasasqt/invest/blob/649f1820fbf97cdfc98632ea06022b988300f5df/audits/gpt/runner/runner_workload.py#L94-L106",
+        "https://github.com/sasasqt/invest/blob/649f1820fbf97cdfc98632ea06022b988300f5df/audits/gpt/runner/test_guards.py#L3484-L3489"
+      ],
+      "next_check": "With qualified controls, distinguish malformed Unicode-only rows from blanks the ledger and comparator already tolerate.",
+      "changes_verdict": "Explicit ASCII-only blank-row contract or an actual workflow needing Unicode-only rejection would establish mismatch."
+    },
+    {
+      "id": "candidate-decimal-precision",
+      "kind": "numeric input domain",
+      "disposition": "deferred, no new defect asserted",
+      "reviewer_1": "Do not infer a report-writer issue from arbitrary-precision literals beyond the producer domain.",
+      "reviewer_2": "The observed float projection can collapse distinct decimals, but no current numeric writer requiring extra precision was identified.",
+      "source": [
+        "https://github.com/sasasqt/invest/blob/649f1820fbf97cdfc98632ea06022b988300f5df/strategy-evaluation/src/invest_evaluation/reporting.py#L22-L25",
+        "https://www.rfc-editor.org/rfc/rfc8259.html#section-6"
+      ],
+      "counterfactual": "Producer writes bare decimal values beyond binary64 or outputs promise exact decimal precision."
+    },
+    {
+      "id": "candidate-observed-producer-or-timing-impact",
+      "kind": "overstated observed scope",
+      "disposition": "dropped",
+      "reviewer_1": "No emitted duplicate artifact, timing sample or effect observed.",
+      "reviewer_2": "Default writers build typed mappings and were read statically; no observed artifact impact.",
+      "control": "Benign synthetic textual controls preserve usual distinct values and record order.",
+      "counterfactual": "An exact-source qualified trace would establish observed producer reachability or benchmark sample admission."
+    }
+  ],
+  "drop_ledger": [
+    {
+      "date": "2027-01-02",
+      "source_sha": "649f1820fbf97cdfc98632ea06022b988300f5df",
+      "id": "candidate-observed-producer-or-timing-impact",
+      "reason": "No actual writer artifact or timing run; preserve static evidence boundary.",
+      "evidence": "2027-01-02-performance/verification.json"
+    },
+    {
+      "date": "2027-01-02",
+      "source_sha": "649f1820fbf97cdfc98632ea06022b988300f5df",
+      "id": "candidate-new-root-normalization-id",
+      "reason": "Existing GA-2026-12-05-1 and OPEN-PERF-OUTPUT-ROOT-001 already identify the same lexical replacement mechanism.",
+      "evidence": "2027-01-02-performance/verification.json"
+    }
+  ],
+  "plausible_open": [
+    "Unicode-only blank-row handling under existing malformed-JSON/JSONL queue"
+  ],
+  "historical_peer_checks": [
+    "https://github.com/sasasqt/invest/blob/4e594e0e1f933551004f60f7500cf28d16ac7a0f/audits/claude/cross-check.md#L21",
+    "https://github.com/sasasqt/invest/blob/4e594e0e1f933551004f60f7500cf28d16ac7a0f/audits/claude/cross-check.md#L33"
+  ]
+}

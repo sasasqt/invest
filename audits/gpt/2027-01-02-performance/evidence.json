@@ -1,0 +1,585 @@
+{
+  "run": {
+    "date": "2027-01-02",
+    "field": "performance",
+    "run_id": "2027-01-02-performance",
+    "task_run_id": "c0b2f56c-e320-8327-81a2-a7fa9c09e238",
+    "status": "in_progress",
+    "scheduled_for": "2027-01-02T02:00:00Z",
+    "started_utc": "2027-01-02T02:02:16.416341Z",
+    "source": "649f1820fbf97cdfc98632ea06022b988300f5df",
+    "source_tree": "876b8d2e72d910ec9e3b195f8d769e5986e6b4fc",
+    "output_base": "48caccc001439e71920ed1dcb552a47f9ea52e7e",
+    "output_branch": "gpt/repo-audits",
+    "protocol": "bab6ba12399787496ba1108a9a368e00f8643441",
+    "protocol_index_sha256": "6b9898f8c6e9ddbe0d38e38865672b022b52a5d23ae7a7891d776f45ec95ad3f",
+    "baseline_sha256": "d099b81cae1b7f50b6b0a7d448379c88b18a7030614946edec4632f22f1de1fa",
+    "runner": null,
+    "blocked_runner": "a73149d3cf8df7c133ea436a7787c5d5a2dc88b5",
+    "pending_jobs": [],
+    "prior_current_run": {
+      "date": "2027-01-01",
+      "status": "published_verified",
+      "verified_report": "f9f3bf5f65e3c4f9f588ada674476acca9892835"
+    },
+    "configured_model": "gpt-6.1-terra",
+    "configured_effort": "xhigh",
+    "actual_model": null,
+    "actual_effort": null,
+    "plan": {
+      "wall_minutes": 120,
+      "setup": 20,
+      "field": 70,
+      "review_report": 30
+    }
+  },
+  "started_checkpoint": {
+    "commit": "2723ed04698041a3c9ededa2a7fae6fc9ba3711f",
+    "parent": "48caccc001439e71920ed1dcb552a47f9ea52e7e",
+    "tree": "91347fe88370112351bd0ba78f8270ddfdce0c2e",
+    "changed_paths": [
+      "audits/gpt/2027-01-02-performance/started.json"
+    ],
+    "verified_blobs": {
+      "audits/gpt/2027-01-02-performance/started.json": "7ccd4b41052c2505f440d5e9bdc3287822d9c759"
+    },
+    "verified_utc": "2027-01-02T02:04:32.910Z"
+  },
+  "inventory": {
+    "tracked_files": 170,
+    "nonfile_entries": 0,
+    "tree": "876b8d2e72d910ec9e3b195f8d769e5986e6b4fc"
+  },
+  "prior_field_sha": "9857a9fb7d7b2c2172e67af9125c373f62426757",
+  "changes_since_performance": [
+    [
+      "GIT_GUIDELINES.md",
+      "c3838f1f1018cd83959effe4c280fa5ca8cf2a50",
+      "6d25d1192e0560e0622b516fbe359200fab1d309"
+    ],
+    [
+      "README.md",
+      "8028415073a0ebf765b1a18864f2a9bef95727ff",
+      "b4586901a77c188cc69a88e546915908bf6c8bce"
+    ],
+    [
+      "docs/CLAUDE_WORKFLOW.md",
+      "7cf3cb06f6fd335e43d5d5a671abfb1abb4591da",
+      "9f1fb553dd66d47cba6723fe1c58af60fb0ed5ee"
+    ]
+  ],
+  "removed_since_performance": [],
+  "standard_ci": {
+    "url": "https://github.com/sasasqt/invest/actions/runs/52232812229",
+    "run": 52232812229,
+    "head_sha": "649f1820fbf97cdfc98632ea06022b988300f5df",
+    "created_at": "2026-12-28T05:35:59Z",
+    "finished_at": "2026-12-28T05:44:17Z",
+    "result": "success",
+    "run_attempt": 1,
+    "jobs": [
+      {
+        "id": 161524277950,
+        "name": "wheels",
+        "conclusion": "success",
+        "steps": []
+      },
+      {
+        "id": 161524278307,
+        "name": "independent-install (strategy-evaluation)",
+        "conclusion": "success",
+        "steps": []
+      },
+      {
+        "id": 161524278371,
+        "name": "checks (3.13)",
+        "conclusion": "success",
+        "steps": [
+          [
+            "Run uv run mypy data-pipeline/data-preparation/src data-mining-framework/src strategy-evaluation/src scripts tests/type_checks",
+            "success"
+          ],
+          [
+            "Run uv run pytest --cov=invest_data --cov=invest_mining --cov=invest_evaluation --cov-branch --cov-report=term-missing",
+            "success"
+          ],
+          [
+            "Run uv run python scripts/check_coverage_floors.py coverage.json",
+            "success"
+          ]
+        ]
+      },
+      {
+        "id": 161524278466,
+        "name": "independent-install (data-pipeline/data-preparation)",
+        "conclusion": "success",
+        "steps": []
+      },
+      {
+        "id": 161524278480,
+        "name": "checks (3.11)",
+        "conclusion": "success",
+        "steps": [
+          [
+            "Run uv run mypy data-pipeline/data-preparation/src data-mining-framework/src strategy-evaluation/src scripts tests/type_checks",
+            "success"
+          ],
+          [
+            "Run uv run pytest --cov=invest_data --cov=invest_mining --cov=invest_evaluation --cov-branch --cov-report=term-missing",
+            "success"
+          ],
+          [
+            "Run uv run python scripts/check_coverage_floors.py coverage.json",
+            "success"
+          ]
+        ]
+      },
+      {
+        "id": 161524278484,
+        "name": "independent-install (data-mining-framework)",
+        "conclusion": "success",
+        "steps": []
+      }
+    ],
+    "matrix": [
+      {
+        "id": 161524278480,
+        "main": true,
+        "windows_preview": false,
+        "lines": [
+          "[command]/usr/bin/git version",
+          "git version 2.56.1",
+          "Using CPython 3.11.18",
+          "Success: no issues found in 37 source files",
+          "1628 passed, 1 skipped in 409.94s (0:06:49)",
+          "coverage floors: 0 failure(s), total 97.06%",
+          "[command]/usr/bin/git version",
+          "git version 2.56.1"
+        ]
+      },
+      {
+        "id": 161524278371,
+        "main": true,
+        "windows_preview": false,
+        "lines": [
+          "[command]/usr/bin/git version",
+          "git version 2.56.1",
+          "Using CPython 3.13.18",
+          "Success: no issues found in 37 source files",
+          "1628 passed, 1 skipped in 464.95s (0:07:44)",
+          "coverage floors: 0 failure(s), total 97.06%",
+          "[command]/usr/bin/git version",
+          "git version 2.56.1"
+        ]
+      }
+    ],
+    "type_scope": "all three src trees plus scripts/ and tests/type_checks",
+    "branch_mode": true,
+    "check_floors": "zero per-file or total floor breaches, 97.06% combined line and branch coverage",
+    "qualification": "Standard Linux CI at audited main; it does not execute the audit runner's W5 workload"
+  },
+  "native": {
+    "run": 53224621949,
+    "url": "https://github.com/sasasqt/invest/actions/runs/53224621949",
+    "run_created": "2027-01-02T00:43:07Z",
+    "head": "b9f91dbc75fee3de879c5594fe8283f9014686d9",
+    "checkout": "15ed5c7875a2dca810eb2c5b3a783316ded139b1",
+    "parents": [
+      "649f1820fbf97cdfc98632ea06022b988300f5df",
+      "b9f91dbc75fee3de879c5594fe8283f9014686d9"
+    ],
+    "jobs": [
+      {
+        "id": 164823146062,
+        "main": true,
+        "windows_preview": true,
+        "lines": [
+          "git version 2.56.1.windows.2",
+          "HEAD is now at 15ed5c7 Merge b9f91dbc75fee3de879c5594fe8283f9014686d9 into 649f1820fbf97cdfc98632ea06022b988300f5df",
+          "Using CPython 3.13.17 interpreter at: C:\\hostedtoolcache\\windows\\Python\\3.13.17\\x64\\python.exe",
+          "Success: no issues found in 37 source files",
+          "1630 passed, 7 skipped in 414.92s (0:06:54)",
+          "git version 2.56.1.windows.2"
+        ],
+        "name": "tests-windows (3.13)",
+        "conclusion": "success"
+      },
+      {
+        "id": 164823146255,
+        "main": true,
+        "windows_preview": true,
+        "lines": [
+          "git version 2.56.1.windows.2",
+          "HEAD is now at 15ed5c7 Merge b9f91dbc75fee3de879c5594fe8283f9014686d9 into 649f1820fbf97cdfc98632ea06022b988300f5df",
+          "Using CPython 3.11.9 interpreter at: C:\\hostedtoolcache\\windows\\Python\\3.11.9\\x64\\python.exe",
+          "Success: no issues found in 37 source files",
+          "1630 passed, 7 skipped in 405.58s (0:06:45)",
+          "git version 2.56.1.windows.2"
+        ],
+        "name": "tests-windows (3.11)",
+        "conclusion": "success"
+      }
+    ],
+    "p66": "https://github.com/sasasqt/invest/pull/66",
+    "p85": "https://github.com/sasasqt/invest/pull/85",
+    "p85_head": "155fc4d0aafbb0027ec3551abc17023b0459c339",
+    "reuse": "Current unmerged PR 66 native preview. Functional suite only; no positive append suffix and no raw captured date or min_names bytes. Exact unchanged baseline open."
+  },
+  "related_prs": [
+    {
+      "n": 39,
+      "source": "4bd50bf5c20946693ae0fbeb081444d284a0fbef",
+      "status": "closed",
+      "merge": "613ed5b20c27b4bb8dbbeeec49ef0e88acf4c1c8",
+      "merged": true,
+      "url": "https://github.com/sasasqt/invest/pull/39"
+    },
+    {
+      "n": 40,
+      "source": "3cd51aeb462ba0b7b71a2bb1b751dea795a95a93",
+      "status": "closed",
+      "merge": "2a8fc5f8fb7f1ebed8b33b9da4bed25e434c559e",
+      "merged": true,
+      "url": "https://github.com/sasasqt/invest/pull/40"
+    },
+    {
+      "n": 51,
+      "source": "eaa48afa8a125960e8677b62254fe004165279f5",
+      "status": "closed",
+      "merge": "e79f0dcb5b7b9ec7c675e57d806ae4e816521003",
+      "merged": true,
+      "url": "https://github.com/sasasqt/invest/pull/51"
+    },
+    {
+      "n": 66,
+      "source": "b9f91dbc75fee3de879c5594fe8283f9014686d9",
+      "status": "open",
+      "merge": "15ed5c7875a2dca810eb2c5b3a783316ded139b1",
+      "merged": false,
+      "url": "https://github.com/sasasqt/invest/pull/66"
+    },
+    {
+      "n": 68,
+      "source": "26d5acb9c1d7df312aa0e7c2941942a78837c25c",
+      "status": "open",
+      "merge": "8d69728196ec2ac7527b3ad8c461822238518684",
+      "merged": false,
+      "url": "https://github.com/sasasqt/invest/pull/68"
+    },
+    {
+      "n": 85,
+      "source": "155fc4d0aafbb0027ec3551abc17023b0459c339",
+      "status": "open",
+      "merge": "e46f4fe907f4cee3770176ee6b8e829e8b9e7ef1",
+      "merged": false,
+      "url": "https://github.com/sasasqt/invest/pull/85"
+    }
+  ],
+  "recent_main_runs": [
+    [
+      52232812229,
+      "649f1820fbf97cdfc98632ea06022b988300f5df",
+      "success",
+      1,
+      "2026-12-28T05:35:59Z"
+    ],
+    [
+      51783730434,
+      "9857a9fb7d7b2c2172e67af9125c373f62426757",
+      "success",
+      1,
+      "2026-12-25T12:17:16Z"
+    ],
+    [
+      51772851797,
+      "6b15637fd7a6346375f705eb607d11f026e21e2c",
+      "success",
+      1,
+      "2026-12-25T10:47:13Z"
+    ],
+    [
+      49475065589,
+      "1d06cd49704ccb706a9994dae0589154694de1bc",
+      "success",
+      1,
+      "2026-12-15T05:56:30Z"
+    ],
+    [
+      49475040313,
+      "6ca18638f7ecb1663e874bde43308ba8d78b774b",
+      "success",
+      1,
+      "2026-12-15T05:56:18Z"
+    ],
+    [
+      49471854254,
+      "43d52233ae67a39b8bf88f11b79fabd20fb088d2",
+      "success",
+      1,
+      "2026-12-15T05:32:48Z"
+    ],
+    [
+      48856461233,
+      "0753558f9d44fe24db73518d8e2138267da9ebce",
+      "success",
+      1,
+      "2026-12-11T19:16:45Z"
+    ],
+    [
+      48856427147,
+      "1ba70fcd7227678e9fe80414d410b231fb15ac59",
+      "success",
+      1,
+      "2026-12-11T19:16:33Z"
+    ],
+    [
+      48856391547,
+      "0c6e25686d7ddaef555741ae43c30530b9e1f4b4",
+      "success",
+      1,
+      "2026-12-11T19:16:21Z"
+    ],
+    [
+      48856352714,
+      "88668299b25b06fb7d4c4ede5ee96a6f8a0f6cfe",
+      "success",
+      1,
+      "2026-12-11T19:16:09Z"
+    ],
+    [
+      48856280451,
+      "5966765e4f61f32466823f6d6cf5a57a7dd4bef4",
+      "success",
+      1,
+      "2026-12-11T19:15:45Z"
+    ],
+    [
+      48856242913,
+      "56437a6d07dcab595c84e0446a87a10f7f463938",
+      "success",
+      1,
+      "2026-12-11T19:15:33Z"
+    ],
+    [
+      48856209456,
+      "7806d8d4193aade52360b834b12000012b07b97c",
+      "success",
+      1,
+      "2026-12-11T19:15:21Z"
+    ],
+    [
+      48856121435,
+      "43177c6eb53baa108ac15dae341d572ba65f826c",
+      "success",
+      1,
+      "2026-12-11T19:14:54Z"
+    ],
+    [
+      48236362040,
+      "0c11f751f01c2b4c08b85d2b1e3a9f356a9a083f",
+      "success",
+      1,
+      "2026-12-09T05:29:10Z"
+    ],
+    [
+      48234805856,
+      "d3fbe843cadbf0524386d3d520474880203f4379",
+      "success",
+      1,
+      "2026-12-09T05:16:53Z"
+    ]
+  ],
+  "peer": {
+    "commit": "4e594e0e1f933551004f60f7500cf28d16ac7a0f",
+    "commit_date": "2027-01-01T12:04:26Z",
+    "latest_dated_report": "2026-11-29.md",
+    "cross_check": "2026-11-15 and 2026-11-22 agreement with GA-2026-11-14-1 at Python gzip-decoder scope only; no duplicate-object finding located",
+    "exact_range_union": null
+  },
+  "encoding": {
+    "id": "BF-2026-11-14-5",
+    "path": "data-mining-framework/tests/test_scale_check.py#L657-L693",
+    "cases": [
+      "--data",
+      "--universe",
+      "--fundamentals"
+    ],
+    "ancestry_confirmed": true,
+    "aggregate_exact_ci": 52232812229,
+    "case_specific_receipts": "unavailable; retain mining queue"
+  },
+  "isolated": {
+    "workflow_blob": "535399e4583266314fcf09a93fca6a61dd341d4d",
+    "workflow_source": "649f1820fbf97cdfc98632ea06022b988300f5df",
+    "exact_source_runs": 0,
+    "dispatch_route": false,
+    "local_qualification": "unverified credential isolation and installed lock/origins; no product execution",
+    "workflow_url": "https://github.com/sasasqt/invest/blob/649f1820fbf97cdfc98632ea06022b988300f5df/.github/workflows/audit-runtime.yml",
+    "blocked_runner": "a73149d3cf8df7c133ea436a7787c5d5a2dc88b5",
+    "pending_jobs": [],
+    "mypy": "not run for this audit",
+    "coverage_floors": "not run for this audit",
+    "remote_compute_dispatched": 0
+  },
+  "date": "2027-01-02",
+  "run_id": "2027-01-02-performance",
+  "question": "Does the benchmark comparator preserve unambiguous statistics and ledger member values?",
+  "stopping_condition": "Trace decoder, per-file digest and benchmark sample admission; independently test duplicate and ordinary member controls, then stop before product execution.",
+  "allocation": {
+    "date": "2027-01-02",
+    "run_id": "2027-01-02-performance",
+    "source_sha": "649f1820fbf97cdfc98632ea06022b988300f5df",
+    "field": "performance",
+    "planned_percent": {
+      "exploitation": 70,
+      "exploration": 30
+    },
+    "actual_discretionary_unique_lines": {
+      "exploitation": 171,
+      "exploration": 86
+    },
+    "actual_percent": {
+      "exploitation": 66.53696498054475,
+      "exploration": 33.463035019455255
+    },
+    "new_verified_distinct_roots": {
+      "exploitation": 1,
+      "exploration": 0
+    },
+    "evidence": "2027-01-02-performance/reading.json",
+    "selection": {
+      "seed_sha256": "0f379f8bb4eed7dff00854a166dfd91ccab6459c7c0e13ac757249c5700b3a9c",
+      "eligible": [
+        "data-mining-framework/tests/test_reporting.py",
+        "strategy-evaluation/tests/test_config.py"
+      ],
+      "draw": "data-mining-framework/tests/test_reporting.py",
+      "checked_ranges": [
+        [
+          1,
+          58
+        ]
+      ],
+      "extra_consumer": "strategy-evaluation/tests/test_stats_and_cli.py:591-618",
+      "oldest_feasible_material_queue": "Revisit default benchmark JSON comparator and check whether discarded object members can admit wrong evidence. Full synth-S artifact and runtime performance cases remain blocked.",
+      "lens": "Preserve raw JSON member multiplicity before comparing decoded evidence, and trace the separate figure test oracle.",
+      "peer_exact_range_compatibility": "unavailable"
+    },
+    "research": "not scheduled",
+    "pooled_eligible_visits": 2,
+    "pooled_dates": [
+      "2026-12-26",
+      "2027-01-02"
+    ],
+    "pooled_lines": {
+      "exploitation": 361,
+      "exploration": 158
+    },
+    "pooled_roots": {
+      "exploitation": 1,
+      "exploration": 0
+    },
+    "pooled_rates_per_1000_lines": {
+      "exploitation": 2.770083102493075,
+      "exploration": 0.0
+    },
+    "next_percent": {
+      "exploitation": 70,
+      "exploration": 30
+    },
+    "report": "2027-01-02.md",
+    "status": "partial: static comparator correctness and independent controls complete; qualified runtime acceptance and matched timings outstanding",
+    "confirmed_new": [
+      "GA-2027-01-02-1"
+    ],
+    "evidence_advanced": [
+      "Established that repeated decoded JSON members can erase an earlier trial-count value and make an ambiguous artifact compare equal to a clean one."
+    ],
+    "next": "At the next qualified exact-runner opportunity, exercise both clean versus duplicate-member controls and equal malformed warm-ups with full synth-S artifact acceptance. Collect matched timings and resource measurements only from accepted repetitions.",
+    "interface_owners": [
+      "performance",
+      "integration",
+      "mining",
+      "evaluation"
+    ],
+    "research_ids": []
+  },
+  "elapsed_seconds_to_preparation": 722.698436,
+  "review": {
+    "independent_scope": "complete",
+    "helpers": 1,
+    "deciding_verifiers": 0,
+    "substantive_disagreement": false,
+    "blind_pass": "reviewer2-initial.md",
+    "producer_addendum": "reviewer2-blind-producer-addendum.md",
+    "crossover": "reviewer2-crossover.md",
+    "blind_frozen_utc": "2027-01-02T02:08:47+00:00",
+    "crossover_frozen_utc": "2027-01-02T02:12:32+00:00",
+    "elapsed_between_freezes_seconds": 224.92,
+    "review_stage_total_effort": null,
+    "closing": {
+      "checked": [
+        "W5 parse and eligibility",
+        "snapshot reader duplicate rejection",
+        "mining ledger read/write",
+        "synthetic wrapper",
+        "report writer and report reader",
+        "guard assertions"
+      ],
+      "unchecked_in_priority_order": [
+        "Qualified duplicate-name and malformed-blank controls and timing eligibility",
+        "External ledger input scope for raw Unicode line separators",
+        "Substantive timestamp-named fields and validation of otherwise matching malformed artifacts"
+      ]
+    }
+  },
+  "weekly_id": "2026-W53",
+  "weekly_summary": "due on Sunday's report or first subsequent run. W52 was verified.",
+  "unknown_or_interrupted_reports": [
+    {
+      "date": "2026-11-01",
+      "status": "no final report observed in accessible gpt tree",
+      "execution": "unknown/not observed",
+      "note": "Pre-activation legacy day; no allowance-exhaustion or interruption inference, no catch-up field added."
+    },
+    {
+      "date": "2026-11-07",
+      "status": "no final report observed",
+      "execution": "unknown/not observed"
+    },
+    {
+      "date": "2026-11-08",
+      "status": "no final report observed",
+      "execution": "unknown/not observed"
+    },
+    {
+      "date": "2026-11-13",
+      "status": "no final report or started record observed in the audit branch",
+      "execution": "unknown/not observed"
+    },
+    {
+      "date": "2026-11-20",
+      "status": "no final report or started record observed in latest audit output tree",
+      "execution": "unknown/not observed",
+      "note": "No exhaustion/interruption inference; Friday field not added to Saturday."
+    },
+    {
+      "date": "2026-11-26",
+      "status": "started record present; final publication not observed",
+      "execution": "detached static and independent notes recovered; terminal outcome and publication absent",
+      "checkpoint": "2026-11-26-integration/started.json",
+      "same_source_sha": "c6c7191c2c0ed2a79bdfdaa02b9cec9c968b18f6",
+      "recovered_lead": "Evaluator manifest and config correspondence. Separately traced in December; no backdating or completed-visit credit."
+    },
+    {
+      "date": "2026-11-27",
+      "status": "No started or final report observed",
+      "execution": "unknown/not observed"
+    }
+  ],
+  "new_product_runs": 0,
+  "samples_measured": 0,
+  "matched_baseline_comparison": null,
+  "remote_compute_dispatched": 0,
+  "known_new_finding": "GA-2027-01-02-1"
+}

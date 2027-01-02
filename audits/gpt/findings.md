@@ -222,3 +222,7 @@ On POSIX the saver makes an empty final directory visible before moving in a com
 #### 1 January 2027 · Ledger line endings
 
 **BF-2026-11-07-2 / REVIEW-40 · Low/P3 · Open.** The writer shared by the five append call sites uses the platform newline. Successful creation and replay compare decoded content. Negative cases compare the previously saved bytes and check immutability only. The standalone control shows why these oracles can all pass with a CRLF append. Keep native product acceptance pending and preserve REVIEW-41 as a separate captured-date control. [Original finding](https://github.com/sasasqt/invest/blob/649f1820fbf97cdfc98632ea06022b988300f5df/docs/audits/open-bugs.md#L82) · [Verification](2027-01-01-engineering/verification.json)
+
+#### 2 January 2027 · Semantic benchmark comparator
+
+**GA-2027-01-02-1 · Low/P3 · Open.** Duplicate decoded member names in JSON or JSONL can erase an earlier substantive trial-count value before W5 compares the sample with its warm-up. Independently corroborated static and standalone-parser scope. Maintained producer APIs emit structured mappings. No affected runtime sample was observed. [Verification](2027-01-02-performance/verification.json) · [Acceptance](2027-01-02-performance/acceptance.json)

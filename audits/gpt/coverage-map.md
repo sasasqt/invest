@@ -101,3 +101,7 @@ Per-file branch-enabled CI data and floors are available in the linked job. Comb
 #### 1 January 2027 · Ledger byte contract
 
 170 tracked files, 341 newly read line identities, 31,103 known unread lines across 94 paths and 5 unknown or nonapplicable line counts. 100 paths received GPT semantic review in the last 28 days. Comparable peer union is unavailable. [Exact ranges](2027-01-01-engineering/reading.json)
+
+#### 2 January 2027 · Benchmark JSON membership
+
+170 tracked files, 54 newly read line identities, 31,049 known unread lines across 94 paths. 5 unknown or nonapplicable line counts. 102 paths received GPT semantic review in the last 28 days. Comparable peer union is unavailable. [Exact ranges](2027-01-02-performance/reading.json)
