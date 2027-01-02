@@ -91,8 +91,12 @@ README_TERMS = (
     "versions of the GNU Affero General Public License can be used for invest (section 14 of the "
     "license).",
     "A later version may be used once sasasqt has publicly accepted it in this section on the "
-    "`main` branch of <https://github.com/sasasqt/invest>; an acceptance is permanent. None has been "
-    "accepted yet.",
+    "`main` branch of <https://github.com/sasasqt/invest>; an acceptance is permanent. None has "
+    "been accepted yet.",
+    "Copies published from 2026-12-11 ([#72](https://github.com/sasasqt/invest/pull/72)) until "
+    'this rule ([#88](https://github.com/sasasqt/invest/pull/88)) said "version 3 of the License, '
+    'or (at your option) any later version", and whoever uses such a copy keeps that choice '
+    "for it.",
     "Additional term under section 7(b) of the license: whoever conveys a file that carries the "
     '"AI-assisted work" line, changed or not, must keep that line in it.',
 )
@@ -103,6 +107,10 @@ def test_readme_license_section_states_the_term(term: str) -> None:
     readme = (ROOT / "README.md").read_text(encoding="utf-8")
     section = readme.split("\n## License\n", 1)[1].split("\n## ", 1)[0]
     assert term in section
+
+
+def test_file_header_carries_the_line_the_readme_term_protects() -> None:
+    assert "\n# AI-assisted work; " in FILE_HEADER
 
 
 @pytest.mark.parametrize(
