@@ -1,3 +1,6 @@
+# SPDX-License-Identifier: AGPL-3.0-only
+# SPDX-FileCopyrightText: 2026 sasasqt and other human contributors
+# AI-assisted work; license terms: https://github.com/sasasqt/invest#license
 """Trading rules: map decision-time scores to target portfolio weights.
 
 A strategy sees only the scores of instruments that are eligible at the decision date

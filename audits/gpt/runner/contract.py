@@ -1,3 +1,6 @@
+# SPDX-License-Identifier: AGPL-3.0-only
+# SPDX-FileCopyrightText: 2026 sasasqt and other human contributors
+# AI-assisted work; license terms: https://github.com/sasasqt/invest#license
 """Test-mode checks for the rules in CONTRACT.md.
 
 The checks run only when the environment sets CONTRACT_CHECKS=1. Every test suite,

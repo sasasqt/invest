@@ -1,3 +1,6 @@
+# SPDX-License-Identifier: AGPL-3.0-only
+# SPDX-FileCopyrightText: 2026 sasasqt and other human contributors
+# AI-assisted work; license terms: https://github.com/sasasqt/invest#license
 """Classify exact-revision CI evidence using job timestamps, not attempt numbers."""
 
 from datetime import datetime

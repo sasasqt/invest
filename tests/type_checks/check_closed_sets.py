@@ -1,3 +1,6 @@
+# SPDX-License-Identifier: AGPL-3.0-only
+# SPDX-FileCopyrightText: 2026 sasasqt and other human contributors
+# AI-assisted work; license terms: https://github.com/sasasqt/invest#license
 """Type tests: a value outside a closed set fails type checking.
 
 mypy checks this file; nothing runs it. Each call passes a value the set leaves out, so

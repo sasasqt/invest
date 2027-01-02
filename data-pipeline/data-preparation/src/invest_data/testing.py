@@ -1,3 +1,6 @@
+# SPDX-License-Identifier: AGPL-3.0-only
+# SPDX-FileCopyrightText: 2026 sasasqt and other human contributors
+# AI-assisted work; license terms: https://github.com/sasasqt/invest#license
 """Test support: fabricated Yahoo-format chart responses and snapshots.
 
 Real vendor data is never committed. Tests build Yahoo-shaped responses from known bars

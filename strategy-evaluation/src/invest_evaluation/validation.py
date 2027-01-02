@@ -1,3 +1,6 @@
+# SPDX-License-Identifier: AGPL-3.0-only
+# SPDX-FileCopyrightText: 2026 sasasqt and other human contributors
+# AI-assisted work; license terms: https://github.com/sasasqt/invest#license
 """Portfolio verdict from declared rules, reported beside (never merged with) factor evidence.
 
 The factor's confirmation evidence comes from the signals bundle's metadata, written by

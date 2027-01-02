@@ -1,3 +1,6 @@
+# SPDX-License-Identifier: AGPL-3.0-only
+# SPDX-FileCopyrightText: 2026 sasasqt and other human contributors
+# AI-assisted work; license terms: https://github.com/sasasqt/invest#license
 """Yahoo Finance daily bars: a **test-only** source with raw snapshots and offline replay.
 
 Yahoo is useful for exercising the workflow on real prices, not for research claims: its

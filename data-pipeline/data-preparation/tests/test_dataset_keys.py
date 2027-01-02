@@ -1,3 +1,6 @@
+# SPDX-License-Identifier: AGPL-3.0-only
+# SPDX-FileCopyrightText: 2026 sasasqt and other human contributors
+# AI-assisted work; license terms: https://github.com/sasasqt/invest#license
 """Dataset-kind readers require their kind's primary key (K14, REVIEW-16).
 
 The generic reader enforces only the key a manifest declares, so a bundle written with

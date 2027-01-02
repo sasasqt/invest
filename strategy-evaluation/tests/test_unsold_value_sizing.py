@@ -1,3 +1,6 @@
+# SPDX-License-Identifier: AGPL-3.0-only
+# SPDX-FileCopyrightText: 2026 sasasqt and other human contributors
+# AI-assisted work; license terms: https://github.com/sasasqt/invest#license
 """REVIEW-27 / BF-2026-10-26-1: a sale that cannot complete keeps gross within leverage.
 
 A held name whose sale is rejected (zero volume, a halt, no liquidity estimate) or cut by

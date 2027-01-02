@@ -1,3 +1,6 @@
+# SPDX-License-Identifier: AGPL-3.0-only
+# SPDX-FileCopyrightText: 2026 sasasqt and other human contributors
+# AI-assisted work; license terms: https://github.com/sasasqt/invest#license
 """Copy untrusted container output into a bounded, link-free host snapshot.
 
 POSIX hosts walk the output through open no-follow directory descriptors, so no

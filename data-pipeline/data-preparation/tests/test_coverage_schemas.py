@@ -1,3 +1,6 @@
+# SPDX-License-Identifier: AGPL-3.0-only
+# SPDX-FileCopyrightText: 2026 sasasqt and other human contributors
+# AI-assisted work; license terms: https://github.com/sasasqt/invest#license
 """Refusals of the dataset-kind readers and writers that no other test reached.
 
 Expected messages are the ones each check documents; every case calls a public function of

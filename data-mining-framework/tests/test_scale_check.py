@@ -1,3 +1,6 @@
+# SPDX-License-Identifier: AGPL-3.0-only
+# SPDX-FileCopyrightText: 2026 sasasqt and other human contributors
+# AI-assisted work; license terms: https://github.com/sasasqt/invest#license
 """Mining commands refuse formulas whose value depends on the scale of adjusted bars.
 
 BH-2026-11-10-1 and the user's decision of 2026-11-11: bars are total-return adjusted
