@@ -131,8 +131,8 @@ flowchart TD
   S7 --> RE{"Did the review finish?"}
   RE -- yes --> S6b["The checks again,<br/>on the final code"]
   S6b --> S7b["Reviewer 2 checks every judgment call"]
-  S6b -- "a defect above low,<br/>and a round is left" --> S7
-  S7b -- "a verdict to fix, and a<br/>round and a helper are left" --> S7
+  S6b -- "a defect above low, now fixed,<br/>and a round is left" --> S7
+  S7b -- "a verdict to fix, now fixed, and<br/>a round and a helper are left" --> S7
   RE -- "no: a limit on helpers or usage<br/>stopped it (docs-only edits without<br/>a free helper are not pushed)" --> S7b
   S7b --> S8["Final overlap check, push,<br/>open the PR, assign the user"]
   S8 -- "nothing left to do" --> RD["PR ready for review"]
