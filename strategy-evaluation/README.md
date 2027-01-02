@@ -86,4 +86,4 @@ Sharpe confidence intervals, PSR, and DSR use excess returns under the same conf
 
 ## License
 
-`AGPL-3.0-or-later`, like the rest of invest. [LICENSE](LICENSE) is a copy of the [root license](../LICENSE) so the package carries it; see the [README](../README.md#license).
+`AGPL-3.0-only`, like the rest of invest. [LICENSE](LICENSE) is a copy of the [root license](../LICENSE) so the package carries it; see the [README](../README.md#license) for who decides on later versions and for the additional term on the "AI-assisted work" line.

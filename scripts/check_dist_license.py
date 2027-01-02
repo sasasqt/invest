@@ -1,3 +1,6 @@
+# SPDX-License-Identifier: AGPL-3.0-only
+# SPDX-FileCopyrightText: 2026 sasasqt and other human contributors
+# AI-assisted work; license terms: https://github.com/sasasqt/invest#license
 """Check that every built wheel and source archive carries invest's license.
 
 CI's ``wheels`` job runs it on the build output::

@@ -1,3 +1,6 @@
+# SPDX-License-Identifier: AGPL-3.0-only
+# SPDX-FileCopyrightText: 2026 sasasqt and other human contributors
+# AI-assisted work; license terms: https://github.com/sasasqt/invest#license
 """Check relative links and heading anchors in the repository's Markdown files.
 
 Usage: python scripts/check_markdown_links.py [ROOT]

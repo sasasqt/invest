@@ -1,3 +1,6 @@
+# SPDX-License-Identifier: AGPL-3.0-only
+# SPDX-FileCopyrightText: 2026 sasasqt and other human contributors
+# AI-assisted work; license terms: https://github.com/sasasqt/invest#license
 """Point-in-time helpers: universe membership and as-of fundamentals.
 
 Both return wide (date x instrument) frames aligned to a trading calendar, using only

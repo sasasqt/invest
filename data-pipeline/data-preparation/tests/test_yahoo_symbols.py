@@ -1,3 +1,6 @@
+# SPDX-License-Identifier: AGPL-3.0-only
+# SPDX-FileCopyrightText: 2026 sasasqt and other human contributors
+# AI-assisted work; license terms: https://github.com/sasasqt/invest#license
 """Symbols that differ only in case name one Yahoo instrument (BH-2026-10-19-5).
 
 Yahoo answers ``SPY`` and ``spy`` with the same bars. Each spelling became its own

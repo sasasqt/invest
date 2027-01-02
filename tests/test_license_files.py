@@ -1,20 +1,30 @@
+# SPDX-License-Identifier: AGPL-3.0-only
+# SPDX-FileCopyrightText: 2026 sasasqt and other human contributors
+# AI-assisted work; license terms: https://github.com/sasasqt/invest#license
 """Every package carries the unmodified AGPL text and declares the same SPDX license.
 
 PEP 639 forbids ``license-files`` outside a package folder, so each workspace member
 keeps a copy of the root ``LICENSE`` for its wheel and source archive (README, License).
 Hatchling does not fail when a listed license file is missing, so these tests guard the
 source tree against a missing or drifting copy, and ``scripts/check_dist_license.py``
-checks the built wheels and source archives in CI's ``wheels`` job.
+checks the built wheels and source archives in CI's ``wheels`` job. Every tracked Python file
+also starts with the license header, so a file copied on its own still shows its terms.
 """
 
 import hashlib
+import subprocess
 import tomllib
 from pathlib import Path
 
 import pytest
 
 ROOT = Path(__file__).resolve().parents[1]
-LICENSE_EXPRESSION = "AGPL-3.0-or-later"
+LICENSE_EXPRESSION = "AGPL-3.0-only"
+FILE_HEADER = f"""\
+# SPDX-License-Identifier: {LICENSE_EXPRESSION}
+# SPDX-FileCopyrightText: 2026 sasasqt and other human contributors
+# AI-assisted work; license terms: https://github.com/sasasqt/invest#license
+"""
 # sha256 of https://www.gnu.org/licenses/agpl-3.0.txt (LF line endings), fetched 2026-11-20.
 AGPL_3_SHA256 = "0d96a4ff68ad6d4b6f1f30f713b18d5184912ba8dd389f86aa7710db079abcb0"
 # hatchling 1.27 is the first release whose default core metadata (2.4) writes
@@ -67,3 +77,47 @@ def test_member_build_backend_supports_license_expressions(member: str) -> None:
     build_system = _pyproject(ROOT / member)["build-system"]
     assert isinstance(build_system, dict)
     assert build_system["requires"] == [HATCHLING_FLOOR]
+
+
+def _files_without_header(root: Path) -> list[str]:
+    listed = subprocess.run(
+        ["git", "ls-files", "-z", "*.py", "*.pyi"], cwd=root, capture_output=True, check=True
+    )
+    names = [name for name in listed.stdout.decode("utf-8").split("\0") if name]
+    assert names, "git lists no Python file"
+    return [
+        name
+        for name in names
+        if not (root / name).read_text(encoding="utf-8").startswith(FILE_HEADER)
+    ]
+
+
+def test_every_python_file_starts_with_the_license_header() -> None:
+    missing = _files_without_header(ROOT)
+    assert not missing, f"start these files with\n{FILE_HEADER}\n{missing}"
+
+
+def test_header_check_finds_untagged_files(tmp_path: Path) -> None:
+    files = {
+        "good.py": FILE_HEADER + "x = 1\n",
+        "sub/good.pyi": FILE_HEADER,
+        "sub/bare.py": "x = 1\n",
+        "late.py": "x = 1\n" + FILE_HEADER,
+        "old.py": FILE_HEADER.replace("-only", "-or-later"),
+        "no_note.py": "".join(FILE_HEADER.splitlines(keepends=True)[:2]),
+        "empty.pyi": "",
+        "notes.txt": "no header needed\n",
+    }
+    for name, text in files.items():
+        path = tmp_path / name
+        path.parent.mkdir(exist_ok=True)
+        path.write_text(text, encoding="utf-8")
+    subprocess.run(["git", "init", "-q"], cwd=tmp_path, check=True)
+    subprocess.run(["git", "add", "."], cwd=tmp_path, check=True)
+    assert sorted(_files_without_header(tmp_path)) == [
+        "empty.pyi",
+        "late.py",
+        "no_note.py",
+        "old.py",
+        "sub/bare.py",
+    ]

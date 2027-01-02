@@ -1,3 +1,6 @@
+# SPDX-License-Identifier: AGPL-3.0-only
+# SPDX-FileCopyrightText: 2026 sasasqt and other human contributors
+# AI-assisted work; license terms: https://github.com/sasasqt/invest#license
 """`invest_evaluation.reporting` branches that no other test reached.
 
 docs/REPORTING.md: reporting consumes saved numerical results and prints what a run

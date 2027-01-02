@@ -1,3 +1,6 @@
+# SPDX-License-Identifier: AGPL-3.0-only
+# SPDX-FileCopyrightText: 2026 sasasqt and other human contributors
+# AI-assisted work; license terms: https://github.com/sasasqt/invest#license
 """Factor diagnostics with the date as the statistical unit (ALPHA_VALIDATION.md §3).
 
 Timing convention (shared with strategy evaluation): a factor value at decision date ``t``

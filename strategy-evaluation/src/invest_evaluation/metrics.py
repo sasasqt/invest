@@ -1,3 +1,6 @@
+# SPDX-License-Identifier: AGPL-3.0-only
+# SPDX-FileCopyrightText: 2026 sasasqt and other human contributors
+# AI-assisted work; license terms: https://github.com/sasasqt/invest#license
 """Strategy metrics following strategy-evaluation/METRICS.md.
 
 Every metric is a :class:`Metric` with a value *and* a status, so undefined results

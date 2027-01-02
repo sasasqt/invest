@@ -1,3 +1,6 @@
+# SPDX-License-Identifier: AGPL-3.0-only
+# SPDX-FileCopyrightText: 2026 sasasqt and other human contributors
+# AI-assisted work; license terms: https://github.com/sasasqt/invest#license
 """Save the small, reviewable record of a historical workflow run for committing to Git.
 
 Usage: python scripts/save_run.py OUT_DIR DEST [--snapshot SNAPSHOT_DIR]

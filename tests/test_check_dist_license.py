@@ -1,3 +1,6 @@
+# SPDX-License-Identifier: AGPL-3.0-only
+# SPDX-FileCopyrightText: 2026 sasasqt and other human contributors
+# AI-assisted work; license terms: https://github.com/sasasqt/invest#license
 """The built-archive license check used by CI: good archives pass, and each way a tested
 license entry or license field can go wrong or be shadowed fails. At the end, a drift check on
 the CI_CD_GUIDELINES.md `wheels` row and on the build and license steps of the `wheels` job;
@@ -35,7 +38,7 @@ sys.modules[_spec.name] = dist_license  # dataclasses look the module up by name
 _spec.loader.exec_module(dist_license)
 
 LICENSE_TEXT = b"GNU AFFERO GENERAL PUBLIC LICENSE\nVersion 3\n"
-EXPRESSION = "AGPL-3.0-or-later"
+EXPRESSION = "AGPL-3.0-only"
 MEMBERS = {"pkg-a": "pkg_a", "pkg-b": "pkg_b"}
 VERSION = "0.1.0"
 Builder = Callable[..., Path]
@@ -172,7 +175,7 @@ def test_duplicate_license_expression_fails(
     _wheel(dist, "pkg_a", doubled)
     status, out = _run(dist, root, capsys)
     assert status == 1
-    assert "License-Expression ['AGPL-3.0-or-later', 'AGPL-3.0-or-later'] is not" in out
+    assert "License-Expression ['AGPL-3.0-only', 'AGPL-3.0-only'] is not" in out
 
 
 @pytest.mark.parametrize("build", [_wheel, _sdist])
@@ -2080,7 +2083,7 @@ def test_long_names_and_values_give_a_short_message(
         expected = "has pax records"
     elif case in ("expression-value", "classifier-value", "name-value", "legacy-license-value"):
         field, expected = {
-            "expression-value": ("License-Expression", "is not ['AGPL-3.0-or-later']"),
+            "expression-value": ("License-Expression", "is not ['AGPL-3.0-only']"),
             "classifier-value": ("Classifier", "license classifier"),
             "name-value": ("Name", "is not 'pkg_a'"),
             "legacy-license-value": ("License", "legacy License field"),

@@ -1,3 +1,6 @@
+# SPDX-License-Identifier: AGPL-3.0-only
+# SPDX-FileCopyrightText: 2026 sasasqt and other human contributors
+# AI-assisted work; license terms: https://github.com/sasasqt/invest#license
 """CSV import, the synthetic universe and point-in-time fundamentals: branches no other
 test reached. Expected values follow from each function's docstring by hand."""
 
