@@ -133,14 +133,15 @@ flowchart TD
   S6b --> S7b["Reviewer 2 checks every judgment call"]
   S6b -- "a defect above low, now fixed,<br/>and a round is left" --> S7
   S7b -- "a verdict to fix, now fixed, and<br/>a round and a helper are left" --> S7
-  RE -- "no: a limit on helpers or usage<br/>stopped it (docs-only edits without<br/>a free helper are not pushed)" --> S7b
+  RE -- "no: a limit on helpers<br/>or usage stopped it" --> S7b
   S7b --> S8["Final overlap check, push,<br/>open the PR, assign the user"]
   S8 -- "nothing left to do" --> RD["PR ready for review"]
   S8 -- "waits on the user's decision,<br/>or a check still fails" --> HD["Held draft"]
-  S8 -- "only the review is not finished" --> UD["Unfinished draft: the next run<br/>goes on with it before new work"]
+  S8 -- "only the review or the final<br/>checks are not finished" --> UD["Unfinished draft: the next run<br/>goes on with it before new work"]
   RD --> T2["Typing work: types only,<br/>in the one typing PR"]
   HD --> T2
   UD --> T2
+  S8 -- "nothing pushed: an open PR now<br/>overlaps, or docs-only edits<br/>found no free helper" --> T2
   T2 --> S8b["Mirrors: refresh them in the mirrors PR,<br/>or in this run's docs-only PR when none is open"]
   S8b --> S9
 ```
