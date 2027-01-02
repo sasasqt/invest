@@ -20,8 +20,9 @@ import pytest
 
 ROOT = Path(__file__).resolve().parents[1]
 LICENSE_EXPRESSION = "AGPL-3.0-only"
+# The tag name is split so that license scanners do not read this template as a tag.
 FILE_HEADER = f"""\
-# SPDX-License-Identifier: {LICENSE_EXPRESSION}
+# {"SPDX-License"}-Identifier: {LICENSE_EXPRESSION}
 # SPDX-FileCopyrightText: 2026 sasasqt and other human contributors
 # AI-assisted work; license terms: https://github.com/sasasqt/invest#license
 """
@@ -77,6 +78,16 @@ def test_member_build_backend_supports_license_expressions(member: str) -> None:
     build_system = _pyproject(ROOT / member)["build-system"]
     assert isinstance(build_system, dict)
     assert build_system["requires"] == [HATCHLING_FLOOR]
+
+
+def test_readme_states_the_version_proxy_and_ai_note_terms() -> None:
+    readme = (ROOT / "README.md").read_text(encoding="utf-8")
+    section = readme.split("\n## License\n", 1)[1].split("\n## ", 1)[0]
+    assert f"version 3 of the License (SPDX: `{LICENSE_EXPRESSION}`)" in section
+    assert "is the proxy who decides which future versions" in section
+    assert "Additional term under section 7(b) of the license" in section
+    assert '"AI-assisted work" line' in section
+    assert FILE_HEADER.splitlines()[2].startswith("# AI-assisted work;")
 
 
 def _files_without_header(root: Path) -> list[str]:
