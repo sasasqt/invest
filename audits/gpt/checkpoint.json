@@ -56,12 +56,14 @@
       "evidence": "2027-01-02-performance/evidence.json"
     },
     "report": {
-      "status": "prepared",
-      "evidence": "2027-01-02.md"
+      "status": "done",
+      "evidence": "2027-01-02.md",
+      "commit": "610ef5e0164adb5f92afeb138f207716060f2f08"
     },
     "publication": {
-      "status": "prepared",
-      "evidence": "2027-01-02-performance/publication.json"
+      "status": "published_verified",
+      "evidence": "2027-01-02-performance/publication.json",
+      "verified_commit": "610ef5e0164adb5f92afeb138f207716060f2f08"
     }
   },
   "status": "Daily scope partial. Audit incomplete.",
@@ -4904,7 +4906,7 @@
       "model": null,
       "effort": null,
       "peer_sha": "4e594e0e1f933551004f60f7500cf28d16ac7a0f",
-      "publication_status": "prepared",
+      "publication_status": "published_verified",
       "scope_counts": {
         "tracked_files": 170,
         "changed_paths": 0,
@@ -4918,7 +4920,9 @@
         "helper_overlap_lines": 408,
         "deciding_verifier_scope_lines": 0,
         "semantic_paths_28d": 102
-      }
+      },
+      "publication_commit": "610ef5e0164adb5f92afeb138f207716060f2f08",
+      "completed_utc": "2027-01-02T02:14:51.612Z"
     }
   ],
   "latest_current_run_evidence": "2027-01-02-performance/evidence.json",
@@ -22461,7 +22465,9 @@
           "mining",
           "evaluation"
         ],
-        "research_ids": []
+        "research_ids": [],
+        "publication_commit": "610ef5e0164adb5f92afeb138f207716060f2f08",
+        "completed_utc": "2027-01-02T02:14:51.612Z"
       }
     ],
     "shared_controls": {
@@ -22807,13 +22813,14 @@
     "current_unread_paths": 69
   },
   "prepared_utc": "2027-01-02T02:14:19+00:00",
-  "elapsed_wall_seconds_from_supplied_run_context": 722.698436,
+  "elapsed_wall_seconds_from_supplied_run_context": 755,
   "elapsed_clock_limitation": "Wall-clock difference from scheduled run start; not exclusive model/tool CPU.",
   "delivery_observation": {
     "date": "2027-01-02",
     "source_sha": "649f1820fbf97cdfc98632ea06022b988300f5df",
-    "outcome": "pinned main, report prepared",
-    "evidence": "2027-01-02-performance/evidence.json"
+    "outcome": "Published and verified immutable report; state reconciled to its verified record",
+    "evidence": "2027-01-02-performance/evidence.json",
+    "main_at_verification": "649f1820fbf97cdfc98632ea06022b988300f5df"
   },
   "prior_run_snapshots": [
     {
@@ -26544,7 +26551,7 @@
     "model": null,
     "effort": null,
     "peer_sha": "4e594e0e1f933551004f60f7500cf28d16ac7a0f",
-    "publication_status": "prepared",
+    "publication_status": "published_verified",
     "scope_counts": {
       "tracked_files": 170,
       "changed_paths": 0,
@@ -26558,7 +26565,10 @@
       "helper_overlap_lines": 408,
       "deciding_verifier_scope_lines": 0,
       "semantic_paths_28d": 102
-    }
+    },
+    "publication_receipt": "2027-01-02-performance/publication.json",
+    "verified_report_commit": "610ef5e0164adb5f92afeb138f207716060f2f08",
+    "completed_utc": "2027-01-02T02:14:51.612Z"
   },
   "publication_history": [
     {
@@ -30321,12 +30331,151 @@
         "audits/gpt/validation.csv": "952b278de3c9642bebdcccb8715058db8693f1c3"
       },
       "protection": "Exact remote tree diff verified before and after the guarded non-force ref update. Report and evidence Git blob identities matched on readback. The original source SHA is retained and the write-ahead checkpoint's source_tree is corrected to the canonical Git tree."
+    },
+    {
+      "date": "2027-01-02",
+      "run_id": "2027-01-02-performance",
+      "task_run_id": "c0b2f56c-e320-8327-81a2-a7fa9c09e238",
+      "status": "published_verified",
+      "branch": "gpt/repo-audits",
+      "report_commit": "610ef5e0164adb5f92afeb138f207716060f2f08",
+      "report_url": "https://github.com/sasasqt/invest/blob/610ef5e0164adb5f92afeb138f207716060f2f08/audits/gpt/2027-01-02.md",
+      "evidence_url": "https://github.com/sasasqt/invest/blob/610ef5e0164adb5f92afeb138f207716060f2f08/audits/gpt/2027-01-02-performance/evidence.json",
+      "parent": "2723ed04698041a3c9ededa2a7fae6fc9ba3711f",
+      "tree": "ef58c3f882edb96fc0a823148af614d2b3304002",
+      "started_checkpoint_commit": "2723ed04698041a3c9ededa2a7fae6fc9ba3711f",
+      "verified_utc": "2027-01-02T02:14:51.612Z",
+      "elapsed_seconds_from_supplied_start": 755,
+      "audited_sha": "649f1820fbf97cdfc98632ea06022b988300f5df",
+      "source_final": "649f1820fbf97cdfc98632ea06022b988300f5df",
+      "changed_paths": [
+        "audits/gpt/2027-01-02-performance/acceptance.json",
+        "audits/gpt/2027-01-02-performance/duplicate-name-control-first.txt",
+        "audits/gpt/2027-01-02-performance/duplicate-name-control-second.txt",
+        "audits/gpt/2027-01-02-performance/duplicate-name-control.py",
+        "audits/gpt/2027-01-02-performance/duplicate_members_reference.py",
+        "audits/gpt/2027-01-02-performance/evidence.json",
+        "audits/gpt/2027-01-02-performance/methods.json",
+        "audits/gpt/2027-01-02-performance/reading.json",
+        "audits/gpt/2027-01-02-performance/reference.json",
+        "audits/gpt/2027-01-02-performance/reviewer1-initial.md",
+        "audits/gpt/2027-01-02-performance/reviewer2-blind-producer-addendum.md",
+        "audits/gpt/2027-01-02-performance/reviewer2-crossover.md",
+        "audits/gpt/2027-01-02-performance/reviewer2-initial.md",
+        "audits/gpt/2027-01-02-performance/verification.json",
+        "audits/gpt/2027-01-02.md",
+        "audits/gpt/checkpoint.json",
+        "audits/gpt/coverage-map.json",
+        "audits/gpt/coverage-map.md",
+        "audits/gpt/coverage.csv",
+        "audits/gpt/cross-check.md",
+        "audits/gpt/exploration.json",
+        "audits/gpt/findings.json",
+        "audits/gpt/findings.md",
+        "audits/gpt/state.json",
+        "audits/gpt/validation.csv"
+      ],
+      "verified_blobs": {
+        "audits/gpt/2027-01-02-performance/acceptance.json": "c41167bab6d0feb3c344926cf8e220c28564fd34",
+        "audits/gpt/2027-01-02-performance/duplicate-name-control-first.txt": "5bb4ae31c6aaf80a3f8f87cdeacbcc46e1fd4e63",
+        "audits/gpt/2027-01-02-performance/duplicate-name-control-second.txt": "5bb4ae31c6aaf80a3f8f87cdeacbcc46e1fd4e63",
+        "audits/gpt/2027-01-02-performance/duplicate-name-control.py": "d2085bbdc893eac55529f7f5364907df049788b8",
+        "audits/gpt/2027-01-02-performance/duplicate_members_reference.py": "7be2bbb1a9a14e8a42f612fd06f22f2658118244",
+        "audits/gpt/2027-01-02-performance/evidence.json": "17a635c330212a4b35d7ba598a45a19b8e9a1d4b",
+        "audits/gpt/2027-01-02-performance/methods.json": "d6d8bf0db9f34a54896762d4a80375bc8ca7f247",
+        "audits/gpt/2027-01-02-performance/reading.json": "6d4e082e134820bd5ee79110797600d3262fc894",
+        "audits/gpt/2027-01-02-performance/reference.json": "d800e195401f0f1d337171e396d20c8c4ef9a320",
+        "audits/gpt/2027-01-02-performance/reviewer1-initial.md": "17e95c6b543c33300344d4615664415af16ac22c",
+        "audits/gpt/2027-01-02-performance/reviewer2-blind-producer-addendum.md": "431ca786a3a0dec6e5295175ce97418834136a49",
+        "audits/gpt/2027-01-02-performance/reviewer2-crossover.md": "9fd6a5d4a9d910fc6f8f02d98d0bf1d080752f61",
+        "audits/gpt/2027-01-02-performance/reviewer2-initial.md": "6139169cab64b210a5635c735017b5d84de2eb85",
+        "audits/gpt/2027-01-02-performance/verification.json": "4b4580a162cfb0bb7d09e794a9d9ab56d58f491b",
+        "audits/gpt/2027-01-02.md": "c26874b84bf0e2ac87434586facd71a74d4841ac",
+        "audits/gpt/checkpoint.json": "a96b1c38e4c11bcfcd99c00bc08ab30afda3789e",
+        "audits/gpt/coverage-map.json": "3826179ef7a27a20beda08896f071ef0dcf5825f",
+        "audits/gpt/coverage-map.md": "bb45724ed7332a4e12f01fe02cd9718c7a752c44",
+        "audits/gpt/coverage.csv": "f12957dc88c2709d11aece383a94455de9f962ca",
+        "audits/gpt/cross-check.md": "6ce630a28beb376338e8bb5b106a4415ef5a3728",
+        "audits/gpt/exploration.json": "8498ffbd0deb6e11d14ddc4ab1dffc29b8f715e5",
+        "audits/gpt/findings.json": "248740b9a6863e8d5deac188a52144f65e2fa5db",
+        "audits/gpt/findings.md": "34b1f672dd88615f5606dace02e3338f843faab4",
+        "audits/gpt/state.json": "a96b1c38e4c11bcfcd99c00bc08ab30afda3789e",
+        "audits/gpt/validation.csv": "5260e0454062dae42e51f7b4a9e75daf23a13786"
+      },
+      "protection": "Exact remote tree diff verified before and after the guarded non-force ref update. Report and evidence Git blob identities matched on readback."
     }
   ],
   "publication_current_run": {
-    "status": "prepared",
-    "report": "2027-01-02.md",
-    "evidence": "2027-01-02-performance/evidence.json"
+    "date": "2027-01-02",
+    "run_id": "2027-01-02-performance",
+    "task_run_id": "c0b2f56c-e320-8327-81a2-a7fa9c09e238",
+    "status": "published_verified",
+    "branch": "gpt/repo-audits",
+    "report_commit": "610ef5e0164adb5f92afeb138f207716060f2f08",
+    "report_url": "https://github.com/sasasqt/invest/blob/610ef5e0164adb5f92afeb138f207716060f2f08/audits/gpt/2027-01-02.md",
+    "evidence_url": "https://github.com/sasasqt/invest/blob/610ef5e0164adb5f92afeb138f207716060f2f08/audits/gpt/2027-01-02-performance/evidence.json",
+    "parent": "2723ed04698041a3c9ededa2a7fae6fc9ba3711f",
+    "tree": "ef58c3f882edb96fc0a823148af614d2b3304002",
+    "started_checkpoint_commit": "2723ed04698041a3c9ededa2a7fae6fc9ba3711f",
+    "verified_utc": "2027-01-02T02:14:51.612Z",
+    "elapsed_seconds_from_supplied_start": 755,
+    "audited_sha": "649f1820fbf97cdfc98632ea06022b988300f5df",
+    "source_final": "649f1820fbf97cdfc98632ea06022b988300f5df",
+    "changed_paths": [
+      "audits/gpt/2027-01-02-performance/acceptance.json",
+      "audits/gpt/2027-01-02-performance/duplicate-name-control-first.txt",
+      "audits/gpt/2027-01-02-performance/duplicate-name-control-second.txt",
+      "audits/gpt/2027-01-02-performance/duplicate-name-control.py",
+      "audits/gpt/2027-01-02-performance/duplicate_members_reference.py",
+      "audits/gpt/2027-01-02-performance/evidence.json",
+      "audits/gpt/2027-01-02-performance/methods.json",
+      "audits/gpt/2027-01-02-performance/reading.json",
+      "audits/gpt/2027-01-02-performance/reference.json",
+      "audits/gpt/2027-01-02-performance/reviewer1-initial.md",
+      "audits/gpt/2027-01-02-performance/reviewer2-blind-producer-addendum.md",
+      "audits/gpt/2027-01-02-performance/reviewer2-crossover.md",
+      "audits/gpt/2027-01-02-performance/reviewer2-initial.md",
+      "audits/gpt/2027-01-02-performance/verification.json",
+      "audits/gpt/2027-01-02.md",
+      "audits/gpt/checkpoint.json",
+      "audits/gpt/coverage-map.json",
+      "audits/gpt/coverage-map.md",
+      "audits/gpt/coverage.csv",
+      "audits/gpt/cross-check.md",
+      "audits/gpt/exploration.json",
+      "audits/gpt/findings.json",
+      "audits/gpt/findings.md",
+      "audits/gpt/state.json",
+      "audits/gpt/validation.csv"
+    ],
+    "verified_blobs": {
+      "audits/gpt/2027-01-02-performance/acceptance.json": "c41167bab6d0feb3c344926cf8e220c28564fd34",
+      "audits/gpt/2027-01-02-performance/duplicate-name-control-first.txt": "5bb4ae31c6aaf80a3f8f87cdeacbcc46e1fd4e63",
+      "audits/gpt/2027-01-02-performance/duplicate-name-control-second.txt": "5bb4ae31c6aaf80a3f8f87cdeacbcc46e1fd4e63",
+      "audits/gpt/2027-01-02-performance/duplicate-name-control.py": "d2085bbdc893eac55529f7f5364907df049788b8",
+      "audits/gpt/2027-01-02-performance/duplicate_members_reference.py": "7be2bbb1a9a14e8a42f612fd06f22f2658118244",
+      "audits/gpt/2027-01-02-performance/evidence.json": "17a635c330212a4b35d7ba598a45a19b8e9a1d4b",
+      "audits/gpt/2027-01-02-performance/methods.json": "d6d8bf0db9f34a54896762d4a80375bc8ca7f247",
+      "audits/gpt/2027-01-02-performance/reading.json": "6d4e082e134820bd5ee79110797600d3262fc894",
+      "audits/gpt/2027-01-02-performance/reference.json": "d800e195401f0f1d337171e396d20c8c4ef9a320",
+      "audits/gpt/2027-01-02-performance/reviewer1-initial.md": "17e95c6b543c33300344d4615664415af16ac22c",
+      "audits/gpt/2027-01-02-performance/reviewer2-blind-producer-addendum.md": "431ca786a3a0dec6e5295175ce97418834136a49",
+      "audits/gpt/2027-01-02-performance/reviewer2-crossover.md": "9fd6a5d4a9d910fc6f8f02d98d0bf1d080752f61",
+      "audits/gpt/2027-01-02-performance/reviewer2-initial.md": "6139169cab64b210a5635c735017b5d84de2eb85",
+      "audits/gpt/2027-01-02-performance/verification.json": "4b4580a162cfb0bb7d09e794a9d9ab56d58f491b",
+      "audits/gpt/2027-01-02.md": "c26874b84bf0e2ac87434586facd71a74d4841ac",
+      "audits/gpt/checkpoint.json": "a96b1c38e4c11bcfcd99c00bc08ab30afda3789e",
+      "audits/gpt/coverage-map.json": "3826179ef7a27a20beda08896f071ef0dcf5825f",
+      "audits/gpt/coverage-map.md": "bb45724ed7332a4e12f01fe02cd9718c7a752c44",
+      "audits/gpt/coverage.csv": "f12957dc88c2709d11aece383a94455de9f962ca",
+      "audits/gpt/cross-check.md": "6ce630a28beb376338e8bb5b106a4415ef5a3728",
+      "audits/gpt/exploration.json": "8498ffbd0deb6e11d14ddc4ab1dffc29b8f715e5",
+      "audits/gpt/findings.json": "248740b9a6863e8d5deac188a52144f65e2fa5db",
+      "audits/gpt/findings.md": "34b1f672dd88615f5606dace02e3338f843faab4",
+      "audits/gpt/state.json": "a96b1c38e4c11bcfcd99c00bc08ab30afda3789e",
+      "audits/gpt/validation.csv": "5260e0454062dae42e51f7b4a9e75daf23a13786"
+    },
+    "protection": "Exact remote tree diff verified before and after the guarded non-force ref update. Report and evidence Git blob identities matched on readback."
   },
   "remaining_work_current_visit": [
     "At the next qualified exact-runner opportunity, exercise both clean versus duplicate-member controls and equal malformed warm-ups with full synth-S artifact acceptance. Collect matched timings and resource measurements only from accepted repetitions."
@@ -31510,7 +31659,7 @@
       "new_product_runs": 0
     }
   ],
-  "completed_utc": "2027-01-01T02:15:09.957Z",
+  "completed_utc": "2027-01-02T02:14:51.612Z",
   "current_standard_ci": {
     "url": "https://github.com/sasasqt/invest/actions/runs/52232812229",
     "run": 52232812229,
