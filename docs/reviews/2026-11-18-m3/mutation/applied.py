@@ -1,5 +1,5 @@
 """Puts a mutant's edits into a copy of the checkout and takes them out again, for
-`run_mutants*.py`. Written on 2027-01-02 for the ChatGPT review of #61 (INV-PR61-005)."""
+`run_mutants.py`. Written on 2027-01-02 for the ChatGPT review of #61 (INV-PR61-005)."""
 
 from __future__ import annotations
 

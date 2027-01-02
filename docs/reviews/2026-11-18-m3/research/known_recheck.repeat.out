@@ -1,0 +1,7 @@
+BH-2026-11-18-2 constant series HAC: {'status': 'ok', 't_stat': 5.1929746271780984e+16} bootstrap: undefined
+BH-2026-11-18-3 BH with NaN: [0.015, 0.04, 0.015, 0.04, 0.015, 0.015]
+BH-2026-10-14-4 Holm with NaN: [0.04, 1.0, 1.0, 1.0]
+scale check refuses: cs_rank(-close) -> ScaleError
+scale check passes: close / delay(close, 5) - 1
+scale check refuses: cs_rank(volume) -> ScaleError
+scale check refuses: fund_eps / close -> ScaleError

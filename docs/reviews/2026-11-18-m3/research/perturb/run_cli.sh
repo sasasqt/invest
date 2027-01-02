@@ -13,6 +13,7 @@ for need in "$DATA"/{market,universe,fundamentals} "${SIG_FOR_EVAL:-$DATA}" "$CF
 done
 mkdir -- "$OUT" || { echo "$OUT is not a new folder: nothing was run" >&2; exit 1; }
 pids=()
+trap 'kill $(jobs -p) 2> /dev/null || true' EXIT   # a failure stops the other commands too
 finish() { local p; for p in "${pids[@]}"; do wait "$p"; done; pids=(); }
 i=0
 while IFS= read -r expr; do

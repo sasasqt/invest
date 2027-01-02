@@ -36,6 +36,9 @@ def main() -> int:
         sys.exit("set OUT to a scratch folder and INVEST to an invest checkout at eb64ad8")
     invest = Path(os.environ["INVEST"]).resolve(strict=True)
     scratch = Path(os.environ["OUT"]).resolve(strict=True) / "mutation"
+    if os.pathsep in str(scratch):
+        # PYTHONPATH would be split there, and the tests would import the unchanged checkout.
+        sys.exit(f"the path of OUT must not hold {os.pathsep!r}: {scratch}")
     scratch.mkdir()
     edits = {mutant[0]: mutant[1:4] for mutant in MUTANTS}
     for name, title in TITLES.items():
@@ -58,9 +61,9 @@ def main() -> int:
             r"([a-z_]+\.py)::(\S+) (PASSED|FAILED|ERROR)", done.stdout
         ):
             print(f"{probe}::{test} {outcome}")
-        if done.returncode not in (0, 1):
+        if done.returncode not in (0, 1) or not done.stdout:
             print(done.stdout[-2000:], done.stderr[-2000:], file=sys.stderr)
-            return done.returncode
+            return done.returncode or 1
     return 0
 
 

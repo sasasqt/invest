@@ -4,10 +4,11 @@ Usage: python compare_keyed.py <base outputs> <other outputs> <cut date>
        [--rtol R] [--atol A] [--rescaled-prices]
 
 Written on 2026-12-31 for the ChatGPT review of #61 (INV-PR61-DOC-03). The comparers of
-2026-11-18, `perturb/compare.py` and `yahoo/compare_y.py`, are kept as they ran; this one
-adds what they leave out. For every dated table both runs wrote it matches rows by key,
-reports keys only one side has, and compares every other column, text exactly and numbers
-within `--rtol` and `--atol` (default 0 each: equal values after the CSV round trip).
+2026-11-18, `perturb/compare.py` and `yahoo/compare_y.py`, are kept, apart from their exit code
+and the refusal of a cut that leaves nothing to compare; this one adds what they leave out. For
+every dated table both runs wrote it matches rows by key, reports keys only one side has, and
+compares every other column, text exactly and numbers within `--rtol` and `--atol` (default 0
+each: equal values after the CSV round trip).
 
 Rows compared: signals, memberships, daily rows and trades dated up to the cut; daily IC and
 bucket returns whose label interval (open t+1 to open t+1+h) ends by the cut; episodes closed

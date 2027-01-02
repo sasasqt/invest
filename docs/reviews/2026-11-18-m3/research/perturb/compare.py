@@ -83,3 +83,4 @@ for name, other in (("P signals", p), ("O signals on P", po)):
         same(a[a[col] <= T], b[b[col] <= T], f"quantiles {table} <= T ({name})")
 
 print("PROBLEMS:", problems)
+sys.exit(problems > 0)

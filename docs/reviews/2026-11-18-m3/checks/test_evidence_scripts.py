@@ -5,6 +5,7 @@ Run from a checkout with the packages installed; CI does not collect this folder
 stand-ins, so this needs no data. It takes about a minute.
 """
 
+import dataclasses
 import json
 import os
 import re
@@ -12,6 +13,7 @@ import runpy
 import shutil
 import subprocess
 import sys
+import time
 from collections.abc import Callable, Iterable
 from contextlib import AbstractContextManager
 from pathlib import Path
@@ -122,8 +124,7 @@ def test_every_shell_script_parses(script: Path) -> None:
 def test_the_index_names_every_script() -> None:
     index = (HERE / "README.md").read_text(encoding="utf-8")
     scripts = [p for p in HERE.rglob("*") if p.suffix in {".sh", ".py"}]
-    ignore = {"run_mutants.py", "run_mutants2.py", "run_mutants3.py"}  # named as run_mutants*.py
-    assert [p.name for p in scripts if p.name not in index and p.name not in ignore] == []
+    assert [p.name for p in scripts if p.name not in index] == []
 
 
 # --- No script deletes or overwrites: each one writes to a folder or file of its own ---
@@ -338,6 +339,22 @@ def test_a_failed_background_command_stops_the_run(
         assert not any(line.startswith("invest-eval") for line in calls(invest))
 
 
+@pytest.mark.parametrize("script", RUN_CLI)
+def test_no_command_goes_on_after_a_failed_one(script: str, invest: Path, tmp_path: Path) -> None:
+    scratch = make_scratch(tmp_path / "out put")
+    late = tmp_path / "late"
+    tool = f"""#!/bin/sh
+case $1 in
+  export) exit 3 ;;
+  evaluate) trap 'kill $!; exit 1' TERM; sleep 1 & wait; echo >> "{late}" ;;
+esac
+"""
+    (invest / ".venv/bin/invest-mine").write_text(tool, encoding="utf-8")
+    done = run(["bash", str(HERE / script), "syn", "outO"], scratch, settings(invest, scratch))
+    time.sleep(1.5)
+    assert done.returncode == 3 and not late.exists()
+
+
 def test_a_refused_evaluation_is_reported(invest: Path, tmp_path: Path) -> None:
     scratch = make_scratch(tmp_path / "out put")
     refuse = "#!/bin/sh\necho 'other market' >&2\nexit 3\n"
@@ -355,69 +372,110 @@ def test_a_missing_input_runs_nothing(script: str, invest: Path, tmp_path: Path)
     assert calls(invest) == [] and not (scratch / "outO").exists()
 
 
+RUN_MUTANTS = [sys.executable, str(HERE / "mutation/run_mutants.py")]
+
+
+def mutant_edits(batch: str, mutant: str) -> list[tuple[str, str, str]]:
+    mutants = runpy.run_path(str(HERE / f"mutation/mutants{batch}.py"))[f"MUTANTS{batch}"]
+    found = next(entry for entry in mutants if entry[0] == mutant)
+    edits: list[tuple[str, str, str]] = found[1] if batch else [found[1:4]]
+    return edits
+
+
+@dataclasses.dataclass(frozen=True)
+class MutantRun:
+    """A copy that holds one mutant's original text, and the settings to run that mutant."""
+
+    source: Path
+    original: str
+    python: Path
+    env: dict[str, str]
+
+    def restored(self) -> bool:
+        return self.source.read_text(encoding="utf-8") == self.original
+
+
+def mutant_run(
+    invest: Path, folder: Path, batch: str = "", mutant: str = "M9", fails: str = ""
+) -> MutantRun:
+    """`fails` is a shell test: the stand-in for pytest fails when it holds, and by default when a
+    file on its module path holds the mutated line."""
+    name, old, new = mutant_edits(batch, mutant)[0]
+    source = folder / "copy" / name
+    source.parent.mkdir(parents=True)
+    source.write_text(old, encoding="utf-8")
+    (folder / "results").mkdir()
+    line = folder / "mutated-line"
+    line.write_text(new, encoding="utf-8")
+    search = fails or f'grep -rqxFf "{line}" $PYTHONPATH 2> /dev/null'
+    python = invest / ".venv/bin/python"
+    python.write_text(f"#!/bin/sh\necho tested\nIFS=:\n! {search}\n", encoding="utf-8")
+    env = {
+        "PATH": os.environ["PATH"],
+        "INVEST": str(invest),
+        "MUTATION_REPO": str(folder / "copy"),
+        "MUTATION_OUT": str(folder / "results"),
+    }
+    return MutantRun(source, old, python, env)
+
+
 @pytest.mark.parametrize("relative", [True, False])
 @pytest.mark.parametrize(("batch", "mutant"), [("", "M9"), ("2", "M21"), ("3", "M22")])
 def test_a_mutant_is_tested_in_the_copy(
     batch: str, mutant: str, relative: bool, invest: Path, tmp_path: Path
 ) -> None:
     """pytest runs inside the copy, so relative source paths would miss the mutated files."""
-    mutants = runpy.run_path(str(HERE / f"mutation/mutants{batch}.py"))[f"MUTANTS{batch}"]
-    found = next(entry for entry in mutants if entry[0] == mutant)
-    name, old, new = found[1][0] if batch else found[1:4]
-    source = tmp_path / "copy" / name
-    source.parent.mkdir(parents=True)
-    source.write_text(old, encoding="utf-8")
-    (tmp_path / "results").mkdir()
-    # Stands in for pytest: fails when a file on its module path holds the mutated line.
-    line = tmp_path / "mutated-line"
-    line.write_text(new, encoding="utf-8")
-    search = f'grep -rqFf "{line}" $PYTHONPATH 2> /dev/null && exit 1'
-    fake = f"#!/bin/sh\necho tested\nIFS=:\n{search}\nexit 0\n"
-    (invest / ".venv/bin/python").write_text(fake, encoding="utf-8")
-    paths = {
-        "INVEST": invest,
-        "MUTATION_REPO": tmp_path / "copy",
-        "MUTATION_OUT": tmp_path / "results",
+    case = mutant_run(invest, tmp_path, batch, mutant)
+    env = {
+        name: os.path.relpath(value, tmp_path) if relative and name != "PATH" else value
+        for name, value in case.env.items()
     }
-    env = {k: os.path.relpath(v, tmp_path) if relative else str(v) for k, v in paths.items()}
-    runner = [sys.executable, str(HERE / f"mutation/run_mutants{batch}.py")]
-    assert run([*runner, "M99"], tmp_path, env).returncode != 0
-    assert run([*runner, mutant], tmp_path, env | {"MUTATION_REPO": env["INVEST"]}).returncode != 0
-    assert list((tmp_path / "results").iterdir()) == []
-    done = run([*runner, mutant], tmp_path, env)
+    done = run([*RUN_MUTANTS, mutant], tmp_path, env)
     assert json.loads(done.stdout)["verdict"] == "killed by target", done.stderr
-    assert source.read_text(encoding="utf-8") == old
-    # `python -m pytest` exits with 1 as well where pytest is not installed: no mutant is killed.
-    missing = "#!/bin/sh\necho 'No module named pytest' >&2\nexit 1\n"
-    (invest / ".venv/bin/python").write_text(missing, encoding="utf-8")
-    (tmp_path / "other").mkdir()
-    done = run([*runner, mutant], tmp_path, env | {"MUTATION_OUT": str(tmp_path / "other")})
-    assert done.returncode != 0 and "No module named pytest" in done.stderr
-    assert source.read_text(encoding="utf-8") == old
+    assert case.restored()
+
+
+def test_an_unknown_mutant_or_the_checkout_itself_is_refused(invest: Path, tmp_path: Path) -> None:
+    case = mutant_run(invest, tmp_path)
+    for mutant, env in (("M99", case.env), ("M9", case.env | {"MUTATION_REPO": str(invest)})):
+        assert run([*RUN_MUTANTS, mutant], tmp_path, env).returncode != 0
+    assert list((tmp_path / "results").iterdir()) == []
+
+
+@pytest.mark.parametrize(
+    ("folder", "fails", "says"),
+    [
+        # PYTHONPATH is split at a colon, and the unchanged checkout would be tested.
+        ("at 20:57", "", "must not hold ':'"),
+        # Without pytest, python exits with 1, like a run in which a test fails.
+        ("plain", "missing", "No module named pytest"),
+        ("plain", "true", "fails on the unchanged copy"),
+    ],
+)
+def test_a_mutant_is_not_judged_without_a_valid_run(
+    folder: str, fails: str, says: str, invest: Path, tmp_path: Path
+) -> None:
+    case = mutant_run(invest, tmp_path / folder, fails=fails)
+    if fails == "missing":
+        no_pytest = "#!/bin/sh\necho 'No module named pytest' >&2\nexit 1\n"
+        case.python.write_text(no_pytest, encoding="utf-8")
+    done = run([*RUN_MUTANTS, "M9"], tmp_path, case.env)
+    assert done.returncode != 0 and says in done.stderr and done.stdout == ""
+    assert case.restored()
 
 
 def test_a_second_mutant_run_with_the_same_results_file_stops(invest: Path, tmp_path: Path) -> None:
-    mutants = runpy.run_path(str(HERE / "mutation/mutants.py"))["MUTANTS"]
-    _, name, old, *_ = next(entry for entry in mutants if entry[0] == "M9")
-    source = tmp_path / "copy" / name
-    source.parent.mkdir(parents=True)
-    source.write_text(old, encoding="utf-8")
-    (tmp_path / "results").mkdir()
-    env = {
-        "INVEST": str(invest),
-        "MUTATION_REPO": str(tmp_path / "copy"),
-        "MUTATION_OUT": str(tmp_path / "results"),
-    }
-    runner = f'"{sys.executable}" "{HERE / "mutation/run_mutants.py"}" M9'
-    second = f'"{tmp_path}/second"'
+    case = mutant_run(invest, tmp_path)
+    second = tmp_path / "second"
     # Stands in for pytest: starts a second run while the first one tests its mutant.
-    fake = f'#!/bin/sh\necho tested\n{runner} > {second} 2>&1\necho "exit $?" >> {second}\n'
-    (invest / ".venv/bin/python").write_text(fake, encoding="utf-8")
-    done = run([sys.executable, str(HERE / "mutation/run_mutants.py"), "M9"], tmp_path, env)
+    command = " ".join(f'"{part}"' for part in RUN_MUTANTS)
+    fake = f'#!/bin/sh\necho tested\n{command} M9 > "{second}" 2>&1\necho "exit $?" >> "{second}"\n'
+    case.python.write_text(fake, encoding="utf-8")
+    done = run([*RUN_MUTANTS, "M9"], tmp_path, case.env)
     assert done.returncode == 0, done.stderr
-    told = (tmp_path / "second").read_text(encoding="utf-8")
+    told = second.read_text(encoding="utf-8")
     assert "nothing was run" in told and told.splitlines()[-1] == "exit 1"
-    assert source.read_text(encoding="utf-8") == old
+    assert case.restored()
 
 
 @pytest.fixture
@@ -481,47 +539,30 @@ def test_a_mutant_with_two_edits_is_put_back_when_the_second_does_not_fit(
     invest: Path, tmp_path: Path
 ) -> None:
     """The same through the runner, with M18, the mutant that changes two files."""
-    mutants = runpy.run_path(str(HERE / "mutation/mutants2.py"))["MUTANTS2"]
-    edits = next(entry for entry in mutants if entry[0] == "M18")[1]
-    assert len({name for name, _, _ in edits}) == 2
-    for (name, _, _), text in zip(edits, (edits[0][1], "something else"), strict=True):
-        (tmp_path / "copy" / name).parent.mkdir(parents=True)
-        (tmp_path / "copy" / name).write_text(text, encoding="utf-8")
-    (tmp_path / "results").mkdir()
+    case = mutant_run(invest, tmp_path, "2", "M18")
+    second = tmp_path / "copy" / mutant_edits("2", "M18")[1][0]
+    assert second != case.source
+    second.parent.mkdir(parents=True)
+    second.write_text("something else", encoding="utf-8")
     before = tree(tmp_path / "copy")
-    env = {
-        "INVEST": str(invest),
-        "MUTATION_REPO": str(tmp_path / "copy"),
-        "MUTATION_OUT": str(tmp_path / "results"),
-    }
-    done = run([sys.executable, str(HERE / "mutation/run_mutants2.py"), "M18"], tmp_path, env)
-    assert done.returncode != 0 and calls(invest) == []
+    done = run([*RUN_MUTANTS, "M18"], tmp_path, case.env)
+    assert done.returncode != 0 and "holds the original text 0 times" in done.stderr
     assert tree(tmp_path / "copy") == before
 
 
 def test_two_runs_on_one_copy_take_turns(applied: Applied, invest: Path, tmp_path: Path) -> None:
-    mutants = runpy.run_path(str(HERE / "mutation/mutants.py"))["MUTANTS"]
-    _, name, old, *_ = next(entry for entry in mutants if entry[0] == "M9")
-    source = tmp_path / "copy" / name
-    source.parent.mkdir(parents=True)
-    source.write_text(old, encoding="utf-8")
-    (tmp_path / "results").mkdir()
-    env = {
-        "PATH": os.environ["PATH"],
-        "INVEST": str(invest),
-        "MUTATION_REPO": str(tmp_path / "copy"),
-        "MUTATION_OUT": str(tmp_path / "results"),
-    }
-    (invest / ".venv/bin/python").write_text("#!/bin/sh\necho tested\nexit 1\n", encoding="utf-8")
-    command = [sys.executable, str(HERE / "mutation/run_mutants.py"), "M9"]
+    case = mutant_run(invest, tmp_path)
+    ((name, old, _),) = mutant_edits("", "M9")
     with applied(tmp_path / "copy", [(name, old, old + " ")]):
-        other = subprocess.Popen(command, env=env, stdout=subprocess.PIPE, text=True)
+        other = subprocess.Popen(
+            [*RUN_MUTANTS, "M9"], env=case.env, stdout=subprocess.PIPE, text=True
+        )
         with pytest.raises(subprocess.TimeoutExpired):
             other.wait(timeout=1.5)
-        assert source.read_text(encoding="utf-8") == old + " "
+        assert case.source.read_text(encoding="utf-8") == old + " "
     told, _ = other.communicate(timeout=30)
     assert json.loads(told)["verdict"] == "killed by target"
-    assert source.read_text(encoding="utf-8") == old
+    assert case.restored()
 
 
 def test_the_python_scripts_keep_earlier_files(tmp_path: Path) -> None:
@@ -560,6 +601,24 @@ def test_the_mutant_copies_need_a_scratch_folder(out: str | None, tmp_path: Path
     done = run([sys.executable, str(script)], tmp_path, env)
     assert done.returncode != 0
     assert not list(tmp_path.iterdir())
+
+
+def test_the_decisions_probe_stops_when_it_would_test_nothing(invest: Path, tmp_path: Path) -> None:
+    script = str(HERE / "mutation/run_decisions_probe.py")
+    for source in (
+        "data-mining-framework",
+        "strategy-evaluation",
+        "data-pipeline/data-preparation",
+    ):
+        (invest / source / "src").mkdir(parents=True)
+    (invest / "strategy-evaluation/src/pytest.py").write_text("raise SystemExit(1)\n")
+    for name in ("plain", "at 20:57"):
+        (tmp_path / name).mkdir()
+        env = {"INVEST": str(invest), "OUT": str(tmp_path / name)}
+        done = run([sys.executable, script], tmp_path, env)
+        assert done.returncode != 0 and "PASSED" not in done.stdout
+        assert ("must not hold ':'" in done.stderr) == (":" in name)
+    assert list((tmp_path / "at 20:57").iterdir()) == []
 
 
 # --- What two of the probes observe ---
@@ -831,6 +890,14 @@ def test_only_labels_known_by_the_cut_are_compared(
         assert done.returncode == 1
 
 
+# The columns yahoo/compare_y.py compares, which the small tables lack.
+YAHOO_DAILY = (
+    "equity cash traded_notional commission_cost spread_cost impact_cost borrow_cost n_rejected "
+    "n_clipped return gross_return benchmark_return"
+).split()
+YAHOO_TRADES = "notional commission spread impact participation".split()
+
+
 @pytest.mark.parametrize("script", ["perturb/compare.py", "yahoo/compare_y.py"])
 @pytest.mark.parametrize(("visible", "labels"), [(6, 0), (7, 1)])
 def test_the_first_comparers_stop_without_a_known_label(
@@ -846,11 +913,21 @@ def test_the_first_comparers_stop_without_a_known_label(
             shutil.copytree(root / "sig1", root / f"sig{i}")
         for i in {n + 1, n + 2} - {7}:
             shutil.copytree(root / "diag7", root / f"diag{i}")
+        for table, columns in (("daily", YAHOO_DAILY), ("trades", YAHOO_TRADES)):
+            path = root / f"eval/tables/{table}.csv"
+            pd.read_csv(path).assign(**dict.fromkeys(columns, 1.0)).to_csv(path, index=False)
     cut = str(pd.bdate_range("2024-01-01", periods=10)[visible - 1].date())
     folders = [tmp_path / "out_YO", tmp_path / "out_Y1"] if "perturb" in script else [tmp_path]
-    done = run([sys.executable, str(source), *map(str, folders), cut], tmp_path)
+    command = [sys.executable, str(source), *map(str, folders), cut]
+    done = run(command, tmp_path)
     assert (f"no label is known by {cut}" in done.stderr) == (labels == 0), done.stderr
     assert ("labels known by" in done.stdout) == (labels > 0)
+    if labels:
+        assert done.returncode == 0, done.stdout
+        path = tmp_path / "out_Y1/eval/tables/daily.csv"
+        pd.read_csv(path).assign(equity=2.0).to_csv(path, index=False)
+        done = run(command, tmp_path)
+        assert done.returncode == 1 and "PROBLEMS: 1" in done.stdout
 
 
 @pytest.mark.parametrize(("shares", "same"), [(1.0, True), (1.0 + 1e-6, False)])

@@ -95,3 +95,4 @@ restarts = (np.diff(idx, axis=1) != 1) & ~((idx[:, :-1] == 999) & (idx[:, 1:] ==
 check("mean block length ~ 8", 999 / (restarts.sum(axis=1).mean() + 1) * 1.0, 8.0, tol=0.05)
 
 print("ALL OK" if ok else "SOME CHECKS FAILED")
+raise SystemExit(not ok)

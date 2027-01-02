@@ -105,3 +105,4 @@ for tag, rtol, atol in (("Y1", 0.0, 0.0), ("Y2", 1e-9, 1e-12)):
             a.size,
         )
 print("PROBLEMS:", problems)
+sys.exit(problems > 0)
