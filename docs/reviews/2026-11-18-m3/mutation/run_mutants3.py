@@ -54,6 +54,8 @@ def run(tests):
         capture_output=True,
         text=True,
     )
+    if not p.stdout:
+        raise SystemExit(f"pytest did not start: {p.stderr}")
     return p.returncode, round(time.time() - t, 1), p.stdout[-1500:]
 
 

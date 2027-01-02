@@ -338,6 +338,15 @@ def test_a_failed_background_command_stops_the_run(
         assert not any(line.startswith("invest-eval") for line in calls(invest))
 
 
+def test_a_refused_evaluation_is_reported(invest: Path, tmp_path: Path) -> None:
+    scratch = make_scratch(tmp_path / "out put")
+    refuse = "#!/bin/sh\necho 'other market' >&2\nexit 3\n"
+    (invest / ".venv/bin/invest-eval").write_text(refuse, encoding="utf-8")
+    script = str(HERE / "handoffs/r1_signals_market_and_horizon.sh")
+    done = run(["bash", script], scratch, settings(invest, scratch))
+    assert (done.returncode, done.stderr) == (3, "other market\n")
+
+
 @pytest.mark.parametrize("script", RUN_CLI)
 def test_a_missing_input_runs_nothing(script: str, invest: Path, tmp_path: Path) -> None:
     scratch = make_scratch(tmp_path / "out put")
@@ -362,7 +371,8 @@ def test_a_mutant_is_tested_in_the_copy(
     # Stands in for pytest: fails when a file on its module path holds the mutated line.
     line = tmp_path / "mutated-line"
     line.write_text(new, encoding="utf-8")
-    fake = f'#!/bin/sh\nIFS=:\ngrep -rqFf "{line}" $PYTHONPATH 2> /dev/null && exit 1\nexit 0\n'
+    search = f'grep -rqFf "{line}" $PYTHONPATH 2> /dev/null && exit 1'
+    fake = f"#!/bin/sh\necho tested\nIFS=:\n{search}\nexit 0\n"
     (invest / ".venv/bin/python").write_text(fake, encoding="utf-8")
     paths = {
         "INVEST": invest,
@@ -376,6 +386,13 @@ def test_a_mutant_is_tested_in_the_copy(
     assert list((tmp_path / "results").iterdir()) == []
     done = run([*runner, mutant], tmp_path, env)
     assert json.loads(done.stdout)["verdict"] == "killed by target", done.stderr
+    assert source.read_text(encoding="utf-8") == old
+    # `python -m pytest` exits with 1 as well where pytest is not installed: no mutant is killed.
+    missing = "#!/bin/sh\necho 'No module named pytest' >&2\nexit 1\n"
+    (invest / ".venv/bin/python").write_text(missing, encoding="utf-8")
+    (tmp_path / "other").mkdir()
+    done = run([*runner, mutant], tmp_path, env | {"MUTATION_OUT": str(tmp_path / "other")})
+    assert done.returncode != 0 and "No module named pytest" in done.stderr
     assert source.read_text(encoding="utf-8") == old
 
 
@@ -392,10 +409,9 @@ def test_a_second_mutant_run_with_the_same_results_file_stops(invest: Path, tmp_
         "MUTATION_OUT": str(tmp_path / "results"),
     }
     runner = f'"{sys.executable}" "{HERE / "mutation/run_mutants.py"}" M9'
+    second = f'"{tmp_path}/second"'
     # Stands in for pytest: starts a second run while the first one tests its mutant.
-    fake = (
-        f'#!/bin/sh\n{runner} > "{tmp_path}/second" 2>&1\necho "exit $?" >> "{tmp_path}/second"\n'
-    )
+    fake = f'#!/bin/sh\necho tested\n{runner} > {second} 2>&1\necho "exit $?" >> {second}\n'
     (invest / ".venv/bin/python").write_text(fake, encoding="utf-8")
     done = run([sys.executable, str(HERE / "mutation/run_mutants.py"), "M9"], tmp_path, env)
     assert done.returncode == 0, done.stderr
@@ -496,7 +512,7 @@ def test_two_runs_on_one_copy_take_turns(applied: Applied, invest: Path, tmp_pat
         "MUTATION_REPO": str(tmp_path / "copy"),
         "MUTATION_OUT": str(tmp_path / "results"),
     }
-    (invest / ".venv/bin/python").write_text("#!/bin/sh\nexit 1\n", encoding="utf-8")
+    (invest / ".venv/bin/python").write_text("#!/bin/sh\necho tested\nexit 1\n", encoding="utf-8")
     command = [sys.executable, str(HERE / "mutation/run_mutants.py"), "M9"]
     with applied(tmp_path / "copy", [(name, old, old + " ")]):
         other = subprocess.Popen(command, env=env, stdout=subprocess.PIPE, text=True)

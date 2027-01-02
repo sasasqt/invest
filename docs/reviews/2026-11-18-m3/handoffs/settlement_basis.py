@@ -3,7 +3,6 @@ the basis of the bars. One stock trades at 80 throughout, in a bundle whose adju
 (one real share = two adjusted ones). It is bought with the whole capital at no cost and settled.
 Written on 2027-01-02 for the ChatGPT review of #61 (INV-PR61-DOC-12)."""
 
-import numpy as np
 import pandas as pd
 
 from invest_evaluation.config import BacktestConfig
@@ -21,10 +20,6 @@ class Hold:
 bars = pd.DataFrame({"date": dates, "instrument": "A", "volume": 1e9})
 for field in ("open", "high", "low", "close"):
     bars[field] = ADJUSTED
-# A little noise long before the purchase: the engine needs a price volatility above zero.
-early = bars.index < 20
-bars.loc[early, "close"] *= 1 + 0.001 * np.sin(np.arange(20))
-bars["high"], bars["low"] = bars["close"].clip(lower=ADJUSTED), bars["close"].clip(upper=ADJUSTED)
 signals = pd.DataFrame({"decision_date": dates[30:31], "instrument": "A", "score": 1.0})
 free = {"commission_bps": 0, "half_spread_bps": 0, "impact_coef": 0}
 config = BacktestConfig.from_dict(

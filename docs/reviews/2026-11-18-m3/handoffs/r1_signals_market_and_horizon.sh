@@ -19,7 +19,8 @@ CFG=$INVEST/strategy-evaluation/examples/quantile_long_short.json
 C=$W/wrong_market
 mkdir -- "$C" || { echo "$C is not a new folder: nothing was run" >&2; exit 1; }
 X=$C/eval
-"$B/invest-eval" run --data "$W/syn8" --universe "$W/uni8" --signals "$W/sig7" --config "$CFG" --out "$X" > "$X.stdout" 2> "$X.stderr"; echo "exit=$?"
+"$B/invest-eval" run --data "$W/syn8" --universe "$W/uni8" --signals "$W/sig7" --config "$CFG" --out "$X" > "$X.stdout" 2> "$X.stderr" || { code=$?; cat "$X.stderr" >&2; exit "$code"; }
+echo "exit=0"
 cat "$X.stdout"; echo "stderr bytes: $(wc -c < "$X.stderr")"
 "$B/python" - "$W" "$X" <<'PY'
 import json, sys
