@@ -103,6 +103,7 @@ Use pytest. Test observable behavior and business requirements rather than priva
 - Register markers such as `integration` in pytest configuration. Ensure CI runs each required category explicitly; skipping integration tests must not be reported as full validation.
 - For each bug fix, add a regression test that fails before the fix and passes afterward.
 - Take each expected value from a source independent of the code under test (see below), and name the source in a comment when it is not obvious from the test. Never take it by running the code under test or by tracing what it computes, even after reading that code.
+- Put a test that reads one of the repository's Markdown files in the root `tests/`, not in `tests/test_pipeline.py` or a component's tests: CI leaves those out when a pull request changes only Markdown, so the change that breaks such a test would pass.
 - Use branch coverage to find missing behavior, especially in critical business logic. A percentage target does not replace meaningful assertions.
 - Coverage floors: CI fails when the total or any file falls below its floor in `[tool.invest.coverage]` of `pyproject.toml` (lines and branches combined, as `--cov-branch` reports them; `scripts/check_coverage_floors.py`). A new file without its own floor must reach the `default` floor, and renaming or deleting a module that has its own floor fails the check until that floor is renamed or removed in the same pull request. Floors are raised as coverage rises: a pull request may raise the floors of the files it improved, to the new whole percent (the check lists them); a pull request that only adds tests should. Lowering a floor weakens a check, so it needs the reason in the pull request, as for any other check. The floors guard against silent drops; they are minimums, not goals.
 
@@ -130,7 +131,7 @@ uv run python scripts/check_coverage_floors.py coverage.json
 uv run python scripts/check_markdown_links.py
 ```
 
-CI also builds all three wheels (`uv build --all-packages`), checks that every wheel and source archive carries the license text and metadata (`scripts/check_dist_license.py`), installs the wheels in a clean environment, smoke-tests the CLIs, and runs the component and end-to-end tests against the installed packages. On Windows (`tests-windows`, Python 3.11 and 3.13, in Git Bash) it runs `uv sync --frozen`, the `mypy` command above and `uv run pytest` without coverage. A zero-test run does not demonstrate readiness.
+CI also builds all three wheels (`uv build --all-packages`), checks that every wheel and source archive carries the license text and metadata (`scripts/check_dist_license.py`), installs the wheels in a clean environment, smoke-tests the CLIs, and runs the component and end-to-end tests against the installed packages. On Windows (`tests-windows`, Python 3.11 and 3.13, in Git Bash) it runs `uv sync --frozen`, the `mypy` command above and `uv run pytest` without coverage. A pull request into `main` that changes only Markdown runs `uv run pytest tests --ignore=tests/test_pipeline.py` instead of the long test suites ([what CI checks](CI_CD_GUIDELINES.md#what-ci-checks-today)). A zero-test run does not demonstrate readiness.
 
 ## Continuous integration and change review
 
