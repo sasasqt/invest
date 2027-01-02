@@ -135,9 +135,9 @@ flowchart TD
   S7b -- "a verdict to fix, now fixed, and<br/>a round and a helper are left" --> S7
   RE -- "no: a limit on helpers<br/>or usage stopped it" --> S7b
   S7b --> S8["Final overlap check, push,<br/>open the PR, assign the user"]
-  S8 -- "nothing left to do" --> RD["PR ready for review"]
-  S8 -- "waits on the user's decision,<br/>or a check still fails" --> HD["Held draft"]
-  S8 -- "only the review or the final<br/>checks are not finished" --> UD["Unfinished draft: the next run<br/>goes on with it before new work"]
+  S8 -- "pushed, and nothing is left to do" --> RD["PR ready for review"]
+  S8 -- "pushed, but it waits on the user's<br/>decision, or a check still fails" --> HD["Held draft"]
+  S8 -- "pushed, and only the review or the<br/>final checks are not finished" --> UD["Unfinished draft: the next run<br/>goes on with it before new work"]
   RD --> T2["Typing work: types only,<br/>in the one typing PR"]
   HD --> T2
   UD --> T2
@@ -291,7 +291,7 @@ flowchart TD
   E -- "nothing open, and<br/>every step is done" --> RR["Mark ready for review"]
   E -- "a related low defect: fix it with its check;<br/>an unrelated bug below high: record it in TODO" --> S
   E -- "a related defect above low:<br/>it counts as this round's finding" --> C
-  E -- "an unrelated<br/>high-severity bug" --> Q["Keep the pull request a draft;<br/>go on only after the requester answers"]
+  E -- "an unrelated high-severity bug,<br/>whatever else was found" --> Q["Keep the pull request a draft;<br/>go on only after the requester answers"]
   C -- "no, before round 13" --> D["Next round, 8 to 13"]
   D --> C
   C -- "no, at round 13" --> K["Fix them, keep the pull request a draft<br/>listing them: the requester decides"]
