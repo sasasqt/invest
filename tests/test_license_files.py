@@ -82,31 +82,43 @@ def test_member_build_backend_supports_license_expressions(member: str) -> None:
 
 
 # The README is the only place that states the proxy and the section 7(b) term, and an accepted
-# later version cannot be taken back, so a change to one of these sentences must be made here on
+# later version cannot be taken back, so a change to one of these texts must be made here on
 # purpose too.
+LATER_VERSIONS = (
+    "- **Later versions.** sasasqt, the person who owned the GitHub account of that name "
+    "when this rule was added ([#88](https://github.com/sasasqt/invest/pull/88)), is the "
+    "proxy who decides which future versions of the GNU Affero General Public License can be "
+    "used for invest (section 14 of the license). A later version may be used once sasasqt "
+    "has publicly accepted it in this section on the `main` branch of "
+    "<https://github.com/sasasqt/invest>; an acceptance is permanent. None has been accepted "
+    'yet. Copies whose own notice says "version 3 of the License, or (at your option) any '
+    'later version", such as those from `main` between 2026-12-11 '
+    "([#72](https://github.com/sasasqt/invest/pull/72)) and this rule, keep that choice for "
+    "whoever uses them."
+)
 README_TERMS = (
     "under the terms of the GNU Affero General Public License as published by the Free Software "
     f"Foundation, version 3 of the License (SPDX: `{LICENSE_EXPRESSION}`). It is distributed",
-    "sasasqt, the owner of the GitHub account of that name, is the proxy who decides which future "
-    "versions of the GNU Affero General Public License can be used for invest (section 14 of the "
-    "license).",
-    "A later version may be used once sasasqt has publicly accepted it in this section on the "
-    "`main` branch of <https://github.com/sasasqt/invest>; an acceptance is permanent. None has "
-    "been accepted yet.",
-    "Copies published from 2026-12-11 ([#72](https://github.com/sasasqt/invest/pull/72)) until "
-    'this rule ([#88](https://github.com/sasasqt/invest/pull/88)) said "version 3 of the License, '
-    'or (at your option) any later version", and whoever uses such a copy keeps that choice '
-    "for it.",
     "Additional term under section 7(b) of the license: whoever conveys a file that carries the "
     '"AI-assisted work" line, changed or not, must keep that line in it.',
 )
 
 
+def _readme_license_section() -> str:
+    readme = (ROOT / "README.md").read_text(encoding="utf-8")
+    return readme.split("\n## License\n", 1)[1].split("\n## ", 1)[0]
+
+
 @pytest.mark.parametrize("term", README_TERMS)
 def test_readme_license_section_states_the_term(term: str) -> None:
-    readme = (ROOT / "README.md").read_text(encoding="utf-8")
-    section = readme.split("\n## License\n", 1)[1].split("\n## ", 1)[0]
-    assert term in section
+    assert term in _readme_license_section()
+
+
+def test_readme_says_nothing_else_about_later_versions() -> None:
+    lines = _readme_license_section().splitlines()
+    about = [line for line in lines if re.search("accept|(later|future|any) version", line)]
+    assert about[:-1] == [LATER_VERSIONS]
+    assert about[-1].startswith("**Code and history:**")
 
 
 def test_file_header_carries_the_line_the_readme_term_protects() -> None:
