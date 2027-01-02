@@ -81,9 +81,9 @@ def test_member_build_backend_supports_license_expressions(member: str) -> None:
     assert build_system["requires"] == [HATCHLING_FLOOR]
 
 
-# The README is the only place that states these terms, so a change to one of them must be
-# made here on purpose too. An accepted later version is added in the
-# README after the third one.
+# The README is the only place that states the proxy and the section 7(b) term, and an accepted
+# later version cannot be taken back, so a change to one of these sentences must be made here on
+# purpose too.
 README_TERMS = (
     "under the terms of the GNU Affero General Public License as published by the Free Software "
     f"Foundation, version 3 of the License (SPDX: `{LICENSE_EXPRESSION}`). It is distributed",
@@ -91,7 +91,8 @@ README_TERMS = (
     "versions of the GNU Affero General Public License can be used for invest (section 14 of the "
     "license).",
     "A later version may be used once sasasqt has publicly accepted it in this section on the "
-    "`main` branch of <https://github.com/sasasqt/invest>; an acceptance is permanent.",
+    "`main` branch of <https://github.com/sasasqt/invest>; an acceptance is permanent. None has been "
+    "accepted yet.",
     "Additional term under section 7(b) of the license: whoever conveys a file that carries the "
     '"AI-assisted work" line, changed or not, must keep that line in it.',
 )
